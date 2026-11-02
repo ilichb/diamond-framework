@@ -247,6 +247,32 @@ informe acierta —SBOM, containerización, cobertura, monitorización— son cl
 no mueven el ancla, y ya están ejecutadas en §3.9; siguen siendo trabajo de
 mantenimiento, no hallazgos.
 
+### 3.9 `R6-`: estado de ejecución (2026-11-02)
+
+Ejecutado en `research/audit-r6-2026-11-02`, que **cuelga de `wip/v0.2.3`**
+(`merge-base` = `8020fde`), no de `main` (`f9745a6`): se fusiona **después** del
+tag de `v0.2.3`, nunca antes. Nada empujado. Evidencia completa, comando a
+comando: `docs/audit/execution-r6-2026-11-02.md`.
+
+| Fila | Qué se hizo | Evidencia | Estado |
+|---|---|---|---|
+| `R6-13`, `R6-31` | `verification/requirements.lock` con hashes (numpy 2.2.6, scipy 1.15.3), instalado con `--require-hashes` en venv limpio; las **38 salidas se reproducen byte a byte** (`cmp`: 0 diferencias) | `verification/requirements.lock`; no está en ningún manifiesto, no mueve G1 (39) ni G2 (38/38) | **hecho** |
+| `R6-30` | `ci-foundry.yml` (fmt, build, test, lint informativo) y `ci-rust.yml` (matriz de 4 crates, clippy `-D warnings`); acciones por SHA completo, Foundry v1.5.1 fijado | gate local equivalente: 316/0/1 en Foundry y 179/0 en Rust | **hecho** |
+| `R6-37` | `ci-static.yml` con Slither 0.11.6 y Aderyn 0.3.4, `continue-on-error`, informes como artefactos; **53 hallazgos transcritos sin clasificar** | `docs/audit/static-analysis-findings.md` | **hecho** (Aderyn corre sólo en CI: glibc) |
+| `R6-32` | SBOM CycloneDX de las tres capas: Python, Rust (4 crates), Solidity | `sbom/` + `sbom/README.md` | **hecho** |
+| `R6-35` | `forge coverage`: `contracts/` 98.93% líneas / 100% funciones | `docs/audit/coverage-report.md` | **parcial**: Rust sin medir (falta el tool) |
+| `R6-36` | `Dockerfile` + `.dockerignore` (imagen con digest, gate en PASS=10/FAIL=0/SKIP=1) y `flake.nix` | `Dockerfile`, `flake.nix` | **Docker hecho; Nix sin validar** (`nix` no instalado) |
+| `R6-38` | especificación de monitorización post-despliegue, con las señales que ya existen en los contratos | `docs/audit/monitoring-post-deploy.md` | **hecho** como documento, **sin infraestructura** |
+| `R6-39` | copia del informe en `docs/audit/` con cabecera «revisión automatizada de terceros, no auditoría externa» | `la fila R6-39 de open-items.md (el informe vive fuera del repo)` | **hecho en la rama local, sin empujar** |
+| `R6-34` | no ejecutado a propósito: los badges editan `README.md` y esperan al commit del DOI en `main` | — | **pendiente del owner** |
+| `R6-33` | no ejecutado: conflicto `G4` / `T1-M4` confirmado | §3.8 | **no se ejecuta** |
+| `R6-10` | cerrado sin actuar: `bulletproofs 5.0.0` depende de `sha3 0.10.x`; OSV sin resultados es ausencia de advisories **conocidos**, no de riesgo | §3.8 | **cerrado** |
+
+Con esto la clase `B` queda en **0 filas**: las cuatro que estaban ahí
+(`R6-13`, `R6-30`, `R6-31`, `R6-37`) tienen implementación en ficheros nuevos y
+ninguna toca el ancla.
+
+
 ## 4. Los 52 ítems accionables y su carril
 
 Esta sección no incluye las filas `R6-`: viven en §3.8 (triaje) y §3.9
