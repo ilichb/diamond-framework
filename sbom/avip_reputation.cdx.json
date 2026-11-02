@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.3",
+  "version": 1,
+  "serialNumber": "urn:uuid:f5f2cb33-e7fc-43e3-80e2-8c7e90c6ff77",
+  "metadata": {
+    "timestamp": "2026-11-02T03:55:25.711427205Z",
+    "tools": [
+      {
+        "vendor": "CycloneDX",
+        "name": "cargo-cyclonedx",
+        "version": "0.5.9"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/reputation#avip_reputation@0.1.0",
+      "name": "avip_reputation",
+      "version": "0.1.0",
+      "description": "AVIP off-chain reputation dynamics — M6 (plan 5.7)",
+      "scope": "required",
+      "purl": "pkg:cargo/avip_reputation@0.1.0?download_url=file://.",
+      "components": [
+        {
+          "type": "library",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/reputation#avip_reputation@0.1.0 bin-target-0",
+          "name": "avip_reputation",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_reputation@0.1.0?download_url=file://.#src/lib.rs"
+        },
+        {
+          "type": "application",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/reputation#avip_reputation@0.1.0 bin-target-1",
+          "name": "m6-probe",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_reputation@0.1.0?download_url=file://.#src/bin/probe.rs"
+        },
+        {
+          "type": "application",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/reputation#avip_reputation@0.1.0 bin-target-2",
+          "name": "m6-report",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_reputation@0.1.0?download_url=file://.#src/main.rs"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:rustc:sbom:target:triple",
+        "value": "x86_64-unknown-linux-gnu"
+      }
+    ]
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/reputation#avip_reputation@0.1.0"
+    }
+  ]
+}

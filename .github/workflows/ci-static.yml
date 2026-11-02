@@ -1,0 +1,127 @@
+# CI — análisis estático (Slither y Aderyn), en modo INFORMATIVO.
+#
+# Qué es y qué no es: los dos jobs publican hallazgos y **no bloquean** la rama
+# (`continue-on-error` a nivel de job, no de paso: el job queda en verde/neutral
+# aunque el analizador salga con código distinto de 0). Ningún hallazgo se
+# clasifica como falso positivo aquí: el triaje va a mano en
+# `docs/audit/static-analysis-findings.md`, y hasta que eso pase, la salida del
+# analizador es una lista de preguntas, no de defectos.
+#
+# Fichero NUEVO: implementa `R6-37` (rec. #14) sin tocar `audit-gate.yml`, que es
+# el par 7 del ancla. El workflow sellado sigue siendo el único que decide verde
+# o rojo en este repo; este sólo añade señal.
+#
+# Pins:
+#   actions/checkout        v4.4.0  = 11d5960a326750d5838078e36cf38b85af677262
+#   actions/setup-python    v5.6.0  = a26af69be951a213d495a4c3e4e4022e16d87065
+#   actions/upload-artifact v6.0.0  = b7c566a772e6b6bfb58ed0dc250532a479d7789f
+#   foundry-rs/foundry-toolchain v1.9.2 = dba66c27052e63476d886f22216e119ba7e615bf
+#   forge-std v1.16.2 = bf647bd6046f2f7da30d0c2bf435e5c76a780c1b
+#   aderyn v0.3.4 (linux-amd64.tar.gz) sha256
+#     = 5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d
+#   slither-analyzer 0.11.6, solc-select 1.2.0, solc 0.8.33 (el del paper)
+name: CI — análisis estático (informativo)
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  slither:
+    name: Slither (informativo)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.10'
+
+      - name: Install Foundry v1.5.1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+
+      - name: Fetch forge-std v1.16.2 (pinned)
+        working-directory: integrations/avalanche
+        run: |
+          git clone --quiet --depth 1 --branch v1.16.2 \
+            https://github.com/foundry-rs/forge-std benchmarks/lib/forge-std
+          test "$(git -C benchmarks/lib/forge-std rev-parse HEAD)" = "bf647bd6046f2f7da30d0c2bf435e5c76a780c1b"
+
+      - name: Install slither + solc 0.8.33
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install 'slither-analyzer==0.11.6' 'solc-select==1.2.0'
+          solc-select install 0.8.33
+          solc-select use 0.8.33
+
+      - name: Build and analyze
+        working-directory: integrations/avalanche
+        run: |
+          forge build
+          # Sin `--text`: esa bandera no existe en slither 0.11.6 (se comprobó en
+          # local; el workflow la usaba y salía con exit 2). El resumen legible se
+          # captura con tee del stderr, el JSON va aparte.
+          slither . --ignore-compile \
+            --filter-paths 'test|scripts|benchmarks' \
+            --json slither-report.json 2>&1 | tee slither-report.txt || true
+          echo '--- resumen ---'
+          sed -n '1,60p' slither-report.txt || true
+
+      - name: Upload slither report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: slither-report
+          path: |
+            integrations/avalanche/slither-report.json
+            integrations/avalanche/slither-report.txt
+          if-no-files-found: warn
+
+  aderyn:
+    name: Aderyn (informativo)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install Foundry v1.5.1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+
+      - name: Fetch forge-std v1.16.2 (pinned)
+        working-directory: integrations/avalanche
+        run: |
+          git clone --quiet --depth 1 --branch v1.16.2 \
+            https://github.com/foundry-rs/forge-std benchmarks/lib/forge-std
+          test "$(git -C benchmarks/lib/forge-std rev-parse HEAD)" = "bf647bd6046f2f7da30d0c2bf435e5c76a780c1b"
+
+      - name: Install aderyn v0.3.4 (prebuilt, hash-pinned)
+        run: |
+          curl -sSfL -o /tmp/aderyn.tar.gz \
+            https://github.com/Cyfrin/aderyn/releases/download/v0.3.4/aderyn-linux-amd64.tar.gz
+          echo '5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d  /tmp/aderyn.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/aderyn && tar xzf /tmp/aderyn.tar.gz -C /tmp/aderyn
+          chmod +x /tmp/aderyn/aderyn-linux-amd64
+          /tmp/aderyn/aderyn-linux-amd64 --version
+
+      - name: Analyze
+        working-directory: integrations/avalanche
+        run: |
+          forge build
+          /tmp/aderyn/aderyn-linux-amd64 . || true
+
+      - name: Upload aderyn report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: aderyn-report
+          path: integrations/avalanche/report.md
+          if-no-files-found: warn

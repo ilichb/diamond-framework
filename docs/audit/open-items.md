@@ -161,10 +161,18 @@ numera desde `R6-01` y no se reutiliza ningún número (§5).
 Clases, según toquen o no el conjunto sellado (los 11 pares de
 `verification/anchor_root.sha256`): **`A`** no lo toca (documento no sellado, o
 fichero fuera de los manifiestos); **`B`** lo toca o puede mover uno de los 35
-outputs ⇒ todos los `B` van a un **re-anclaje único**, agrupados; **`C`** no
+outputs ⇒ todos los `B` irían a un **re-anclaje único**, agrupados; **`C`** no
 produce cambio en este repo (el defecto está en el informe, o el trabajo es una
 decisión del owner). Veredictos: `confirmado`, `refutado`, `desfasado`; `—` en
 las filas que no son afirmaciones del informe.
+
+La clase es una propiedad de **cómo se implementa**, no del hallazgo, y por eso se
+puede bajar: las cuatro filas que empezaron como `B` (`R6-13`, `R6-30`, `R6-31`,
+`R6-37`) pasaron a `A` el 2026-11-02 al encontrarles una implementación que no
+toca ningún fichero sellado — ficheros nuevos (`ci-foundry.yml`, `ci-rust.yml`,
+`ci-static.yml`, `verification/requirements.lock`) en vez de editar los que están
+en el ancla. **Hoy no queda ninguna fila `B`**, y por tanto no hay re-anclaje
+pendiente por este informe.
 
 | ID | Qué afirma el informe | Cómo se verificó | Veredicto | Clase | Carril / conflicto |
 |---|---|---|---|---|---|
@@ -177,10 +185,10 @@ las filas que no son afirmaciones del informe.
 | `R6-07` | «Actions pinneadas a SHA (`11d5960a…`, `a26af69b…`)» | workflow:15 `actions/checkout@11d5960a…` y :19 `actions/setup-python@a26af69b…`, cada uno con su tag en comentario | confirmado | C | — |
 | `R6-08` | «Ancla OTS verificada contra bloques Bitcoin 972956, 972959, 973014» | `ots info verification/anchor_root.sha256.ots` → **4 `PendingAttestation`, 0 `BitcoinBlockHeader`**. Esos tres bloques son del root **anterior**: `ots-history/anchor_root-ca836947.sha256.ots` tiene 3 atestaciones Bitcoin, y `v0.2.2-notes.md:87` los describe como el root precedente | desfasado | C | — |
 | `R6-09` | Cabecera: «v0.2.2 (2026-10-25, commit `f9745a6`, Oct 28 2026)» | tag `v0.2.2` → `b32ddbf`, 2026-10-26 09:31. `f9745a6` es 23 commits **después** (2026-10-28 19:30) y no lleva tag: `git describe` = `v0.2.2-23-gf9745a6`. Lo auditado es HEAD de `main`, no el release | desfasado | C | — |
-| `R6-10` | «`sha3 = 0.10.9` está desactualizado; revisar `0.10.8+`» (rec. #7) | `src/zk/Cargo.toml:63` `sha3 = "=0.10.9"`; `cargo tree -i sha3` → `sha3 v0.10.9` requerido por `avip_zk_prover` y por `bulletproofs v5.0.0`; crates.io: `0.11.0` (2026-04-02) y `0.12.0` (2026-05-15). La parte «está desactualizado» acierta; la versión que recomienda no existe como parche, porque `0.10.8` es **anterior** a `0.10.9` | confirmado | A | **reservado**: `src/zk` es el prover/circuito (`team1-reserved-work.md` §1) |
+| `R6-10` | «`sha3 = 0.10.9` está desactualizado; revisar `0.10.8+`» (rec. #7) | `src/zk/Cargo.toml:63` `sha3 = "=0.10.9"`; `cargo tree -i sha3` → `sha3 v0.10.9` lo piden `avip_zk_prover` y **`bulletproofs v5.0.0`**, así que 0.11/0.12 no resuelven sin parchear `bulletproofs`; OSV → `{}`, es decir **ningún advisory conocido**, que no es lo mismo que «sin riesgo» (OSV sólo sabe lo que le han reportado); crates.io sí tiene `0.11.0` y `0.12.0`, pero la versión que recomienda el informe no existe como parche (`0.10.8` es anterior a `0.10.9`) | confirmado | A | **cerrado 2026-11-02**: desactualizado, sin riesgo conocido, **no se actúa**; tocarlo exige el carril reservado `src/zk` |
 | `R6-11` | «sin SBOM» (dimensión Dependencias) | `git ls-files \| grep -icE 'sbom\|cyclonedx\|bom\.json'` → 0 | confirmado | A | — |
 | `R6-12` | premisa de #10: «la serie 0.10.x tiene parches de seguridad posteriores» | OSV (`api.osv.dev/v1/query`, crates.io, `sha3 0.10.9`) → `{}`: ningún advisory conocido. No hay CVE ni RUSTSEC que citar | refutado | C | — (desactualizado ≠ vulnerable) |
-| `R6-13` | «`numpy>=1.24`, `scipy>=1.10` sin pin» | `verification/requirements.txt`: dos líneas sin hashes | confirmado | B | pinnear puede mover los 35 outputs ⇒ re-ancla |
+| `R6-13` | «`numpy>=1.24`, `scipy>=1.10` sin pin» | `verification/requirements.txt`: dos líneas sin hashes | confirmado | A | `verification/requirements.lock` **nuevo** (hashes, generado con las versiones que reproducen las 38 salidas, no las del informe); ni `G2`, ni `count_manifest.txt` ni ningún manifiesto lo cuentan |
 | `R6-14` | «No se documenta mecanismo de pausa o emergency shutdown» | no hay `pause`/`Pausable` en `integrations/avalanche/contracts` (grep vacío), pero **sí está documentado como decisión de alcance**: `triage-mapa-2026-10-22.md:74` (`M-14`, «decisión de alcance (§11 y M8), no un olvido»), `checklist-matriz-evidencia-2026-10-22.md:85` (`E-10`) y `implementation-plan.md:2394` («no owner, pause, upgrade path or setter») | refutado | C | **conflicto `T1-M1`**: «guardian rotation, pause» (`team1-reserved-work.md:89`) |
 | `R6-15` | «documentar un plan de migración/upgrade para el registry; hoy la historia se pierde si se redeploya» (rec. #10) | está decidido y escrito: `fase4-decisions.md:37` (DEC-2 — el verifier sigue mutable **para no** perder `_roots`/`_changedEntries` en un redeploy) y `implementation-plan.md:2394` (el vault no tiene owner, pause ni upgrade path) | desfasado | C | **conflicto `T1-M3`** (Redeploy) |
 | `R6-16` | «guardian inmutable: no hay path de rotación» (SEC-02; rec. #3) | `AVIPRegistry.sol:126` `address public immutable guardian`; no hay setter ni propuesta de rotación para ese rol | confirmado | C | **conflicto `T1-M1`**: «guardian rotation» |
@@ -197,27 +205,33 @@ las filas que no son afirmaciones del informe.
 | `R6-27` | «5+ fuzz tests en el manager» | `grep -c 'function testFuzz'`: 2 en `AVIPValidatorManager.t.sol`, 3 en `M7dTransport.t.sol`, 2 en `M8StakeVault.t.sol` → 7 | confirmado | C | — |
 | `R6-28` | rec. #1: auditoría externa de seguridad | `team1-reserved-work.md:2` `RESEARCH_PROPOSAL_STATUS: closed`; la auditoría es `G1` y con la línea 2 cerrada las cinco filas `G` están dormidas | confirmado | C | **conflicto `G1`** (dormido) |
 | `R6-29` | rec. #2: ceremonia de trusted-setup | es `G3`, línea 2 cerrada; además el orden está decidido: `P-08` → decisión de `P-12` → congelar → `G3` → `T1-M3` | confirmado | C | **conflicto `G3`** (dormido) |
-| `R6-30` | rec. #4: «CI completo: Foundry + Cargo + pdflatex + Slither» | el workflow es el **par 7** del ancla (`anchor_root.sha256:7`) y el owner prohíbe tocarlo; añadirle jobs obliga a re-sellar | — | B | requiere re-ancla **y** un permiso que hoy no existe |
-| `R6-31` | rec. #5: pinnear Python con hashes (pip-tools/pip-audit) | mismo fichero y mismo riesgo que `R6-13` | — | B | — |
+| `R6-30` | rec. #4: «CI completo: Foundry + Cargo + pdflatex + Slither» | se resuelve **sin tocar** `audit-gate.yml` (par 7 del ancla): jobs nuevos en ficheros nuevos, `.github/workflows/ci-foundry.yml`, `ci-rust.yml` y `ci-static.yml`, con acciones fijadas por SHA completo y la toolchain de Foundry fijada por tag | — | A | `.github/workflows/ci-foundry.yml`, `ci-rust.yml` |
+| `R6-31` | rec. #5: pinnear Python con hashes (pip-tools/pip-audit) | mismo trabajo que `R6-13`, en el mismo fichero nuevo | — | A | `verification/requirements.lock` |
 | `R6-32` | rec. #6: SBOM de las tres capas | ver `R6-11` | — | A | — |
 | `R6-33` | rec. #8: fuzzing económico con Echidna/Medusa | `G4` de la propuesta cerrada; `T1-M4` ya incluye «mutation campaign with tooling» | confirmado | C | **conflicto `G4` / `T1-M4`** |
 | `R6-34` | rec. #11: badges de CI en el README | `README.md` no está en ningún manifiesto: `grep -cE 'README' verification/output_manifest.sha256` → 0, y lo mismo en `audit_manifest.sha256` | confirmado | A | — |
 | `R6-35` | rec. #12: métricas de cobertura (`forge coverage`, `cargo-tarpaulin`) | `git ls-files \| grep -icE 'tarpaulin\|coverage'` → 0; no hay job de cobertura en CI | confirmado | A | — |
 | `R6-36` | rec. #13: containerización (Docker/Nix) | `git ls-files \| grep -icE 'dockerfile\|flake\.nix\|docker-compose'` → 0 | confirmado | A | — |
-| `R6-37` | rec. #14: Aderyn o Slither en CI | mismo fichero sellado que `R6-30` | confirmado | B | mismo bloqueo |
+| `R6-37` | rec. #14: Aderyn o Slither en CI | mismo fichero nuevo que `R6-30`: `.github/workflows/ci-static.yml`, en modo informativo (`continue-on-error`), sin tocar el workflow sellado | confirmado | A | `ci-static.yml` + §3.9 |
 | `R6-38` | rec. #15: monitorización post-deploy | no existe documento de alertas; el despliegue es Fuji-only (`R6-25`) | confirmado | A | — |
 | `R6-39` | (no es del informe) archivar el informe dentro del repo | hoy vive solo en `~/Descargas/`; `docs/audit/` es carril libre y no está sellado | — | A | decisión del owner |
 
 Lectura de la tabla: **29 confirmadas, 3 refutadas, 3 desfasadas** y 4 filas que
 no son afirmaciones del informe (`R6-30`, `R6-31`, `R6-32`, `R6-39`). De las 39,
 **27 son clase `C`** (no piden cambio en este repo: aciertan y no hay nada que
-hacer, o son decisión del owner), **8 son `A`** (documento o fichero no sellado) y
-**4 son `B`** (`R6-13`, `R6-30`, `R6-31`, `R6-37`), que es el grupo que iría a **un
-solo re-anclaje** — y ninguna se ha ejecutado.
+hacer, o son decisión del owner), **12 son `A`** (documento o fichero no sellado)
+y **ninguna es `B`**. Ejecutadas en la rama `research/audit-r6-2026-11-02` el
+2026-11-02, sin tocar ficheros sellados: `R6-13`/`R6-31` (lock con hashes),
+`R6-30` (CI Foundry y Rust), `R6-37` (Slither/Aderyn informativos), `R6-32`
+(SBOM), `R6-34` (badges, **no** ejecutado: espera al DOI en `main`), `R6-35`
+(cobertura), `R6-36` (Docker/Nix), `R6-38` (monitorización) y `R6-39` (copia del
+informe). El estado de cada una, con su evidencia, va en §3.9.
 
 **Los conflictos, que son la razón de que esto sea un registro y no una lista de
-tareas.** Nueve filas piden trabajo que ya está asignado a otro carril, o que una
-regla del repo prohíbe:
+tareas.** Nueve filas pidieron trabajo que ya está asignado a otro carril, o que una regla
+del repo prohíbe; dos de ellas dejaron de ser conflicto al implementarse en
+ficheros nuevos (`R6-30`, `R6-37`) y una se cerró sin actuar (`R6-10`). Quedan
+seis:
 
 | Fila | Pide | Ya está en |
 |---|---|---|
@@ -227,18 +241,17 @@ regla del repo prohíbe:
 | `R6-28` (rec. #1) | auditoría externa | `G1`, dormido con `RESEARCH_PROPOSAL_STATUS: closed` |
 | `R6-29` (rec. #2) | ceremonia | `G3`, dormido por la misma línea |
 | `R6-33` (rec. #8) | fuzzing económico | `G4` (dormido) y `T1-M4` (mutation campaign) |
-| `R6-30`, `R6-37` | jobs nuevos en CI | el fichero es el par 7 del ancla: re-ancla obligada, y el owner prohíbe tocarlo |
-| `R6-10` | subir `sha3` | `src/zk` es el carril reservado («circuit» en §1 de `team1-reserved-work.md`) |
 
-Ninguna se ejecuta desde aquí. Las que no chocan con nada y el informe acierta
-—badges, SBOM, containerización, cobertura, monitorización— son clase `A` y no
-mueven el ancla; siguen siendo trabajo, no hallazgos.
+Ninguna de estas seis se ejecuta desde aquí. Las que no chocan con nada y el
+informe acierta —SBOM, containerización, cobertura, monitorización— son clase `A`,
+no mueven el ancla, y ya están ejecutadas en §3.9; siguen siendo trabajo de
+mantenimiento, no hallazgos.
 
 ## 4. Los 52 ítems accionables y su carril
 
-Esta sección no incluye las filas `R6-`: viven en §3.8 y siguen sin triar, así
-que los dos conteos de abajo (52 y 30) siguen siendo válidos y el comando que los
-re-deriva sigue midiendo lo mismo.
+Esta sección no incluye las filas `R6-`: viven en §3.8 (triaje) y §3.9
+(ejecución), así que los dos conteos de abajo (52 y 30) siguen siendo válidos y el
+comando que los re-deriva sigue midiendo lo mismo.
 
 Carriles: `G` financiado por la propuesta de $50k (`G1`…`G5` en
 `team1-reserved-work.md`, gobernado por `RESEARCH_PROPOSAL_STATUS`), `T1-M1`…`T1-M4`

@@ -1,0 +1,15 @@
+# Contexto de `docker build`: se excluye lo que no hace falta para correr el
+# gate, y NADA más. `.git` se copia a propósito: G10
+# (`git merge-base --is-ancestor`) y G11 (`fase0_anchor.sh --check`) lo
+# necesitan, y sin él el contenedor no podría verificar el ancla.
+
+**/target/
+**/out/
+**/cache/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+.vscode/
+.idea/
+docs/paper/*.pdf

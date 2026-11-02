@@ -1,0 +1,70 @@
+# CI — Foundry: compila y prueba los contratos de `integrations/avalanche`.
+#
+# Fichero NUEVO. No sustituye ni edita `audit-gate.yml`: aquel es el par 7 del
+# ancla (`verification/anchor_root.sha256`) y su contenido está sellado; este
+# añade lo que el gate no puede correr (compilación y tests de contrato) sin
+# tocar un solo byte de lo sellado. Es la implementación de `R6-30` (rec. #4 del
+# informe de 2026-11-02) tras reclasificarla a clase A — ver
+# `docs/audit/open-items.md` §3.8 y la evidencia en §3.9.
+#
+# Pins (todos por SHA completo de commit, nunca por tag mayor mutable):
+#   actions/checkout            v4.4.0  = 11d5960a326750d5838078e36cf38b85af677262
+#   foundry-rs/foundry-toolchain v1.9.2 = dba66c27052e63476d886f22216e119ba7e615bf
+#   forge-std                   v1.16.2 = bf647bd6046f2f7da30d0c2bf435e5c76a780c1b
+# Los dos primeros son los mismos SHA que usa `audit-gate.yml`: un solo juego de
+# pins que re-resolver, y `git ls-remote` documentado en ese fichero.
+#
+# Toolchain fijada: Foundry v1.5.1, que es el binario que produjo las cifras del
+# paper (`forge --version` → 1.5.1-stable, b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2).
+name: CI — Foundry
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  foundry:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/avalanche
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Install Foundry v1.5.1
+        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+
+      # forge-std está vendorizado *fuera de git*: `benchmarks/.gitignore:1` ignora
+      # `lib/`, así que un checkout limpio no lo trae y la compilación fallaría con
+      # "Source not found: forge-std/Test.sol". Se trae el tag exacto que reporta la
+      # copia local (`package.json` 1.16.2) y se comprueba su SHA: el pin se
+      # verifica, no se declara.
+      - name: Fetch forge-std v1.16.2 (pinned)
+        run: |
+          git clone --quiet --depth 1 --branch v1.16.2 \
+            https://github.com/foundry-rs/forge-std benchmarks/lib/forge-std
+          test "$(git -C benchmarks/lib/forge-std rev-parse HEAD)" = "bf647bd6046f2f7da30d0c2bf435e5c76a780c1b"
+
+      - name: forge fmt --check
+        run: forge fmt --check
+
+      - name: forge build
+        run: forge build
+
+      # 316 pass + 1 skip esperados: `test/SafeFork.t.sol` se salta solo cuando no
+      # hay `FUJI_RPC_URL` (no hay secretos en este workflow y no los debe haber),
+      # así que el resultado es reproducible y no depende de la red.
+      - name: forge test
+        run: forge test
+
+      # `forge lint` emite 4 notas `unsafe-cheatcode` y 0 warnings (ver `R6-22`).
+      # Se publica la salida pero no se convierte en rojo: qué lints se excluyen lo
+      # gobierna `foundry.toml` y cambiarlo es otra decisión, no parte de este job.
+      - name: forge lint (informativo)
+        continue-on-error: true
+        run: forge lint

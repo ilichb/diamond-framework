@@ -1,0 +1,34 @@
+# requirements.lock — instalación reproducible de la suite de verificación.
+#
+# Qué es: el pin exacto, con hash, de las dos dependencias que hoy declara
+# `verification/requirements.txt` (`numpy>=1.24`, `scipy>=1.10`). Resuelve
+# `R6-13` y `R6-31` del informe de 2026-11-02 sin re-anclar nada: es un fichero
+# nuevo, no está en `output_manifest.txt` ni en `audit_manifest.sha256`, no es
+# un `.py` (lo que cuenta `G1`) y no añade comandos al bloque «## Running» de
+# `verification/README.md` (lo que cuenta `G2` contra `count_manifest.txt`, 38).
+#
+# Qué versiones, y por qué no las del informe: 2.2.6 / 1.15.3 son las que este
+# árbol midió — las que reproducen byte a byte las 38 salidas de
+# `verification/baseline_verified/`. El informe pedía "pinnear", no una versión
+# concreta; fijar una distinta sin volver a correr `run_all.sh` cambiaría los
+# números del paper. Primero se reproduce, después se mueve el pin.
+#
+# Plataforma: linux x86_64, CPython 3.10, manylinux2014 — deliberadamente una
+# sola, que es la del runner de CI y la del `Dockerfile`. Los hashes se
+# calcularon con `pip hash` sobre los wheels que bajó
+#
+#   pip download --no-deps --only-binary=:all: --platform manylinux2014_x86_64 \
+#       --python-version 3.10 --implementation cp --abi cp310 \
+#       numpy==2.2.6 scipy==1.15.3
+#
+# desde el índice por defecto (PyPI sobre TLS). El índice sirve el contenido; el
+# hash es lo que lo fija.
+#
+# Instalación (falla si un byte no coincide):
+#
+#   pip install --require-hashes -r verification/requirements.lock
+#
+numpy==2.2.6 \
+    --hash=sha256:fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915
+scipy==1.15.3 \
+    --hash=sha256:9e2abc762b0811e09a0d3258abee2d98e0c703eee49464ce0069590846f31d40

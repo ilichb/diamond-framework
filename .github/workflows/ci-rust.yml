@@ -1,0 +1,50 @@
+# CI — Rust: fmt, clippy (-D warnings) y tests de los cuatro crates de `src/`.
+#
+# Fichero NUEVO: implementa `R6-30` sin tocar `audit-gate.yml` (par 7 del ancla).
+# Ver `docs/audit/open-items.md` §3.8/§3.9.
+#
+# Toolchain fijada a 1.94.1 — la misma que midió los 179 tests y el clippy limpio
+# (`rustc 1.94.1 (e408947bf 2026-03-25)`). No se usa ninguna acción de terceros
+# para instalarla: `rustup` ya viene en el runner y `--component` fija también
+# clippy y rustfmt. Los cuatro crates tienen `Cargo.lock` versionado, así que
+# `--locked` convierte el lockfile en parte del contrato: si una dependencia
+# cambia, el job falla en vez de resolverla en silencio.
+name: CI — Rust
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Un crate por job: el fallo dice cuál, y un `src/zk` lento no retrasa
+        # los otros tres (50 de los 179 tests son suyos y usan bulletproofs).
+        crate: [datalayer, reputation, rmt, zk]
+    defaults:
+      run:
+        working-directory: src/${{ matrix.crate }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Pin toolchain 1.94.1
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal --component clippy,rustfmt
+          rustup override set 1.94.1
+          rustc --version
+          cargo --version
+
+      - name: cargo fmt --all --check
+        run: cargo fmt --all --check
+
+      - name: cargo clippy -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: cargo test
+        run: cargo test --locked

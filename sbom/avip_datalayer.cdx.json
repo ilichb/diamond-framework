@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.3",
+  "version": 1,
+  "serialNumber": "urn:uuid:b1d0334b-e8f1-4be4-9015-3033780942ef",
+  "metadata": {
+    "timestamp": "2026-11-02T03:55:25.639073540Z",
+    "tools": [
+      {
+        "vendor": "CycloneDX",
+        "name": "cargo-cyclonedx",
+        "version": "0.5.9"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/datalayer#avip_datalayer@0.1.0",
+      "name": "avip_datalayer",
+      "version": "0.1.0",
+      "description": "AVIP off-chain data layer — M7b (plan §5.9)",
+      "scope": "required",
+      "purl": "pkg:cargo/avip_datalayer@0.1.0?download_url=file://.",
+      "components": [
+        {
+          "type": "library",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/datalayer#avip_datalayer@0.1.0 bin-target-0",
+          "name": "avip_datalayer",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_datalayer@0.1.0?download_url=file://.#src/lib.rs"
+        },
+        {
+          "type": "application",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/datalayer#avip_datalayer@0.1.0 bin-target-1",
+          "name": "m7b-probe",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_datalayer@0.1.0?download_url=file://.#src/bin/probe.rs"
+        },
+        {
+          "type": "application",
+          "bom-ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/datalayer#avip_datalayer@0.1.0 bin-target-2",
+          "name": "m7b-report",
+          "version": "0.1.0",
+          "purl": "pkg:cargo/avip_datalayer@0.1.0?download_url=file://.#src/main.rs"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "cdx:rustc:sbom:target:triple",
+        "value": "x86_64-unknown-linux-gnu"
+      }
+    ]
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "path+file:///home/ilich/Escritorio/diamond-framework/src/datalayer#avip_datalayer@0.1.0"
+    }
+  ]
+}

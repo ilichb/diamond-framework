@@ -1,0 +1,430 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-02T04:34:44Z",
+    "tools": [
+      {
+        "vendor": "Nomic Foundation",
+        "name": "solc",
+        "version": "0.8.33"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:generic/diamond-framework@09ff377ecdc85243cda21a6bb109bafd65ff51bf",
+      "name": "diamond-framework (integrations/avalanche)",
+      "version": "09ff377ecdc85243cda21a6bb109bafd65ff51bf",
+      "properties": [
+        {
+          "name": "avip:project",
+          "value": "integrations/avalanche"
+        },
+        {
+          "name": "avip:solidity",
+          "value": "0.8.33"
+        },
+        {
+          "name": "avip:third-party-runtime-dependencies",
+          "value": "0"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPBurnSink.sol",
+      "name": "AVIPBurnSink.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1bce5b0792c1c34025994ed00370e8c7839768a56ef409fb29ebe4650f631fe9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPBurnSink.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPCollusionAlertChannel.sol",
+      "name": "AVIPCollusionAlertChannel.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "924884ca35115724853ab5bc8cef95322fa0e726f37b51bc7fc1ae674fb1fc5e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPCollusionAlertChannel.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPCommitmentRelay.sol",
+      "name": "AVIPCommitmentRelay.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "570655f58307167a0061b740b190ece596e0f907c480f8022b4d56320dae55c4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPCommitmentRelay.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPMessageCodec.sol",
+      "name": "AVIPMessageCodec.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6aa19a8093cce3af27f89019873c16a9c3aa0200ca69eaa70c50a9ca20202460"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPMessageCodec.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPMessageEndpoint.sol",
+      "name": "AVIPMessageEndpoint.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "545c17cbc8c19efeb43cf4d2fadc16dff02a601de14f1c5d720a2de88e28c765"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPMessageEndpoint.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPRegistry.sol",
+      "name": "AVIPRegistry.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d52e3f22d7432ec54cb7aa9eb35882fb64e2ffe7d509fc79e3090e82fc19c4f5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPRegistry.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPSlashingChannel.sol",
+      "name": "AVIPSlashingChannel.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ad3d17cf737e77ff7f7b2d2599b4636ad2ba07628396e1e9d2f914ececdc57b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPSlashingChannel.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPStakeVault.sol",
+      "name": "AVIPStakeVault.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60c6f4096ff5ceffea59e42e8642b53c467932e1a186e867550f7a74b0ffe594"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPStakeVault.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/AVIPValidatorManager.sol",
+      "name": "AVIPValidatorManager.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59b1e310817f9f285aedeab15b1ab8b07686964764dfc603ee931f3a3d80d2d9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/AVIPValidatorManager.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IAVIPCustody.sol",
+      "name": "interfaces/IAVIPCustody.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b01451c11f0c01d960ecb372e7cbf81b8bf9bc30488d6f4a7c29a7c12daa2149"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IAVIPCustody.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IAVIPRegistry.sol",
+      "name": "interfaces/IAVIPRegistry.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8c1d7a10a680587ec4bea13197b7b420759e6d1bfa37c7dd73e0e0c4803fa1d9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IAVIPRegistry.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IAVIPValidatorManager.sol",
+      "name": "interfaces/IAVIPValidatorManager.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67bd203116240befb388d30b18b9f11d74cef44e3b39c0f01a35696b1201be82"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IAVIPValidatorManager.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IERC20BurnableMinimal.sol",
+      "name": "interfaces/IERC20BurnableMinimal.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5db5411cbd7bcba0a2f746b02bcbc7a07b4ef012fd3bded829c31710cddb1058"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IERC20BurnableMinimal.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IERC20Minimal.sol",
+      "name": "interfaces/IERC20Minimal.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b432e9697784ba083265b3a42c7b94b926f912f31b3e1181b3ca26620607dc1e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IERC20Minimal.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IFundSink.sol",
+      "name": "interfaces/IFundSink.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f15a54a412434dd43ea5fecf266f169210af27cbe88c83d59540f452ff09db26"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IFundSink.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/ITeleporterMessenger.sol",
+      "name": "interfaces/ITeleporterMessenger.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "128d858bebd735d43ee3ba0e7857cc5b35db02327ea1bf380bb59c59fea62a28"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/ITeleporterMessenger.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/ITeleporterReceiver.sol",
+      "name": "interfaces/ITeleporterReceiver.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c9652a4555999419af4557bcb19877274d7719881d0eb8e4b0fec0cfdb4b7763"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/ITeleporterReceiver.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/interfaces/IZKThresholdVerifier.sol",
+      "name": "interfaces/IZKThresholdVerifier.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e7a8d4d13268410dfe78bd3f74e4d4100bcae4431596ad653d7d89fec292c67d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/interfaces/IZKThresholdVerifier.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/verifiers/Bn254.sol",
+      "name": "verifiers/Bn254.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c7b1824193ffa112c550f21999b77f8c3ffab86a4e4507ae3a5e83e687098e8c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/verifiers/Bn254.sol"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:integrations/avalanche/contracts/verifiers/Groth16Verifier.sol",
+      "name": "verifiers/Groth16Verifier.sol",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0e0e9def8ee65b557f9f71e92012a65672599ac91dd283452eaf53158bbf9b3f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/contracts/verifiers/Groth16Verifier.sol"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/forge-std@1.16.2",
+      "name": "forge-std",
+      "version": "1.16.2",
+      "scope": "excluded",
+      "description": "Vendorizado en integrations/avalanche/benchmarks/lib/forge-std y remapeado en foundry.toml; `contracts/` no lo importa.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d76d7594be85fdbffe91ed3918eaf1fb67ec9b00f453482f97c011408b024b70"
+        }
+      ],
+      "properties": [
+        {
+          "name": "avip:path",
+          "value": "integrations/avalanche/benchmarks/lib/forge-std"
+        },
+        {
+          "name": "avip:used-by",
+          "value": "test/, scripts/"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/diamond-framework@09ff377ecdc85243cda21a6bb109bafd65ff51bf",
+      "dependsOn": [
+        "file:integrations/avalanche/contracts/AVIPBurnSink.sol",
+        "file:integrations/avalanche/contracts/AVIPCollusionAlertChannel.sol",
+        "file:integrations/avalanche/contracts/AVIPCommitmentRelay.sol",
+        "file:integrations/avalanche/contracts/AVIPMessageCodec.sol",
+        "file:integrations/avalanche/contracts/AVIPMessageEndpoint.sol",
+        "file:integrations/avalanche/contracts/AVIPRegistry.sol",
+        "file:integrations/avalanche/contracts/AVIPSlashingChannel.sol",
+        "file:integrations/avalanche/contracts/AVIPStakeVault.sol",
+        "file:integrations/avalanche/contracts/AVIPValidatorManager.sol",
+        "file:integrations/avalanche/contracts/interfaces/IAVIPCustody.sol",
+        "file:integrations/avalanche/contracts/interfaces/IAVIPRegistry.sol",
+        "file:integrations/avalanche/contracts/interfaces/IAVIPValidatorManager.sol",
+        "file:integrations/avalanche/contracts/interfaces/IERC20BurnableMinimal.sol",
+        "file:integrations/avalanche/contracts/interfaces/IERC20Minimal.sol",
+        "file:integrations/avalanche/contracts/interfaces/IFundSink.sol",
+        "file:integrations/avalanche/contracts/interfaces/ITeleporterMessenger.sol",
+        "file:integrations/avalanche/contracts/interfaces/ITeleporterReceiver.sol",
+        "file:integrations/avalanche/contracts/interfaces/IZKThresholdVerifier.sol",
+        "file:integrations/avalanche/contracts/verifiers/Bn254.sol",
+        "file:integrations/avalanche/contracts/verifiers/Groth16Verifier.sol",
+        "pkg:generic/forge-std@1.16.2"
+      ]
+    }
+  ]
+}
