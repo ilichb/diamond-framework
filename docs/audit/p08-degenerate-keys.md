@@ -246,7 +246,7 @@ Qué cambió, exactamente:
   añade un **control positivo**: la misma clave de E con el compromiso que falta
   puesto vuelve a instalar. Sin él, un `_nonDegenerate` que rechazara *toda* clave
   de cuatro inputs pasaría las cinco familias. La evidencia de aceptación de cada
-  familia queda en §3, medida contra el contrato de `319e574`, y cada test la cita
+  familia queda en §3, medida contra el contrato de `47302e2`, y cada test la cita
   en su comentario para que la regresión se lea como una vuelta atrás.
 - `test/SlitherTriage.t.sol`: el PoC de §5.4 pasa a
   `test_R6_37_wellFormed_theAllIdentityKeyIsRefused` y espera
@@ -389,7 +389,7 @@ print('y = O has a solution:', (-b2) ** (n // 3) == F2(1))   # False
 print("#E'(Fp2) = h2*r is odd:", (h2 * r) % 2 == 1)          # True
 ```
 
-El «antes» de la tabla de §4 se midió sobre el contrato de `319e574`: las cinco
+El «antes» de la tabla de §4 se midió sobre el contrato de `47302e2`: las cinco
 familias instalaban y el rojo fallaba. Ya no se puede re-correr —esas claves no
 instalan— y por eso cada test cita en su comentario qué hacía el contrato anterior.
 

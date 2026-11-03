@@ -37,7 +37,7 @@ ficheros, se cualifica:
 | `IMP-` | `docs/architecture/implementation-plan.md` (decisiones de diseño) |
 | `MPA-` | `docs/audit/triage-mapa-2026-10-22.md` (serie `M-`) |
 | `R5-` | ronda 5: hallazgos de la revisión del 2026-10-27, definidos en §3.7 y desarrollados en `docs/architecture/p12-freshness-binding.md` |
-| `R6-` | ronda 6: auditoría externa fechada 2026-11-02, verificada contra el repo en §3.8; el informe no está versionado todavía |
+| `R6-` | ronda 6: auditoría externa fechada 2026-11-02, verificada contra el repo en §3.8; el informe no se versiona (decisión del 2026-11-03: vive fuera del repo) |
 
 Así `R3-A-8` (baseline de succinctness) deja de confundirse con `PC-A-8` (tabla
 de runtimes del README), y `IMP-D-3` (layout de Foundry) con el `D-7` del paper.
@@ -214,7 +214,7 @@ pendiente por este informe.
 | `R6-36` | rec. #13: containerización (Docker/Nix) | `git ls-files \| grep -icE 'dockerfile\|flake\.nix\|docker-compose'` → 0 | confirmado | A | — |
 | `R6-37` | rec. #14: Aderyn o Slither en CI | mismo fichero nuevo que `R6-30`: `.github/workflows/ci-static.yml`, en modo informativo (`continue-on-error`), sin tocar el workflow sellado | confirmado | A | `ci-static.yml` + §3.9 |
 | `R6-38` | rec. #15: monitorización post-deploy | no existe documento de alertas; el despliegue es Fuji-only (`R6-25`) | confirmado | A | — |
-| `R6-39` | (no es del informe) archivar el informe dentro del repo | hoy vive solo en `~/Descargas/`; `docs/audit/` es carril libre y no está sellado | — | A | decisión del owner |
+| `R6-39` | (no es del informe) archivar el informe dentro del repo | **decidido en contra el 2026-11-03**: el informe no se versiona; la copia con cabecera vive fuera del repo (`diamond-private/grants/`, sha256 `0b54e34c…63776`) y el estado queda en §3.9 | — | A | **hecho sin copia en el repo** |
 
 Lectura de la tabla: **29 confirmadas, 3 refutadas, 3 desfasadas** y 4 filas que
 no son afirmaciones del informe (`R6-30`, `R6-31`, `R6-32`, `R6-39`). De las 39,
@@ -224,8 +224,8 @@ y **ninguna es `B`**. Ejecutadas en la rama `research/audit-r6-2026-11-02` el
 2026-11-02, sin tocar ficheros sellados: `R6-13`/`R6-31` (lock con hashes),
 `R6-30` (CI Foundry y Rust), `R6-37` (Slither/Aderyn informativos), `R6-32`
 (SBOM), `R6-34` (badges, **no** ejecutado: espera al DOI en `main`), `R6-35`
-(cobertura), `R6-36` (Docker/Nix), `R6-38` (monitorización) y `R6-39` (copia del
-informe). El estado de cada una, con su evidencia, va en §3.9.
+(cobertura), `R6-36` (Docker/Nix), `R6-38` (monitorización) y `R6-39` (informe
+sacado del repo). El estado de cada una, con su evidencia, va en §3.9.
 
 **Los conflictos, que son la razón de que esto sea un registro y no una lista de
 tareas.** Nueve filas pidieron trabajo que ya está asignado a otro carril, o que una regla
@@ -265,7 +265,7 @@ comando: `docs/audit/execution-r6-2026-11-02.md`.
 | `R6-35` | `forge coverage`: `contracts/` 98.93% líneas / 100% funciones | `docs/audit/coverage-report.md` | **parcial**: Rust sin medir (falta el tool) |
 | `R6-36` | `Dockerfile` + `.dockerignore` (imagen con digest, gate en PASS=10/FAIL=0/SKIP=1) y `flake.nix` | `Dockerfile`, `flake.nix` | **Docker hecho; Nix sin validar** (`nix` no instalado) |
 | `R6-38` | especificación de monitorización post-despliegue, con las señales que ya existen en los contratos | `docs/audit/monitoring-post-deploy.md` | **hecho** como documento, **sin infraestructura** |
-| `R6-39` | copia del informe en `docs/audit/` con cabecera «revisión automatizada de terceros, no auditoría externa» | `la fila R6-39 de open-items.md (el informe vive fuera del repo)` | **hecho en la rama local, sin empujar** |
+| `R6-39` | copia del informe con cabecera «revisión automatizada de terceros, no auditoría externa» | esta tabla (fila `R6-39`); el informe vive **fuera del repo**, en `diamond-private/grants/` (sha256 `0b54e34c…63776`) | **hecho; el repo no lo guarda** |
 | `R6-34` | no ejecutado a propósito: los badges editan `README.md` y esperan al commit del DOI en `main` | — | **pendiente del owner** |
 | `R6-33` | no ejecutado: conflicto `G4` / `T1-M4` confirmado | §3.8 | **no se ejecuta** |
 | `R6-10` | cerrado sin actuar: `bulletproofs 5.0.0` depende de `sha3 0.10.x`; OSV sin resultados es ausencia de advisories **conocidos**, no de riesgo | §3.8 | **cerrado** |
@@ -384,21 +384,46 @@ Notas que no caben en una celda:
    arreglo.** La clave que tiene instalada —`Groth16Verifier`
    `0x125f2054EaCFbd9e34F991cF7A437b3dC95E3eCa`, instalada en
    `executeVerifierChange()` (`tx=0x9380173…7c987`, bloque 60067820, 2026-10-26)—
-   es la clave de desarrollo de `test/fixtures/M4dGroth16Fixtures.sol`, y no se
-   deduce del transcript: `verifyingKeyDigest()` leído por RPC devuelve
-   `0x018ce1b8…a319d`, que es el `KEY_DIGEST` de ese fixture
-   (`scripts/fuji_20261024/fuji_verifier_chain.txt`). Ese fixture pasa
-   `test_P08_theTwoShippedKeysUseNoIdentityAndBindEveryWord`: ningún punto en el
-   infinito y los cuatro inputs atados, o sea **no degenerada** — y una clave no
+   es la clave de desarrollo de `test/fixtures/M4dGroth16Fixtures.sol`. Ese fixture
+   pasa `test_P08_theTwoShippedKeysUseNoIdentityAndBindEveryWord`: ningún punto en
+   el infinito y los cuatro inputs atados, o sea **no degenerada** — y una clave no
    degenerada no se ve afectada por el defecto. Lo que sí es cierto, y hay que
-   decirlo junto: el **bytecode desplegado es el de antes del arreglo**. Corresponde
-   al commit `30e9879` (2026-10-22), el último que tocó
-   `contracts/verifiers/Groth16Verifier.sol` antes de este diff; se desplegó el
-   2026-10-24 y se instaló el 2026-10-26, y el arreglo vive en el árbol desde el
-   2026-11-02 sin commit hasta hoy. Es
-   decir: `_nonDegenerate` **no** está activo en cadena, y no hace falta que lo esté
-   mientras la clave instalada sea la de M4d. Cualquier otra clave —la de una
-   ceremonia, la de otro circuito— pide **desplegar otro verifier y rotarlo**
+   decirlo junto: el **bytecode desplegado es el de antes del arreglo**, y eso ya
+   no es una inferencia.
+
+   **Medido el 2026-11-03.** El runtime on-chain, leído con
+   `cast code … --block 60067820`, mide **5517 B** y coincide **byte a byte** con
+   el que produce `30e9879` (2026-10-22, el último commit que tocó el contrato antes
+   de este diff) compilado con `solc 0.8.33`, `evm_version = cancun` y
+   `optimizer = false`, que es lo que dice el `foundry.toml` de ese commit: 5464 B
+   de lógica más 53 B de CBOR, con **metadatos idénticos** —y los metadatos
+   incluyen los hashes de las fuentes y sus rutas, así que coinciden fuentes y
+   settings— y una sola diferencia enmascarada: `VERIFYING_KEY_DIGEST`
+   (`immutableReferences` → offset 590, 32 B), que el artefacto lleva en ceros
+   porque lo rellena el constructor. On-chain vale
+   `0x018ce1b832c244ea2697e03f964c5f7e393bd88e2624ad6cd72de5a9dd3a319d`, el
+   `KEY_DIGEST` del fixture y el mismo digest del evento `VerifyingKeyInstalled` del
+   despliegue. La comparación la hace
+   `scripts/compare_deployed_code.py`, que recorta el CBOR y enmascara los
+   `immutable` en vez de comparar hex a ojo.
+
+   La cadena, leída de nuevo, cuadra con el transcript en las tres transacciones:
+   `deploy` `0xa4c0760b…59a3fb` (bloque 59962296, `status=1`, gas 2273291,
+   `contractAddress` = el verifier); `propose` `0x184a8e6e…96eff7` (bloque 59962546,
+   `status=1`, `VerifierProposed(address,uint64)` con `eta=1793035395`);
+   `execute` `0x93801738…7c987` (bloque 60067820, `transactionIndex 0` y **única
+   transacción del bloque**, `status=1`, gas 50967, de `0x12458CD5…635bb` al
+   registry, evento `VerifierChanged(previous=0x0, next=0x125f2054…)`). El cambio se
+   ve en el estado: `registry.verifier()` es `0x0` en el bloque 60067819 y el
+   verifier en el 60067820, con `pendingVerifier` y `verifierChangeEta` ya puestos
+   en el bloque anterior; el `eta` es 4471 s anterior al timestamp del bloque, por
+   encima de los 172800 s de `CHANGE_DELAY`. `verifyingKeyDigest()` leído ahora
+   sigue devolviendo `0x018ce1b8…a319d` y `numPublicInputs()` devuelve 4.
+
+   Es decir: `_nonDegenerate` **no** está activo en cadena, porque el runtime es
+   exactamente el de `30e9879`, y no hace falta que lo esté mientras la clave
+   instalada sea la de M4d. Cualquier otra clave —la de una ceremonia, la de otro
+   circuito— pide **desplegar otro verifier y rotarlo**
    (`proposeVerifier` / `executeVerifierChange`), o sea **`T1-M3`**: `_vk` no tiene
    escritor, así que la clave del contrato desplegado no se puede cambiar sin
    desplegar otro. Que el redeploy use el contrato arreglado es la razón por la que

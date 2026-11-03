@@ -12,13 +12,34 @@ al lado. Este documento es la evidencia de `§3.9` de
 | Base | `8020fde` — **es la punta de `wip/v0.2.3`**, no de `main` |
 | `git merge-base HEAD main` | `f9745a6` (= `main`): la rama **no** cuelga de `main` |
 | `git merge-base HEAD wip/v0.2.3` | `8020fde` (= `wip/v0.2.3`): cuelga de la rama de release |
-| Commits | `09ff377` (registro `R6-`, ya existía) + `e50ea0b` (este trabajo) |
+| Commits | `09ff377` (registro `R6-`, ya existía) + `3a64a7e` (este trabajo) |
 | Remoto | **nada empujado**: `git ls-remote --heads origin` no lista esta rama y no tiene upstream |
 
 **Consecuencia, y es la parte que importa:** esta rama se fusiona **después** del
 tag de `v0.2.3`, nunca antes. Todo lo que hay aquí es aditivo y no toca el ancla,
 pero `main` no tiene todavía `R-17`/`R-18`; fusionar antes del tag metería dos
 sellos a la vez y el `merge-base` dejaría de ser una respuesta.
+
+**Reescritura del 2026-11-03, antes de empujar.** El owner decidió que el informe
+de terceros no se versiona: la rama se reescribió con `git filter-branch` sobre el
+rango `d07a658..HEAD` —el límite es el commit que sella el ancla, y por eso `G10`
+sigue verificando— para que el fichero no quede en ningún commit, y los objetos
+quedaron purgados (`reflog expire` + `gc --prune=now`). Consecuencias que hay que
+tener a la vista al leer esta tabla:
+
+| Antes | Ahora | Por qué cambió |
+|---|---|---|
+| `970af51`, `1c2371e`, `1361dee`, `8020fde`, `09ff377` | iguales | su árbol no tocaba el fichero: el filtro es idempotente y el hash se conserva |
+| `e50ea0b` | `3a64a7e` | introducía el fichero y las referencias a él |
+| `319e574` | `47302e2` | lo documentaba; también cambian las citas que lo toman como «antes» (`audit-readiness.md`, `p08-degenerate-keys.md`) |
+| `549d234` | `4a8ceec` | el arreglo de `P-08`, encima de una base reescrita |
+| `9a75f82` | el HEAD de esta rama | commit de cierre (medida del bytecode + salida del informe): su hash no se cita porque cambia con cada enmienda |
+
+Los cuatro `refs/cline/checkpoints` de esta sesión que apuntaban a los commits
+viejos se borraron; el resto de checkpoints sigue. `git log --all --` del fichero
+sale vacío, `git grep` en todos los commits alcanzables también, y el contenido se
+conserva fuera del repo (`diamond-private/grants/`, sha256
+`0b54e34c…63776`).
 
 ## 1. Lo que se ejecutó, en orden
 
@@ -35,7 +56,7 @@ sellos a la vez y el `merge-base` dejaría de ser una respuesta.
 | 9 | `R6-36` Docker | `docker build -t diamond-framework-gate:local .` · `docker run --rm …` | imagen construida; gate dentro del contenedor **PASS=10 FAIL=0 SKIP=1** (G9 `pdflatex` no instalado) | `Dockerfile`, `.dockerignore` |
 | 10 | `R6-36` Nix | — | **no ejecutado**: `nix` no está instalado; `flake.nix` se escribe pero no se valida | `flake.nix` |
 | 11 | `R6-38` monitorización | — | documento de especificación, **sin infraestructura** | `docs/audit/monitoring-post-deploy.md` |
-| 12 | `R6-39` copia del informe | copia con cabecera de revisión automatizada | guardada en la rama local, **no empujada** | `la fila R6-39 de open-items.md (el informe vive fuera del repo)` |
+| 12 | `R6-39` copia del informe | copia con cabecera de revisión automatizada | guardada **fuera del repo** (`diamond-private/grants/`), no se empuja | fila `R6-39` de `open-items.md` |
 | 13 | `R6-37` triaje de §2.2 | `forge test --match-path test/SlitherTriage.t.sol -vv` · `forge fmt --check` · `forge lint` · `forge test` (suite completa) | **11/11** en el fichero nuevo; suite completa **327 passed / 0 failed / 1 skipped** (14 suites); fmt limpio; lint sin avisos nuevos | §5 de este documento; §5 de `static-analysis-findings.md` |
 
 ## 2. La reproducción del lock, medida
@@ -119,7 +140,7 @@ Dos cosas que salieron de esta pasada y se dicen en vez de esconderse:
 ## 3. Gate después de cada paso
 
 `PASS=11 FAIL=0 SKIP=0` al terminar los workflows, al añadir el lock, los SBOM,
-la cobertura, el Dockerfile y `flake.nix`, y después del commit `e50ea0b`. G10
+la cobertura, el Dockerfile y `flake.nix`, y después del commit `3a64a7e`. G10
 verifica el manifiesto contra el HEAD anclado y G11 re-deriva el ancla byte a
 byte; ninguno de los dos se movió.
 

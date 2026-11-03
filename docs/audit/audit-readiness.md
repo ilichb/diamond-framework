@@ -1,6 +1,6 @@
 # Audit readiness — siete criterios medibles
 
-Borrador de R6-37. HEAD `319e574`, 2026-11-02. Alcance: `integrations/avalanche`
+Borrador de R6-37. HEAD `47302e2`, 2026-11-02. Alcance: `integrations/avalanche`
 y `verification/`. El ancla sellada no se toca.
 
 **Lo que este documento no es.** No es un informe de auditoría, no hay auditor
