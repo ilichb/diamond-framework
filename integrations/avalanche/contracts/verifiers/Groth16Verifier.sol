@@ -77,12 +77,14 @@ contract Groth16Verifier is IZKThresholdVerifier {
 
     VerifyingKey private _vk;
 
-    /// @param vk The verification key. Its `ic` must be non-empty and every
-    ///        point in it must be on the curve, which is checked by handing the
-    ///        key to the pairing precompile in this constructor.
+    /// @param vk The verification key. Its `ic` must be non-empty, every point
+    ///        in it must be on the curve (checked by handing the key to the
+    ///        pairing precompile), and the key must be non-degenerate (P-08:
+    ///        no point that decides the statement may be the identity).
     constructor(VerifyingKey memory vk) {
         if (vk.ic.length == 0) revert InvalidVerifyingKey();
         if (!_wellFormed(vk)) revert InvalidVerifyingKey();
+        if (!_nonDegenerate(vk)) revert InvalidVerifyingKey();
 
         _vk.alpha1 = vk.alpha1;
         _vk.beta2 = vk.beta2;
@@ -123,9 +125,10 @@ contract Groth16Verifier is IZKThresholdVerifier {
         n = Bn254.pushPair(pairs, n, _vkX(publicInputs), _vk.gamma2);
         n = Bn254.pushPair(pairs, n, c, _vk.delta2);
 
-        // Every pair was the identity: the equation is `1 == 1`. Not reachable
-        // with a key that passed the constructor (an on-curve `alpha1` cannot be
-        // `(0, 0)`), but stated rather than left as a silent fallthrough.
+        // Every pair was the identity: the equation is `1 == 1`. Since P-08 the
+        // constructor refuses any key that could reach this (`_nonDegenerate`
+        // rejects `alpha1`, `beta2`, `gamma2` and `delta2` equal to the
+        // identity), but it is stated rather than left as a silent fallthrough.
         if (n == 0) return true;
 
         (bool ok, bool value) = Bn254.pairingCheck(pairs, n);
@@ -201,6 +204,47 @@ contract Groth16Verifier is IZKThresholdVerifier {
 
         if (n > 0 && !_accepted(pairs, n)) return false;
         return true;
+    }
+
+    /// @dev P-08. `_wellFormed` proves the key is *well formed* — every point is
+    ///      on the curve — and that is not the same as proving it can *refuse*
+    ///      anything. A key whose deciding points are the identity satisfies
+    ///      `a'·b' + s(vk_x)·g' = 0` for every statement, so it accepts every
+    ///      proof of every statement, and `pushPair` deletes the identity pair
+    ///      instead of rejecting it, so `_wellFormed` never looks at the value
+    ///      that makes it degenerate. Three rules, each necessary:
+    ///
+    ///      1. `alpha1`, `beta2`, `gamma2` and `delta2` are not the identity: if
+    ///         they were, `e(alpha1,beta2) = 1` or `e(vk_x,gamma2) = 1` leaves
+    ///         the equation with no dependence on the statement at all.
+    ///      2. `ic[i], i >= 1` is not the identity: that entry is the only thing
+    ///         binding public input `i - 1`. (`ic[0]` is the constant term and
+    ///         may be the identity — a key with nothing to prove needs it.)
+    ///      3. With 1 and 2, `e(vk_x, gamma2)` takes at least two distinct values
+    ///         across the admissible statements, so the product cannot be 1 for
+    ///         all of them. This is why rejecting the identity in `ic[0]` alone —
+    ///         the all-identity key `Slither` reports — closes only half the
+    ///         class: `alpha1 = G1, beta2 = gamma2 = delta2 = G2, ic[0] = -G1,
+    ///         ic[1..] = O` contains no identity in the deciding slots beyond
+    ///         `ic[1..]`, and rule 2 is what refuses it.
+    ///
+    ///      What it deliberately does not do: refuse `ic.length == 1` (zero
+    ///      public inputs). The registry passes exactly four, so such a key is a
+    ///      configuration footgun rather than a silent acceptance, and the tree
+    ///      exercises that branch on purpose. Closing it is a separate decision.
+    function _nonDegenerate(VerifyingKey memory vk) private pure returns (bool) {
+        if (Bn254.isInfinity(vk.alpha1)) return false;
+        if (_isInfinity2(vk.beta2) || _isInfinity2(vk.gamma2) || _isInfinity2(vk.delta2)) {
+            return false;
+        }
+        for (uint256 i = 1; i < vk.ic.length; ++i) {
+            if (Bn254.isInfinity(vk.ic[i])) return false;
+        }
+        return true;
+    }
+
+    function _isInfinity2(uint256[2][2] memory p) private pure returns (bool) {
+        return Bn254.isInfinity(p[0]) || Bn254.isInfinity(p[1]);
     }
 
     function _accepted(uint256[24] memory pairs, uint256 n) private view returns (bool) {

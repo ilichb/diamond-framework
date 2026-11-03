@@ -256,9 +256,11 @@ comando: `docs/audit/execution-r6-2026-11-02.md`.
 
 | Fila | Qué se hizo | Evidencia | Estado |
 |---|---|---|---|
-| `R6-13`, `R6-31` | `verification/requirements.lock` con hashes (numpy 2.2.6, scipy 1.15.3), instalado con `--require-hashes` en venv limpio; las **38 salidas se reproducen byte a byte** (`cmp`: 0 diferencias) | `verification/requirements.lock`; no está en ningún manifiesto, no mueve G1 (39) ni G2 (38/38) | **hecho** |
+| `R6-13`, `R6-31` | `verification/requirements.lock` con hashes (numpy 2.2.6, scipy 1.15.3), instalado con `--require-hashes` en venv limpio **con y sin caché de pip**; control negativo (38 digests a cero) **rechazado** por pip; las **38 salidas se reproducen byte a byte** (`cmp`: 0 diferencias) | `verification/requirements.lock` §«Comprobado el 2026-11-02»; `execution-r6-2026-11-02.md` §2.1; no está en ningún manifiesto, no mueve G1 (39) ni G2 (38/38) | **hecho** |
 | `R6-30` | `ci-foundry.yml` (fmt, build, test, lint informativo) y `ci-rust.yml` (matriz de 4 crates, clippy `-D warnings`); acciones por SHA completo, Foundry v1.5.1 fijado | gate local equivalente: 316/0/1 en Foundry y 179/0 en Rust | **hecho** |
 | `R6-37` | `ci-static.yml` con Slither 0.11.6 y Aderyn 0.3.4, `continue-on-error`, informes como artefactos; **53 hallazgos transcritos sin clasificar** | `docs/audit/static-analysis-findings.md` | **hecho** (Aderyn corre sólo en CI: glibc) |
+| `R6-37` (triaje) | los ocho Medium/High de §2.2 clasificados con tests contra los contratos **reales**: `SlitherTriage.t.sol` (11 tests) y el adversario `AttackToken`; veredictos en §5 del mismo documento | `forge test --match-path test/SlitherTriage.t.sol` → **11/11**; suite completa **327 passed / 0 failed / 1 skipped** (14 suites); `forge fmt --check` limpio; `forge lint` sin avisos nuevos (sus 4 notas son de antes y están en `DeployScripts.t.sol`) | **hecho**; no se corrige nada (decisión del owner) |
+| `R6-37` (P-08) | análisis de la **clase entera** de claves degeneradas, no del ejemplo: definición, dos familias necesarias y suficientes, **cinco familias ejecutadas** (una de ellas sin ningún punto en el infinito), arreglo mínimo y test de regresión | `docs/audit/p08-degenerate-keys.md`; `test/P08DegenerateKey.t.sol` → **13 passed** (8 del cierre + 5 de posición/mutación, §4.2); la corrección se **aplicó el 2026-11-02** (decisión 7 de `team1-reserved-work.md` §6) y el gate `P08_RED` desapareció: suite 340/0/1, gas de `verify`/`verifyThreshold` idéntico, gate 11/11 | **hecho**; falta sólo el re-anclaje, no antes del merge de `v0.2.3` |
 | `R6-32` | SBOM CycloneDX de las tres capas: Python, Rust (4 crates), Solidity | `sbom/` + `sbom/README.md` | **hecho** |
 | `R6-35` | `forge coverage`: `contracts/` 98.93% líneas / 100% funciones | `docs/audit/coverage-report.md` | **parcial**: Rust sin medir (falta el tool) |
 | `R6-36` | `Dockerfile` + `.dockerignore` (imagen con digest, gate en PASS=10/FAIL=0/SKIP=1) y `flake.nix` | `Dockerfile`, `flake.nix` | **Docker hecho; Nix sin validar** (`nix` no instalado) |
@@ -271,6 +273,24 @@ comando: `docs/audit/execution-r6-2026-11-02.md`.
 Con esto la clase `B` queda en **0 filas**: las cuatro que estaban ahí
 (`R6-13`, `R6-30`, `R6-31`, `R6-37`) tienen implementación en ficheros nuevos y
 ninguna toca el ancla.
+
+**Los conteos de Foundry cambian con el triaje de `R6-37`, y el cambio es el
+esperado:** la fila 1 de §1 de
+`execution-r6-2026-11-02.md` midió **316/0/1** (13 suites) y `R6-01` verificó
+**317** en el informe; con `SlitherTriage.t.sol` la suite mide **327/0/1**
+(14 suites), es decir +11 tests y +1 suite, ni un `[FAIL]` más. Con
+`P08DegenerateKey.t.sol` mide **333/0/2** (15 suites): +6 tests que pasan y +1
+que se salta a propósito (el rojo gateado). **Desde el 2026-11-02 la suite mide
+335/0/1**: el rojo dejó de saltarse y se convirtió en la aserción
+`test_P08_theConstructorRefusesEveryDegenerateKey`, así que el skip que queda es
+sólo `SafeFork`. **Desde el 2026-11-03 mide 340/0/1**: cinco tests más en el mismo
+fichero, uno por posición de `ic` y por forma de mutación (§4.2 de
+`p08-degenerate-keys.md`), sin tocar el contrato. Las tres cifras antiguas siguen
+siendo ciertas: son medidas de antes, no estimaciones corregidas.
+Lo que **no** se mueve es nada sellado: `G1` sigue en 39 (no hay `.py` nuevo),
+`G2` en 38/38 (no hay comando nuevo en el bloque «## Running» del README) y los
+ficheros nuevos no están en `output_manifest.txt` ni en `audit_manifest.sha256`.
+
 
 
 ## 4. Los 52 ítems accionables y su carril
@@ -303,7 +323,7 @@ para los no asignados (30; `R5-1` contaba como `—` y pasó a `L5` al cerrarse 
 | P-05 | `bindManager` del vault es una carrera de despliegue | `T1-M1` |
 | P-06 | el fee por época no se enforcea on-chain | — |
 | P-07 | paper/plan/README afirman un binding que el código no tiene | — |
-| P-08 | `Groth16Verifier` acepta una clave degenerada | `T1-M1` |
+| P-08 | `Groth16Verifier` acepta una clave degenerada | ~~`T1-M1`~~ → libre por decisión 7 (2026-11-02); aplicado, pendiente el re-anclaje |
 | P-09 | con token de 0 decimales, `debit` redondea el slash a 0 | `T1-M1` |
 | P-10 | el guardian puede proponerse a sí mismo como sequencer | — |
 | P-11 | `requiredStake` queda obsoleto tras una eyección | — |
@@ -351,24 +371,53 @@ para los no asignados (30; `R5-1` contaba como `—` y pasó a `L5` al cerrarse 
 
 Notas que no caben en una celda:
 
-1. **P-08 es precondición de `G3`.** Una ceremonia que instale un verifier nuevo
-   sin cerrar P-08 instala la misma aceptación de clave degenerada. El orden no
-   es preferencia: `T1-M1(P-08)` → decisión de `P-12` → circuito congelado → `G3`.
-2. **P-12 tiene dos trabajos**: el memo de opciones (`L1`, sin tocar código) y la
+1. **P-08 está cerrado en el árbol y ya no es precondición bloqueante de `G3`.**
+   Decisión 7 de `team1-reserved-work.md` §6 (2026-11-02): salió de `T1-M1` y el
+   arreglo se aplicó el mismo día —`_nonDegenerate` en el constructor, +14 líneas—
+   porque una ceremonia que instale un verifier nuevo sobre este contrato
+   instalaría igual la aceptación de clave degenerada, y ese riesgo se cierra en
+   el instalador, no en el circuito. Las cinco familias siguen citadas en
+   `docs/audit/p08-degenerate-keys.md` §3 y el test de regresión ya no se salta:
+   `P08DegenerateKey` mide 13 verdes, la suite 340/0/1. Lo que queda **no** es la
+   corrección: es el **re-anclaje**, que no entra antes del merge de `v0.2.3`.
+2. **El verificador que está en Fuji no es vulnerable a `P-08`, y no por el
+   arreglo.** La clave que tiene instalada —`Groth16Verifier`
+   `0x125f2054EaCFbd9e34F991cF7A437b3dC95E3eCa`, instalada en
+   `executeVerifierChange()` (`tx=0x9380173…7c987`, bloque 60067820, 2026-10-26)—
+   es la clave de desarrollo de `test/fixtures/M4dGroth16Fixtures.sol`, y no se
+   deduce del transcript: `verifyingKeyDigest()` leído por RPC devuelve
+   `0x018ce1b8…a319d`, que es el `KEY_DIGEST` de ese fixture
+   (`scripts/fuji_20261024/fuji_verifier_chain.txt`). Ese fixture pasa
+   `test_P08_theTwoShippedKeysUseNoIdentityAndBindEveryWord`: ningún punto en el
+   infinito y los cuatro inputs atados, o sea **no degenerada** — y una clave no
+   degenerada no se ve afectada por el defecto. Lo que sí es cierto, y hay que
+   decirlo junto: el **bytecode desplegado es el de antes del arreglo**. Corresponde
+   al commit `30e9879` (2026-10-22), el último que tocó
+   `contracts/verifiers/Groth16Verifier.sol` antes de este diff; se desplegó el
+   2026-10-24 y se instaló el 2026-10-26, y el arreglo vive en el árbol desde el
+   2026-11-02 sin commit hasta hoy. Es
+   decir: `_nonDegenerate` **no** está activo en cadena, y no hace falta que lo esté
+   mientras la clave instalada sea la de M4d. Cualquier otra clave —la de una
+   ceremonia, la de otro circuito— pide **desplegar otro verifier y rotarlo**
+   (`proposeVerifier` / `executeVerifierChange`), o sea **`T1-M3`**: `_vk` no tiene
+   escritor, así que la clave del contrato desplegado no se puede cambiar sin
+   desplegar otro. Que el redeploy use el contrato arreglado es la razón por la que
+   `T1-M3` va después de este cambio y no antes.
+3. **P-12 tiene dos trabajos**: el memo de opciones (`L1`, sin tocar código) y la
    implementación de la opción elegida (`T1-M2`). `L1` cierra con una recomendación,
    no con un cambio.
-3. **P-21 es el gemelo de paper de P-12** y estaba huérfano. Va en `L1` junto al
+4. **P-21 es el gemelo de paper de P-12** y estaba huérfano. Va en `L1` junto al
    memo, porque un memo que no dice qué se puede seguir afirmando en §7.5 no ha
    terminado.
-4. **`L2` depende de `T1-M4`.** Sustituir el `[CONJECTURE]` de `main.tex:796` exige
+5. **`L2` depende de `T1-M4`.** Sustituir el `[CONJECTURE]` de `main.tex:796` exige
    citar el resultado de BBP, y la bibliografía es `P-36` = `T1-M4`. Un carril libre
    que se bloquea a sí mismo no es libre: se declara bloqueado.
-5. **`L2` no es `θ_r`.** El `[CONJECTURE]` es la frontera de detección (§7,
+6. **`L2` no es `θ_r`.** El `[CONJECTURE]` es la frontera de detección (§7,
    `P-35`); `Θ_r` (`main.tex:471`) es el umbral de norma para admisión. Son dos
    símbolos distintos y el argumento de uno no sustituye al otro.
-6. **`B-8` y `B-10` no son «libres» por ser pequeños**: tocan el gate y el
+7. **`B-8` y `B-10` no son «libres» por ser pequeños**: tocan el gate y el
    contrato, así que son re-seal-gated tanto como los ítems grandes.
-7. **`R5-1` era precondición de la opción (b) de `P-12`, y ya está cumplida.**
+8. **`R5-1` era precondición de la opción (b) de `P-12`, y ya está cumplida.**
    Sin unificar el fondo del árbol, cualquier prueba de inclusión on-chain rechazaba
    la prueba honesta, y la remediación 1 del audit es exactamente esa prueba. Gana la
    regla del contrato (`keccak256(leaf)` en el fondo) porque el contrato está
@@ -376,7 +425,7 @@ Notas que no caben en una celda:
    tensor del data layer es ahora su vector cruzado. Queda como precondición
    *cumplida*, no como pendiente: la opción (b) sigue necesitando ventana, bond y
    ruta de pago (`P-18`).
-8. **El carril reservado se nombra por el hito que lo paga** (`T1-M1`…`T1-M4`),
+9. **El carril reservado se nombra por el hito que lo paga** (`T1-M1`…`T1-M4`),
    no por un ordinal interno: un carril sin pagador no se puede auditar, y las
    etiquetas `R1`…`R4` de la primera versión sobrevivieron justo hasta que se
    envió la solicitud.
@@ -409,3 +458,34 @@ Notas que no caben en una celda:
   `PublicInputsMismatch(3, 4)` que hace ininstalable la clave de V3, sin mover
   ninguna cifra (root `6fe5884b…`, PDF de 601340 B). `main.tex` y
   `claim-registry.csv` quedan **congelados** en ese sello: tocarlos pide otro root.
+  **`E-02` — aplicado en el README el 2026-11-03; el paper no se toca.** Primo de
+  `E-01`, pero sobre la *etiqueta del circuito* en vez de sobre la de la clave:
+  `94,438` restricciones y `3.9 s` son de **V3**, y el circuito que el registry
+  instala es **M4d** (4,827 restricciones, 4 inputs públicos, `ic = 5`). Barrido
+  del 2026-11-02 con `grep -rn '94,438'` y `grep -rn '3.9'`:
+
+  | Sitio | Apariciones | ¿Atribuida a V3? |
+  |---|---|---|
+  | `docs/paper/main.tex` | 8 (`43`, `537`, `551`, `555`, `591`, `612`, `1351`, `1505`) | **sí, las ocho**; `555` añade que V3 «ya no es el statement que el manager acepta» |
+  | `README.md` | 1 (`:84`, la única fila de ZK) | sí («V3/Groth16»), pero **no** decía cuál es el circuito instalado y `4,827` no aparecía en el README |
+  | `docs/grants/*.md` | 0 | — |
+  | `src/zk/README.md` | 3 (`40`, `43`, `171`) | sí (M4b/V3), con M4d en su propia fila `46` sin cifra de restricciones |
+
+  `4,827` sólo aparece en `docs/audit/audit-2026-10-20-in-progress.md:119`, en
+  `docs/architecture/implementation-plan.md:1355` y `:1391` —donde `:1391` dice
+  expresamente «V3's 94,438 is the commitment circuit»— y en los documentos de
+  `R6-37`. Es decir: el paper está etiquetado, el plan de arquitectura también, y
+  **la fila del README era lo ambiguo**: quien la leyera podía concluir que el
+  verifier desplegado corre un circuito de 94k restricciones.
+
+  Lo ambiguo dejó de serlo: `README.md:84` dice ahora, en la misma fila, «the
+  circuit installed in the Fuji registry is M4d: 4,827 constraints, four public
+  inputs (ic = 5)», sin mover ninguna de las cifras de V3. Es **una línea** y no
+  entra en el registro de erratas porque no corrige ninguna afirmación falsa: le
+  falta el sujeto a una que era cierta. Queda abierto sólo lo que no es redacción
+  de esta rama: (i) el **paper** sigue congelado por el sello `R-18`, y como sus
+  ocho apariciones ya atribuyen las cifras a V3 y `555` dice que V3 no es el
+  statement aceptado, no hay errata que reparar —tocarlo pediría otro root y no
+  compra nada—; y (ii) la fila `46` de `src/zk/README.md` sigue sin cifra de
+  restricciones para M4d, que es cosmético y del mismo carril de documentación.
+

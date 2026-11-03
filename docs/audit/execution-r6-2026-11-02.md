@@ -36,6 +36,7 @@ sellos a la vez y el `merge-base` dejaría de ser una respuesta.
 | 10 | `R6-36` Nix | — | **no ejecutado**: `nix` no está instalado; `flake.nix` se escribe pero no se valida | `flake.nix` |
 | 11 | `R6-38` monitorización | — | documento de especificación, **sin infraestructura** | `docs/audit/monitoring-post-deploy.md` |
 | 12 | `R6-39` copia del informe | copia con cabecera de revisión automatizada | guardada en la rama local, **no empujada** | `la fila R6-39 de open-items.md (el informe vive fuera del repo)` |
+| 13 | `R6-37` triaje de §2.2 | `forge test --match-path test/SlitherTriage.t.sol -vv` · `forge fmt --check` · `forge lint` · `forge test` (suite completa) | **11/11** en el fichero nuevo; suite completa **327 passed / 0 failed / 1 skipped** (14 suites); fmt limpio; lint sin avisos nuevos | §5 de este documento; §5 de `static-analysis-findings.md` |
 
 ## 2. La reproducción del lock, medida
 
@@ -66,6 +67,55 @@ no los ejecuta.
 `.py` (G1 sigue en 39) y no añade comandos al bloque «## Running» del README (G2
 sigue en 38/38). El gate no lo ve, que es exactamente lo que se quería.
 
+### 2.1 Segunda pasada del lock: las tres pruebas, y una trampa
+
+La primera pasada instaló el lock y reprodujo las 38 salidas. La segunda
+(2026-11-02, misma sesión) añade lo que faltaba para que la afirmación no dependa
+de que el wheel estuviera en la caché de pip:
+
+1. **Instalación limpia, con caché**: `pip install --require-hashes -r
+   verification/requirements.lock` en `/tmp/r6-37/venv-lock` → `numpy 2.2.6`,
+   `scipy 1.15.3`, RC 0.
+2. **Instalación limpia, sin caché**: la misma orden con `--no-cache-dir` en
+   `/tmp/r6-37/venv-lock2`. Los 16.8 MB de numpy y los 37.7 MB de scipy se bajan
+   de PyPI y se comprueban contra los hashes del fichero → RC 0, `OK 2.2.6
+   1.15.3`. Sin esto, «instala con hashes» podía significar «acepta lo que ya
+   tenía»; con esto significa que el byte servido por el índice es el que el
+   fichero declara.
+3. **Control negativo**: una copia del lock con los 38 digests puestos a cero
+   (`sed` sobre `--hash=sha256:`). `pip install --require-hashes` **se niega**:
+   `THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE`, y en la
+   línea `Got` imprime `fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915`,
+   que es exactamente el digest que el lock declara para el wheel de numpy de
+   linux x86_64. Un lock que no se puede hacer fallar no está midiendo nada.
+
+La reproducción, con ese venv en el `PATH`:
+
+```bash
+PATH=/tmp/r6-37/venv-lock/bin:$PATH bash verification/run_all.sh /var/tmp/r6-37/verify-lock
+# 38 scripts, EXIT 0 los 38 (awk 'NR>1 && $2!=0' -> sin filas)
+for f in /var/tmp/r6-37/verify-lock/*_output.txt; do
+  cmp -s "$f" "verification/baseline_verified/$(basename "$f")" || echo "DRIFT $f"
+done   # -> 0 líneas: cero diferencias de contenido
+```
+
+Dos cosas que salieron de esta pasada y se dicen en vez de esconderse:
+
+- **`run_all.sh` escribe `verification/output_manifest.txt` en el repo aunque el
+  `OUT_DIR` esté fuera**, y lo escribe con rutas absolutas del `OUT_DIR`. Es el
+  mismo fichero que cuenta `G2` y que hashea la Fase 0; después de una corrida a
+  `/var/tmp` hay que restaurarlo (`git checkout -- verification/output_manifest.txt`)
+  o el ancla deja de describir el árbol. Restaurado, `audit-gate.sh` vuelve a
+  `PASS=11 FAIL=0 SKIP=0`. Es un footgun del orquestador, no del lock: va anotado
+  aquí y no se toca `run_all.sh` en este pase.
+- **`--resume` duplica filas**: reanudar tras una interrupción deja
+  `heavy_tail_n5000.py` dos veces en `manifest.txt` (una por corrida; la segunda
+  porque su fila se borra antes de re-ejecutar y la primera corrida no llegó a
+  escribirla). El `manifest.txt` es un registro de ejecución, no una lista
+  cerrada: lo que la Fase 0 hashea es `output_manifest.txt`, que se emite desde
+  la lista de ficheros no vacíos y por eso sale con 38 líneas exactas. Las 38
+  salidas de la corrida buena son las que `cmp` confirma idénticas.
+
 ## 3. Gate después de cada paso
 
 `PASS=11 FAIL=0 SKIP=0` al terminar los workflows, al añadir el lock, los SBOM,
@@ -88,3 +138,106 @@ pesa ~1 GB más.
 | Nix (`nix build`/`nix develop`) | `nix` no está instalado |
 | Cobertura Rust (`tarpaulin`/`llvm-cov`) | ninguno instalado; añadirlo pide un pin nuevo que este paso no presupuestó |
 | Push de la rama | pedido explícito: no se empuja |
+
+## 5. El triaje de `§2.2` (paso 13), medido
+
+Dos ficheros nuevos para el triaje, y uno más para la regresión de `P-08`; ninguno
+sellado:
+
+| Fichero | Qué es |
+|---|---|
+| `integrations/avalanche/test/SlitherTriage.t.sol` | 702 líneas, 11 tests (14 suites cuando se midió; hoy 15, con la de `P-08`) |
+| `integrations/avalanche/test/mocks/AttackToken.sol` | 187 líneas; el adversario, no el acusado |
+| `integrations/avalanche/test/P08DegenerateKey.t.sol` | 380 líneas, 13 tests (ninguno gateado desde el 2026-11-02; cinco añadidos el 2026-11-03), 15 suites en total; el apartado de `P-08` más abajo |
+
+```bash
+cd integrations/avalanche
+forge test --match-path test/SlitherTriage.t.sol -vv
+# Ran 11 tests for test/SlitherTriage.t.sol:SlitherTriageTest
+# Suite result: ok. 11 passed; 0 failed; 0 skipped
+forge test --match-path test/P08DegenerateKey.t.sol
+# Suite result: ok. 8 passed; 0 failed; 0 skipped   (desde el 2026-11-02; antes 6+1 skipped)
+forge test --force
+# Ran 15 test suites: 335 tests passed, 0 failed, 1 skipped (336 total)
+forge fmt --check    # sin salida, RC 0
+forge lint           # sin avisos sobre los tres ficheros nuevos
+```
+
+> **Delta del 2026-11-03** (mismo árbol, otro día): `P08DegenerateKey.t.sol` pasa a
+> **13 tests** —cinco más, uno por posición de `ic` y por forma de mutación— y la
+> suite a **`340/0/1`**. No cambia el contrato ni el gas; lo que cambia es que los
+> tests nuevos distinguen el arreglo de sus dos debilitamientos (§4.2 de
+> `p08-degenerate-keys.md`). Las cifras de arriba son la medida del 2026-11-02 y se
+> dejan como se midieron.
+
+Cada test lleva en el nombre el identificador y la afirmación, así que el listado
+de `-vv` se lee como una tabla de veredictos: `transferOut_…` (dos),
+`pullTo_…` (tres), `send_…` (dos), `verify_…`, `wellFormed_…` (dos) y
+`accepted_…`. El detalle de qué mide cada uno, y por qué los ocho hallazgos de
+§2.2 quedan en ruido de la herramienta salvo el residual de conservación, está en
+§5 de `docs/audit/static-analysis-findings.md` — aquí solo la medida.
+
+Tres cosas que se aprendieron ejecutando, y que costaron una iteración cada una:
+
+1. **El delta del `_pullTo` no admite un `transferFrom` reentrante sin
+   allowance.** El token tiene que aprobar al vault desde dentro antes de
+   depositar; sin eso el frame revierte por allowance y el test mide la cosa
+   equivocada (`InexactTransfer` nunca llega a ejecutarse).
+2. **`admit` no acepta cualquier escrow.** Hay que depositar lo que cubre el
+   `declaredWad` **al tipo de cambio del token** (6 decimales: `1e12` por unidad)
+   y declarar `Θ_r`, no un valor por debajo de escala: el `SF` del manager es
+   función del par declarado, y con un `declaredWad` pequeño el `SF` cae por
+   debajo del mínimo y la admisión revierte por umbral, no por lo que se quería
+   medir.
+3. **El `slash` pide el escrow completo en el vault antes de depositar.** Si se
+   deposita menos que el importe del slash, el camino que se quiere medir
+   (`_transferOut` con reentrada) no se ejecuta.
+
+Ninguna de las tres es un hallazgo: las tres son el contrato funcionando. Se
+apuntan porque un test que mide la cosa equivocada pasa igual y no se nota.
+
+Un detalle de herramienta, porque cuesta media hora de depuración creérselo:
+después de añadir un fichero de test, `forge test` puede contestar
+**`No tests found in project!`** con `compilation skipped` —la caché se queda con
+el inventario viejo— y **no** es que el fichero esté mal. `forge test --force`
+(o `forge build --force`) recompila y la suite aparece entera: 15 suites,
+333/0/2 (el `2` es `SafeFork` sin `FUJI_RPC_URL` y el rojo de `P-08`). En CI no
+pasa porque el checkout no trae `cache/`.
+
+### P-08: la clase entera, y por qué «rechazar la identidad» no basta
+
+El PoC de §5.4 instalaba una clave hecha **sólo** de identidades, que es el caso
+más pequeño. Empujarlo hasta el final da una clase, y la clase manda sobre el
+arreglo: `pushPair` **descarta** el par identidad en vez de rechazarlo, así que
+`_wellFormed` no mira el único valor que hace degenerada a una clave. Eso deja
+**dos** formas de degeneración, no una:
+
+1. `γ = O` y (`α = O` o `β = O`): la rama `n == 0` de `verify`.
+2. `ic[i] = O` para todo `i >= 1` —ningún word atado— y una relación de
+   emparejamiento que el instalador puede fabricar (`γ = β`, `ic[0] = -α`). En
+   esta familia **ningún punto de la clave es el infinito**, así que ninguna
+   comprobación basada en rechazar la identidad la detecta.
+
+`docs/audit/p08-degenerate-keys.md` deriva las dos, ejecuta cinco familias
+(`test/P08DegenerateKey.t.sol`), y propone un `_nonDegenerate` de 14 líneas que
+las cierra todas. **Se aplicó el 2026-11-02** (decisión 7 de
+`team1-reserved-work.md` §6): el test de regresión ya no está gateado, las cinco
+familias afirman el rechazo, la suite mide 335/0/1 y el gas de
+`verify`/`verifyThreshold` no cambia. Desde el 2026-11-03 mide `340/0/1`, con los
+cinco tests de posición que fallan bajo cada mutación del arreglo. Lo que queda no
+es la corrección: es el
+**re-anclaje**, que no entra antes del merge de `v0.2.3` (`p08-degenerate-keys.md`
+§4.1).
+
+Lo que **no** se hizo en esa ronda, y quedó escrito: corregir `P-08` (rechazar la
+identidad en `pushPair` o quitar el atajo `n == 0`) o escribir la asunción del
+token hostil en `AVIPStakeVault`. Las dos tocan contratos y las dos son decisión
+del owner. La primera se decidió el **2026-11-02** (decisión 7 de
+`team1-reserved-work.md` §6) y está aplicada en el árbol, pendiente sólo del
+re-anclaje; la segunda sigue esperando ese mismo re-anclaje.
+
+La lista de criterios con la que se mide todo lo anterior está en
+`docs/audit/audit-readiness.md` (siete criterios, cada uno con su comando y su
+valor de hoy).
+
+

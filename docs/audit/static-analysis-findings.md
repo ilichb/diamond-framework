@@ -159,10 +159,172 @@ informe se añadirá aquí en cuanto exista.
 
 1. El owner lee §2.2 y decide, hallazgo a hallazgo, si es defecto, decisión
    consciente o ruido de la herramienta. **Nada se ha marcado como falso
-   positivo**, ni siquiera lo que parece obvio.
+   positivo**, ni siquiera lo que parece obvio. — *Actualizado el 2026-11-02:*
+   los ocho Medium/High ya están medidos y clasificados en §5, con tests y no con
+   opinión; la decisión sobre `P-08` llegó el 2026-11-02 (fuera de `T1-M1`,
+   aplicado), así que lo que queda abierto es el re-anclaje, no la clasificación.
 2. Lo que resulte ser un defecto entra en `open-items.md` como fila propia, con
    su carril (`L0`…`L7`, o el reservado si toca `src/zk`/pausa/rotación).
 3. Lo que resulte ser una decisión consciente se documenta **en el contrato**,
    no aquí: este fichero caduca con la siguiente corrida del workflow.
 4. El workflow no se vuelve bloqueante hasta que el owner lo diga. Antes de eso,
    `continue-on-error` es la línea que separa «señal» de «ruido con autoridad».
+
+## 5. Triaje de §2.2 (2026-11-02): los ocho, uno a uno
+
+Slice 2 del punto 1 de §4, hecho con tests. Los ocho hallazgos los decide un
+fichero nuevo, `integrations/avalanche/test/SlitherTriage.t.sol` (once tests),
+con el adversario en `integrations/avalanche/test/mocks/AttackToken.sol`:
+
+```bash
+cd integrations/avalanche && forge test --match-path test/SlitherTriage.t.sol -vv
+# 11 passed; 0 failed; 0 skipped
+```
+
+Ninguno de los contratos acusados es un doble: se despliegan `AVIPStakeVault`,
+`AVIPValidatorManager`, `AVIPRegistry`, `AVIPMessageEndpoint` y
+`Groth16Verifier` reales, con el *handshake* real (`registry` → `vault` →
+`manager` y la instalación de verificador por `M9a`: propone el guardian, pasa
+`CHANGE_DELAY`, ejecuta cualquiera). El único doble es el adversario:
+`AttackToken`, un ERC-20 de 6 decimales con *hook* configurable que se dispara
+**entre la escritura del saldo y el retorno** —la posición que nombra el detector
+`reentrancy-balance`, la de ERC-777—, que puede llamar a quien se le diga,
+opcionalmente quemar un saldo mientras está dentro, y que cuenta sus propias
+llamadas (`hookCalls`, `lastHookOk`). El vault es el acusado, no el doble.
+
+Lo que un test así puede y no puede decir, dicho antes de la tabla: mide **una
+ruta concreta** con un token hostil, no la imposibilidad general de reentrar; y
+no hay aquí ninguna corrección ni ningún `slither-disable`, porque el triaje
+decide y el owner corrige (§4.1).
+
+### 5.1 Veredicto
+
+| # | Detector | Dónde | Veredicto | Tests que lo deciden |
+|---|---|---|---|---|
+| 1 | `reentrancy-balance` | `AVIPStakeVault._transferOut` | **refutado** como defecto: el asiento se escribe antes de la llamada, así que el `withdraw` interno encuentra estado final y revierte | `transferOut_aReentrantTransferCannotTakeTheEscrowTwice`, `transferOut_aReentrantSlashCannotOpenTheManagersDoor` |
+| 2 | `reentrancy-balance` | `AVIPStakeVault._pullTo` | **refutado** como robo / **confirmado** como residual de conservación (5.2) | `pullTo_aReentrantDepositIsCaughtByTheDeltaCheck`, `pullTo_aCompensatingBurnBreaksConservationOnlyForTheToken`, `pullTo_aReentrantFeeChargeCannotBePushedOntoAnybodyElse` |
+| 3 | `reentrancy-no-eth` | `AVIPMessageEndpoint._send` | **refutado**: el nonce se consume antes de la llamada y el frame que revierte lo devuelve | `send_aReentrantSendGetsAFreshNonceInsteadOfARepeatedOne`, `send_aMessengerThatRevertsRollsTheNonceBack` |
+| 4-5 | `uninitialized-local` | `Groth16Verifier._wellFormed` (`pairs`, `n`) | **refutado**: el acumulador arranca vacío y se vacía por lote; ninguna entrada de `ic` se salta | `wellFormed_checksEveryIcEntryIncludingTheLaterBatches` |
+| 6-7 | `uninitialized-local` | `Groth16Verifier.verify` (`pairs`, `n`) | **refutado**: los cuatro pares se cuentan; quitar uno cambia el veredicto de `true` a `false` | `verify_theAccumulatorStartsEmptyAndAllFourPairsAreCounted` |
+| 8 | `unused-return` | `Groth16Verifier._accepted` | **refutado**: el booleano descartado es el *producto* del emparejamiento, no un veredicto sobre la clave; exigirlo rechazaría claves válidas | `accepted_theDiscardedValueIsTheProductNotTheVerdict` |
+
+Los ocho hallazgos de §2.2 quedan así cerrados como **ruido de la herramienta o
+residual ya conocido**, y ninguno pide corrección por sí mismo. El triaje destapó
+una cosa más, que no es de §2.2 y que ya estaba abierta: el test 4-5, al empujar
+el acumulador de `_wellFormed` con una clave hecha **sólo de identidades**,
+reproduce `P-08` en el árbol actual (§5.4).
+
+### 5.2 Los dos `reentrancy-balance` (High)
+
+El detector es estructural y acierta en la estructura: `withdraw`, `debit` y
+`payFee` escriben storage **y después** llaman al token, y el token puede llamar
+de vuelta. Lo que no puede ver es si la llamada de vuelta consigue algo, y eso es
+lo que miden los cinco tests:
+
+- **§2.2#1, `_transferOut`, cobrar dos veces.** El validator deposita 1.000 y el
+  token arma un hook que llama a `withdraw(1_000)` desde dentro del `transfer`.
+  Medido: el hook **sí** entra (`hookCalls == 1`) y el `withdraw` interno
+  **revierte** (`lastHookOk == false`) porque el escrow ya vale cero; el pago sale
+  una vez y el vault queda a cero. No hace falta lock: el orden de las sentencias
+  es la cerradura.
+- **§2.2#1b, la puerta del manager.** El mismo hook apunta a
+  `AVIPValidatorManager.slash` en vez de a `withdraw`, para ver si la reentrada
+  abre la puerta del que mueve escrow ajeno. Revierte por autorización
+  (`NotSlashAuthority`): son dos cerraduras distintas —orden de escrituras y
+  control de acceso— y aguantan las dos.
+- **§2.2#2(a), `_pullTo`, un depósito anidado.** Aquí no hay lock y no lo hay a
+  propósito: lo que rechaza el depósito anidado es el **delta**. El `deposit(100)`
+  externo mide 150 (100 propios + 50 que el token deposita dentro), así que
+  revierte con `InexactTransfer(100, 150)` y arrastra consigo el frame interno.
+  Después del revert no queda nada: escrow 0, `heldUnits` 0, el token otra vez en
+  el validator, y el contador del hook a cero porque su frame también revirtió.
+- **§2.2#2(b), el residual.** Un token que reentra **y además quema desde el
+  vault** vuelve a hacer el delta exacto: el `deposit(100)` externo se acredita
+  entero y `totalEscrowedUnits` (150) supera a `heldUnits` (100). Eso se afirma en
+  el test, no se argumenta: el chequeo mira el número correcto y el adversario
+  puede fabricar ese número. Lo que **no** hace es tocar el escrow de un tercero:
+  el validator retira sus 100 íntegros y el único saldo que no se puede honrar es
+  el que el propio token se acreditó. Queda como **asunción de despliegue** —el
+  token del vault se fija en el constructor y no hay setter—, y su sitio es la
+  cabecera del contrato, no este fichero (§4.3).
+- **§2.2#2(c), el fee.** El hook apunta a `payFee` desde dentro del `transferFrom`
+  que paga la deuda: la llamada de vuelta la hace el **token**, que no es el
+  manager, así que la puerta no se abre. Se comprueba además el camino bueno: el
+  sink cobra una vez, el escrow baja una vez y `isBacked` sigue siendo cierto.
+
+### 5.3 `reentrancy-no-eth` en `_send` (Medium)
+
+`_send` escribe `_nextNonce` y después llama al messenger en un bucle, así que la
+pregunta es **cuándo** se escribe. Se responde con un messenger que reentra desde
+`sendCrossChainMessage` —la misma posición que el real, donde la entrega al
+destino ocurre antes de que el envío retorne—: el `send` interno sale con nonce
+**1**, no con el 0 del externo, y el contador termina en 2; los dos mensajes
+llevan ids distintos. La otra mitad: un messenger que revierte en su primer envío
+deja el contador en 0, porque el incremento vive en el mismo frame que la llamada
+y se deshace con ella. No se pierde un nonce por un mensaje que nunca salió y no
+se repite uno por un mensaje que sí salió.
+
+### 5.4 Los cuatro `uninitialized-local` y el `unused-return`
+
+Los cuatro avisos son la misma pregunta formulada dos veces: en Solidity un local
+de tipo valor **empieza en cero por regla del lenguaje**, así que lo interesante
+no es la declaración sino el uso —¿arranca vacío de verdad el acumulador, y se
+añaden de verdad todos los pares?— y para `pairs` ni eso: `pushPair` escribe seis
+palabras por par y `pairingCheck` lee exactamente `n`, así que el array no necesita
+valor inicial en ningún momento.
+
+- **`verify`**: con `alpha1 = -G1`, `beta2 = gamma2 = delta2 = G2` e `ic = [-G1]`,
+  el producto `e(-a,b)·e(α,β)·e(vk_x,γ)·e(c,δ)` vale uno **sólo si los cuatro
+  pares se cuentan**; quitar uno cualquiera lo deja distinto de uno. El test afirma
+  las dos cosas: `verify(G1, G2, 3·G1, [])` es `true` y el control
+  `verify(G1, G2, G1, [])` es `false`. Si el acumulador se quedara en cero, o si se
+  tomara el atajo `n == 0`, el control también sería `true`.
+- **`_wellFormed`**: una clave con siete compromisos vacía el lote de cuatro pares
+  **dos veces**; se coloca un punto fuera de curva (`(1, 3)`: `9 ≠ 1 + 3`) en el
+  primer lote, en el segundo y en el resto final, y se rechaza en las tres
+  posiciones. El `n` se reinicia entre lotes y no se salta ninguna entrada.
+- **`unused-return`**: el booleano que `_accepted` descarta es el valor del
+  producto, y una clave bien formada no tiene por qué hacerlo uno. El test instala
+  una clave cuyo producto es `e(G1,G2)³ ≠ 1` —el constructor la acepta— y mide
+  aparte, contra la precompila, que ese `false` es el producto y no un veredicto.
+  Un constructor que exigiera `value` rechazaría **todas** las claves.
+
+Lo que sí aparece al empujar el acumulador hasta el final es lo que el comentario
+de `Groth16Verifier.verify` da por imposible: `pushPair` **salta** un par identidad
+en vez de rechazarlo, así que una clave hecha sólo de identidades pasa
+`_wellFormed`, el constructor la instala, y entonces `verify` toma su rama `n == 0`
+y contesta `true` para cualquier statement
+(`wellFormed_theAllIdentityKeyIsAcceptedAndThenVerifiesAnything`, renombrado a
+`…IsRefused` cuando el arreglo entró el 2026-11-02). Es **`P-08`**,
+ya abierto con carril `T1-M1` en `open-items.md` —y ya corregido en el árbol, con
+la fila reclasificada—, y lo que este apartado aportó fue el PoC ejecutable, que
+es lo que le faltaba para poder decidir sin volver a
+`audit-2026-10-20-in-progress.md:560`.
+
+**La clase es mayor que ese PoC, y eso cambia el arreglo.**
+`docs/audit/p08-degenerate-keys.md` la deriva de la ecuación en vez de del
+ejemplo, y encuentra **dos** familias degeneradas: la de aquí (`gamma2` en el
+infinito y `alpha1`/`beta2` también) y una segunda en la que **ningún punto de la
+clave es la identidad** —`ic[1..]` en el infinito, ningún word atado, y la
+relación `e(α,β)·e(ic[0],γ) = 1`—, que ninguna comprobación «rechaza la
+identidad» detecta. `test/P08DegenerateKey.t.sol` ejecuta las cinco variantes
+(tres de la primera familia, la de la identidad ausente, y una parcial donde la
+clave ata tres words de cuatro) y trae el test de regresión **sin gate** desde el
+2026-11-02, con el arreglo mínimo ya aplicado (`p08-degenerate-keys.md` §4.1).
+`P-08` salió de `T1-M1` por decisión 7 de `team1-reserved-work.md` §6; lo que
+queda es el re-anclaje, no la corrección.
+
+
+### 5.5 Lo que este §5 no decide
+
+- No se aplica corrección ni se añade supresión. Los dos `reentrancy-balance`
+  siguen apareciendo en la próxima corrida del workflow, y deben: el detector no
+  sabe nada de lo que se ha medido aquí.
+- El residual de §5.2 no pide fila nueva en `open-items.md`: es una **asunción de
+  despliegue** («el token del vault no es hostil»), y su sitio es la cabecera de
+  `AVIPStakeVault`, junto a las que ya están escritas allí. Escribirla toca un
+  contrato y un contrato toca el ancla: pide el re-anclaje único, que hoy no está
+  abierto (clase `B` = 0 filas).
+- `P-08` salió de `T1-M1` el 2026-11-02 (decisión 7 de `team1-reserved-work.md`
+  §6) y su corrección está aplicada en el árbol: este documento no lo movió de
+  carril, lo movió el owner.

@@ -86,7 +86,7 @@ what makes it close.
 
 | Row | Items | Closes when |
 |---|---|---|
-| `T1-M1` | `P-08`, `P-32`, `P-05`/`B-1`, `P-26`, `P-09` with `B-5` and `B-7`, guardian rotation, pause | each item has a fix and a test that fails before it and passes after; the guardian rotation and the pause are exercised by tests, not only by the delay logic that already exists |
+| `T1-M1` | `P-08` (moved out 2026-11-02, §6 decision 7), `P-32`, `P-05`/`B-1`, `P-26`, `P-09` with `B-5` and `B-7`, guardian rotation, pause | each item has a fix and a test that fails before it and passes after; the guardian rotation and the pause are exercised by tests, not only by the delay logic that already exists |
 | `T1-M2` | `P-18`, `P-12` (the option chosen), `P-17`, `B-4` | the `P-12` option is chosen in writing, `P-18`/`P-17` are closed or explicitly deferred against it, and `B-4` is resolved. Until this closes, the circuit is not frozen |
 | `T1-M3` | Redeploy; verifier announcement with its 2-day delay; an epoch, a proof, an admission; deploy script and pinned artefact; `MAX_NORM` getter (`B-10`) | the operator and the verifier are redeployed, `postCommitment` → `verifyThreshold` → `admit` runs end to end on the new deployment, the script and its artefact are pinned in the repo, and `B-10`'s getter is live |
 | `T1-M4` | Gate over contracts and charge (`B-8`), `SafeFork` as an explicit omission (`B-9`), `P-20`, `P-36`, mutation campaign with tooling | the gate runs over the contracts and the charge path, the `SafeFork` skip is documented as an omission rather than silenced, the two paper items are closed, and the mutation campaign runs from a committed harness |
@@ -96,6 +96,14 @@ item**: v0.2.3 ships with `E-01` and without the grant (§6, decision 6), so a
 re-seal does not wait for this lane. What `T1-M4` keeps of the paper is its two
 content items, `P-20` and `P-36`; when they land, their edit rides in whichever
 release is current, funded or not.
+
+`P-08` sat in `T1-M1` until 2026-11-02 and is **no longer a row item** either
+(§6, decision 7): a constructor that installs a verifying key accepting every
+statement is a soundness fix, and making it wait on a grant that decision 6
+already says is not paying for v0.2.3 is how a fix gets priced by the wrong
+budget. The fix and its regression test are applied; the **re-anchor** is
+coupled to the v0.2.3 merge and happens there. The other five `T1-M1` items stay
+where they were — nothing else moved, and this one did not move to another lane.
 
 Declared out of scope by the application, and therefore in no row: **the full
 audit and the ceremony.** `T1-M3` needs the ceremony to have happened, and the
@@ -201,6 +209,19 @@ commitment.
    (`docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/`). This is the only decision here
    that moves work **out** of the reserved lane, and it does not make any `T1-` row
    cheaper: it removes a re-seal from `T1-M4` and nothing else.
+7. **`P-08` moves out of `T1-M1` — decided 2026-11-02, applied the same day, the
+   re-anchor still coupled to the v0.2.3 merge.** Reason: the finding is a
+   constructor that installs a verifying key which accepts every statement with
+   every proof (`docs/audit/p08-degenerate-keys.md`), i.e. a *soundness* defect,
+   and decision 6 already establishes that v0.2.3 does not wait for the grant.
+   Holding a soundness fix behind a switch that only the grant flips would make
+   the fix wait for money nobody has granted. What moves is the fix, the
+   regression test and the two test files that asserted the defect; the deposit
+   is **not** re-sealed by this decision, and the change rides in the single
+   re-anchor that already waits for the v0.2.3 merge. Measured, so nobody has to
+   re-derive it: `verify` 234,284 gas, `verifyThreshold` 306,253 cold / 247,211
+   warm, **identical before and after** the fix, because the check lives in the
+   constructor. The other five `T1-M1` items did not move.
 
 ## 7. How to check this file
 

@@ -339,6 +339,20 @@ cannot be pinned by full commit SHA the way its two actions are. The CI baseline
 above (`PASS=10`) is therefore the *maximum* achievable on the runner, not a
 degraded local run.
 
+**What the gate does not cover.** It measures the verification side and the
+paper's claims; it does not run the Foundry suite. The two test files added by the
+Slither triage (`test/SlitherTriage.t.sol`, `test/P08DegenerateKey.t.sol`) are
+**not** certified by the gate — and saying so is the point of this paragraph,
+because they *are* certified somewhere: `.github/workflows/ci-foundry.yml:62`
+runs `forge test` (plus `forge fmt --check` and `forge lint`) with
+`working-directory: integrations/avalanche`, so both files execute on every push.
+The gate's 11/11 says nothing about them; CI's green does, and quoting the gate
+for these two is quoting the wrong file. That residual — the gate does not measure
+what CI already measures, and the two are not interchangeable — is `B-8` (lane
+`T1-M4`), stated here rather than hidden: `docs/audit/audit-readiness.md` lists it
+beside the other six criteria an auditor asks about, each with the command that
+measures it and today's value. `audit-gate.sh` is not touched by this note.
+
 The anchor chain (Bloque B, `794ba7c`) is
 
     outputs  <-  verification/output_manifest.sha256       (38 pairs)
