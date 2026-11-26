@@ -1,0 +1,76 @@
+# CI — reproduccion de la suite numerica y escaneres informativos.
+#
+# Fichero NUEVO: no edita `audit-gate.yml` (par 7 del ancla) ni amplia el gate.
+# La certificacion de B-8 sigue viniendo de `ci-foundry.yml`; esto solo vuelve
+# a ejecutar la suite con el lock y compara las 38 salidas con el baseline.
+#
+# `run_all.sh` reescribe `verification/output_manifest.txt` (fichero sellado) y
+# los dos efectos laterales de Fuji; el trap los restaura antes de salir.
+name: CI — reproduccion y seguridad (informativo)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [research/audit-r6-2026-11-02]
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Reproducir 38 salidas con el lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.10'
+      - name: Instalar el lock con hashes
+        run: python -m pip install --require-hashes -r verification/requirements.lock
+      - name: Ejecutar la suite y comparar las 38 salidas
+        shell: bash
+        run: |
+          set -uo pipefail
+          cp verification/output_manifest.txt /tmp/output_manifest.txt
+          trap 'git checkout -- verification/output_manifest.txt verification/baseline_verified/fuji_gas_output.txt verification/baseline_verified/fuji_block_time_output.txt 2>/dev/null || true' EXIT
+
+          bash verification/run_all.sh /tmp/verify-run
+
+          fail=0
+          if ! awk 'NR > 1 && $2 != "0" { print "NONZERO " $1 " " $2; bad=1 } END { exit bad }' /tmp/verify-run/manifest.txt; then
+            fail=1
+          fi
+
+          n=0
+          while IFS= read -r f; do
+            b=$(basename "$f")
+            n=$((n + 1))
+            if ! cmp -s "$f" "/tmp/verify-run/$b"; then
+              echo "DRIFT $b"
+              fail=1
+            fi
+          done < /tmp/output_manifest.txt
+
+          echo "compared $n outputs"
+          exit "$fail"
+
+  security:
+    name: Escaneres informativos (no bloquean)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.10'
+      - name: pip-audit (informativo)
+        run: |
+          python -m pip install 'pip-audit==2.7.3'
+          pip-audit || true
+      - name: gitleaks (informativo)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
+            detect --source=/repo --no-git -v || true
