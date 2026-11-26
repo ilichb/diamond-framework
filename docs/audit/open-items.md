@@ -38,6 +38,7 @@ ficheros, se cualifica:
 | `MPA-` | `docs/audit/triage-mapa-2026-10-22.md` (serie `M-`) |
 | `R5-` | ronda 5: hallazgos de la revisión del 2026-10-27, definidos en §3.7 y desarrollados en `docs/architecture/p12-freshness-binding.md` |
 | `R6-` | ronda 6: auditoría externa fechada 2026-11-02, verificada contra el repo en §3.8; el informe no se versiona (decisión del 2026-11-03: vive fuera del repo) |
+| `R7-` | ronda 7: revisión de la metodología de este informe, 2026-11-26; la tabla y los puntos de re-anclaje viven en §6 |
 
 Así `R3-A-8` (baseline de succinctness) deja de confundirse con `PC-A-8` (tabla
 de runtimes del README), y `IMP-D-3` (layout de Foundry) con el `D-7` del paper.
@@ -58,6 +59,7 @@ de runtimes del README), y `IMP-D-3` (layout de Foundry) con el `D-7` del paper.
 | `MPA-M-` | `triage-mapa-2026-10-22.md:61` | `M-01`… | 18 | **local**: no cruza de carril | `grep -cE '^\| M-[0-9]+'` |
 | `V-` | — | — | 0 | **no existe** (§3.5) | `grep -rn 'V-8' docs/ --exclude=open-items.md` → 0 |
 | `R5-` | aquí §3.7 (no tienen otro hogar todavía) | `R5-1`, `R5-2` | 2 | nueva; **cerrada** 2026-10-28 | `grep -cE '^\| .R5-[0-9]. ' docs/audit/open-items.md` |
+| `R7-` | aquí §6 | `R7-01`…`R7-21` | 21 | nueva; revisión de método 2026-11-26 | `grep -cE '^\| R7-[0-9]+ ' docs/audit/open-items.md` |
 | `R6-` | aquí §3.8 (no tienen otro hogar todavía) | `R6-01`…`R6-39` | 39 | nueva; **sin triar** | `grep -cE '^\| `R6-[0-9][0-9]` \|.*\| (confirmado|refutado|desfasado|—) \| [ABC] \|' docs/audit/open-items.md` |
 
 `P-` tiene 51 filas y 40 IDs: las 11 de más son la tabla de disposición de
@@ -513,4 +515,59 @@ Notas que no caben en una celda:
   statement aceptado, no hay errata que reparar —tocarlo pediría otro root y no
   compra nada—; y (ii) la fila `46` de `src/zk/README.md` sigue sin cifra de
   restricciones para M4d, que es cosmético y del mismo carril de documentación.
+
+## 6. Serie R7 — revisión de la metodología (2026-11-26)
+
+Revisión externa del informe de metodología. Una fila por afirmación; `A` = error
+o conclusión que cambia una decisión, `B` = imprecisión/desfase/matiz, `C` =
+juicio o prioridad no verificable como hecho.
+
+| ID | Afirmación triada | Veredicto | Clase | Carril |
+|---|---|---|---|---|
+| R7-01 | Diagnóstico central: reproducible por el autor ≠ verificable por un tercero | confirmado | A | libre (lenguaje) |
+| R7-02 | Cambiar `Verified` por «reproduced by the author» en README; paper en la próxima | confirmado | B | libre; paper re-seal |
+| R7-03 | La deriva de metadatos Zenodo ya ocurrió; `deposit-check` la detecta | confirmado | A | libre |
+| R7-04 | El CI no re-ejecuta los scripts; `run_all` + lock es la mejora útil | confirmado | A | libre |
+| R7-05 | El ancla no sella el código: HEAD en `audit_manifest`, pero no en el root | confirmado | B | re-seal |
+| R7-06 | Borrar filas no es invisible: registro sellado; falta mínimo en G4 | confirmado | A | B-8 (T1-M4) |
+| R7-07 | «1.064 vs 33» compara ocurrencias con claims; retirar la métrica | confirmado | A | libre (texto) |
+| R7-08 | El gas no necesita `n_runs`; EVM es determinista | confirmado | B | sin cambio |
+| R7-09 | Independencia 0/5 demasiado duro: hay cruces internos | confirmado | B | sin cambio |
+| R7-10 | «G2 cuenta README; G3 compara salidas» | refutado | B | sin cambio |
+| R7-11 | R6 añade tres workflows, lock y SBOM | confirmado (local) | B | R6 libre |
+| R7-12 | Contradicción: «no más guardas» frente a P0 `run_manifest`/G12/G13 | confirmado | A | B-8 |
+| R7-13 | Las cifras del kit no son estándar; no adoptar el kit sin revisión | confirmado | A | libre |
+| R7-14 | Hacer ya: `deposit-check`, CI `run_all`, README, `gitleaks`/`pip-audit` | confirmado | B | libre |
+| R7-15 | Agrupar en re-anclaje: sha256 scripts/lock/entorno, mínimo, G12 | confirmado | B | B-8 / re-seal |
+| R7-16 | Aplazar reimplementación XL, pre-registro, FWER, doble raíz | confirmado | C | libre |
+| R7-17 | Prioridad: P-12, statement, ceremonia, triaje de seguridad | confirmado | C | T1-M1/M2 |
+| R7-18 | Los puntajes 2,0 → 4,4 no tienen respaldo | confirmado | B | sin cambio |
+| R7-19 | «El CI no corre Foundry/Rust» | desfasado | B | R6 local |
+| R7-20 | R6 no está empujada | confirmado | B | n/a |
+| R7-21 | La evidencia de G3 compara 35, no 38 | confirmado | A | libre (log); arreglo re-seal |
+
+**B-8 (decisión 2026-11-26).** Se cierra por `ci-foundry.yml`, no ampliando el
+gate; la certificación de `SlitherTriage` y `P08DegenerateKey` es del workflow.
+La fila `T1-M4` de §4 se conserva como registro del carril reservado, no como
+trabajo pendiente de gate.
+
+### 6.1 Puntos de re-anclaje agrupados (próxima versión del paper)
+
+Nada de esto se toca ahora. Van juntos en el próximo re-anclaje:
+
+1. `main.tex:1346` y `:1542`: `Verified` / «every claim» — alinear el lenguaje con
+   «reproduced by the author» (el README ya lo dice; el paper está sellado).
+2. Lista de `sha256` de los 38 scripts del catálogo, `verification/requirements.lock`
+   y versiones del entorno, sellada en un `run_manifest` (hoy los scripts no están
+   hasheados uno a uno; el `audit_manifest` incluye el HEAD `d07a658`, pero no está
+   en los 11 pares).
+3. Mínimo de filas del `claim-registry.csv` en G4 (hoy `Orphan=0` no tiene
+   denominador; el registro sí está sellado, así que borrar filas mueve el root).
+4. `G12`: que el gate compruebe que `anchor_root.sha256.ots` corresponde al root
+   actual (hoy el OTS se comprueba a mano).
+5. G3 35/38: regenerar la comparación para las 38 salidas o declarar las 3 que no
+   cubre; el arreglo toca `run_all.sh`/`audit-gate.sh` y va con el re-anclaje.
+
+Fuera del re-anclaje, ya en carril libre: `deposit_check.py`, el lenguaje del
+README, el job de CI que re-ejecuta la suite y los escáneres informativos.
 

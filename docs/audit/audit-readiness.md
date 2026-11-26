@@ -181,12 +181,13 @@ Dos salvedades, ambas del arnés y no del contenido:
 - **Una asunción de despliegue** queda abierta y no como fila nueva: el token del
   vault se fija en el constructor y no es hostil (§3, fila 2b). Su sitio es la
   cabecera de `AVIPStakeVault`, y escribirla toca un contrato.
-- **`B-8`** (extender el gate) sigue abierto: el gate no corre `SlitherTriage` ni
-  `P08DegenerateKey`. El verde de los dos lo certifica `ci-foundry.yml`
+- **`B-8`** se cierra por CI, no por el gate (decisión 2026-11-26): el gate no
+  corre `SlitherTriage` ni `P08DegenerateKey`, y no se amplía para hacerlo. El
+  verde de los dos lo certifica `ci-foundry.yml`
   (`.github/workflows/ci-foundry.yml:62`, `forge test` sobre
   `integrations/avalanche`, más `forge fmt --check` y `forge lint`), no el gate.
-  Confundir los dos es cómo un archivo cuya única garantía es la costumbre acaba
-  citado como garantía.
+  Quien cite el gate como garantía de estos dos está citando el archivo
+  equivocado.
 
 ## 3. La tabla entregable: los ocho hallazgos
 
@@ -294,7 +295,7 @@ producción.
 |---|---|---|
 | `P-08` | análisis cerrado y **corrección aplicada en el árbol** el 2026-11-02 (decisión 7 de `team1-reserved-work.md` §6); pendiente sólo el re-anclaje | owner: el re-anclaje, junto al merge de `v0.2.3` |
 | `G3` | ceremonia: factible, con herramienta pendiente (§4) | depende de `P-12` y del congelado |
-| `B-8` | el gate no corre `SlitherTriage` ni `P08DegenerateKey`; el verde de los dos lo certifica `ci-foundry.yml` | `T1-M4` |
+| `B-8` | cerrado por decisión (2026-11-26): `ci-foundry.yml` certifica `SlitherTriage` y `P08DegenerateKey`; el gate no se amplía | — |
 | residual §3.1 | asunción de despliegue, no fila nueva; su sitio es la cabecera de `AVIPStakeVault` | junto al re-anclaje |
 | arnés de verificación | el `OUT_DIR` es posicional; dos scripts escriben dentro del baseline de todos modos, y el manifiesto trackeado hay que restaurarlo tras un re-run (§2.6) | anotado, no tocado |
 
@@ -333,13 +334,13 @@ caché, no el test; `forge test --force` lo arregla y **CI no lo sufre** (no tie
    invertido, suite `340/0/1`, gas sin cambios. Lo que queda es lo que este
    carril no puede hacer solo: **entrar en el re-anclaje único, no antes del
    merge de `v0.2.3`**. Nada de esto se ha commiteado, empujado ni sellado.
-2. **`B-8`: el gate y estos dos ficheros.** El gate mide 11/11 y no corre
-   `SlitherTriage` ni `P08DegenerateKey`. Su verde **sí** está certificado, pero
-   por otro sitio: `ci-foundry.yml:62` corre `forge test` sobre
+2. **`B-8`: se cierra por CI, no por el gate.** El gate mide 11/11 y no corre
+   `SlitherTriage` ni `P08DegenerateKey`; no se amplía para hacerlo. La
+   certificación viene de `ci-foundry.yml:62`, que corre `forge test` sobre
    `integrations/avalanche` (más `forge fmt --check` y `forge lint`), así que los
-   dos ficheros se ejecutan en CI. La petición es que el gate los mida también
-   (`T1-M4`), no que se ejecuten a mano para siempre; mientras no se toque, quien
-   cite el gate como garantía de estos dos está citando el archivo equivocado.
+   dos ficheros se ejecutan en CI. G2 y G3 son greps sobre logs; añadir más greps
+   no certifica nada. Quien cite el gate como garantía de estos dos está citando
+   el archivo equivocado: la garantía es el workflow.
 3. **`E-02` (candidato, §5 de `open-items.md`): las cifras del circuito.** Las
    apariciones de `94,438` y `3.9 s` son de **V3**, no del circuito que el
    registry instala (M4d, 4,827 restricciones), y `4,827` no aparece en `README.md`
