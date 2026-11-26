@@ -23,9 +23,14 @@ numbered claims: `run_all.sh` (harness), `audit-gate.sh` (guards G1..G11) and
 `fase0_anchor.sh` (Fase 0 anchor generator — `--check` re-derives the anchor
 into a temporary directory and diffs it against the committed one). A fourth
 helper, `verification/eip_cost_check.py`, is the script behind guard G7: it
-recomputes the EIP gas cost recorded as F-017 and exits 0. It is not a numbered
-entry either, and it is why `find verification -maxdepth 2 -name '*.py'` counts
-39 while the catalogue lists 38 — the extra `.py` writes no output (see
+recomputes the EIP gas cost recorded as F-017 and exits 0. A fifth,
+`verification/deposit_check.py`, contrasts the Zenodo deposits with
+`CITATION.cff` and `.zenodo.json` (version, DOI, md5, relations); it is a
+diagnostic, not part of the numbered suite. It exits 1 while the Zenodo
+relations remain unreconciled; that is the expected signal, not a suite failure.
+That is why
+`find verification -maxdepth 2 -name '*.py'` counts 40 while the catalogue lists
+38 — neither extra `.py` writes an output (see
 `docs/audit/post-closure-audit.md:136`).
 
 ## Running
@@ -134,9 +139,10 @@ and the only ones that write one
 `verification/baseline_verified/fuji_block_time_output.txt`); the harness
 captures their stdout as `read_fuji_gas_output.txt` and
 `measure_block_time_output.txt`, so the anchored output carries the same
-tables. The other 37 `.py` files under `verification/`
+tables. The remaining `.py` files under `verification/`
 (`find verification -maxdepth 2 -name '*.py'`) neither read nor write data
-files — the `results/*.csv` rules in `.gitignore` are preventive, not a
+files, except `deposit_check.py`, which queries the Zenodo API and writes
+nothing — the `results/*.csv` rules in `.gitignore` are preventive, not a
 description of outputs that exist.
 
 ## Reproducibility
@@ -144,6 +150,12 @@ description of outputs that exist.
 All scripts use numpy.random.default_rng with declared seeds. Monte
 Carlo sample sizes are declared at the top of each file. Tail
 quantiles require N >= 100 / alpha for reliable estimation.
+
+The determinism log covers 35 of the 38 catalogued outputs: the three
+`COMPARED 35` lines predate `m05_attack_model.py`, `read_fuji_gas.py` and
+`measure_block_time.py`. `G3` only counts `DRIFT`, so it passes. The 2026-11-02
+reproduction with `requirements.lock` compared all 38 with `cmp` (0 differences);
+this is a documented coverage limit of the gate, not a drift.
 
 ## Archive
 
