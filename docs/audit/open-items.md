@@ -216,7 +216,7 @@ pendiente por este informe.
 | `R6-36` | rec. #13: containerización (Docker/Nix) | `git ls-files \| grep -icE 'dockerfile\|flake\.nix\|docker-compose'` → 0 | confirmado | A | — |
 | `R6-37` | rec. #14: Aderyn o Slither en CI | mismo fichero nuevo que `R6-30`: `.github/workflows/ci-static.yml`, en modo informativo (`continue-on-error`), sin tocar el workflow sellado | confirmado | A | `ci-static.yml` + §3.9 |
 | `R6-38` | rec. #15: monitorización post-deploy | no existe documento de alertas; el despliegue es Fuji-only (`R6-25`) | confirmado | A | — |
-| `R6-39` | (no es del informe) archivar el informe dentro del repo | **decidido en contra el 2026-11-03**: el informe no se versiona; la copia con cabecera vive fuera del repo (`diamond-private/grants/`, sha256 `0b54e34c…63776`) y el estado queda en §3.9 | — | A | **hecho sin copia en el repo** |
+| `R6-39` | (no es del informe) archivar el informe dentro del repo | **decidido en contra el 2026-11-03**: el informe no se versiona; la copia con cabecera vive fuera del repo (kit externo, no incluido en el repo, sha256 `0b54e34c…63776`) y el estado queda en §3.9 | — | A | **hecho sin copia en el repo** |
 
 Lectura de la tabla: **29 confirmadas, 3 refutadas, 3 desfasadas** y 4 filas que
 no son afirmaciones del informe (`R6-30`, `R6-31`, `R6-32`, `R6-39`). De las 39,
@@ -267,7 +267,7 @@ comando: `docs/audit/execution-r6-2026-11-02.md`.
 | `R6-35` | `forge coverage`: `contracts/` 98.93% líneas / 100% funciones | `docs/audit/coverage-report.md` | **parcial**: Rust sin medir (falta el tool) |
 | `R6-36` | `Dockerfile` + `.dockerignore` (imagen con digest, gate en PASS=10/FAIL=0/SKIP=1) y `flake.nix` | `Dockerfile`, `flake.nix` | **Docker hecho; Nix sin validar** (`nix` no instalado) |
 | `R6-38` | especificación de monitorización post-despliegue, con las señales que ya existen en los contratos | `docs/audit/monitoring-post-deploy.md` | **hecho** como documento, **sin infraestructura** |
-| `R6-39` | copia del informe con cabecera «revisión automatizada de terceros, no auditoría externa» | esta tabla (fila `R6-39`); el informe vive **fuera del repo**, en `diamond-private/grants/` (sha256 `0b54e34c…63776`) | **hecho; el repo no lo guarda** |
+| `R6-39` | copia del informe con cabecera «revisión automatizada de terceros, no auditoría externa» | esta tabla (fila `R6-39`); el informe vive **fuera del repo**, en kit externo, no incluido en el repo (sha256 `0b54e34c…63776`) | **hecho; el repo no lo guarda** |
 | `R6-34` | no ejecutado a propósito: los badges editan `README.md` y esperan al commit del DOI en `main` | — | **pendiente del owner** |
 | `R6-33` | no ejecutado: conflicto `G4` / `T1-M4` confirmado | §3.8 | **no se ejecuta** |
 | `R6-10` | cerrado sin actuar: `bulletproofs 5.0.0` depende de `sha3 0.10.x`; OSV sin resultados es ausencia de advisories **conocidos**, no de riesgo | §3.8 | **cerrado** |
@@ -536,7 +536,7 @@ juicio o prioridad no verificable como hecho.
 | R7-10 | «G2 cuenta README; G3 compara salidas» | refutado | B | sin cambio |
 | R7-11 | R6 añade tres workflows, lock y SBOM | confirmado (local) | B | R6 libre |
 | R7-12 | Contradicción: «no más guardas» frente a P0 `run_manifest`/G12/G13 | confirmado | A | B-8 |
-| R7-13 | Las cifras del kit no son estándar; no adoptar el kit sin revisión | confirmado | A | libre |
+| R7-13 | Las cifras del kit externo (no incluido en el repo) no son estándar; no adoptarlas sin revisión | confirmado | A | libre |
 | R7-14 | Hacer ya: `deposit-check`, CI `run_all`, README, `gitleaks`/`pip-audit` | confirmado | B | libre |
 | R7-15 | Agrupar en re-anclaje: sha256 scripts/lock/entorno, mínimo, G12 | confirmado | B | B-8 / re-seal |
 | R7-16 | Aplazar reimplementación XL, pre-registro, FWER, doble raíz | confirmado | C | libre |
@@ -545,6 +545,11 @@ juicio o prioridad no verificable como hecho.
 | R7-19 | «El CI no corre Foundry/Rust» | desfasado | B | R6 local |
 | R7-20 | R6 no está empujada | confirmado | B | n/a |
 | R7-21 | La evidencia de G3 compara 35, no 38 | confirmado | A | libre (log); arreglo re-seal |
+
+El kit de medida de R7 es **externo, no incluido en el repo**: no se cita su
+ruta ni su nombre, y sus cifras no se adoptan como estándar del repo. Las
+rutas absolutas que aparecen en logs de evidencia históricos son salida de
+máquina y se conservan como evidencia; no son secretos ni parte del kit.
 
 **B-8 (decisión 2026-11-26).** Se cierra por `ci-foundry.yml`, no ampliando el
 gate; la certificación de `SlitherTriage` y `P08DegenerateKey` es del workflow.

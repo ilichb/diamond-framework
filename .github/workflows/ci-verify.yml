@@ -1,26 +1,31 @@
-# CI — reproduccion de la suite numerica y escaneres informativos.
+# CI — reproduccion de la suite numerica contra el sello, y escaneres informativos.
 #
 # Fichero NUEVO: no edita `audit-gate.yml` (par 7 del ancla) ni amplia el gate.
-# La certificacion de B-8 sigue viniendo de `ci-foundry.yml`; esto solo vuelve
-# a ejecutar la suite con el lock y compara las 38 salidas con el baseline.
+# La certificacion de B-8 sigue viniendo de `ci-foundry.yml`.
 #
-# `run_all.sh` reescribe `verification/output_manifest.txt` (fichero sellado) y
-# los dos efectos laterales de Fuji; el trap los restaura antes de salir.
-name: CI — reproduccion y seguridad (informativo)
+# La comparacion fuerte es contra `verification/output_manifest.sha256`, que es
+# el par 2 del ancla: primero se verifica el baseline committed contra el sello
+# y despues se comparan las 38 salidas nuevas por sha256. No se compara solo
+# contra `baseline_verified/`, que no esta sellado.
+#
+# Los dos scripts de Fuji del catalogo son offline: `read_fuji_gas.py` lee los
+# broadcast JSON pineados y `measure_block_time.py` el fixture; el harness no
+# usa `--live`. Por eso entran en la comparacion bloqueante; no hay RPC que los
+# haga fallar. Si el harness empieza a usar `--live`, habra que separarlos.
+name: CI — reproduccion contra el sello (informativo)
 
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
   push:
-    branches: [research/audit-r6-2026-11-02]
+    branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
 
 jobs:
   reproduce:
-    name: Reproducir 38 salidas con el lock
+    name: Reproducir 38 salidas contra output_manifest.sha256
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -30,31 +35,46 @@ jobs:
           python-version: '3.10'
       - name: Instalar el lock con hashes
         run: python -m pip install --require-hashes -r verification/requirements.lock
-      - name: Ejecutar la suite y comparar las 38 salidas
+      - name: Ejecutar la suite y comparar contra el sello
         shell: bash
         run: |
           set -uo pipefail
-          cp verification/output_manifest.txt /tmp/output_manifest.txt
+          fail=0
           trap 'git checkout -- verification/output_manifest.txt verification/baseline_verified/fuji_gas_output.txt verification/baseline_verified/fuji_block_time_output.txt 2>/dev/null || true' EXIT
 
+          # 1. El baseline committed debe coincidir con el sello.
+          if ! sha256sum -c verification/output_manifest.sha256; then
+            echo "SEAL BASELINE MISMATCH"
+            fail=1
+          fi
+
+          # 2. La corrida nueva.
           bash verification/run_all.sh /tmp/verify-run
 
-          fail=0
           if ! awk 'NR > 1 && $2 != "0" { print "NONZERO " $1 " " $2; bad=1 } END { exit bad }' /tmp/verify-run/manifest.txt; then
             fail=1
           fi
 
+          # 3. Cada salida nueva, contra el hash sellado (no contra el directorio).
           n=0
-          while IFS= read -r f; do
-            b=$(basename "$f")
+          while read -r hash path; do
+            [ -n "${hash:-}" ] || continue
+            b=$(basename "$path")
             n=$((n + 1))
-            if ! cmp -s "$f" "/tmp/verify-run/$b"; then
-              echo "DRIFT $b"
+            if [ ! -f "/tmp/verify-run/$b" ]; then
+              echo "MISSING $b"
+              fail=1
+              continue
+            fi
+            got=$(sha256sum "/tmp/verify-run/$b" | cut -d' ' -f1)
+            if [ "$got" != "$hash" ]; then
+              echo "SEAL MISMATCH $b"
               fail=1
             fi
-          done < /tmp/output_manifest.txt
+          done < verification/output_manifest.sha256
 
-          echo "compared $n outputs"
+          echo "compared $n outputs against the seal"
+          [ "$n" -eq 38 ] || { echo "EXPECTED 38, got $n"; fail=1; }
           exit "$fail"
 
   security:
@@ -70,7 +90,8 @@ jobs:
         run: |
           python -m pip install 'pip-audit==2.7.3'
           pip-audit || true
-      - name: gitleaks (informativo)
+      - name: gitleaks (informativo, digest fijado)
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
+          docker run --rm -v "$PWD:/repo" \
+            zricethezav/gitleaks@sha256:f44e526acc67786b7476db413edb993ce2d152660d32fb3eb48d9bca06fa83f8 \
             detect --source=/repo --no-git -v || true

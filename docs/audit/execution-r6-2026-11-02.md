@@ -38,7 +38,7 @@ tener a la vista al leer esta tabla:
 Los cuatro `refs/cline/checkpoints` de esta sesión que apuntaban a los commits
 viejos se borraron; el resto de checkpoints sigue. `git log --all --` del fichero
 sale vacío, `git grep` en todos los commits alcanzables también, y el contenido se
-conserva fuera del repo (`diamond-private/grants/`, sha256
+conserva fuera del repo (kit externo, no incluido en el repo, sha256
 `0b54e34c…63776`).
 
 ## 1. Lo que se ejecutó, en orden
@@ -56,7 +56,7 @@ conserva fuera del repo (`diamond-private/grants/`, sha256
 | 9 | `R6-36` Docker | `docker build -t diamond-framework-gate:local .` · `docker run --rm …` | imagen construida; gate dentro del contenedor **PASS=10 FAIL=0 SKIP=1** (G9 `pdflatex` no instalado) | `Dockerfile`, `.dockerignore` |
 | 10 | `R6-36` Nix | — | **no ejecutado**: `nix` no está instalado; `flake.nix` se escribe pero no se valida | `flake.nix` |
 | 11 | `R6-38` monitorización | — | documento de especificación, **sin infraestructura** | `docs/audit/monitoring-post-deploy.md` |
-| 12 | `R6-39` copia del informe | copia con cabecera de revisión automatizada | guardada **fuera del repo** (`diamond-private/grants/`), no se empuja | fila `R6-39` de `open-items.md` |
+| 12 | `R6-39` copia del informe | copia con cabecera de revisión automatizada | guardada **fuera del repo** (kit externo, no incluido en el repo), no se empuja | fila `R6-39` de `open-items.md` |
 | 13 | `R6-37` triaje de §2.2 | `forge test --match-path test/SlitherTriage.t.sol -vv` · `forge fmt --check` · `forge lint` · `forge test` (suite completa) | **11/11** en el fichero nuevo; suite completa **327 passed / 0 failed / 1 skipped** (14 suites); fmt limpio; lint sin avisos nuevos | §5 de este documento; §5 de `static-analysis-findings.md` |
 
 ## 2. La reproducción del lock, medida
