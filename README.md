@@ -58,7 +58,7 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 
 ### Non-goals
 
-- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled Verified, Measured, Estimated, Design, or Deferred. The remaining open items are consolidated in §10: external audit, real-data calibration, testnet benchmarks, the on-chain verifier, and the deferred recursive option.
+- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10: external audit, real-data calibration, testnet benchmarks, the on-chain verifier, and the deferred recursive option.
 - **Not audited.** No external security review has been performed, and there is no mainnet deployment. Fuji phase 2 (chain 43113) is a testnet deployment only. The external audit is the one item the project cannot do for itself; the funding approach prepared for it, addressed to the Avalanche research programme, lives in [`docs/grants/`](docs/grants/) — the programme's call closed on 2026-10-24, so the package stands as the record of the ask, ready to send unchanged if it reopens — and is deliberately kept **out** of the paper and out of the anchor.
 - **Not formally verified.** All proofs are mathematical arguments, not machine-checked proofs.
 - **Not a production implementation.** The off-chain components under `src/` (`reputation/`,
@@ -73,9 +73,9 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 ## Status
 
 > **Repository status:** research in progress. The tree, the paper and the verification
-> scripts are published incrementally. Every number marked measured or verified in the
-> table below is published together with the script that produces it; estimates are
-> labelled, per [CONTRIBUTING.md](CONTRIBUTING.md).
+> scripts are published incrementally. Every number marked measured or `Verified`
+> (reproduced by the author) in the table below is published together with the script
+> that produces it; estimates are labelled, per [CONTRIBUTING.md](CONTRIBUTING.md).
 
 | Component | Result | Verification artifact |
 |-----------|--------|-----------------------|
@@ -143,6 +143,14 @@ diamond-framework/
 Each script prints its parameters, its sample size, its seed and its result summary.
 Result summaries are committed next to the script; raw `.csv` / `.npy` / `.pkl` dumps are
 git-ignored.
+
+**Determinism evidence.** The three `COMPARED 35` lines in
+`verification/fase1_determinism_evidence.txt` cover the 35 scripts of the 2026-10-06
+frozen baseline. The three scripts added afterwards (`m05_attack_model.py`,
+`read_fuji_gas.py`, `measure_block_time.py`) are not in those lines. `G3` does not flag
+this: it counts `DRIFT` and requires the log to be non-empty. The 2026-11-02 reproduction
+with the locked environment compared all 38 outputs with `cmp` (0 differences), so this
+is a coverage limit of the gate, not evidence of drift.
 
 ### Quickstart
 
