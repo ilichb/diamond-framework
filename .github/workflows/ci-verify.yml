@@ -17,8 +17,12 @@ name: CI — reproduccion contra el sello (informativo)
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'research/**']
     tags: ['v*']
+    paths:
+      - 'verification/**'
+      - 'verification/requirements.lock'
+      - '.github/workflows/ci-verify.yml'
 
 permissions:
   contents: read
