@@ -11,7 +11,8 @@ Comprueba, para el registro de la versión de `CITATION.cff`:
   * relaciones autorreferentes (`isContinuedBy`/`isIdenticalTo` al propio DOI).
 
 Y para el registro anterior (v0.2.2):
-  * que exista `isCorrectedBy` -> DOI actual (no `isSupplementedBy` -> URL);
+  * que exista `isCorrectedBy` o `isObsoletedBy` -> DOI actual (Zenodo no
+    soporta `isCorrectedBy`; no `isSupplementedBy` -> URL);
   * md5 del PDF histórico.
 
 Uso:
@@ -145,29 +146,31 @@ def check_relations(record: dict, report: Report, expected: list[dict], current_
             "falta en Zenodo" if (rel, ident) not in actual_pairs else "",
         )
 
-    for relation in actual:
-        rel = norm_rel(relation.get("relation"))
-        ident = norm_doi(relation.get("identifier"))
-        if rel in {"iscontinuedby", "isidenticalto"} and ident == current_doi:
-            report.check(
-                False,
-                f"relacion autorreferente {rel} -> {ident}",
-                "quitar en Zenodo: Edit -> Related works",
-            )
+    self_refs = [
+        (norm_rel(relation.get("relation")), norm_doi(relation.get("identifier")))
+        for relation in actual
+        if norm_rel(relation.get("relation")) in {"iscontinuedby", "isidenticalto"}
+        and norm_doi(relation.get("identifier")) == current_doi
+    ]
+    report.check(
+        not self_refs,
+        "sin relaciones autorreferentes",
+        "ninguna" if not self_refs else "; ".join(f"{rel}->{ident}" for rel, ident in self_refs),
+    )
 
 
 def previous_actions(record: dict, current_doi: str, report: Report) -> None:
     metadata = record.get("metadata", {})
     actual = metadata.get("related_identifiers", [])
     corrected = any(
-        norm_rel(r.get("relation")) == "iscorrectedby"
+        norm_rel(r.get("relation")) in {"iscorrectedby", "isobsoletedby"}
         and norm_doi(r.get("identifier")) == current_doi
         for r in actual
     )
     summary = ", ".join(f"{r.get('relation')}->{r.get('identifier')}" for r in actual)
     report.check(
         corrected,
-        f"v0.2.2 isCorrectedBy -> {current_doi}",
+        f"v0.2.2 isCorrectedBy/isObsoletedBy -> {current_doi}",
         f"actual: {summary}",
     )
 
@@ -218,7 +221,7 @@ def main() -> int:
         print("\nAcciones en la web de Zenodo (no hay API de edicion para un registro publicado):")
         print(f"  1. {record_id}: Edit -> Related works -> quitar la fila que apunta a su propio DOI.")
         print(f"  2. {record_id}: anadir References -> {PREVIOUS_DOI} (scheme DOI).")
-        print(f"  3. {PREVIOUS_ID}: cambiar la relacion a Is corrected by -> {doi}.")
+        print(f"  3. {PREVIOUS_ID}: Related works -> Is obsoleted by -> {doi} (Zenodo no ofrece Is corrected by).")
 
     return report.summary()
 
