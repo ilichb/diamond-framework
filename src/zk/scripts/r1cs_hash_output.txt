@@ -1,0 +1,12 @@
+circuit=m4d
+r1cs_sha256=32361ab5854d456efa1a9b8bda7792ccc3a86bc8968185d1a86b8eeee27eccd2
+constraints=4827
+instance_variables=5
+witness_variables=3892
+non_zero_coefficients=74930
+statement=[statementRoot,epoch,validator,certifiedNorm]
+public_inputs=4
+max_norm_contract=18446744073709551616
+fixture_index=4
+fixture_epoch=0
+src_zk_circuit_commit=93b18391e984922e1ca72ba605cb1a932614cfd4
