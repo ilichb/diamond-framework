@@ -7,6 +7,14 @@ Nota: para CUALQUIER Laplaciana normalizada, el promedio de sus autovalores es
 siempre exactamente 1 (es un hecho determinista: traza(Lsym) = n, sin importar el
 grafo). Lo que hay que chequear no es el promedio, es donde cae lambda_max.
 """
+import os
+# Eigenvalues of a symmetric matrix differ in the sign of zero across BLAS
+# thread counts. Two threads reproduce the sealed baseline on this host and
+# remove the CI 4-thread variation.
+os.environ["OPENBLAS_NUM_THREADS"] = "2"
+os.environ["OMP_NUM_THREADS"] = "2"
+os.environ["MKL_NUM_THREADS"] = "2"
+
 import numpy as np
 
 rng = np.random.default_rng(7)

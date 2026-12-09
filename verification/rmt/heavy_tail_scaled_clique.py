@@ -50,6 +50,13 @@ import os
 import sys
 from pathlib import Path
 
+import os
+# The sealed output includes the core count. Fix it instead of reading the
+# runner's CPU count; six workers run on a four-core CI runner too.
+os.environ["OPENBLAS_NUM_THREADS"] = "2"
+os.environ["OMP_NUM_THREADS"] = "2"
+os.environ["MKL_NUM_THREADS"] = "2"
+
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,7 +73,7 @@ BETAS = ht.BETAS
 DENSITY_FACTOR = ht.DENSITY_FACTOR
 CLIQUE_SIZES = (20, 63, 200)
 Q99_ER_N500 = ht.Q99_ER_N500
-NPROC = min(6, os.cpu_count() or 1)
+NPROC = 6  # fixed: the sealed output includes this value
 
 
 def _q99(vals):
