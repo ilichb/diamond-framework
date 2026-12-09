@@ -95,8 +95,10 @@ library AVIPMessageCodec {
     /// @notice Type 1: a commitment, in both of its readings, plus M7c's link.
     /// @param epoch The epoch index the commitment belongs to (0-based, M1).
     /// @param merkleRoot `AVIPRegistry.commitmentOf(epoch)`, M1's fold.
-    /// @param changedEntries The delta the sequencer declared when it posted,
-    ///        which is what M1's freshness rule is checked against.
+    /// @param changedEntries The delta the sequencer **declared** when it posted.
+    ///        It is not an input to any circuit and the codec cannot verify it;
+    ///        this layer only rejects a value the registry could not accept. Its
+    ///        truth requires the P-12 (b)/(c2) mechanism.
     /// @param statementRoot The `root` the Groth16 statement carries for the same
     ///        tensor (V3: the Poseidon commitment), as `uint256`.
     /// @param link M7c's tie: `linkDigest(merkleRoot, statementRoot, epoch)`.

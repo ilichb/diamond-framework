@@ -112,6 +112,17 @@ labelled self-funded, because nothing here is outside the application: these fou
 rows are what the application buys, and they sit inert only while line 1 says
 `not-started`.
 
+### 2026-12-09 — `P-12(a)` and the codec field bound moved to the free lane
+
+`P-12(a)` (Rust data-layer validation of exactly 500 unique validators) and the
+`changedEntries` bound in `AVIPMessageCodec` moved to the **free lane** on
+2026-12-09. Reason: neither changes the circuit, the statement, a verifying key, a
+sealed file or the ceremony; the implementation is source/tests only, class `A`.
+`datalayer` 42 tests, `reputation` 55 tests, `M7dTransport` 51 tests, full Avalanche
+suite 343 passed / 1 skipped, `dgate` 11/11. The free lane does **not** include
+`P-18`, `P-17`, `B-4` or the choice between options (b) and (c2); `T1-M2` remains
+open and the circuit is still not frozen.
+
 ## 3. The dependency chain
 
 ```

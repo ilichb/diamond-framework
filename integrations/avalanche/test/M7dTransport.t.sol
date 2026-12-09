@@ -534,6 +534,61 @@ contract M7dTransportTest is Test {
         codec.decodeCommitment(abi.encode(shortGenesis));
     }
 
+    function test_allChangedEntriesBoundariesAtBothEnds() public {
+        // Genesis: exactly TENSOR_SIZE = 500. 0, 1, 499 and 501 are refused.
+        uint32[5] memory genesis = [uint32(0), 1, 499, 500, 501];
+        for (uint256 i = 0; i < genesis.length; i++) {
+            AVIPMessageCodec.CommitmentPropagation memory c = _m7cCommitment();
+            c.changedEntries = genesis[i];
+            c.link = AVIPMessageCodec.linkDigest(c.merkleRoot, c.statementRoot, 0);
+            if (genesis[i] == 500) {
+                bytes memory payload = codec.encodeCommitment(c);
+                assertEq(codec.decodeCommitment(payload).changedEntries, 500);
+            } else {
+                uint32 max = 500;
+                vm.expectRevert(
+                    abi.encodeWithSelector(
+                        AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, genesis[i], max
+                    )
+                );
+                codec.encodeCommitment(c);
+                vm.expectRevert(
+                    abi.encodeWithSelector(
+                        AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, genesis[i], max
+                    )
+                );
+                codec.decodeCommitment(abi.encode(c));
+            }
+        }
+
+        // Later epochs: 0 and 50 accepted; 51 and 500 refused against gamma*N = 50.
+        uint32[4] memory later = [uint32(0), 50, 51, 500];
+        for (uint256 i = 0; i < later.length; i++) {
+            AVIPMessageCodec.CommitmentPropagation memory c = _m7cCommitment();
+            c.epoch = 1;
+            c.changedEntries = later[i];
+            c.link = AVIPMessageCodec.linkDigest(c.merkleRoot, c.statementRoot, 1);
+            if (later[i] <= 50) {
+                bytes memory payload = codec.encodeCommitment(c);
+                assertEq(codec.decodeCommitment(payload).changedEntries, later[i]);
+            } else {
+                uint32 max = 50;
+                vm.expectRevert(
+                    abi.encodeWithSelector(
+                        AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, later[i], max
+                    )
+                );
+                codec.encodeCommitment(c);
+                vm.expectRevert(
+                    abi.encodeWithSelector(
+                        AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, later[i], max
+                    )
+                );
+                codec.decodeCommitment(abi.encode(c));
+            }
+        }
+    }
+
     function test_aLaterEpochAtTheDeltaBoundIsAccepted() public {
         AVIPMessageCodec.CommitmentPropagation memory edge = _m7cCommitment();
         edge.epoch = 1;

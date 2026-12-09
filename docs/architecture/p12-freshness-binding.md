@@ -87,9 +87,15 @@ circuit is still not frozen.
 
 **Field bound of (c1), also 2026-12-09.** `AVIPMessageCodec` now rejects a type-1
 commitment whose `changedEntries` is not `TENSOR_SIZE` at genesis or exceeds
-`MAX_DELTA_ENTRIES` afterwards, on both encode and decode. `M7dTransport` has 50
-passing tests, including the 499/501 and 51/50 boundaries. This is the wire half of
-(c1), not a sequencer attestation and not a closure of `P-18`.
+`MAX_DELTA_ENTRIES` afterwards, on both encode and decode. `M7dTransport` has 51
+passing tests, including the complete genesis 0/1/499/500/501 and later 0/50/51/500
+boundaries. This is the wire half of (c1), not a sequencer attestation and not a
+closure of `P-18`.
+
+The 50 is not measured: it is `gamma * N = 500 * 1000 / 10000`, a **provisional**
+parameter. `main.tex` names `gamma` and `gamma*N` but never the field
+`changedEntries`; `claim-registry.csv` has no row for it. The value becomes a
+verified claim only if a mechanism proves the declared delta, (b) or (c2).
 
 ## 4. Option (b) — an optimistic violation proof
 
