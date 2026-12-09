@@ -39,7 +39,7 @@
 //! implementation; M7b adds no convention of its own here. The module's tests read
 //! M1's contract-level vectors, so the two copies cannot drift apart silently.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use crate::keccak::keccak256;
 
@@ -149,6 +149,16 @@ pub fn verify_entry(root: &[u8; 32], payload: &[u8], proof: &[[u8; 32]]) -> bool
 }
 
 /// One epoch's committed state.
+/// A rejected epoch shape. The contract's tensor is exactly `N` unique
+/// validators, so a producer that cannot build one must not publish it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EpochError {
+    /// The epoch does not have exactly `TENSOR_SIZE` entries.
+    WrongSize { expected: usize, actual: usize },
+    /// The same validator address appears more than once.
+    DuplicateValidator([u8; 20]),
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Epoch {
     /// The epoch number the registry keys the root by.
@@ -158,10 +168,39 @@ pub struct Epoch {
 }
 
 impl Epoch {
-    /// A new epoch's state.
+    /// Unchecked fixture constructor.
+    ///
+    /// Production code must use [`Epoch::try_new`]. This constructor stays for
+    /// the four-entry keccak fixtures and for tests that intentionally build an
+    /// invalid epoch; [`Epoch::freshness_ok`] still rejects it.
     #[must_use]
     pub fn new(number: u64, entries: Vec<Entry>) -> Self {
         Self { number, entries }
+    }
+
+    /// Build an epoch and reject the two shapes the contract cannot represent:
+    /// a length other than `TENSOR_SIZE` and a duplicated validator address.
+    pub fn try_new(number: u64, entries: Vec<Entry>) -> Result<Self, EpochError> {
+        let epoch = Self::new(number, entries);
+        epoch.validate()?;
+        Ok(epoch)
+    }
+
+    /// `N` unique validators, exactly.
+    pub fn validate(&self) -> Result<(), EpochError> {
+        if self.entries.len() != TENSOR_SIZE as usize {
+            return Err(EpochError::WrongSize {
+                expected: TENSOR_SIZE as usize,
+                actual: self.entries.len(),
+            });
+        }
+        let mut seen = BTreeSet::new();
+        for entry in &self.entries {
+            if !seen.insert(entry.validator) {
+                return Err(EpochError::DuplicateValidator(entry.validator));
+            }
+        }
+        Ok(())
     }
 
     /// The leaves, in entry order.
@@ -247,6 +286,12 @@ impl Epoch {
     /// genesis case where the first epoch changes *all* `N` entries.
     #[must_use]
     pub fn freshness_ok(&self, previous: &Self) -> bool {
+        if self.validate().is_err() {
+            return false;
+        }
+        if !previous.entries.is_empty() && previous.validate().is_err() {
+            return false;
+        }
         let changed = self.changed_entries(previous);
         if previous.entries.is_empty() {
             changed == TENSOR_SIZE
@@ -506,6 +551,44 @@ mod tests {
         let mut shrunk = tensor();
         let _ = shrunk.remove(0);
         assert_eq!(Epoch::new(8, shrunk).changed_entries(&base), 1);
+    }
+
+    #[test]
+    fn validation_rejects_wrong_size_and_duplicate_validators() {
+        let short = Epoch::new(1, tensor()[..TENSOR_SIZE as usize - 1].to_vec());
+        assert_eq!(
+            short.validate(),
+            Err(EpochError::WrongSize {
+                expected: TENSOR_SIZE as usize,
+                actual: TENSOR_SIZE as usize - 1,
+            })
+        );
+
+        let mut duplicate = tensor();
+        duplicate[1].validator = duplicate[0].validator;
+        let duplicate_epoch = Epoch::new(1, duplicate);
+        assert_eq!(
+            duplicate_epoch.validate(),
+            Err(EpochError::DuplicateValidator(duplicate_epoch.entries[0].validator))
+        );
+        assert!(Epoch::try_new(1, duplicate_epoch.entries).is_err(), "try_new is fail-closed");
+    }
+
+    #[test]
+    fn freshness_rejects_invalid_epochs_before_the_delta() {
+        let base = Epoch::new(7, tensor());
+        let mut duplicate = tensor();
+        duplicate[1].validator = duplicate[0].validator;
+        assert!(!Epoch::new(8, duplicate).freshness_ok(&base));
+
+        assert!(!Epoch::new(8, tensor()[..TENSOR_SIZE as usize - 1].to_vec()).freshness_ok(&base));
+
+        // Genesis with 501 leaves is not a genesis of 500, even if the delta
+        // arithmetic would otherwise call every entry new.
+        let genesis = Epoch::new(0, Vec::new());
+        let mut oversized = tensor();
+        oversized.push(oversized[0]);
+        assert!(!Epoch::new(1, oversized).freshness_ok(&genesis));
     }
 
     #[test]

@@ -87,7 +87,7 @@ what makes it close.
 | Row | Items | Closes when |
 |---|---|---|
 | `T1-M1` | `P-08` (moved out 2026-11-02, §6 decision 7), `P-32`, `P-05`/`B-1`, `P-26`, `P-09` with `B-5` and `B-7`, guardian rotation, pause | each item has a fix and a test that fails before it and passes after; the guardian rotation and the pause are exercised by tests, not only by the delay logic that already exists |
-| `T1-M2` | `P-18`, `P-12` (the option chosen), `P-17`, `B-4` | the `P-12` option is chosen in writing, `P-18`/`P-17` are closed or explicitly deferred against it, and `B-4` is resolved. Until this closes, the circuit is not frozen |
+| `T1-M2` | `P-18`, `P-12` (option (a) implemented 2026-12-09), `P-17`, `B-4` | `P-12(a)` is implemented with validation tests; `P-18`/`P-17`/`B-4` and options (b)/(c) remain open. Until this closes, the circuit is not frozen |
 | `T1-M3` | Redeploy; verifier announcement with its 2-day delay; an epoch, a proof, an admission; deploy script and pinned artefact; `MAX_NORM` getter (`B-10`) | the operator and the verifier are redeployed, `postCommitment` → `verifyThreshold` → `admit` runs end to end on the new deployment, the script and its artefact are pinned in the repo, and `B-10`'s getter is live |
 | `T1-M4` | Gate over contracts and charge (`B-8`), `SafeFork` as an explicit omission (`B-9`), `P-20`, `P-36`, mutation campaign with tooling | the gate runs over the contracts and the charge path, the `SafeFork` skip is documented as an omission rather than silenced, the two paper items are closed, and the mutation campaign runs from a committed harness |
 

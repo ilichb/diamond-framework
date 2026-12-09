@@ -71,6 +71,20 @@ alternative to it: (b) counts changed entries *by validator address*, so the
 address has to be the identity of an entry — which is exactly what the uniqueness
 rule in (a) establishes.
 
+**Implementation (2026-12-09).** Option (a) is implemented in both copies of
+`commitment.rs`:
+
+- `Epoch::try_new` and `Epoch::validate` reject a length other than `TENSOR_SIZE`
+  and a duplicated validator address;
+- `freshness_ok` fails closed on an invalid current epoch or an invalid non-empty
+  previous epoch, so the delta check cannot run on a malformed tensor;
+- `Epoch::new` remains the unchecked fixture constructor and is documented as such;
+- tests cover 499/501/duplicate shapes and the genesis case.
+
+Tests: `datalayer` 42 passed, `reputation` 55 passed. This does **not** close
+`P-18`, `P-17`, `B-4`, option (b) or option (c); `T1-M2` remains open and the
+circuit is still not frozen.
+
 ## 4. Option (b) — an optimistic violation proof
 
 **The shape.** A violation is "more than 50 entries changed". To prove it you
