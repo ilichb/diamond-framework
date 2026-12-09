@@ -503,6 +503,49 @@ contract M7dTransportTest is Test {
         );
     }
 
+    function test_aCommitmentWithAnOutOfBoundsDeltaIsRefusedAtBothEnds() public {
+        // A later epoch may change at most gamma*N = 50 entries.
+        AVIPMessageCodec.CommitmentPropagation memory lying = _m7cCommitment();
+        lying.epoch = 1;
+        lying.changedEntries = 51;
+        lying.link = AVIPMessageCodec.linkDigest(lying.merkleRoot, lying.statementRoot, lying.epoch);
+
+        vm.expectRevert(
+            abi.encodeWithSelector(AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, 51, 50)
+        );
+        codec.encodeCommitment(lying);
+        vm.expectRevert(
+            abi.encodeWithSelector(AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, 51, 50)
+        );
+        codec.decodeCommitment(abi.encode(lying));
+
+        // Genesis must announce the whole tensor, not a smaller delta.
+        AVIPMessageCodec.CommitmentPropagation memory shortGenesis = _m7cCommitment();
+        shortGenesis.changedEntries = 499;
+        shortGenesis.link =
+            AVIPMessageCodec.linkDigest(shortGenesis.merkleRoot, shortGenesis.statementRoot, 0);
+        vm.expectRevert(
+            abi.encodeWithSelector(AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, 499, 500)
+        );
+        codec.encodeCommitment(shortGenesis);
+        vm.expectRevert(
+            abi.encodeWithSelector(AVIPMessageCodec.ChangedEntriesOutOfBounds.selector, 499, 500)
+        );
+        codec.decodeCommitment(abi.encode(shortGenesis));
+    }
+
+    function test_aLaterEpochAtTheDeltaBoundIsAccepted() public {
+        AVIPMessageCodec.CommitmentPropagation memory edge = _m7cCommitment();
+        edge.epoch = 1;
+        edge.changedEntries = 50;
+        edge.link = AVIPMessageCodec.linkDigest(edge.merkleRoot, edge.statementRoot, edge.epoch);
+
+        bytes memory payload = codec.encodeCommitment(edge);
+        AVIPMessageCodec.CommitmentPropagation memory decoded = codec.decodeCommitment(payload);
+        assertEq(decoded.changedEntries, 50);
+        assertEq(decoded.epoch, 1);
+    }
+
     function test_aCommitmentWhoseLinkDoesNotTieItsWordsIsRefusedAtBothEnds() public {
         AVIPMessageCodec.CommitmentPropagation memory lying = _m7cCommitment();
         lying.link = bytes32(uint256(F7c.LINK) ^ 1);

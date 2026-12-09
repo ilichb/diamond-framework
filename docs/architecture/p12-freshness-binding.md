@@ -85,6 +85,12 @@ Tests: `datalayer` 42 passed, `reputation` 55 passed. This does **not** close
 `P-18`, `P-17`, `B-4`, option (b) or option (c); `T1-M2` remains open and the
 circuit is still not frozen.
 
+**Field bound of (c1), also 2026-12-09.** `AVIPMessageCodec` now rejects a type-1
+commitment whose `changedEntries` is not `TENSOR_SIZE` at genesis or exceeds
+`MAX_DELTA_ENTRIES` afterwards, on both encode and decode. `M7dTransport` has 50
+passing tests, including the 499/501 and 51/50 boundaries. This is the wire half of
+(c1), not a sequencer attestation and not a closure of `P-18`.
+
 ## 4. Option (b) — an optimistic violation proof
 
 **The shape.** A violation is "more than 50 entries changed". To prove it you

@@ -79,6 +79,17 @@ library AVIPMessageCodec {
     ///         becomes `90542`).
     uint32 internal constant THRESHOLD_SCALE = 1e4;
 
+    /// @notice Entries per epoch, `C * D * H` (`AVIPRegistry.TENSOR_SIZE`).
+    uint32 internal constant TENSOR_SIZE = 500;
+
+    /// @notice `gamma * N = 50` (`AVIPRegistry.MAX_DELTA_ENTRIES`).
+    uint32 internal constant MAX_DELTA_ENTRIES = 50;
+
+    /// @notice A type-1 commitment declared a delta the registry cannot accept:
+    ///         exactly `TENSOR_SIZE` at genesis, at most `MAX_DELTA_ENTRIES`
+    ///         afterwards. The field used to travel unchecked (P-12).
+    error ChangedEntriesOutOfBounds(uint32 changedEntries, uint32 max);
+
     // ----------------------------------------------------------- the payloads
 
     /// @notice Type 1: a commitment, in both of its readings, plus M7c's link.
@@ -271,6 +282,7 @@ library AVIPMessageCodec {
         pure
         returns (bytes memory)
     {
+        _validateChangedEntries(commitment);
         if (commitment.merkleRoot == bytes32(0)) revert EmptyMerkleRoot();
         bytes32 expected =
             linkDigest(commitment.merkleRoot, commitment.statementRoot, commitment.epoch);
@@ -286,10 +298,25 @@ library AVIPMessageCodec {
         returns (CommitmentPropagation memory commitment)
     {
         commitment = abi.decode(payload, (CommitmentPropagation));
+        _validateChangedEntries(commitment);
         if (commitment.merkleRoot == bytes32(0)) revert EmptyMerkleRoot();
         bytes32 expected =
             linkDigest(commitment.merkleRoot, commitment.statementRoot, commitment.epoch);
         if (commitment.link != expected) revert LinkMismatch(expected, commitment.link);
+    }
+
+    /// @dev The bound the registry enforces, moved to the wire boundary. Epoch 0
+    ///      is genesis and must announce the whole tensor; every later epoch is
+    ///      bounded by `gamma*N`. The link check still runs after this one, so a
+    ///      malformed delta is refused before a message is sent or accepted.
+    function _validateChangedEntries(CommitmentPropagation memory commitment) private pure {
+        if (commitment.epoch == 0) {
+            if (commitment.changedEntries != TENSOR_SIZE) {
+                revert ChangedEntriesOutOfBounds(commitment.changedEntries, TENSOR_SIZE);
+            }
+        } else if (commitment.changedEntries > MAX_DELTA_ENTRIES) {
+            revert ChangedEntriesOutOfBounds(commitment.changedEntries, MAX_DELTA_ENTRIES);
+        }
     }
 
     // ------------------------------------------------------- type 2: encode/decode
