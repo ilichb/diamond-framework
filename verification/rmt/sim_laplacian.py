@@ -27,6 +27,13 @@ power_law_beta = 2.3  # exponente de la cola pesada (Chung-Lu)
 # -------------------------------------------------------------------------------
 
 
+def fmt4(x):
+    """Canonical 4-decimal formatting; -0.0 and +0.0 are the same value."""
+    if abs(x) < 1e-12:
+        x = 0.0
+    return f"{x:.4f}"
+
+
 def normalized_matrices(W):
     d = W.sum(axis=1)
     d_inv_sqrt = 1.0 / np.sqrt(np.clip(d, 1e-9, None))
@@ -60,11 +67,11 @@ def report(name, A):
     
     print(f"--- {name} ---")
     print(f"grado promedio real: {d.mean():.2f}, grado max: {d.max():.0f}")
-    print(f"L_sym -> lambda_max: {eig_L[-1]:.4f}  |  lambda_min: {eig_L[0]:.4f}  |  media: {eig_L.mean():.4f}")
-    print(f"A_sym -> mu_max: {eig_A[-1]:.4f} (siempre 1.0)  |  mu_min: {eig_A[0]:.4f}  |  2do mu_max: {eig_A[-2]:.4f}")
+    print(f"L_sym -> lambda_max: {fmt4(eig_L[-1])}  |  lambda_min: {fmt4(eig_L[0])}  |  media: {fmt4(eig_L.mean())}")
+    print(f"A_sym -> mu_max: {fmt4(eig_A[-1])} (siempre 1.0)  |  mu_min: {fmt4(eig_A[0])}  |  2do mu_max: {fmt4(eig_A[-2])}")
     print(f"Relación matemática: L_sym = I - A_sym => lambda_max(L_sym) = 1 - mu_min(A_sym)")
     print(f"# autovalores L_sym > 1.9 de {n}: {(eig_L > 1.9).sum()}")
-    print(f"ancho del bulk L_sym (p99 - p1): {np.percentile(eig_L, 99) - np.percentile(eig_L, 1):.4f}")
+    print(f"ancho del bulk L_sym (p99 - p1): {fmt4(np.percentile(eig_L, 99) - np.percentile(eig_L, 1))}")
     print()
 
 
