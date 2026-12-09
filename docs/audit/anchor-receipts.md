@@ -1716,3 +1716,23 @@ no se enmienda, no se fusiona a `main` y no se deposita desde aquí. Con este se
 `main.tex` y `claim-registry.csv` quedan congelados: cualquier edición posterior pide
 otro root.
 
+
+## R-2 — Recibo del root de 2026-12-09 (pendiente de Bitcoin)
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `9ed62b811cbc389b917b903f3d917b4b49138e2551410c30e3f7f8f1ec823315` |
+| Recibo | `verification/anchor_root.sha256.ots` (**910 bytes**) |
+| SHA-256 del recibo | `bb810cc1b4120c97ca995bef278ee72de81c4497595bdce596683e38972a1aaf` |
+| Cliente | `ots` v0.7.2 |
+| Calendarios | 4 (`alice`, `bob`, `catallaxy`, `eternitywall`) |
+| Atestaciones | **4 `PendingAttestation`**; sin `BitcoinBlockHeaderAttestation` todavía |
+| `ots upgrade` | **exit 1**: “Pending confirmation in Bitcoin blockchain” en los cuatro calendarios |
+| `ots verify` | Resuelve el objetivo; la prueba Bitcoin no está cerrada |
+| Recibo anterior | Movido a `verification/ots-history/anchor_root-6fe5884b.sha256.ots` |
+
+El sello externo se regeneró, pero **no está promovido**. Para convertirlo en prueba
+Bitcoin hay que volver a ejecutar `ots upgrade verification/anchor_root.sha256.ots`
+cuando los calendarios hayan agregado la transacción. No se declara como verificado
+hasta entonces.
