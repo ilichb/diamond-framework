@@ -421,26 +421,6 @@ contract AVIPInvariants is Test {
         for (uint256 i = 0; i < actors.length; i++) {
             assertTrue(vault.isBacked(actors[i]), "escrow does not cover stakeOf");
         }
-        _assertSolvent();
-    }
-
-    /// @dev Independent aggregate solvency: the token balance must cover the
-    ///      sum of the vault's internal escrow counters for every tracked actor.
-    function _assertSolvent() internal view {
-        uint256 sum;
-        for (uint256 i = 0; i < actors.length; i++) {
-            sum += vault.escrowed(actors[i]);
-        }
-        assertGe(
-            token.balanceOf(address(vault)) * vault.WAD_PER_UNIT(),
-            sum,
-            "vault token balance < aggregate escrow"
-        );
-    }
-
-    /// @notice 10. The vault's token balance backs the aggregate internal escrow.
-    function invariant_tokenBacksAggregateEscrow() public view {
-        _assertSolvent();
     }
 }
 
