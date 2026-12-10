@@ -4,9 +4,12 @@ pragma solidity ^0.8.24;
 import {Test, console2} from "forge-std/Test.sol";
 import {AVIPRegistry} from "../../contracts/AVIPRegistry.sol";
 import {AVIPStakeVault} from "../../contracts/AVIPStakeVault.sol";
+import {AVIPBurnSink} from "../../contracts/AVIPBurnSink.sol";
 import {AVIPValidatorManager} from "../../contracts/AVIPValidatorManager.sol";
+import {IFundSink} from "../../contracts/interfaces/IFundSink.sol";
 import {IZKThresholdVerifier} from "../../contracts/interfaces/IZKThresholdVerifier.sol";
 import {MockERC20} from "../mocks/MockERC20.sol";
+import {MockBurnableERC20} from "../mocks/MockBurnableERC20.sol";
 import {MockFundSink} from "../mocks/MockFundSink.sol";
 
 /// WHAT THIS FILE IS FOR
@@ -28,7 +31,8 @@ import {MockFundSink} from "../mocks/MockFundSink.sol";
 /// ---------------------------------------------------------------------------
 /// 1. Conservation: `totalDeposited == totalEscrowedUnits + totalReleased +
 ///    totalDebited`, always.
-/// 2. The vault holds exactly what it owes: `heldUnits() == totalEscrowedUnits`.
+/// 2. The vault holds exactly what it owes plus explicit donations:
+///    `heldUnits() == totalEscrowedUnits + handler.ghostDonated()`.
 /// 3. The aggregate is the sum: `Σ escrowedUnits(actor) == totalEscrowedUnits`.
 /// 4. `isBacked(actor)` after every action.
 /// 5. `isAdmitted(a) => stakeOf(a) >= requiredStake(a)`.
@@ -46,8 +50,8 @@ import {MockFundSink} from "../mocks/MockFundSink.sol";
 ///   `Groth16Verifier.t.sol`.
 /// - **No token misbehaviour.** `MockERC20` transfers exactly what it is asked,
 ///   so the fee-on-transfer, `false`-returning and reverting tokens of M8 are out
-///   of scope here. With an exact token invariant 2 is an equality; with an
-///   inexact one it would have to be an inequality.
+///   of scope here. Direct donations are modeled explicitly, so invariant 2 stays
+///   an exact equality rather than hiding losses under a `>=`.
 /// - **No reentrancy.** The handler makes ordered calls only; the reentrant
 ///   token and sink attempts are M8's.
 /// - **Not the audit.** This is the same author attacking his own code in a
@@ -75,9 +79,11 @@ contract AcceptAllVerifier is IZKThresholdVerifier {
 contract Handler is Test {
     uint256 internal constant UNIT = 1e12; // 6-decimal token
 
+    uint256 internal constant MAX_DONATION = 1_000_000;
     MockERC20 public immutable TOKEN;
     AVIPStakeVault public immutable VAULT;
     AVIPValidatorManager public immutable MANAGER;
+    address public immutable SINK;
     address public immutable AUTHORITY;
 
     address[] public actors;
@@ -96,17 +102,22 @@ contract Handler is Test {
     uint256 public admissions;
     uint256 public slashes;
     uint256 public fees;
+    uint256 public ghostDonated;
+    uint256 public ghostDonatedToSink;
+    uint256 public ghostMinted;
 
     constructor(
         MockERC20 token_,
         AVIPStakeVault vault_,
         AVIPValidatorManager manager_,
+        address sink_,
         address authority_,
         address[] memory actors_
     ) {
         TOKEN = token_;
         VAULT = vault_;
         MANAGER = manager_;
+        SINK = sink_;
         AUTHORITY = authority_;
         actors = actors_;
     }
@@ -178,6 +189,24 @@ contract Handler is Test {
         slashes += 1;
     }
 
+    /// @notice Direct token donation to the vault, outside `deposit`.
+    function donate(uint256 amount) external {
+        amount = bound(amount, 1, MAX_DONATION);
+        TOKEN.mint(address(this), amount);
+        ghostMinted += amount;
+        TOKEN.transfer(address(VAULT), amount);
+        ghostDonated += amount;
+    }
+
+    /// @notice Direct token donation to the sink, outside `debit`/`payFee`.
+    function donateToSink(uint256 amount) external {
+        amount = bound(amount, 1, MAX_DONATION);
+        TOKEN.mint(address(this), amount);
+        ghostMinted += amount;
+        TOKEN.transfer(SINK, amount);
+        ghostDonatedToSink += amount;
+    }
+
     function payFee(uint256 actorSeed) external {
         address a = _actor(actorSeed);
         if (!MANAGER.isAdmitted(a)) return;
@@ -212,8 +241,32 @@ contract Handler is Test {
     }
 }
 
-/// @notice The invariants themselves, over the handler's random action streams.
-contract AVIPInvariants is Test {
+/// @notice BurnSink-specific action: a third party sends tokens and burns them.
+contract BurnHandler is Handler {
+    uint256 public ghostThirdPartyBurned;
+
+    constructor(
+        MockERC20 token_,
+        AVIPStakeVault vault_,
+        AVIPValidatorManager manager_,
+        address sink_,
+        address authority_,
+        address[] memory actors_
+    ) Handler(token_, vault_, manager_, sink_, authority_, actors_) {}
+
+    function thirdPartyBurn(uint256 amount) external {
+        amount = bound(amount, 1, MAX_DONATION);
+        TOKEN.mint(address(this), amount);
+        ghostMinted += amount;
+        TOKEN.transfer(SINK, amount);
+        ghostDonatedToSink += amount;
+        IFundSink(SINK).receiveFunds(amount, "third-party");
+        ghostThirdPartyBurned += amount;
+    }
+}
+
+/// @notice Common vault invariants; concrete instances choose the sink.
+abstract contract AVIPInvariantsBase is Test {
     uint256 internal constant UNIT = 1e12; // 6-decimal token
     uint32 internal constant N = 500; // C*D*H, the tensor the paper commits
     uint256 internal constant ACTOR_FUNDING = 1e9; // 1,000 tokens each
@@ -222,7 +275,7 @@ contract AVIPInvariants is Test {
     bytes32 internal constant FORMULA = keccak256("AVIP/fragment-function/v1");
 
     MockERC20 internal token;
-    MockFundSink internal sink;
+    address internal sink;
     AVIPRegistry internal registry;
     AVIPStakeVault internal vault;
     AVIPValidatorManager internal manager;
@@ -233,10 +286,24 @@ contract AVIPInvariants is Test {
     address internal slashAuthority;
     address internal guardian;
     address[] internal actors;
+    uint256 internal initialSupply;
 
     /// @dev Ghost state for invariant 7. Not a fuzz target, see the note there.
     mapping(address => uint256) private _lastEjections;
     mapping(address => bool) private _seen;
+
+    function _newToken() internal virtual returns (MockERC20);
+    function _newSink(MockERC20 token_) internal virtual returns (address);
+    function _newHandler(
+        MockERC20 token_,
+        AVIPStakeVault vault_,
+        AVIPValidatorManager manager_,
+        address sink_,
+        address authority_,
+        address[] memory actors_
+    ) internal virtual returns (Handler);
+    function _extraHandlerPath() internal virtual {}
+    function _assertExtraHandled() internal virtual {}
 
     function setUp() public {
         vm.warp(1_700_000_000);
@@ -244,8 +311,8 @@ contract AVIPInvariants is Test {
         slashAuthority = makeAddr("slashAuthority");
         guardian = makeAddr("guardian");
 
-        token = new MockERC20("Mock USD", 6);
-        sink = new MockFundSink();
+        token = _newToken();
+        sink = _newSink(token);
 
         registry = new AVIPRegistry(sequencer, address(0), guardian, CHAIN_ID, FORMULA);
         bytes32 root = keccak256("tensor");
@@ -253,8 +320,9 @@ contract AVIPInvariants is Test {
         registry.postCommitment(0, root, uint256(root), N, CHAIN_ID, FORMULA);
 
         // The handshake order: custody first, manager second.
-        vault = new AVIPStakeVault(address(token), address(sink), UNIT);
+        vault = new AVIPStakeVault(address(token), sink, UNIT);
         manager = new AVIPValidatorManager(address(registry), slashAuthority, address(vault));
+        assertTrue(address(vault.manager()) != address(0), "vault manager unbound");
 
         // The verifier goes in through the same propose/execute path as on chain.
         verifier = new AcceptAllVerifier();
@@ -271,7 +339,8 @@ contract AVIPInvariants is Test {
             token.approve(address(vault), type(uint256).max);
         }
 
-        handler = new Handler(token, vault, manager, slashAuthority, actors);
+        initialSupply = token.totalSupply();
+        handler = _newHandler(token, vault, manager, sink, slashAuthority, actors);
         targetContract(address(handler));
     }
 
@@ -291,12 +360,18 @@ contract AVIPInvariants is Test {
         handler.payFee(0);
         handler.slash(0);
         handler.withdraw(0, 1);
+        handler.donate(1);
+        handler.donateToSink(1);
+        _extraHandlerPath();
 
         assertGt(handler.deposits(), 0, "no deposit landed");
         assertGt(handler.admissions(), 0, "no admission landed");
         assertGt(handler.fees(), 0, "no fee landed");
         assertGt(handler.slashes(), 0, "no slash landed");
         assertGt(handler.withdrawals(), 0, "no withdrawal landed");
+        assertGt(handler.ghostDonated(), 0, "no vault donation landed");
+        assertGt(handler.ghostDonatedToSink(), 0, "no sink donation landed");
+        _assertExtraHandled();
 
         // The surcharge accumulates across ejections (M9c): the first slash
         // ejects and counts one, and the next admission must clear the raised
@@ -322,7 +397,11 @@ contract AVIPInvariants is Test {
 
     /// @notice 2. The vault holds exactly what it says it owes.
     function invariant_vaultHoldsExactlyItsEscrow() public view {
-        assertEq(vault.heldUnits(), vault.totalEscrowedUnits(), "held != totalEscrowedUnits");
+        assertEq(
+            vault.heldUnits(),
+            vault.totalEscrowedUnits() + handler.ghostDonated(),
+            "held != totalEscrowedUnits + donations"
+        );
     }
 
     /// @notice 3. The stored aggregate equals the sum over validators.
@@ -390,11 +469,119 @@ contract AVIPInvariants is Test {
         }
     }
 
-    /// @notice 9. The sink received exactly what left escrow, in the token too.
-    function invariant_sinkReceivedWhatLeftEscrow() public view {
-        uint256 expected = vault.totalDebited() + vault.totalFeesPaid();
-        assertEq(sink.totalReceived(), expected, "sink reported a different total");
-        assertEq(token.balanceOf(address(sink)), expected, "sink holds a different total");
+    /// @notice Concrete regression for the one Halmos potential path.
+    /// @dev Drives each handler action through the real contracts and checks
+    ///      `isBacked` after every state change, not only at the end.
+    function test_backingHoldsAfterEveryAction() public {
+        _assertAllBacked();
+        handler.deposit(0, 10 * 1e6);
+        _assertAllBacked();
+        handler.admit(0, 0.5e18);
+        _assertAllBacked();
+        handler.payFee(0);
+        _assertAllBacked();
+        handler.slash(0);
+        _assertAllBacked();
+        handler.admit(0, 0.5e18);
+        _assertAllBacked();
+        handler.withdraw(0, 1);
+        _assertAllBacked();
+    }
+
+    function _assertAllBacked() internal view {
+        for (uint256 i = 0; i < actors.length; i++) {
+            assertTrue(vault.isBacked(actors[i]), "escrow does not cover stakeOf");
+        }
     }
 }
 
+/// @notice Supported variant: a sink that keeps the funds (MockFundSink).
+contract AVIPInvariantsKeep is AVIPInvariantsBase {
+    function _newToken() internal override returns (MockERC20) {
+        return new MockERC20("Mock USD", 6);
+    }
+
+    function _newSink(MockERC20) internal override returns (address) {
+        return address(new MockFundSink());
+    }
+
+    function _newHandler(
+        MockERC20 token_,
+        AVIPStakeVault vault_,
+        AVIPValidatorManager manager_,
+        address sink_,
+        address authority_,
+        address[] memory actors_
+    ) internal override returns (Handler) {
+        return new Handler(token_, vault_, manager_, sink_, authority_, actors_);
+    }
+
+    /// @notice 9. The keep sink received exactly what left escrow, in the token too.
+    function invariant_sinkReceivedWhatLeftEscrow() public view {
+        MockFundSink s = MockFundSink(sink);
+        uint256 expected = vault.totalDebited() + vault.totalFeesPaid();
+        assertEq(s.totalReceived(), expected, "sink reported a different total");
+        assertEq(
+            token.balanceOf(sink),
+            expected + handler.ghostDonatedToSink(),
+            "sink holds a different total including donations"
+        );
+    }
+}
+
+/// @notice Reference production sink: AVIPBurnSink + burnable token.
+contract AVIPInvariantsBurn is AVIPInvariantsBase {
+    function _newToken() internal override returns (MockERC20) {
+        return new MockBurnableERC20("Mock USD", 6);
+    }
+
+    function _newSink(MockERC20 token_) internal override returns (address) {
+        return address(new AVIPBurnSink(address(token_)));
+    }
+
+    function _newHandler(
+        MockERC20 token_,
+        AVIPStakeVault vault_,
+        AVIPValidatorManager manager_,
+        address sink_,
+        address authority_,
+        address[] memory actors_
+    ) internal override returns (Handler) {
+        return new BurnHandler(token_, vault_, manager_, sink_, authority_, actors_);
+    }
+
+    function _extraHandlerPath() internal override {
+        BurnHandler(address(handler)).thirdPartyBurn(1);
+    }
+
+    function _assertExtraHandled() internal view override {
+        assertGt(
+            BurnHandler(address(handler)).ghostThirdPartyBurned(), 0, "no third-party burn landed"
+        );
+    }
+
+    function invariant_burnSinkBalance() public view {
+        assertEq(
+            token.balanceOf(sink),
+            handler.ghostDonatedToSink() - BurnHandler(address(handler)).ghostThirdPartyBurned(),
+            "burn sink balance mismatch"
+        );
+    }
+
+    function invariant_burnSinkAccounting() public view {
+        assertEq(
+            AVIPBurnSink(sink).totalBurned(),
+            vault.totalDebited() + vault.totalFeesPaid()
+                + BurnHandler(address(handler)).ghostThirdPartyBurned(),
+            "burn sink totalBurned mismatch"
+        );
+    }
+
+    function invariant_burnSinkSupply() public view {
+        assertEq(
+            initialSupply + handler.ghostMinted() - token.totalSupply(),
+            AVIPBurnSink(sink).totalBurned(),
+            "burn sink supply mismatch"
+        );
+    }
+}
