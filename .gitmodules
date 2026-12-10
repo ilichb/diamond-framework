@@ -1,0 +1,3 @@
+[submodule "integrations/avalanche/benchmarks/lib/forge-std"]
+	path = integrations/avalanche/benchmarks/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std

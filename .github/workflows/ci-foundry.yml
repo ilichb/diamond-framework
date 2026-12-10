@@ -44,8 +44,9 @@ jobs:
       # "Source not found: forge-std/Test.sol". Se trae el tag exacto que reporta la
       # copia local (`package.json` 1.16.2) y se comprueba su SHA: el pin se
       # verifica, no se declara.
-      - name: Fetch forge-std v1.16.2 (pinned)
-        run: ./scripts/bootstrap-forge-std.sh
+      - name: Initialize forge-std submodule (pinned)
+        working-directory: ${{ github.workspace }}
+        run: git submodule update --init --recursive
 
       - name: forge fmt --check
         run: forge fmt --check
