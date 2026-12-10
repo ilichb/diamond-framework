@@ -1,0 +1,2 @@
+id,date,class,status,question,test_path,instances,commit,limitations
+TR-002,2026-12-10,A,passed-with-declared-limits,"Does the handler model cover donations and both sink variants?","integrations/avalanche/test/invariant/AVIPInvariants.t.sol:269","Keep:501; Burn:535",d049a76,"Halmos not run on new suite; fuzzing 48/32; burn trust; permissionless receiveFunds; test token"
