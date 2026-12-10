@@ -396,5 +396,30 @@ contract AVIPInvariants is Test {
         assertEq(sink.totalReceived(), expected, "sink reported a different total");
         assertEq(token.balanceOf(address(sink)), expected, "sink holds a different total");
     }
+
+    /// @notice Concrete regression for the one Halmos potential path.
+    /// @dev Drives each handler action through the real contracts and checks
+    ///      `isBacked` after every state change, not only at the end.
+    function test_backingHoldsAfterEveryAction() public {
+        _assertAllBacked();
+        handler.deposit(0, 10 * 1e6);
+        _assertAllBacked();
+        handler.admit(0, 0.5e18);
+        _assertAllBacked();
+        handler.payFee(0);
+        _assertAllBacked();
+        handler.slash(0);
+        _assertAllBacked();
+        handler.admit(0, 0.5e18);
+        _assertAllBacked();
+        handler.withdraw(0, 1);
+        _assertAllBacked();
+    }
+
+    function _assertAllBacked() internal view {
+        for (uint256 i = 0; i < actors.length; i++) {
+            assertTrue(vault.isBacked(actors[i]), "escrow does not cover stakeOf");
+        }
+    }
 }
 
