@@ -1,2 +1,2 @@
-id,date,class,status,question,test_path,invariant_path,commit,limitations
-TR-001,2026-12-10,A,inconclusive-external-timeout,"Do A accounting and B aggregate solvency survive the concrete handler sequence, and does that answer Halmos?","integrations/avalanche/test/invariant/AVIPInvariants.t.sol:404","integrations/avalanche/test/invariant/AVIPInvariants.t.sol:442","12cfda1 v1; v2 this commit","one concrete sequence; Halmos path not replayed; no audit"
+id,date,class,status,question,test_path,existing_solvency_paths,commit,limitations
+TR-001,2026-12-10,A,inconclusive-external-timeout,"Does the concrete handler sequence preserve the accounting predicate, and does it answer Halmos?","integrations/avalanche/test/invariant/AVIPInvariants.t.sol:404","AVIPInvariants.t.sol:325,330","12cfda1 v1; 2985a2b v2; v3 this commit","one concrete sequence; Halmos branch undecided; no audit"
