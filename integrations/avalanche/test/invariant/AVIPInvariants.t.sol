@@ -495,8 +495,6 @@ abstract contract AVIPInvariantsBase is Test {
     }
 }
 
-
-
 /// @notice Supported variant: a sink that keeps the funds (MockFundSink).
 contract AVIPInvariantsKeep is AVIPInvariantsBase {
     function _newToken() internal override returns (MockERC20) {
@@ -558,17 +556,14 @@ contract AVIPInvariantsBurn is AVIPInvariantsBase {
 
     function _assertExtraHandled() internal view override {
         assertGt(
-            BurnHandler(address(handler)).ghostThirdPartyBurned(),
-            0,
-            "no third-party burn landed"
+            BurnHandler(address(handler)).ghostThirdPartyBurned(), 0, "no third-party burn landed"
         );
     }
 
     function invariant_burnSinkBalance() public view {
         assertEq(
             token.balanceOf(sink),
-            handler.ghostDonatedToSink()
-                - BurnHandler(address(handler)).ghostThirdPartyBurned(),
+            handler.ghostDonatedToSink() - BurnHandler(address(handler)).ghostThirdPartyBurned(),
             "burn sink balance mismatch"
         );
     }
