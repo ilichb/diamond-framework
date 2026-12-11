@@ -27,15 +27,22 @@ import {IFundSink} from "./interfaces/IFundSink.sol";
 ///      sink). No supply is measured here and none is asserted anywhere in the
 ///      milestone.
 ///
-///      **It holds nothing between calls.** Every `receiveFunds` burns exactly
-///      the amount that arrived from the vault, so after a normal flow this
-///      contract's balance is what it was before. Tokens sent here by any other
-///      route are not burned, not counted in `totalBurned` and not swept: this
-///      contract has no way to interpret them and no function that moves tokens
-///      out, deliberately.
+///      **It holds nothing after a normal vault flow.** Every `receiveFunds`
+///      burns exactly the amount it is told arrived, so after `debit`/`payFee`
+///      this contract's balance returns to what it was before. Tokens sent here
+///      by any other route are not swept automatically; a caller can,
+///      however, invoke the permissionless `receiveFunds` and burn them.
+///      `totalBurned` and `FundsBurned` therefore include third-party burns and
+///      can be inflated; slashing metrics must come from the vault's events.
 contract AVIPBurnSink is IFundSink {
     /// @notice The token whose `burn` this sink calls. Constructor-fixed: there
     ///         is no setter, so the sink cannot be repointed at another token.
+    /// @dev Assumptions: `burn` destroys the caller's balance exactly, returns
+    ///      `true`/nothing on success and reverts or returns `false` on failure,
+    ///      with no transfer fee, rebase or callback. The sink trusts the return
+    ///      value and does not measure its own balance delta, so a token that
+    ///      returns `true` without burning would make `totalBurned` lie. A
+    ///      proxy-upgradeable token depends on its administrator.
     IERC20Minimal internal immutable TOKEN;
 
     /// @notice Base units destroyed by this sink, accumulated over every call.
@@ -64,6 +71,14 @@ contract AVIPBurnSink is IFundSink {
     }
 
     /// @inheritdoc IFundSink
+    /// @dev Permissionless by design: anyone may burn the sink's current token
+    ///      balance with an arbitrary `reason`. That does not steal protocol
+    ///      funds (the sink exists to destroy them) and does not open a
+    ///      front-running window for the vault's atomic transfer+notify, but it
+    ///      can inflate `totalBurned` and emit misleading `FundsBurned` events.
+    ///      Slashing metrics must be derived from the vault's events, not from
+    ///      this sink's counter. The sink also trusts the token's `burn` return
+    ///      value; it does not verify that its balance actually decreased.
     function receiveFunds(uint256 amount, bytes32 reason) external {
         if (amount == 0) revert ZeroAmount();
         if (TOKEN.balanceOf(address(this)) < amount) revert BurnFailed(amount);

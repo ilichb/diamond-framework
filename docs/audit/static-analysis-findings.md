@@ -328,3 +328,20 @@ queda es el re-anclaje, no la corrección.
 - `P-08` salió de `T1-M1` el 2026-11-02 (decisión 7 de `team1-reserved-work.md`
   §6) y su corrección está aplicada en el árbol: este documento no lo movió de
   carril, lo movió el owner.
+
+
+### 5.6 Supuestos documentados y hallazgos informativos nuevos (2026-12-10)
+
+Estas entradas acompañan a `TR-002` y no cambian código ni veredictos de
+Slither.
+
+| Tema | Clase | Registro |
+|---|---|---|
+| `AVIPBurnSink.receiveFunds` es permissionless | Informativo | Puede inflar `totalBurned` y `FundsBurned` con tokens propios. No roba fondos del protocolo ni abre una ventana entre la transferencia y la notificación del vault, que son atómicas. Las métricas de slashing deben salir de los eventos del vault. |
+| `AVIPBurnSink` confía en el retorno de `burn` | Supuesto de token | No mide el delta de su propio saldo. Un token que devuelve `true` sin quemar hace mentir a `totalBurned`; el control negativo de `TR-002` lo demuestra. Es un ítem de la base de auditoría, no una corrección aplicada. |
+| `deposit` y `payFee` no siguen CEI | Documental | Llaman a `_pullTo` antes de escribir su contabilidad; la protección es el chequeo `received == amount`. El encabezado de `AVIPStakeVault` fue corregido. |
+| Token de Fuji | Supuesto de despliegue | `MockBurnableERC20` con `mint` público; el stake de testnet no tiene valor económico. Pendiente en el paper. |
+| Supuestos del token | Supuesto de despliegue | Sin hooks, sin fee-on-transfer, sin rebase, `burn` conforme; un proxy actualizable depende de su administrador. Documentado en el NatSpec de vault y sink. |
+
+La evidencia de los controles negativos y la suite parametrizada está en
+`docs/audit/test-registry/TR-002.md`.
