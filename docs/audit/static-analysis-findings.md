@@ -1,4 +1,4 @@
-# Análisis estático informativo — Slither y Aderyn
+# Análisis estático informativo — Slither
 
 Fecha: 2026-11-02. Rama `research/audit-r6-2026-11-02` (base `8020fde`, la punta de
 `wip/v0.2.3`). Implementa `R6-37` (rec. #14 del informe de 2026-11-02) como
@@ -8,9 +8,14 @@ defecto, ni un falso positivo: eso lo decide el owner leyendo la lista, y hasta
 que lo decida `docs/audit/open-items.md` no gana filas por estas herramientas.
 
 El workflow que lo produce es `.github/workflows/ci-static.yml`, y es un fichero
-**nuevo**: `audit-gate.yml` (par 7 del ancla) no se toca, y los dos jobs llevan
+**nuevo**: `audit-gate.yml` (par 7 del ancla) no se toca, y el job lleva
 `continue-on-error` porque un analizador que bloquea la rama se desactiva en una
 semana.
+
+**Aderyn fue retirado por Cyfrin** (su instalador oficial declara que ya no se
+mantiene y las descargas fueron retiradas). El job se eliminó el 2026-12-10.
+Las entradas históricas de Aderyn se conservan en §3 y en las tablas de §2;
+no son herramientas activas.
 
 ## 1. Herramientas, versiones y ejecución
 
@@ -18,7 +23,7 @@ semana.
 |---|---|---|---|
 | Slither | 0.11.6 | `slither-analyzer==0.11.6` (pip) | ejecutado, 53 hallazgos |
 | solc | 0.8.33 | el del repo (`foundry.toml`) vía `solc-select` | usado por Slither |
-| Aderyn | 0.3.4 | tarball `aderyn-linux-amd64.tar.gz`, sha256 `5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d` | **bloqueado en esta máquina** (§3) |
+| Aderyn | 0.3.4 | tarball histórico `aderyn-linux-amd64.tar.gz`, sha256 `5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d` | **retirado por Cyfrin (2026-12-10); solo histórico (§3)** |
 
 Comandos exactos (desde `integrations/avalanche/`, con `out/` ya construido):
 
@@ -136,7 +141,7 @@ primera línea de la descripción de la herramienta, sin interpretarla.
 | 52 | `immutable-states` | Optimization | High | `contracts/AVIPValidatorManager.sol:111` |
 | 53 | `immutable-states` | Optimization | High | `contracts/AVIPValidatorManager.sol:117` |
 
-## 3. Aderyn: bloqueado en esta máquina, cubierto por CI
+## 3. Aderyn: retirado; registro histórico
 
 No hay salida de Aderyn en este documento, y no la hay porque no se ha podido
 ejecutar — no se ha rellenado el hueco a mano:
@@ -150,10 +155,11 @@ ejecutar — no se ha rellenado el hueco a mano:
 - compilarlo desde el tag (`cargo install --git … --tag v0.3.4`) arrastra los
   submodules de sus pruebas de integración y se abandonó por tiempo de sesión.
 
-El job `aderyn` de `ci-static.yml` sí lo ejecuta: el runner `ubuntu-latest` es
-24.04 (glibc 2.39) y el tarball va **verificado por sha256** en el propio paso, así
-que la primera corrida del workflow producirá el `report.md` como artefacto. Ese
-informe se añadirá aquí en cuanto exista.
+Aderyn fue retirado por Cyfrin el 2026-12-10: el instalador oficial declara que
+ya no se mantiene y las descargas fueron retiradas. El job `aderyn` se eliminó de
+`ci-static.yml`; estas notas y las entradas de las tablas quedan como registro
+histórico, no como herramienta activa. Slither sigue siendo el análisis estático
+activo.
 
 ## 4. Qué pasa ahora
 

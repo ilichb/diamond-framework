@@ -1,6 +1,6 @@
-# CI — análisis estático (Slither y Aderyn), en modo INFORMATIVO.
+# CI — análisis estático (Slither), en modo INFORMATIVO.
 #
-# Qué es y qué no es: los dos jobs publican hallazgos y **no bloquean** la rama
+# Qué es y qué no es: el job publica hallazgos y **no bloquea** la rama
 # (`continue-on-error` a nivel de job, no de paso: el job queda en verde/neutral
 # aunque el analizador salga con código distinto de 0). Ningún hallazgo se
 # clasifica como falso positivo aquí: el triaje va a mano en
@@ -17,8 +17,6 @@
 #   actions/upload-artifact v6.0.0  = b7c566a772e6b6bfb58ed0dc250532a479d7789f
 #   foundry-rs/foundry-toolchain v1.9.2 = dba66c27052e63476d886f22216e119ba7e615bf
 #   forge-std v1.16.2 = bf647bd6046f2f7da30d0c2bf435e5c76a780c1b
-#   aderyn v0.3.4 (linux-amd64.tar.gz) sha256
-#     = 5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d
 #   slither-analyzer 0.11.6, solc-select 1.2.0, solc 0.8.33 (el del paper)
 name: CI — análisis estático (informativo)
 
@@ -82,46 +80,4 @@ jobs:
           path: |
             integrations/avalanche/slither-report.json
             integrations/avalanche/slither-report.txt
-          if-no-files-found: warn
-
-  aderyn:
-    name: Aderyn (informativo)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-
-      - name: Install Foundry v1.5.1
-        uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
-        with:
-          version: v1.5.1
-
-      - name: Fetch forge-std v1.16.2 (pinned)
-        working-directory: integrations/avalanche
-        run: |
-          git clone --quiet --depth 1 --branch v1.16.2 \
-            https://github.com/foundry-rs/forge-std benchmarks/lib/forge-std
-          test "$(git -C benchmarks/lib/forge-std rev-parse HEAD)" = "bf647bd6046f2f7da30d0c2bf435e5c76a780c1b"
-
-      - name: Install aderyn v0.3.4 (prebuilt, hash-pinned)
-        run: |
-          curl -sSfL -o /tmp/aderyn.tar.gz \
-            https://github.com/Cyfrin/aderyn/releases/download/v0.3.4/aderyn-linux-amd64.tar.gz
-          echo '5b8cd906d294770d0cfe48f3ff23bebd776555ac65abeb63b35df9de49de982d  /tmp/aderyn.tar.gz' | sha256sum -c -
-          mkdir -p /tmp/aderyn && tar xzf /tmp/aderyn.tar.gz -C /tmp/aderyn
-          chmod +x /tmp/aderyn/aderyn-linux-amd64
-          /tmp/aderyn/aderyn-linux-amd64 --version
-
-      - name: Analyze
-        working-directory: integrations/avalanche
-        run: |
-          forge build
-          /tmp/aderyn/aderyn-linux-amd64 . || true
-
-      - name: Upload aderyn report
-        if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: aderyn-report
-          path: integrations/avalanche/report.md
           if-no-files-found: warn
