@@ -184,9 +184,9 @@ are aggregated into, and the command that derives each value live in
 [`docs/audit/anchor-receipts.md`](docs/audit/anchor-receipts.md), deliberately *outside* the
 root: a receipt sealed inside it would be circular. Bitcoin appears only as that external
 witness — it plays no part in the protocol, which targets Avalanche. A change to any of the eleven
-files invalidates the seal and requires re-anchoring. The session index is
-[`docs/audit/SESSIONS.md`](docs/audit/SESSIONS.md), with one record per session under
-[`docs/audit/sessions/`](docs/audit/sessions/).
+files invalidates the seal and requires re-anchoring. The reproducible evidence registry is
+[`docs/audit/test-registry.md`](docs/audit/test-registry.md); it links to the
+neutral numerical and test-evidence records.
 
 ---
 

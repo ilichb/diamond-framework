@@ -161,7 +161,7 @@ matriz desactualizada porque el código se lee como fuente de verdad.
 | K-1 | `src/zk/src/bridge.rs:4-6` | «The statement `AVIPRegistry.verifyThreshold` builds is `[uint256(root), epoch, certifiedNorm]`» | Construye cuatro palabras: `[statementRoot, epoch, uint160(validator), certifiedNorm]` (`AVIPRegistry.sol:386-394`) | Corregir el comentario (B-1) |
 | K-2 | `src/zk/src/groth16.rs:1-3,16-24` y `:60-63` | «`verifyThreshold` is frozen since M3 and builds `[root, epoch, certifiedNorm]` … con `ic.length == 4`» | El contrato cambió en M4d: 4 argumentos, `ic.length == 5`; `STATEMENT_LEN = 3` es la constante **histórica** de M4b | Corregir el comentario y el doc de `STATEMENT_LEN` (B-2); no tocar el valor, que el test de forma fija |
 | K-3 | `src/zk/src/m4b_fixture.rs:250` y `M4bGroth16Fixtures.sol:147` | «the statement the registry builds» | Es el statement **global** que el registry construía en M4b; el fixture se conserva sólo porque M7c lee `TENSOR_DIGEST` y `STATEMENT_ROOT` | No tocar: ya está acotado en `integrations/avalanche/test/README.md:19` («retired as an admission artifact»). Regenerarlo para corregir un comentario rompería el pin byte a byte de `m4b_fixture.sh` |
-| K-4 | nombre del fichero de la matriz | `Matriz de evidencia_ confirmado _ refutado _ parcial _ ya cubierto.md` | Convención del directorio: `kebab-case` (`triage-…`, `audit-…`, `handoff.md`) | La v2 se llama `matriz-evidencia-2026-10-22.md`; la fuente se conserva |
+| K-4 | nombre del fichero de la matriz | `Matriz de evidencia_ confirmado _ refutado _ parcial _ ya cubierto.md` | Convención del directorio: `kebab-case` (`triage-…`, `audit-…`, `registro local de traspaso (retirado)`) | La v2 se llama `matriz-evidencia-2026-10-22.md`; la fuente se conserva |
 
 ## 6. Checklist accionable
 
@@ -207,7 +207,7 @@ matriz desactualizada porque el código se lee como fuente de verdad.
 
 - [x] **C-1** Enlazar esta acta y la v2 desde `triage-mapa-2026-10-22.md` (§5,
       fila P0-4). *Criterio:* enlace bidireccional entre los tres documentos.
-- [x] **C-2** Fila S-016 en `SESSIONS.md` con `Commit = «este commit»` (la misma
+- [x] **C-2** Fila S-016 en `índice local retirado` con `Commit = «este commit»` (la misma
       convención que S-012) y `Root = adfd08d2…`, derivado **antes** del commit
       porque `sha256sum verification/anchor_root.sha256` no depende del hash.
       *Por qué no un hash:* un commit no puede citar su propio SHA sin dejar de

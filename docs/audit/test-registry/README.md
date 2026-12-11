@@ -1,6 +1,6 @@
 # Test evidence registry
 
-This directory records **reproducible test evidence**, not agent iteration logs.
+This directory records **reproducible test evidence**, not process logs.
 
 Each entry has:
 
@@ -13,5 +13,5 @@ Each entry has:
 
 The machine-readable record is `TR-NNN.csv`; the narrative is `TR-NNN.md`.
 `TR-001` is the first entry in this series. The series is intentionally separate
-from `docs/audit/claim-registry.csv` (paper claims) and `docs/audit/SESSIONS.md`
+from `docs/audit/claim-registry.csv` (paper claims) and `docs/audit/índice local retirado`
 (work sessions).

@@ -8,7 +8,7 @@ logic; it fixes the module map, the interfaces, the milestones and the rules.
 
 Related: [`../../verification/README.md`](../../verification/README.md),
 [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md),
-[`../audit/handoff.md`](../audit/handoff.md).
+[`../audit/test-registry.md`](../audit/test-registry.md).
 
 ---
 

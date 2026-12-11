@@ -221,7 +221,7 @@ de `\fref` de la línea 830»*. **No se genera finding.**
 - Sub-eje 3: C-43 y C-44 ejecutados (2 commits, un finding por commit).
 - Sub-eje 4: sin finding (9 ocurrencias / 8 con `\fref`; l.850 desestimada).
 - Cierre: **C-45** (housekeeping del worksheet) y **C-46…C-48** (los tres fixes
-  de estilo) aplicados; worksheet, handoff §2 y este informe alineados en 48
+  de estilo) aplicados; worksheet, registro local de traspaso §2 y este informe alineados en 48
   findings.
 - Ronda post-cierre: **C-49** (`collusion test` → `collusion detection`, **dos**
   ocurrencias) y **C-50** (`log of falsifications` → `falsification log`),
@@ -261,9 +261,9 @@ y se validan con `pdflatex` ×2 → `^!` = 0, `Undefined` = 0):
    **5** (`2 true-` + `3 false-`). El fix de C-46 afecta a las 5, no a 3.
 2. **I5, recuento sin guion.** El informe citaba 6 líneas; hay **7** (706, 712,
    717, 730, 1180, 1245, **1329** en numeración pre-C-44); faltaba la última.
-3. **Numeración de findings.** El handoff declaraba «C-01 through C-44» pero el
+3. **Numeración de findings.** El registro local de traspaso declaraba «C-01 through C-44» pero el
    worksheet sólo tenía 42 bloques; el cierre abre **C-45** (housekeeping) y
-   **C-46…C-48** (los fixes), dejando worksheet y handoff en 48.
+   **C-46…C-48** (los fixes), dejando worksheet y registro local de traspaso en 48.
 4. **C-49/C-50, terminología huérfana.** El plan de cierre asumía un solo
    `collusion test` (real: **dos**, §1.3 y §11) y daba `log of falsifications`
    por ya corregido (real: **presente**, §11). Ambos se recuperaron al

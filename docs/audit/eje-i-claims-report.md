@@ -157,7 +157,7 @@ Cubrimiento: se verificaron claims en las nueve secciones con contenido cuantita
 
 ```
 HEAD  6cb0b57  docs(paper): use the derived runtime total (67 min), not a rounded value
-?? docs/audit/session-report.md      (untracked, por convención)
+?? docs/audit/informe local de metodología      (untracked, por convención)
 ?? docs/audit/eje-i-claims-report.md (este informe; untracked hasta commit)
 ```
 

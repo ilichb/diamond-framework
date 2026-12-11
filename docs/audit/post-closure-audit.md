@@ -7,13 +7,13 @@ estado del árbol.
 
 Método: todo valor de esta pasada se obtuvo con un comando y el comando
 va al lado. Donde un documento y una derivación en vivo difieren, gana la
-derivación (regla 7 del repo, `docs/audit/session-report.md:6-9`).
+derivación (regla 7 del repo, `la regla 7 del repo`).
 
 ## 0. Estado de partida (re-derivar)
 
     bash verification/audit-gate.sh        # -> PASS=10 FAIL=0 SKIP=0 (exit 0)
     git status --short                     # ->  M docs/audit/bloque-b-report.md
-                                           #    ?? docs/audit/session-report.md
+                                           #    ?? informe local de metodología (no versionado)
 
 Décima guarda, verbatim del gate:
 
@@ -75,7 +75,7 @@ sobrevivía el 18.
 `README.md` decía: "Open findings from the content audit of
 `docs/paper/main.tex` are tracked separately in
 `docs/audit/content-audit-pending.md`; they are open questions, not
-corrections." El propio worksheet cierra las 50 y `handoff.md:36` se titula
+corrections." El propio worksheet cierra las 50 y `registro local de traspaso (retirado):36` se titula
 "Backlog: C-01 through C-50, all closed". El README era el único documento
 que todavía lo presentaba como abierto. Se reescribe para que diga lo que
 es: el registro completo de los 50 hallazgos, cerrados, con su evidencia.
@@ -123,10 +123,10 @@ snapshot no se re-exporta.
 mezclaba el log histórico con el estado actual. Se acota al snapshot y se
 dice cuál es la página actual medida.
 
-### A-7 — `handoff.md` con inventario obsoleto y sin el gate
+### A-7 — `registro local de traspaso (retirado)` con inventario obsoleto y sin el gate
 
-El handoff es el punto de entrada durable declarado
-(`handoff.md:254-261`), y su §5 decía "35 non-archived `.py` files under
+El registro local de traspaso es el punto de entrada durable declarado
+(`registro local de traspaso (retirado):254-261`), y su §5 decía "35 non-archived `.py` files under
 `verification/` (42 total, 7 under `*/archive/`)". Números reales hoy:
 
     find verification -name '*.py' -not -path '*/archive/*' | wc -l   # 36
@@ -139,13 +139,13 @@ guarda G7 añadido en Bloque A (`604b3f5`). Consecuencias, ambas corregidas:
 - "Every script has a corresponding `*_output.txt`" ya no es cierto tal como
   está: hay 35 `results/*_output.txt` para 36 `.py`; `eip_cost_check.py` no
   emite salida (G7 lee su exit code).
-- El handoff no mencionaba el gate en absoluto. Se añade una sección con el
+- El registro local de traspaso no mencionaba el gate en absoluto. Se añade una sección con el
   comando (`bash verification/audit-gate.sh`), el mapa de las diez guardas y
   las anclas: es lo que necesita cualquier lector para no re-descubrir
   Bloque A/B.
 
 Efecto colateral, deliberado: `eje-iii-counters-report.md:63` citaba
-`handoff.md:200` como fuente de "35 non-archived (42 total, 7 archive)". Esa
+`registro local de traspaso (retirado):200` como fuente de "35 non-archived (42 total, 7 archive)". Esa
 cita era cierta para el HEAD `2bfb946` del acta y ya no resuelve; el acta no
 se reescribe (§6 lo justifica). El valor vivo es el de esta sección.
 
@@ -374,7 +374,7 @@ sigue sin publicarse fuera del repo: P-4.3 permanece abierto.)
 ## 5. Validación de esta pasada
 
     bash verification/audit-gate.sh      # PASS=10 FAIL=0 SKIP=0, G10 = "HEAD anclado 3606760 -> actual 794ba7c"
-    git status --short                   # sólo los ficheros de documentación tocados + session-report.md (untracked)
+    git status --short                   # sólo los ficheros de documentación tocados + informe local de metodología (no versionado)
 
 Ficheros tocados por la auditoría, ninguno de ellos anclado:
 
@@ -384,7 +384,7 @@ Ficheros tocados por la auditoría, ninguno de ellos anclado:
 | `docs/paper/README.md` | A-4 (31 pp del snapshot vs 34 pp actuales) |
 | `docs/paper/releases/README.md` | A-5 (comparación fechada + comando) |
 | `docs/audit/compile-logs/README.md` | A-6 (idem) |
-| `docs/audit/handoff.md` | A-7 (inventario 36/43/7, `eip_cost_check.py`, sección del gate) |
+| `docs/audit/registro local de traspaso (retirado)` | A-7 (inventario 36/43/7, `eip_cost_check.py`, sección del gate) |
 | `verification/README.md` | A-8 (procedencia + deriva; bloque `## Running` intacto, es entrada de `run_all.sh`) |
 | `verification/fase1_determinism_evidence.txt` | A-10 (nota de cabecera; cero líneas `EXIT`/`DRIFT` añadidas) |
 | `verification/run_all.sh` | A-9 (comentario del harness) |
@@ -403,7 +403,7 @@ Cadena de custodia del ancla, re-verificada al final de la pasada:
 - `docs/audit/bloque-b-report.md`: salió de su ` M` en el mismo commit que este
   registro (adenda §6.1 + hallazgos D9/D10 de §6.2). No se mezcló con esta
   pasada.
-- `docs/audit/session-report.md`: sigue *untracked*, que es la convención
+- `el informe local de metodología (no versionado)`: sigue *untracked*, que es la convención
   declarada por los ejes anteriores (`eje-i-claims-report.md:160`,
   `eje-iv-reproduction-report.md:696`). Si se quisiera un `git status`
   limpio habría que decidir entre versionarlo o ignorarlo; hoy no es un
@@ -412,14 +412,14 @@ Cadena de custodia del ancla, re-verificada al final de la pasada:
   con su HEAD de entonces. Contienen cifras caducas por diseño (18 findings,
   33 páginas…) y todas se abren con la regla "si un número discrepa de una
   derivación en vivo, gana la derivación". No se reescribe historia; el
-  estado actual es responsabilidad del handoff, que es el documento que sí
+  estado actual es responsabilidad del registro local de traspaso, que es el documento que sí
   se ha actualizado (A-7).
 - `docs/paper/main.tex:1202` ("The README lists the 35 scripts"): **no es
   deriva**. El bloque `## Running` de `verification/README.md` lista 35
   scripts, que es justo lo que consume `run_all.sh` y lo que cuenta G2
   (`EXIT 0 = 35/35`); el `.py` 36 es `eip_cost_check.py`, que no es un script
   del suite sino el helper de G7. La distinción 35-listas / 36-ficheros queda
-  ahora escrita en el README (A-8) y en el handoff §5 (A-7), así que la frase
+  ahora escrita en el README (A-8) y en el registro local de traspaso §5 (A-7), así que la frase
   del paper sigue siendo exacta. No se edita: está dentro del ancla (P-5).
 - `docs/paper/_deprecated-md/`: instantánea congelada y etiquetada como tal
   por `docs/paper/README.md:8-10` ("kept for reference only… no longer
@@ -432,8 +432,8 @@ Cadena de custodia del ancla, re-verificada al final de la pasada:
   (2026-10-06), un día *antes* de que `eip_cost_check.py` se añadiera en
   `604b3f5` (2026-10-07) — era correcto entonces. Igual que `18 entries`.
 - `docs/audit/eje-iii-counters-report.md:63` (fila 17, que cita
-  `handoff.md:200` con "35 non-archived (42 total, 7 archive)"): verificado
-  contra su HEAD declarado —`git show 2bfb946:docs/audit/handoff.md | sed -n
+  `registro local de traspaso (retirado):200` con "35 non-archived (42 total, 7 archive)"): verificado
+  contra su HEAD declarado —`git show 2bfb946:docs/audit/registro local de traspaso (retirado) | sed -n
   200p` devuelve esa línea exacta—, así que el acta es cierta *para ese HEAD*.
   Tras A-7 esa cita ya no resuelve y el valor vivo es 36/43/7; el cambio está
   registrado en A-7, que es donde un lector debe buscarlo.

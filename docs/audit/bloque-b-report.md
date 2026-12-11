@@ -250,7 +250,7 @@ F-020 y F-021, añadidas después de la nota:
     git log --oneline -3 -- docs/audit/numerical-verification.md
     # 3606760 fix F-017 prose … / 3510769 isolate heavy-tail miscalibration … / 0c54363 register F-020 …
 
-El origen del "19" es `docs/audit/session-report.md` (informe de la sesión 3,
+El origen del "19" es `docs/audit/informe local de metodología` (informe de la sesión 3,
 cuando sólo existían F-001…F-019). Se implementó el **19 literal** de tu spec en
 primera instancia (G5 FAIL por diseño). **RESUELTA** en el cierre: con tu
 ratificación, `verification/audit-gate.sh:88` pasa a `-eq 21` y G5 da PASS.
@@ -453,7 +453,7 @@ correcciones D7-b y D8, y el mensaje de commit añade un párrafo describiéndol
 | Ficheros | 47 (+2487 / −91); incluye los 35 outputs + `manifest.txt` + `output_manifest.txt` |
 | Push | `4d55687..794ba7c  main -> main` (exit 0) — `main` = `origin/main` |
 | Gate en el HEAD nuevo | **PASS=10 FAIL=0 SKIP=0** (exit 0); G10 = `HEAD anclado 3606760 -> actual 794ba7c` |
-| Sin commitear | `docs/audit/session-report.md` (untracked; fuera de tu lista) |
+| Sin commitear | `docs/audit/informe local de metodología` (untracked; fuera de tu lista) |
 
 El ancla de Fase 0 registra `3606760` (el HEAD de entonces) y el commit de cierre
 es `794ba7c`: G10 lo acepta como relación de **ancestro** (D7-b). Los 35 hashes
@@ -618,7 +618,7 @@ línea equivocada— y, como los dos rangos se intercambiaron, una comprobación
 que «el número existe» las habría dado por buenas.
 
 *Impacto real.* Ninguna guarda lee estas citas: G1–G11 no inspeccionan
-`bloque-b-report.md` ni `handoff.md` (`grep -n 'bloque-b\|handoff'
+`bloque-b-report.md` ni `registro local de traspaso (retirado)` (`grep -n 'bloque-b\|registro local de traspaso'
 verification/audit-gate.sh` sólo devuelve comentarios). El impacto es de
 verificabilidad humana: una cita que no resuelve al contenido citado es una
 afirmación falsa en el árbol. Ya estaba previsto en la *Nota de método* de D11

@@ -44,7 +44,7 @@ contracts/, scripts/, benchmarks/, test/
 src/  
 datalayer/, reputation/, rmt/, zk/  
 docs/audit/  
-claim log, numerical verification, sessions, handoff  
+claim log, numerical verification, registros locales, registro local de traspaso
 Comprensión de la estructura del proyecto  
 La arquitectura parece estar organizada en 3 capas:
 
