@@ -7,3 +7,4 @@
 The registry format and schema are in [`test-registry/README.md`](test-registry/README.md).
 Entries are evidence, not a transcript of the work.
 | TR-002 | Passed with limits | Does the handler model cover donations and both sink variants? | [`TR-002.md`](test-registry/TR-002.md) |
+| TR-003 | Passed at deep profile | Does the suite stay green at runs=512 depth=256? | [`TR-003.md`](test-registry/TR-003.md) |

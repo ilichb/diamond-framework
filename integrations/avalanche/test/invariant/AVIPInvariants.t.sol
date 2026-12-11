@@ -105,6 +105,20 @@ contract Handler is Test {
     uint256 public ghostDonated;
     uint256 public ghostDonatedToSink;
     uint256 public ghostMinted;
+    uint256 public landedDeposit;
+    uint256 public landedWithdraw;
+    uint256 public landedAdmit;
+    uint256 public landedSlash;
+    uint256 public landedPayFee;
+    uint256 public landedDonate;
+    uint256 public landedDonateToSink;
+    uint256 public calledDeposit;
+    uint256 public calledWithdraw;
+    uint256 public calledAdmit;
+    uint256 public calledSlash;
+    uint256 public calledPayFee;
+    uint256 public calledDonate;
+    uint256 public calledDonateToSink;
 
     constructor(
         MockERC20 token_,
@@ -125,6 +139,7 @@ contract Handler is Test {
     // --------------------------------------------------------------- actions
 
     function deposit(uint256 actorSeed, uint256 units) external {
+        calledDeposit += 1;
         address a = _actor(actorSeed);
         uint256 balance = TOKEN.balanceOf(a);
         if (balance == 0) return;
@@ -132,9 +147,11 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.deposit(units);
         deposits += 1;
+        landedDeposit += 1;
     }
 
     function withdraw(uint256 actorSeed, uint256 units) external {
+        calledWithdraw += 1;
         address a = _actor(actorSeed);
         uint256 free = VAULT.withdrawable(a);
         if (free == 0) return;
@@ -142,9 +159,11 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.withdraw(units);
         withdrawals += 1;
+        landedWithdraw += 1;
     }
 
     function admit(uint256 actorSeed, uint256 norm) external {
+        calledAdmit += 1;
         address a = _actor(actorSeed);
         if (MANAGER.isAdmitted(a)) return;
 
@@ -168,6 +187,7 @@ contract Handler is Test {
         vm.prank(a);
         try MANAGER.admit(a, stake, norm, _wellFormedProof()) {
             admissions += 1;
+            landedAdmit += 1;
         } catch (bytes memory err) {
             // Safe: the branch is only reached when the selector is the first
             // word, and the length is checked before the cast.
@@ -182,32 +202,39 @@ contract Handler is Test {
     }
 
     function slash(uint256 actorSeed) external {
+        calledSlash += 1;
         address a = _actor(actorSeed);
         if (MANAGER.stakeOf(a) == 0) return;
         vm.prank(AUTHORITY);
         MANAGER.slash(a, REASON);
         slashes += 1;
+        landedSlash += 1;
     }
 
     /// @notice Direct token donation to the vault, outside `deposit`.
     function donate(uint256 amount) external {
+        calledDonate += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
         TOKEN.transfer(address(VAULT), amount);
         ghostDonated += amount;
+        landedDonate += 1;
     }
 
     /// @notice Direct token donation to the sink, outside `debit`/`payFee`.
     function donateToSink(uint256 amount) external {
+        calledDonateToSink += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
         TOKEN.transfer(SINK, amount);
         ghostDonatedToSink += amount;
+        landedDonateToSink += 1;
     }
 
     function payFee(uint256 actorSeed) external {
+        calledPayFee += 1;
         address a = _actor(actorSeed);
         if (!MANAGER.isAdmitted(a)) return;
         uint256 fee = VAULT.feeInUnits();
@@ -216,6 +243,7 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.payFee();
         fees += 1;
+        landedPayFee += 1;
     }
 
     // -------------------------------------------------------------- internal
@@ -244,6 +272,8 @@ contract Handler is Test {
 /// @notice BurnSink-specific action: a third party sends tokens and burns them.
 contract BurnHandler is Handler {
     uint256 public ghostThirdPartyBurned;
+    uint256 public landedThirdPartyBurn;
+    uint256 public calledThirdPartyBurn;
 
     constructor(
         MockERC20 token_,
@@ -255,6 +285,7 @@ contract BurnHandler is Handler {
     ) Handler(token_, vault_, manager_, sink_, authority_, actors_) {}
 
     function thirdPartyBurn(uint256 amount) external {
+        calledThirdPartyBurn += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
@@ -262,6 +293,7 @@ contract BurnHandler is Handler {
         ghostDonatedToSink += amount;
         IFundSink(SINK).receiveFunds(amount, "third-party");
         ghostThirdPartyBurned += amount;
+        landedThirdPartyBurn += 1;
     }
 }
 
@@ -304,6 +336,18 @@ abstract contract AVIPInvariantsBase is Test {
     ) internal virtual returns (Handler);
     function _extraHandlerPath() internal virtual {}
     function _assertExtraHandled() internal virtual {}
+    function _logExtraLanded() internal view virtual {}
+
+    function afterInvariant() public view {
+        console2.log("EFF deposit", handler.landedDeposit(), handler.calledDeposit());
+        console2.log("EFF withdraw", handler.landedWithdraw(), handler.calledWithdraw());
+        console2.log("EFF admit", handler.landedAdmit(), handler.calledAdmit());
+        console2.log("EFF slash", handler.landedSlash(), handler.calledSlash());
+        console2.log("EFF payFee", handler.landedPayFee(), handler.calledPayFee());
+        console2.log("EFF donate", handler.landedDonate(), handler.calledDonate());
+        console2.log("EFF donateToSink", handler.landedDonateToSink(), handler.calledDonateToSink());
+        _logExtraLanded();
+    }
 
     function setUp() public {
         vm.warp(1_700_000_000);
@@ -557,6 +601,14 @@ contract AVIPInvariantsBurn is AVIPInvariantsBase {
     function _assertExtraHandled() internal view override {
         assertGt(
             BurnHandler(address(handler)).ghostThirdPartyBurned(), 0, "no third-party burn landed"
+        );
+    }
+
+    function _logExtraLanded() internal view override {
+        console2.log(
+            "EFF thirdPartyBurn",
+            BurnHandler(address(handler)).landedThirdPartyBurn(),
+            BurnHandler(address(handler)).calledThirdPartyBurn()
         );
     }
 

@@ -47,6 +47,13 @@ runs = 48
 depth = 32
 fail_on_revert = false
 
+# Deep pre-audit profile. The CI profile above stays fast; run this one with
+# FOUNDRY_PROFILE=deep when the invariant suite is used as audit evidence.
+[profile.deep.invariant]
+runs = 512
+depth = 256
+fail_on_revert = false
+
 [lint]
 # `asm-keccak256` suggests replacing `keccak256(abi.encodePacked(...))` with a
 # hand-written assembly loop. The inclusion-proof hashing is kept readable on
