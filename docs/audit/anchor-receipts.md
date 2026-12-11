@@ -1174,10 +1174,10 @@ Bulletproofs queda marcada **Estimate**, y la política de scripts excluye
 explícitamente estimaciones, decisiones de diseño y conjeturas.
 
 **Registros locales.** Se añaden `docs/audit/índice local retirado`, `docs/audit/registros locales retirados/`
-(README, `_TEMPLATE.md`, S-001…S-012) reconstruidos desde `git log` y este
+(README, `_TEMPLATE.md`, registro local retirado…registro local retirado) reconstruidos desde `git log` y este
 recibo. La tabla propuesta en el encargo no se usó: confundía `fb5cae97…`
-(hash de `main.tex` en S-001) con el root `5d6002ba…`, y situaba M9 en S-003
-cuando M9a/b/c son S-004/S-005. Los ficheros que el encargo daba por existentes
+(hash de `main.tex` en registro local retirado) con el root `5d6002ba…`, y situaba M9 en registro local retirado
+cuando M9a/b/c son registro local retirado/registro local retirado. Los ficheros que el encargo daba por existentes
 (`verification/anchor-receipts.md`, `docs/audit/session-log.md`) no existen; el
 recibo real es este fichero y no se inventa un `session-log.md`.
 
@@ -1239,7 +1239,7 @@ Zenodo. La revisión externa de la ronda 3 dejó cinco P0 (ZK paper↔código,
 Cost of Attack, equilibrio de auditoría, publicador/slashed y binding
 Pedersen/Merkle) y varios P1 numéricos. v0.2.1 aplica el lote descrito en
 `docs/audit/triage-external-review-2026-10b.md` y en
-`docs/audit/registros locales retirados/S-014.md`.
+`docs/audit/registros locales retirados/registro local retirado.md`.
 
 **Paper.** §4 se alinea con el circuito entregado: V3 Poseidon + norma,
 Groth16 directo, 94.438 constraints, 3,9 s, 128 B (256 B on-chain); la
@@ -1290,7 +1290,7 @@ per validator, and the floor that follows») cambió `docs/paper/main.tex` para
 pasar de la norma global del tensor a la entrada por validador y **no re-selló**
 el ancla: desde ese commit `bash verification/audit-gate.sh` daba 9 PASS / 2
 FAIL (G10, G11), reproducible en un worktree detachado en `ea75594` sin cambios
-locales. No era deuda de S-016.
+locales. No era deuda de registro local retirado.
 
 **Diagnóstico.** Sólo el par 1 del root difería: `main.tex` `37ebdc73…` en el
 sello frente a `2a3605ee…` en el árbol. Los otros diez pares —los dos
@@ -1362,7 +1362,7 @@ enmienda `84e6837`. No se toca `integrations/` ni los contratos.
 
 **Qué cierra.** `P-25` (gas y las cuatro erratas del paper), `P-27`,
 `P-28` y `P-29`, más la frase de §6 que la errata de v0.2.1 sólo podía
-retirar en prosa. `índice local retirado` registra este lote como S-026.
+retirar en prosa. `índice local retirado` registra este lote como registro local retirado.
 
 **Por qué este recibo es del paper y no del código.** M4d cerró el binding
 (enunciado de cuatro palabras con `validator` público) y `ea75594` lo

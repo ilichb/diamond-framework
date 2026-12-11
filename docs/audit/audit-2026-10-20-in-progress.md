@@ -53,7 +53,7 @@ allí.
 | P-07 | Paper/plan/README afirman un binding que el código no tiene | Media | Confirmado por lectura | Derivado |
 | P-08 | `Groth16Verifier` acepta una clave degenerada (todo en el infinito, o sólo `gamma2`) y devuelve `true` para cualquier proof | **Alta** (crítica si se instala) | Confirmado con PoC | Sí |
 | P-09 | Con un token de 0 decimales, `debit` redondea el slash completo a 0 unidades y el validador retira el escrow | **Alta/media** (según token) | Confirmado con PoC | Sí |
-| P-10 | El guardian puede proponerse a sí mismo como sequencer: la separación de roles sólo se comprueba al desplegar | Media | Confirmado con PoC; **remediado en S-019** (contrato + tests) | Sí |
+| P-10 | El guardian puede proponerse a sí mismo como sequencer: la separación de roles sólo se comprueba al desplegar | Media | Confirmado con PoC; **remediado en registro local retirado** (contrato + tests) | Sí |
 | P-11 | `requiredStake` queda obsoleto tras una eyección: no incluye el surcharge que el siguiente `admit` cobra | Baja | Confirmado con PoC | Sí |
 | P-12 | La freshness `γN` sólo se comprueba sobre el delta **declarado**; no está atada al root ni al tensor. Addendum: el data layer tampoco impone `N` ni unicidad | Media (confianza/overclaim) | Confirmado con PoC | Sí |
 | P-13 | `Groth16Verifier` acepta `certifiedNorm + r` (public input no canónico); el manager lo bloquea por overflow, no por política | Baja/media (latente) | Confirmado con PoC | Sí |
@@ -82,8 +82,8 @@ allí.
 | P-36 | Bibliografía: Bauer–Jost está mal citado (CPAM 2012 → *Comm. Anal. Geom.* 21(4):787–845, 2013) y faltan referencias para Kesten–Stigum, Feller y EIP-196/197 | Baja (paper) | Confirmado con Crossref/arXiv | Sí (tercera lectura) |
 | P-37 | La permutación Poseidon reproduce los vectores t=3 de circomlib; el digest usa `state[1]` (rate) y no el `state[0]` (capacidad) de circomlib. Es una convención de esponja válida, no un defecto del circuito; sólo limita la interoperabilidad con primitivas de 2 entradas | Baja (interoperabilidad; no soundness) | Confirmado con sonda: 2 vectores t=3, absorción 1–10/500 y ambigüedad de longitud documentada | Sí (sonda de cierre; nota de documentación) |
 | P-38 | La prueba de admisión tiene todo el statement público y su testigo es el camino de Merkle: sólo oculta la posición de la hoja. No aporta zero-knowledge sobre la norma ni ahorra gas frente a `verifyEntry` | Media (diseño y honestidad del artefacto; no soundness) | Confirmado por lectura (`admission.rs:212-276`) y por medición: 306,275 gas fríos frente a una inclusión keccak de pocos miles | Sí (adenda M4d) |
-| P-39 | El `slashAuthority` del despliegue de Fuji es una EOA y el rol es inmutable: una sola clave decide todo slash del stake registrado | **Alta** (custodia/operacional) | **Cerrado (S-024).** La fase 2 desplegó el manager `0x88e60aA2…0317` con `slashAuthority = 0x673F7725…6813`, el Safe 2-de-3: 171 bytes de código, `getThreshold() = 2`, y `verify_fuji.sh --require-multisig` devuelve `OK`. El manager de fase 1 sigue apuntando a la EOA `0xcdFB…2ec7` y queda como objeto histórico; el despliegue vivo es el de fase 2 | Sí (S-020, S-021, S-022, S-023, S-024) |
-| P-40 | El despliegue de Fuji es de un build anterior a M-15: `sourceChainId()` y `formulaDigest()` revierten en el registry desplegado, y su transcript no tiene las claves `origin.*` que `verify_fuji.sh` exige | Media (trazabilidad; operacional) | **Cerrado (S-024).** El registry de fase 2 (`0x8DE8C843…`) responde `sourceChainId()` = `0xce128645…091bc1` y `formulaDigest()` = `0x403af787…a4cfc`, los mismos valores que el transcript; `verify_fuji.sh` los coteja contra la cadena y devuelve `OK`. El registry de fase 1 sigue sin los getters y su transcript sellado sigue sin verificar, por diseño | Sí (S-020, S-021, S-024) |
+| P-39 | El `slashAuthority` del despliegue de Fuji es una EOA y el rol es inmutable: una sola clave decide todo slash del stake registrado | **Alta** (custodia/operacional) | **Cerrado (registro local retirado).** La fase 2 desplegó el manager `0x88e60aA2…0317` con `slashAuthority = 0x673F7725…6813`, el Safe 2-de-3: 171 bytes de código, `getThreshold() = 2`, y `verify_fuji.sh --require-multisig` devuelve `OK`. El manager de fase 1 sigue apuntando a la EOA `0xcdFB…2ec7` y queda como objeto histórico; el despliegue vivo es el de fase 2 | Sí (registro local retirado, registro local retirado, registro local retirado, registro local retirado, registro local retirado) |
+| P-40 | El despliegue de Fuji es de un build anterior a M-15: `sourceChainId()` y `formulaDigest()` revierten en el registry desplegado, y su transcript no tiene las claves `origin.*` que `verify_fuji.sh` exige | Media (trazabilidad; operacional) | **Cerrado (registro local retirado).** El registry de fase 2 (`0x8DE8C843…`) responde `sourceChainId()` = `0xce128645…091bc1` y `formulaDigest()` = `0x403af787…a4cfc`, los mismos valores que el transcript; `verify_fuji.sh` los coteja contra la cadena y devuelve `OK`. El registry de fase 1 sigue sin los getters y su transcript sellado sigue sin verificar, por diseño | Sí (registro local retirado, registro local retirado, registro local retirado) |
 
 **Remediación posterior a este worksheet.** M4d (plan §5.5.11) cierra **P-01** y
 **P-16** y añade al circuito de admisión la cota de **P-33**: el statement pasa a
@@ -717,7 +717,7 @@ una comprobación de representabilidad.
 ## P-10 — El guardian puede proponerse a sí mismo como sequencer
 
 **Severidad provisional:** Media (gobernanza).
-**Estado:** Confirmado con PoC. **Remediado en S-019**: el constructor rechaza
+**Estado:** Confirmado con PoC. **Remediado en registro local retirado**: el constructor rechaza
 `guardian == sequencer` y `proposeSequencer` rechaza `next == guardian`
 (`RolesCollapsed`), con tres tests permanentes en `AVIPRegistry.t.sol`. Queda
 abierto el follow-up 4 (`proposeVerifier` acepta una EOA o un contrato con otra
@@ -772,7 +772,7 @@ que se proponga y ejecute otra rotación. No es una captura —el guardian ya
 puede instalar un verificador malicioso— pero sí un footgun de liveness que un
 chequeo barato en `proposeVerifier`/`executeVerifierChange` cerraría.
 
-### Remediación (implementada en S-019)
+### Remediación (implementada en registro local retirado)
 
 1. **Hecho.** `proposeSequencer` rechaza `next == guardian` con
    `RolesCollapsed()`, y el constructor rechaza `guardian == sequencer`, así que
@@ -2860,9 +2860,9 @@ pendiente y no como una propiedad cubierta.
   (739 B, target `adfd08d2…`) contiene **3** `PendingAttestation` (alice,
   finney y catallaxy) y **0** `BitcoinBlockHeaderAttestation`; `ots info` no
   muestra la de bob. La cifra «4» es incompatible con el hash citado. La línea
-  reproduce `docs/audit/registros locales retirados/S-014.md:35`, que registró 4 al sellar;
-  `S-015.md:20` ya documenta que `ots upgrade` vio tres calendarios y que el
-  `.ots` no cambió (`S-015.md:28`, mismo hash), así que ambos registros de
+  reproduce `docs/audit/registros locales retirados/registro local retirado.md:35`, que registró 4 al sellar;
+  `registro local retirado.md:20` ya documenta que `ots upgrade` vio tres calendarios y que el
+  `.ots` no cambió (`registro local retirado.md:28`, mismo hash), así que ambos registros de
   sesión no son consistentes. El recibo actual con ese hash resuelve el estado
   en 3. El `.bak` local (ignorado por `.gitignore:38`; 910 B, target
   `5d6002ba…`) sí tiene 4 (alice, bob, finney y catallaxy), pero es otro recibo
@@ -2870,7 +2870,7 @@ pendiente y no como una propiedad cubierta.
   nota visible («3 pending attestations»), con puntero en
   `docs/paper/releases/README.md` y nota en la
   checklist de Zenodo; no se reexporta el PDF, no se mueve el ancla ni el
-  recibo. La fuente inmediata es `S-014`, no el `.bak`; `S-014` y
+  recibo. La fuente inmediata es `registro local retirado`, no el `.bak`; `registro local retirado` y
   `anchor-receipts.md` conservan el 4 histórico.
 
 ---
@@ -2958,7 +2958,7 @@ está bound a ese manager (`bindManager` es one-shot), así que un manager nuevo
 exige un vault nuevo; el registry entra en el redespliegue por P-40.
 
 **Remediación.**
-1. Hecho en S-020: `DeployCommon._requireSlasher` rechaza una address sin código
+1. Hecho en registro local retirado: `DeployCommon._requireSlasher` rechaza una address sin código
    en cualquier cadena que no sea 31337 (`SlashAuthorityIsEOA`), en `plan()` y en
    `deploy()`; `DeployFujiPhase1` y `DeployValidatorManager` lo aplican, y tres
    tests lo fijan (EOA rechazada, contrato aceptado, fase 1 rechazada).
@@ -2969,14 +2969,14 @@ exige un vault nuevo; el registry entra en el redespliegue por P-40.
 3. Fase 2: desplegar un Safe N-de-M y pasarlo como `SLASH_AUTHORITY` en el
    redespliegue (registry + vault + manager). El Safe es un parámetro del
    constructor, no un cambio de contrato.
-4. Hecho en S-021: `scripts/preflight_fase2.sh` comprueba el *input* antes de
+4. Hecho en registro local retirado: `scripts/preflight_fase2.sh` comprueba el *input* antes de
    firmar —que el Safe tenga código, que no sea la EOA de fase 1, que no sea el
    `SEQUENCER` ni el `DEPLOYER` (avisa si es el `GUARDIAN`), que el deployer
    tenga 0.05 AVAX y que el artefacto a desplegar sea el post-M-15—. Contra el
    despliegue actual y el slasher de fase 1 sale `FAIL=2` (`P5`, `P6`); con una
    dirección con código, `PASS=10 FAIL=0`. El preflight habría bloqueado el
    despliegue original.
-5. Hecho en S-022: el Safe se crea con `scripts/CreateSafe.s.sol`, sin ninguna
+5. Hecho en registro local retirado: el Safe se crea con `scripts/CreateSafe.s.sol`, sin ninguna
    llave de owner. La factory canónica de Safe 1.4.1 despliega un proxy cuyo
    constructor llama a `setup(owners, threshold, …)` y `setup` no verifica firma:
    la única firma es la del deployer, que paga gas y **no** es owner. Los owners
@@ -2986,12 +2986,12 @@ exige un vault nuevo; el registry entra en el redespliegue por P-40.
    y `VERSION() = 1.4.1`. `test/SafeFork.t.sol` fija la política sobre estado real
    de Fuji con llaves desechables: dos firmas ejecutan y avanzan el `nonce`, una
    revierte.
-6. Hecho en S-022: P11 en el preflight lee `getThreshold()`/`getOwners()` del
+6. Hecho en registro local retirado: P11 en el preflight lee `getThreshold()`/`getOwners()` del
    slasher y falla por debajo de 2. Verificado contra una fork de Fuji: 2-de-3 da
    `PASS=11 FAIL=0 SKIP=0`; 1-de-1 da `FAIL P11 … one signature still decides
    every slash (P-39)` con salida 1; la EOA de fase 1 da `SKIP P11` porque P5 ya
    la rechaza.
-7. Hecho en S-023: el Safe está desplegado en Fuji. `0x673F7725CF17A481299c7073486F8Fb222a66813`,
+7. Hecho en registro local retirado: el Safe está desplegado en Fuji. `0x673F7725CF17A481299c7073486F8Fb222a66813`,
    umbral 2, owners `0x27923A94…`, `0x8022bbC2…` y `0xDaa59b40…`; el deployer
    (`0x12458CD5…`) pagó los 305835 gas de la transacción `0x3c39a83e…2112` y no es
    owner. La prueba es la relectura de la política —umbral, owners, `VERSION() =
@@ -3010,7 +3010,7 @@ quienes deben ser, ni que sus llaves sigan bajo control distinto: eso se audita 
 el explorador y en la configuración del Safe. La comprobación separa "una clave"
 de "una política desplegada con umbral ≥ 2".
 
-**Cerrado (S-024).** La fase 2 se desplegó el 2026-10-23 con el Safe como
+**Cerrado (registro local retirado).** La fase 2 se desplegó el 2026-10-23 con el Safe como
 `SLASH_AUTHORITY`: manager `0x88e60aA2…0317`, registry `0x8DE8C843…`, vault
 `0xD560F40B…`. `manager.slashAuthority()` devuelve `0x673F7725…6813`, una dirección
 con 171 bytes de código cuyo `getThreshold()` lee 2; el preflight dio `PASS=11` y
@@ -3045,10 +3045,10 @@ transcript), y la propiedad que T-2 quería fijar on-chain no existe en Fuji.
 el build actual y el transcript nuevo emite `origin.sourceChainId` y
 `origin.formulaDigest`. Mientras tanto, `verify_fuji.sh` sigue siendo válido para
 un transcript completo; contra el sellado de fase 1 no lo es, y eso queda escrito
-en `scripts/README.md` y en S-020. El ancla no se re-sella: el transcript es
+en `scripts/README.md` y en registro local retirado. El ancla no se re-sella: el transcript es
 evidencia histórica, no un documento normativo.
 
-**Ampliación (S-021): los dos lados del contrato de verificación estaban rotos.**
+**Ampliación (registro local retirado): los dos lados del contrato de verificación estaban rotos.**
 Al preparar la fase 2 apareció que el problema no era sólo el bytecode desplegado:
 
 - `DeployFujiPhase1._report` **no emitía** `origin.sourceChainId` ni
@@ -3059,7 +3059,7 @@ Al preparar la fase 2 apareció que el problema no era sólo el bytecode despleg
 - `verify_fuji.sh` comprobaba la **presencia** de esas dos claves y nunca las
   comparaba con la cadena: un valor inventado en el transcript habría pasado.
 
-Corregido en S-021: el script emite ambas filas (caso P del dry run las fija, y
+Corregido en registro local retirado: el script emite ambas filas (caso P del dry run las fija, y
 verifica `manager`, `slashAuthority` y `status`), y el verificador lee
 `registry.sourceChainId()`/`formulaDigest()` y las coteja; cuando los getters
 revierten nombra la causa (`the deployed build predates M-15 (P-40)`) en vez de
@@ -3068,7 +3068,7 @@ sin verificar —es correcto: no hay nada que verificar— y un redespliegue sí
 verificará. `preflight_fase2.sh` cierra el círculo desde el otro lado: falla si el
 artefacto a desplegar no expone los getters o si el script no los registra.
 
-**Cerrado (S-024).** El registry desplegado en fase 2 (`0x8DE8C843…`) responde a
+**Cerrado (registro local retirado).** El registry desplegado en fase 2 (`0x8DE8C843…`) responde a
 los dos getters con los valores que el transcript declara —`sourceChainId` =
 `0xce128645…091bc1`, `formulaDigest` = `0x403af787…a4cfc`—, y `verify_fuji.sh` los
 coteja contra la cadena en vez de fiarse del texto: es la primera corrida del
@@ -3291,7 +3291,7 @@ de evidencia son los artefactos de la pasada. Al cerrar la auditoría:
 
 1. Renumerar y consolidar los hallazgos con el resto.
 2. Asignar severidad final y decidir qué es bloqueante de v1.
-3. Abrir `S-016` (o la sesión que corresponda) con el acta.
+3. Abrir `registro local retirado` (o la sesión que corresponda) con el acta.
 4. Corregir código y tests primero; paper/plan/README después.
 5. Re-anclar una sola vez y actualizar el recibo OTS.
 

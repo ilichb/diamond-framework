@@ -164,7 +164,7 @@ una errata visible al Release si v0.2.1 ya está depositado.
   de P-08, P-09, P-10, P-11, P-12, P-13 y P-15. El inventario dice qué
   demostraba cada uno y qué resultado dio.
 - Revisar el diseño de P-01/P-16 antes de implementarlo.
-- Cerrar la auditoría, renumerar, asignar severidades finales y abrir `S-016`.
+- Cerrar la auditoría, renumerar, asignar severidades finales y abrir `registro local retirado`.
 
 ## 10. Continuación (2026-10-20): P-26, guards de despliegue
 
@@ -218,7 +218,7 @@ dirigido, no una campaña. El hueco de fuzzing de estado sigue abierto.
   afirmadas como garantía) y economía independiente. El fuzzing existente ya se
   corrió a 5.000 runs; falta una campaña de invariantes de estado, que hoy no
   existe en el repo.
-- Al cierre: renumerar, severidades finales, `S-016`, re-ancla y commit.
+- Al cierre: renumerar, severidades finales, `registro local retirado`, re-ancla y commit.
 
 ## 12. Revisión del usuario (2026-10-20)
 
