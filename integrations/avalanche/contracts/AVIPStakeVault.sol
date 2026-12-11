@@ -92,12 +92,12 @@ import {IFundSink} from "./interfaces/IFundSink.sol";
 ///      quietly breaking the accounting. That is a deliberate refusal, not an
 ///      oversight: this contract's conservation identity is exact.
 ///
-///      **Reentrancy.** Every state write happens before the first external call
-///      (checks-effects-interactions), and every path out is bounded by state
-///      that was already written: a token or a sink that re-enters during
-///      `transfer`/`transferFrom` finds the escrow already debited or already
-///      capped, so it can only ever spend what the validator had before the call.
-///      No guard is added on top, and the suite tests the attempted re-entry
+///      **Reentrancy.** `withdraw` and `debit` write all state before `_transferOut`,
+///      so a re-entry during `transfer` finds the escrow already debited or already
+///      capped. `deposit` and `payFee` are different: they call `_pullTo` before
+///      their accounting writes and rely on the recipient balance-delta check
+///      (`received == amount`) rather than on checks-effects-interactions. No
+///      reentrancy lock is added on top; the suite tests the attempted re-entry
 ///      rather than trusting the argument.
 ///
 ///      **What this contract does NOT do.** It does not admit anyone or decide a
@@ -113,6 +113,12 @@ contract AVIPStakeVault is IAVIPCustody {
     uint256 public constant ONE = 1e18;
 
     /// @notice The escrowed token. Constructor-fixed; there is no setter.
+    /// @dev Token assumptions: no transfer hooks or callbacks (no ERC-777-style
+    ///      reentry), no fee-on-transfer, no rebasing, and an exact balance delta
+    ///      for every transfer. A proxy-upgradeable token is accepted only under
+    ///      the assumption that its administrator is trusted; this vault cannot
+    ///      inspect or change that. The token does not need `burn`; only the
+    ///      configured sink may require it.
     IERC20Minimal public immutable TOKEN;
 
     /// @notice The manager this vault obeys, or `address(0)` while the handshake
