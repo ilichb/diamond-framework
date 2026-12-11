@@ -105,6 +105,13 @@ contract Handler is Test {
     uint256 public ghostDonated;
     uint256 public ghostDonatedToSink;
     uint256 public ghostMinted;
+    uint256 public landedDeposit;
+    uint256 public landedWithdraw;
+    uint256 public landedAdmit;
+    uint256 public landedSlash;
+    uint256 public landedPayFee;
+    uint256 public landedDonate;
+    uint256 public landedDonateToSink;
 
     constructor(
         MockERC20 token_,
@@ -132,6 +139,7 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.deposit(units);
         deposits += 1;
+        landedDeposit += 1;
     }
 
     function withdraw(uint256 actorSeed, uint256 units) external {
@@ -142,6 +150,7 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.withdraw(units);
         withdrawals += 1;
+        landedWithdraw += 1;
     }
 
     function admit(uint256 actorSeed, uint256 norm) external {
@@ -168,6 +177,7 @@ contract Handler is Test {
         vm.prank(a);
         try MANAGER.admit(a, stake, norm, _wellFormedProof()) {
             admissions += 1;
+            landedAdmit += 1;
         } catch (bytes memory err) {
             // Safe: the branch is only reached when the selector is the first
             // word, and the length is checked before the cast.
@@ -187,6 +197,7 @@ contract Handler is Test {
         vm.prank(AUTHORITY);
         MANAGER.slash(a, REASON);
         slashes += 1;
+        landedSlash += 1;
     }
 
     /// @notice Direct token donation to the vault, outside `deposit`.
@@ -196,6 +207,7 @@ contract Handler is Test {
         ghostMinted += amount;
         TOKEN.transfer(address(VAULT), amount);
         ghostDonated += amount;
+        landedDonate += 1;
     }
 
     /// @notice Direct token donation to the sink, outside `debit`/`payFee`.
@@ -205,6 +217,7 @@ contract Handler is Test {
         ghostMinted += amount;
         TOKEN.transfer(SINK, amount);
         ghostDonatedToSink += amount;
+        landedDonateToSink += 1;
     }
 
     function payFee(uint256 actorSeed) external {
@@ -216,6 +229,7 @@ contract Handler is Test {
         vm.prank(a);
         VAULT.payFee();
         fees += 1;
+        landedPayFee += 1;
     }
 
     // -------------------------------------------------------------- internal
@@ -244,6 +258,7 @@ contract Handler is Test {
 /// @notice BurnSink-specific action: a third party sends tokens and burns them.
 contract BurnHandler is Handler {
     uint256 public ghostThirdPartyBurned;
+    uint256 public landedThirdPartyBurn;
 
     constructor(
         MockERC20 token_,
@@ -262,6 +277,7 @@ contract BurnHandler is Handler {
         ghostDonatedToSink += amount;
         IFundSink(SINK).receiveFunds(amount, "third-party");
         ghostThirdPartyBurned += amount;
+        landedThirdPartyBurn += 1;
     }
 }
 
@@ -304,6 +320,18 @@ abstract contract AVIPInvariantsBase is Test {
     ) internal virtual returns (Handler);
     function _extraHandlerPath() internal virtual {}
     function _assertExtraHandled() internal virtual {}
+    function _logExtraLanded() internal view virtual {}
+
+    function afterInvariant() public view {
+        console2.log("landed deposit", handler.landedDeposit());
+        console2.log("landed withdraw", handler.landedWithdraw());
+        console2.log("landed admit", handler.landedAdmit());
+        console2.log("landed slash", handler.landedSlash());
+        console2.log("landed payFee", handler.landedPayFee());
+        console2.log("landed donate", handler.landedDonate());
+        console2.log("landed donateToSink", handler.landedDonateToSink());
+        _logExtraLanded();
+    }
 
     function setUp() public {
         vm.warp(1_700_000_000);
@@ -558,6 +586,10 @@ contract AVIPInvariantsBurn is AVIPInvariantsBase {
         assertGt(
             BurnHandler(address(handler)).ghostThirdPartyBurned(), 0, "no third-party burn landed"
         );
+    }
+
+    function _logExtraLanded() internal view override {
+        console2.log("landed thirdPartyBurn", BurnHandler(address(handler)).landedThirdPartyBurn());
     }
 
     function invariant_burnSinkBalance() public view {
