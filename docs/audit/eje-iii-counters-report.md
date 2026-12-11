@@ -5,7 +5,7 @@ HEAD (base): `2bfb946` (antes del fix C-37; el fix va en `3f998e7`).
 Alcance: cifras autorreferenciales (cuántos scripts, cuántas entradas,
 cuántas contribuciones/componentes, conteos de C-/F-) en
 `docs/paper/main.tex` y en los ficheros de auditoría
-(`handoff.md`, `content-audit-pending.md`, `numerical-verification.md`,
+(`registro local de traspaso (retirado)`, `content-audit-pending.md`, `numerical-verification.md`,
 `eje-iv-reproduction-report.md`).
 Guard: todo contador se DERIVA; el valor correcto nunca se teclea de
 memoria.
@@ -25,7 +25,7 @@ memoria.
 |---|---|---|
 | Findings C- | `grep -c '^### C-' docs/audit/content-audit-pending.md` | 37 |
 | Entradas F- | `grep -c '^### F-' docs/audit/numerical-verification.md` | 21 |
-| Filas C- (handoff) | `grep -c '^\| C-' docs/audit/handoff.md` | 37 |
+| Filas C- (registro local de traspaso) | `grep -c '^\| C-' docs/audit/registro local de traspaso (retirado)` | 37 |
 | Scripts (no-archivo) | `find verification -name '*.py' -not -path '*/archive/*' \| wc -l` | 35 |
 | Scripts (archivo) | `find verification -name '*.py' -path '*archive*' \| wc -l` | 7 |
 | Scripts (total) | `find verification -name '*.py' \| wc -l` | 42 |
@@ -59,9 +59,9 @@ memoria.
 
 | # | Dónde | Prosa | Derivado | Estado |
 |---|---|---|---|---|
-| 16 | `handoff.md:36` | "C-01 through C-36" / "36 findings" | 36 | OK (→ C-37) |
-| 17 | `handoff.md:200` | "35 non-archived (42 total, 7 archive)" | 35 / 42 / 7 | OK |
-| 18 | `handoff.md:208` | "F-001 through F-021 (21 entries)" | 21 = 17+3+1 | OK |
+| 16 | `registro local de traspaso (retirado):36` | "C-01 through C-36" / "36 findings" | 36 | OK (→ C-37) |
+| 17 | `registro local de traspaso (retirado):200` | "35 non-archived (42 total, 7 archive)" | 35 / 42 / 7 | OK |
+| 18 | `registro local de traspaso (retirado):208` | "F-001 through F-021 (21 entries)" | 21 = 17+3+1 | OK |
 | 19 | `content-audit-pending.md:4-6` | "C-01…C-10", "C-11…C-36" | 36 | OK (→ C-37) |
 | 20 | `content-audit-pending.md:1376` | "C-01 through C-36 are closed" | 36 | OK (→ C-37) |
 | 21 | `eje-iv-reproduction-report.md:13` | "518 tokens" | 490+13+7+4+1+2+1 | OK |

@@ -2860,7 +2860,7 @@ pendiente y no como una propiedad cubierta.
   (739 B, target `adfd08d2…`) contiene **3** `PendingAttestation` (alice,
   finney y catallaxy) y **0** `BitcoinBlockHeaderAttestation`; `ots info` no
   muestra la de bob. La cifra «4» es incompatible con el hash citado. La línea
-  reproduce `docs/audit/sessions/S-014.md:35`, que registró 4 al sellar;
+  reproduce `docs/audit/registros locales retirados/S-014.md:35`, que registró 4 al sellar;
   `S-015.md:20` ya documenta que `ots upgrade` vio tres calendarios y que el
   `.ots` no cambió (`S-015.md:28`, mismo hash), así que ambos registros de
   sesión no son consistentes. El recibo actual con ese hash resuelve el estado

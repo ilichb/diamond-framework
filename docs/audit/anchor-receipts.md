@@ -442,7 +442,7 @@ más las formas continuadas `:NNN`, que son posicionales. Y como lo único que
 cambió es el contenido de la línea 19, ninguna cita puede apuntar a una línea
 distinta: la más baja de las selladas es la **35**, que da el mismo comando con
 `| grep -oE '[0-9]+$' | sort -n | head -1`. La regla que esto deja está en §4 del
-`handoff.md`: una edición en el sitio cuesta una línea; una que cambia el recuento
+`traspaso local.md`: una edición en el sitio cuesta una línea; una que cambia el recuento
 de líneas cuesta el mapa entero.
 
     sha256sum verification/anchor_root.sha256             # 5d6002ba… (artefacto sellado)
@@ -570,8 +570,8 @@ y el plan. Quedan **sin remapear**, por decisión registrada aquí:
 
 **Citas ya muertas.** La columna `muertos` de la tabla puente marca **98** punteros
 cuya línea destino no existe o está en blanco: 71 en ficheros del alcance
-(`content-audit-pending.md` 38, plan 8, `eje-v` 6, `eje-iii` 6, `session-report` 4,
-`eje-vi-session-context` 3, `eje-vi-style` 2, `eje-ii` 2, `eje-iv` 1, registro 1) y
+(`content-audit-pending.md` 38, plan 8, `eje-v` 6, `eje-iii` 6, `informe local de metodología` 4,
+`contexto local` 3, `eje-vi-style` 2, `eje-ii` 2, `eje-iv` 1, registro 1) y
 27 en ficheros solo informados. El remap **mueve el número, no adjudica el
 significado**: una cita muerta sigue muerta, desplazada igual que las vivas, para que
 una futura corrección parta de la misma base. El caso medido es el de §R-3.1 otra
@@ -616,8 +616,8 @@ HEAD**; los únicos desplazados son `L1726:1305`, `L684:1090`, `L774:1066` y
 - `eje-iii-counters-report.md` (6): L42:42, L43:42, L44:72, L45:75, L46:81, L47:116.
 - `eje-v-integrated-read-report.md` (6): L43:42, L43:75, L89:77, L104:206,
   L126:1305, L142:176.
-- `session-report.md` (4): L94:803, L146:803, L171:619, L182:621.
-- `eje-vi-session-context.md` (3): L38:768, L158:768, L255:768.
+- `informe local de metodología.md` (4): L94:803, L146:803, L171:619, L182:621.
+- `contexto local.md` (3): L38:768, L158:768, L255:768.
 - `eje-ii-consistency-report.md` (2): L103:641, L137:564.
 - `eje-vi-style-report.md` (2): L168:768, L171:768.
 - `eje-iv-reproduction-report.md` (1): L661:727. `claim-registry.csv` (1): L10:286.
@@ -1149,11 +1149,11 @@ del lote.
   descendiente de `f00cad2` (regla D7-b). No se tocan contratos,
   `integrations/` ni el registro de claims.
 
-## R-11 — P0 pre-v0.2.0 y bootstrap de session logs (2026-10-19)
+## R-11 — P0 pre-v0.2.0 y bootstrap de registros locales (2026-10-19)
 
 **Qué cierra.** El lote de consistencia previo a v0.2.0: los contadores del
 paper, la tabla de outputs pineados, los overclaims de ZK y de verificación
-recursiva, y el bootstrap del sistema de session logs. No se añaden N-16+ ni se
+recursiva, y el bootstrap del sistema de registros locales. No se añaden N-16+ ni se
 toca `integrations/`.
 
 **Paper.** `main.tex` queda con `F=22` en los cinco sitios que decían 21
@@ -1173,7 +1173,7 @@ script para las filas `Estimate`/`Design`/`Deferred`. En `README.md` la fila de
 Bulletproofs queda marcada **Estimate**, y la política de scripts excluye
 explícitamente estimaciones, decisiones de diseño y conjeturas.
 
-**Session logs.** Se añaden `docs/audit/SESSIONS.md`, `docs/audit/sessions/`
+**Registros locales.** Se añaden `docs/audit/índice local retirado`, `docs/audit/registros locales retirados/`
 (README, `_TEMPLATE.md`, S-001…S-012) reconstruidos desde `git log` y este
 recibo. La tabla propuesta en el encargo no se usó: confundía `fb5cae97…`
 (hash de `main.tex` en S-001) con el root `5d6002ba…`, y situaba M9 en S-003
@@ -1221,13 +1221,13 @@ del encargo exige esperar a que las cuatro atestaciones confirmen.
 workflow, el registro de claims, `numerical-verification.md`,
 `content-audit-pending.md` ni `count_manifest.txt`. No sellados: `README.md`,
 `docs/paper/README.md`, `docs/paper/releases/README.md`,
-`docs/architecture/implementation-plan.md`, `docs/audit/handoff.md`,
-`SESSIONS.md`, `sessions/` y este recibo.
+`docs/architecture/implementation-plan.md`, `docs/audit/traspaso local.md`,
+`índice local retirado`, `registros locales retirados/` y este recibo.
 
 **Actas históricas.** No se reescriben los documentos fechados que aún dicen
 «21 entries» (`content-audit-pending.md`, `bloque-b-report.md`,
 `eje-iii-counters-report.md`, etc.): son actas de su fecha, con cifras caducas
-por diseño. La corrección vive en el paper, el README, el handoff y este recibo.
+por diseño. La corrección vive en el paper, el README, el traspaso local y este recibo.
 
 **Estado.** R-11 cerrado y anclado, pendiente de commit. El commit será
 descendiente de `b16f561` (regla D7-b); no se enmienda `b16f561`. No se tocan
@@ -1239,7 +1239,7 @@ Zenodo. La revisión externa de la ronda 3 dejó cinco P0 (ZK paper↔código,
 Cost of Attack, equilibrio de auditoría, publicador/slashed y binding
 Pedersen/Merkle) y varios P1 numéricos. v0.2.1 aplica el lote descrito en
 `docs/audit/triage-external-review-2026-10b.md` y en
-`docs/audit/sessions/S-014.md`.
+`docs/audit/registros locales retirados/S-014.md`.
 
 **Paper.** §4 se alinea con el circuito entregado: V3 Poseidon + norma,
 Groth16 directo, 94.438 constraints, 3,9 s, 128 B (256 B on-chain); la
@@ -1353,7 +1353,7 @@ release decide cuándo se emite el siguiente; queda como T-6.
 **Alcance.** Sellados tocados: `main.tex` (contenido, ya en `ea75594`),
 `audit_manifest.sha256` y `anchor_root.sha256` (derivados) y el `.ots`.
 `output_manifest.txt` y `output_manifest.sha256` no cambian. No sellados:
-`SESSIONS.md`, `triage-mapa-2026-10-22.md`,
+`índice local retirado`, `triage-mapa-2026-10-22.md`,
 `checklist-matriz-evidencia-2026-10-22.md` y este recibo.
 
 **Estado.** R-13 se commitea como descendiente de `84e6837` (regla D7-b); no se
@@ -1362,7 +1362,7 @@ enmienda `84e6837`. No se toca `integrations/` ni los contratos.
 
 **Qué cierra.** `P-25` (gas y las cuatro erratas del paper), `P-27`,
 `P-28` y `P-29`, más la frase de §6 que la errata de v0.2.1 sólo podía
-retirar en prosa. `SESSIONS.md` registra este lote como S-026.
+retirar en prosa. `índice local retirado` registra este lote como S-026.
 
 **Por qué este recibo es del paper y no del código.** M4d cerró el binding
 (enunciado de cuatro palabras con `validator` público) y `ea75594` lo
@@ -1407,7 +1407,7 @@ con `ots upgrade` cuando los calendarios agreguen.
 **Alcance.** Sellados tocados: `main.tex` y `claim-registry.csv` (contenido),
 `audit_manifest.sha256` y `anchor_root.sha256` (derivados) y el `.ots`.
 `output_manifest.txt` y `output_manifest.sha256` no cambian. No sellados:
-`README.md` (P-29), `v0.2.2-notes.md`, `SESSIONS.md` y este recibo.
+`README.md` (P-29), `v0.2.2-notes.md`, `índice local retirado` y este recibo.
 
 **Estado.** R-14 se commitea como descendiente de `c3be11f`; no se enmienda.
 No se toca `integrations/` ni los contratos: el NatSpec de `S_f*`

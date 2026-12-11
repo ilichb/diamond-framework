@@ -302,7 +302,7 @@ forma, y tres de ellas son baratas.
 | 1 | Cerrar el test de `norm = p − 1` **o** documentar que el testigo `u64` no puede expresarlo y que el cierre es sólo del registry | `src/zk/tests/admission_statement.rs`, nota en `P-33` | El test existe y pasa, o la nota dice por qué no puede existir y `NormOutOfDomain` lo cubre en `M4dRealKey.t.sol` |
 | 2 | Re-medir `manager.admit` de punta a punta con `r = T(i)`, `S_min = 0.6`, y decidir qué `r` se tarifa | `verification/mechanism/`, nota de v0.2.1 | Los ratios 2.39×/1.82× se reproducen o se sustituyen por los medidos, con el `r` nombrado |
 | 3 | Decidir §5.5.7: opción (a) —admisión por `verifyEntry` keccak y retirada del ZK de la ruta de admisión— o (c) —bridge off-chain declarado— | `docs/architecture/implementation-plan.md` §5.5.7, `P-38` | Una frase de decisión con fecha, y la §4 del paper sin ninguna afirmación de cierre |
-| 4 | Registrar este triaje y el acta de la matriz (`checklist-matriz-evidencia-2026-10-22.md`, con su v2 `matriz-evidencia-2026-10-22.md`) en el índice (`SESSIONS.md`) y enlazarlos desde la ficha de `P-38` | `docs/audit/SESSIONS.md`, `audit-2026-10-20-in-progress.md` | Enlace bidireccional |
+| 4 | Registrar este triaje y el acta de la matriz (`checklist-matriz-evidencia-2026-10-22.md`, con su v2 `matriz-evidencia-2026-10-22.md`) en el índice de evidencia neutral y enlazarlos desde la ficha de `P-38` | `docs/audit/test-registry.md`, `audit-2026-10-20-in-progress.md` | Enlace bidireccional |
 
 ### P1 — M10, con cambio de interfaz y nota de despliegue
 
