@@ -112,6 +112,13 @@ contract Handler is Test {
     uint256 public landedPayFee;
     uint256 public landedDonate;
     uint256 public landedDonateToSink;
+    uint256 public calledDeposit;
+    uint256 public calledWithdraw;
+    uint256 public calledAdmit;
+    uint256 public calledSlash;
+    uint256 public calledPayFee;
+    uint256 public calledDonate;
+    uint256 public calledDonateToSink;
 
     constructor(
         MockERC20 token_,
@@ -132,6 +139,7 @@ contract Handler is Test {
     // --------------------------------------------------------------- actions
 
     function deposit(uint256 actorSeed, uint256 units) external {
+        calledDeposit += 1;
         address a = _actor(actorSeed);
         uint256 balance = TOKEN.balanceOf(a);
         if (balance == 0) return;
@@ -143,6 +151,7 @@ contract Handler is Test {
     }
 
     function withdraw(uint256 actorSeed, uint256 units) external {
+        calledWithdraw += 1;
         address a = _actor(actorSeed);
         uint256 free = VAULT.withdrawable(a);
         if (free == 0) return;
@@ -154,6 +163,7 @@ contract Handler is Test {
     }
 
     function admit(uint256 actorSeed, uint256 norm) external {
+        calledAdmit += 1;
         address a = _actor(actorSeed);
         if (MANAGER.isAdmitted(a)) return;
 
@@ -192,6 +202,7 @@ contract Handler is Test {
     }
 
     function slash(uint256 actorSeed) external {
+        calledSlash += 1;
         address a = _actor(actorSeed);
         if (MANAGER.stakeOf(a) == 0) return;
         vm.prank(AUTHORITY);
@@ -202,6 +213,7 @@ contract Handler is Test {
 
     /// @notice Direct token donation to the vault, outside `deposit`.
     function donate(uint256 amount) external {
+        calledDonate += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
@@ -212,6 +224,7 @@ contract Handler is Test {
 
     /// @notice Direct token donation to the sink, outside `debit`/`payFee`.
     function donateToSink(uint256 amount) external {
+        calledDonateToSink += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
@@ -221,6 +234,7 @@ contract Handler is Test {
     }
 
     function payFee(uint256 actorSeed) external {
+        calledPayFee += 1;
         address a = _actor(actorSeed);
         if (!MANAGER.isAdmitted(a)) return;
         uint256 fee = VAULT.feeInUnits();
@@ -259,6 +273,7 @@ contract Handler is Test {
 contract BurnHandler is Handler {
     uint256 public ghostThirdPartyBurned;
     uint256 public landedThirdPartyBurn;
+    uint256 public calledThirdPartyBurn;
 
     constructor(
         MockERC20 token_,
@@ -270,6 +285,7 @@ contract BurnHandler is Handler {
     ) Handler(token_, vault_, manager_, sink_, authority_, actors_) {}
 
     function thirdPartyBurn(uint256 amount) external {
+        calledThirdPartyBurn += 1;
         amount = bound(amount, 1, MAX_DONATION);
         TOKEN.mint(address(this), amount);
         ghostMinted += amount;
@@ -323,13 +339,13 @@ abstract contract AVIPInvariantsBase is Test {
     function _logExtraLanded() internal view virtual {}
 
     function afterInvariant() public view {
-        console2.log("landed deposit", handler.landedDeposit());
-        console2.log("landed withdraw", handler.landedWithdraw());
-        console2.log("landed admit", handler.landedAdmit());
-        console2.log("landed slash", handler.landedSlash());
-        console2.log("landed payFee", handler.landedPayFee());
-        console2.log("landed donate", handler.landedDonate());
-        console2.log("landed donateToSink", handler.landedDonateToSink());
+        console2.log("EFF deposit", handler.landedDeposit(), handler.calledDeposit());
+        console2.log("EFF withdraw", handler.landedWithdraw(), handler.calledWithdraw());
+        console2.log("EFF admit", handler.landedAdmit(), handler.calledAdmit());
+        console2.log("EFF slash", handler.landedSlash(), handler.calledSlash());
+        console2.log("EFF payFee", handler.landedPayFee(), handler.calledPayFee());
+        console2.log("EFF donate", handler.landedDonate(), handler.calledDonate());
+        console2.log("EFF donateToSink", handler.landedDonateToSink(), handler.calledDonateToSink());
         _logExtraLanded();
     }
 
@@ -589,7 +605,11 @@ contract AVIPInvariantsBurn is AVIPInvariantsBase {
     }
 
     function _logExtraLanded() internal view override {
-        console2.log("landed thirdPartyBurn", BurnHandler(address(handler)).landedThirdPartyBurn());
+        console2.log(
+            "EFF thirdPartyBurn",
+            BurnHandler(address(handler)).landedThirdPartyBurn(),
+            BurnHandler(address(handler)).calledThirdPartyBurn()
+        );
     }
 
     function invariant_burnSinkBalance() public view {
