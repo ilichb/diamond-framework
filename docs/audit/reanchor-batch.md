@@ -20,7 +20,7 @@ Every re-anchor restarts the OpenTimestamps clock. Do not re-anchor for each ite
 |---|---|---|---|
 | 1 | `docs/audit/content-audit-pending.md:515` | Replace "An independent agent measured" with a precise method statement (another AI instance, same operator). | Sealed file; wording also affects the "no external audit" claim. |
 | 2 | `docs/audit/content-audit-pending.md` (handoff/session references) | Neutralize remaining references to the removed local methodology. | Sealed file. |
-| 3 | `verification/audit-gate.sh:114` | Update the historical comment that names `session-report`. | Sealed file; code behavior unchanged. |
+| 3 | `verification/audit-gate.sh:114` | Update the historical comment that names a retired local record. | Sealed file; code behavior unchanged. |
 | 4 | `docs/paper/main.tex` | Lines 999, 1009, 1011, 1380, 1384, 1396 and the "Verified" wording at 1346/1542. | Paper text; must be coordinated with the claims. |
 | 5 | `docs/paper/main.tex` / README | Add an explicit AI-use disclosure: tools used for drafting/code assistance; author responsible for verification. | Transparency; must be findable by reviewers. |
 | 6 | script/lock hashes | Recompute the hashes of scripts and the requirements lock after the batch. | G2/G3 and output manifest. |
