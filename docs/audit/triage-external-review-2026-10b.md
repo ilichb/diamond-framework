@@ -21,7 +21,7 @@ It is a worksheet, not a paper artifact, and it is **not** sealed by
 ## State at triage time (verified, not assumed)
 
 - `HEAD` = `d99c73a9783fc9ae3856c1a15b58d810d442637c`
-  (`release: v0.2.0 — metadatos pre-tag + fix registro local retirado`).
+  (`release: v0.2.0 — metadatos pre-tag + fix root d8b63d29… (commit not recorded in the archived index)`).
 - `git describe --tags --always` = `v0.2.0`; the annotated tag
   `bebb9e78…` points at `d99c73a`.
 - `sha256sum docs/paper/main.tex` =

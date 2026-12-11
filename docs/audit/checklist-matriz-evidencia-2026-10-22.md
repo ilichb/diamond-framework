@@ -143,7 +143,7 @@ externo necesita para no repetir el diagnóstico:
   «threshold slash authority» y «pause» como lista de deseos, sin decir cuál es
   código, cuál es despliegue y cuál es documento. El triaje del mapa ya los
   convirtió en tickets con criterio de aceptación; la v2 los cita.
-  **Estado en registro local retirado:** T-2 (origen del epoch) y T-1 (custodia obligatoria fuera
+  **Estado en root 5ff84501… (commit not recorded in the archived index):** T-2 (origen del epoch) y T-1 (custodia obligatoria fuera
   de la cadena local) están implementados y cubiertos por tests; «identity
   binding» ya lo estaba por `P-01`/M4d y lo que falta es unicidad (`P-12`);
   «threshold slash authority» y «pause» siguen en mecanismo/§11 por las razones
@@ -207,13 +207,13 @@ matriz desactualizada porque el código se lee como fuente de verdad.
 
 - [x] **C-1** Enlazar esta acta y la v2 desde `triage-mapa-2026-10-22.md` (§5,
       fila P0-4). *Criterio:* enlace bidireccional entre los tres documentos.
-- [x] **C-2** Fila registro local retirado en `índice local retirado` con `Commit = «este commit»` (la misma
-      convención que registro local retirado) y `Root = adfd08d2…`, derivado **antes** del commit
+- [x] **C-2** Fila commit 84e6837 (root adfd08d2…) en `índice local retirado` con `Commit = «este commit»` (la misma
+      convención que root d8b63d29… (commit not recorded in the archived index)) y `Root = adfd08d2…`, derivado **antes** del commit
       porque `sha256sum verification/anchor_root.sha256` no depende del hash.
       *Por qué no un hash:* un commit no puede citar su propio SHA sin dejar de
       ser el mismo commit; `git show <commit>:verification/anchor_root.sha256 |
-      sha256sum` sobre el commit de la fila re-deriva el mismo valor en registro local retirado,
-      registro local retirado y registro local retirado, que es lo que hace verificable la trazabilidad.
+      sha256sum` sobre el commit de la fila re-deriva el mismo valor en commit a785770 (root adfd08d2…),
+      commit fa78fff (root adfd08d2…) y commit 84e6837 (root adfd08d2…), que es lo que hace verificable la trazabilidad.
 
 ### D. Verificación de cierre
 

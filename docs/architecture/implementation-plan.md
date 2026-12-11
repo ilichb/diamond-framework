@@ -2930,10 +2930,10 @@ stable — the same reason the protection phase is last.
 | **P8 (done — M9)** | **M9, the trust-amendment batch** — `M9a` registry authority (DEC-2), `M9b` full-stake slash (DEC-4), `M9c` ejection surcharge (DEC-5), delivered in §5.13. Contracts, scripts and tests only | **none** — nothing under `integrations/` is in the sealed list |
 | **P10 / P10b (done — F-022)** | Gas of the five Fuji phase-1 creations and Fuji C-Chain block time in the paper, with `F-022`; receipts **R-8** and **R-9**. Detail in `docs/audit/anchor-receipts.md` | **re-anchored** by R-8/R-9; no new anchor risk |
 | **A6-doc (done)** | Documentation consistency sweep after Fuji phase 1 (this commit): no document claims the tree is undeployed; phase 1 is recorded with `verifier = address(0)` and the transport/phase-4 L1 as pending. **A6 in §2.2 remains reputation dynamics (M6).** | **none** — README/architecture only |
-| **P9 (done — registro local retirado, R-7)** | **Fase 4 + Fase 5 as one sealed batch** — the paper text under DEC-1/DEC-2/DEC-4/DEC-5 plus DEC-3 declared, `N-7` and the three remaining FASE 0 objectives, `M-05` with the **count manifest**, one re-anchor (`d46349c`, root `943dc96a…`). Label corrected on 2026-10-24: it still read "next" after registro local retirado had shipped it | **re-anchored once**; `main.tex` is line 1 of the root |
+| **P9 (done — commit d46349c (root 943dc96a…), R-7)** | **Fase 4 + Fase 5 as one sealed batch** — the paper text under DEC-1/DEC-2/DEC-4/DEC-5 plus DEC-3 declared, `N-7` and the three remaining FASE 0 objectives, `M-05` with the **count manifest**, one re-anchor (`d46349c`, root `943dc96a…`). Label corrected on 2026-10-24: it still read "next" after commit d46349c (root 943dc96a…) had shipped it | **re-anchored once**; `main.tex` is line 1 of the root |
 | P7b | **unblocked by R-14 (2026-10-24)** — the Zenodo deposit and the arXiv submission (both need an account, not code). Release `D-3` forbade submitting before the batch landed; the batch landed in R-7, and R-14 replaced the artifact that carried the retired statements (`v0.2.2`, 43 pages, sha256 `91f5486f…`) | none |
 
-**Next step: P7b** — the paper batch (P9) closed in registro local retirado and its artifact was
+**Next step: P7b** — the paper batch (P9) closed in commit d46349c (root 943dc96a…) and its artifact was
 brought up to date in R-14 (`v0.2.2`). What is left is publication, not code: the
 Zenodo deposit (`.zenodo.json` is written, so the upload is metadata and not a
 retyping) and the arXiv submission (`main.tex` alone, no figures, inline
