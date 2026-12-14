@@ -61,7 +61,7 @@ import {DeployCommon} from "./DeployCommon.sol";
 ///        TOKEN=0x... SINK=0x... WAD_PER_UNIT=1000000000000 \
 ///            forge script scripts/DeployFujiPhase1.s.sol:DeployFujiPhase1 --offline
 ///
-///      Fuji (the human runs the broadcast; the agent never does):
+///      Fuji (the operator runs the broadcast; this script never does):
 ///
 ///        forge script scripts/DeployFujiPhase1.s.sol:DeployFujiPhase1 \
 ///            --rpc-url "$FUJI_RPC_URL" --broadcast --account deployer

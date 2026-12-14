@@ -143,7 +143,7 @@ externo necesita para no repetir el diagnóstico:
   «threshold slash authority» y «pause» como lista de deseos, sin decir cuál es
   código, cuál es despliegue y cuál es documento. El triaje del mapa ya los
   convirtió en tickets con criterio de aceptación; la v2 los cita.
-  **Estado en S-018:** T-2 (origen del epoch) y T-1 (custodia obligatoria fuera
+  **Estado en root 5ff84501… (commit not recorded in the archived index):** T-2 (origen del epoch) y T-1 (custodia obligatoria fuera
   de la cadena local) están implementados y cubiertos por tests; «identity
   binding» ya lo estaba por `P-01`/M4d y lo que falta es unicidad (`P-12`);
   «threshold slash authority» y «pause» siguen en mecanismo/§11 por las razones
@@ -161,7 +161,7 @@ matriz desactualizada porque el código se lee como fuente de verdad.
 | K-1 | `src/zk/src/bridge.rs:4-6` | «The statement `AVIPRegistry.verifyThreshold` builds is `[uint256(root), epoch, certifiedNorm]`» | Construye cuatro palabras: `[statementRoot, epoch, uint160(validator), certifiedNorm]` (`AVIPRegistry.sol:386-394`) | Corregir el comentario (B-1) |
 | K-2 | `src/zk/src/groth16.rs:1-3,16-24` y `:60-63` | «`verifyThreshold` is frozen since M3 and builds `[root, epoch, certifiedNorm]` … con `ic.length == 4`» | El contrato cambió en M4d: 4 argumentos, `ic.length == 5`; `STATEMENT_LEN = 3` es la constante **histórica** de M4b | Corregir el comentario y el doc de `STATEMENT_LEN` (B-2); no tocar el valor, que el test de forma fija |
 | K-3 | `src/zk/src/m4b_fixture.rs:250` y `M4bGroth16Fixtures.sol:147` | «the statement the registry builds» | Es el statement **global** que el registry construía en M4b; el fixture se conserva sólo porque M7c lee `TENSOR_DIGEST` y `STATEMENT_ROOT` | No tocar: ya está acotado en `integrations/avalanche/test/README.md:19` («retired as an admission artifact»). Regenerarlo para corregir un comentario rompería el pin byte a byte de `m4b_fixture.sh` |
-| K-4 | nombre del fichero de la matriz | `Matriz de evidencia_ confirmado _ refutado _ parcial _ ya cubierto.md` | Convención del directorio: `kebab-case` (`triage-…`, `audit-…`, `handoff.md`) | La v2 se llama `matriz-evidencia-2026-10-22.md`; la fuente se conserva |
+| K-4 | nombre del fichero de la matriz | `Matriz de evidencia_ confirmado _ refutado _ parcial _ ya cubierto.md` | Convención del directorio: `kebab-case` (`triage-…`, `audit-…`, `registro local de traspaso (retirado)`) | La v2 se llama `matriz-evidencia-2026-10-22.md`; la fuente se conserva |
 
 ## 6. Checklist accionable
 
@@ -207,13 +207,13 @@ matriz desactualizada porque el código se lee como fuente de verdad.
 
 - [x] **C-1** Enlazar esta acta y la v2 desde `triage-mapa-2026-10-22.md` (§5,
       fila P0-4). *Criterio:* enlace bidireccional entre los tres documentos.
-- [x] **C-2** Fila S-016 en `SESSIONS.md` con `Commit = «este commit»` (la misma
-      convención que S-012) y `Root = adfd08d2…`, derivado **antes** del commit
+- [x] **C-2** Fila commit 84e6837 (root adfd08d2…) en `índice local retirado` con `Commit = «este commit»` (la misma
+      convención que root d8b63d29… (commit not recorded in the archived index)) y `Root = adfd08d2…`, derivado **antes** del commit
       porque `sha256sum verification/anchor_root.sha256` no depende del hash.
       *Por qué no un hash:* un commit no puede citar su propio SHA sin dejar de
       ser el mismo commit; `git show <commit>:verification/anchor_root.sha256 |
-      sha256sum` sobre el commit de la fila re-deriva el mismo valor en S-014,
-      S-015 y S-016, que es lo que hace verificable la trazabilidad.
+      sha256sum` sobre el commit de la fila re-deriva el mismo valor en commit a785770 (root adfd08d2…),
+      commit fa78fff (root adfd08d2…) y commit 84e6837 (root adfd08d2…), que es lo que hace verificable la trazabilidad.
 
 ### D. Verificación de cierre
 

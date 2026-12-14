@@ -693,7 +693,7 @@ restantes se desglosan en 13 derivadas del output, 7 estimaciones declaradas,
 HEAD  0cb4b34  docs(audit): mark the --resume hardening as applied (561e2cf)
 ?? docs/audit/eje-iv-crosscheck.py           (herramienta; untracked)
 ?? docs/audit/eje-iv-reproduction-report.md  (este informe; untracked hasta commit)
-?? docs/audit/session-report.md              (untracked por convención)
+?? docs/audit/informe local de metodología              (untracked por convención)
 ?? verification/baseline_2026-10-06/         (baseline local; no se commitea)
 ```
 

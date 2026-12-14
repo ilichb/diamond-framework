@@ -1,0 +1,4 @@
+id,date,class,status,artifact,command,algorithm,digest,sha256_current,claim
+TR-004,2026-12-10,A,archival,"integrations/avalanche/scripts/deploy_dryrun_output.txt","bash scripts/deploy_dryrun.sh",MD5,41fb72a858a4180fb31b3a2d4ceb4b32,"not available (historical 14-case artifact)","14 cases; byte-identical between two runs"
+TR-004,2026-12-10,A,archival,"integrations/avalanche/scripts/deploy_dryrun_output.txt","bash scripts/deploy_dryrun.sh",MD5,ec094c9127dd9d9813a7919d80e9d774,"not available (historical 15-case artifact)","15 cases; byte-identical between two runs"
+TR-004,2026-12-10,A,archival,"registry source verification","forge verify-contract",truncated-address-prefix,831fffd9,"not available","registry prefix accepted and verified"

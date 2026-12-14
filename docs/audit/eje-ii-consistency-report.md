@@ -150,7 +150,7 @@ Diff (`main.tex:564`):
 HEAD  c75cda2  chore(verification): add baseline orchestrator (run_all.sh)
 ?? docs/audit/eje-i-claims-report.md
 ?? docs/audit/eje-ii-consistency-report.md
-?? docs/audit/session-report.md          (untracked por convención)
+?? docs/audit/informe local de metodología          (untracked por convención)
 ?? verification/baseline_2026-10-06/     (baseline en curso; no se commitea)
 ```
 

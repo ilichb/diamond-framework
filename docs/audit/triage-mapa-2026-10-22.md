@@ -236,7 +236,7 @@ forma, y tres de ellas son baratas.
   `scripts/deploy_dryrun.sh` ya tiene los casos G–I de §5.12; falta el caso que
   falla cuando el manager se despliega sin la mitad de custodia y el
   `verify_fuji.sh` que lo comprueba en la cadena. No toca contratos.
-  **→ Hecho en S-018:** `DeployValidatorManager.deploy` revierte
+  **→ Hecho en root 5ff84501… (commit not recorded in the archived index):** `DeployValidatorManager.deploy` revierte
   `MissingRole("CUSTODY")` cuando `custody == address(0)` y la cadena no es la
   local, con dos tests en `DeployScripts.t.sol` (uno por cada mitad del guard).
   `verify_fuji.sh` ya comprobaba `manager.custody() == VAULT`; el guard cierra el
@@ -247,7 +247,7 @@ forma, y tres de ellas son baratas.
   origen es indistinguible de una publicación normal. Cambia la interfaz
   pública: va a un milestone con nota de despliegue (§5.12 ya es el precedente
   de cómo se documenta una firma nueva) y con tests de `revert` por mismatch.
-  **→ Hecho en S-018:** `AVIPRegistry` toma `sourceChainId` y `formulaDigest`
+  **→ Hecho en root 5ff84501… (commit not recorded in the archived index):** `AVIPRegistry` toma `sourceChainId` y `formulaDigest`
   como inmutables (cero rechazado en el constructor), `postCommitment` los exige
   y revierte `OriginMismatch` antes de escribir ningún slot; el evento
   `CommitmentPosted` los incluye. Seis tests nuevos en `AVIPRegistry.t.sol`,
@@ -302,14 +302,14 @@ forma, y tres de ellas son baratas.
 | 1 | Cerrar el test de `norm = p − 1` **o** documentar que el testigo `u64` no puede expresarlo y que el cierre es sólo del registry | `src/zk/tests/admission_statement.rs`, nota en `P-33` | El test existe y pasa, o la nota dice por qué no puede existir y `NormOutOfDomain` lo cubre en `M4dRealKey.t.sol` |
 | 2 | Re-medir `manager.admit` de punta a punta con `r = T(i)`, `S_min = 0.6`, y decidir qué `r` se tarifa | `verification/mechanism/`, nota de v0.2.1 | Los ratios 2.39×/1.82× se reproducen o se sustituyen por los medidos, con el `r` nombrado |
 | 3 | Decidir §5.5.7: opción (a) —admisión por `verifyEntry` keccak y retirada del ZK de la ruta de admisión— o (c) —bridge off-chain declarado— | `docs/architecture/implementation-plan.md` §5.5.7, `P-38` | Una frase de decisión con fecha, y la §4 del paper sin ninguna afirmación de cierre |
-| 4 | Registrar este triaje y el acta de la matriz (`checklist-matriz-evidencia-2026-10-22.md`, con su v2 `matriz-evidencia-2026-10-22.md`) en el índice (`SESSIONS.md`) y enlazarlos desde la ficha de `P-38` | `docs/audit/SESSIONS.md`, `audit-2026-10-20-in-progress.md` | Enlace bidireccional |
+| 4 | Registrar este triaje y el acta de la matriz (`checklist-matriz-evidencia-2026-10-22.md`, con su v2 `matriz-evidencia-2026-10-22.md`) en el índice de evidencia neutral y enlazarlos desde la ficha de `P-38` | `docs/audit/test-registry.md`, `audit-2026-10-20-in-progress.md` | Enlace bidireccional |
 
 ### P1 — M10, con cambio de interfaz y nota de despliegue
 
 | # | Acción | Archivos | Criterio de aceptación |
 |---|---|---|---|
-| 5 | **Hecho en S-018.** T-2: `sourceChainId` y `activeFormulaDigest` inmutables en el registry | `AVIPRegistry.sol`, `IAVIPRegistry.sol`, tests Foundry, nota §5.12-style | Publicación con `sourceChainId` distinto revierte; con digest distinto revierte; la publicación válida no sube el gas más de un `SLOAD` medido. ✔ Los dos `revert` y el «no consume época» están en `AVIPRegistry.t.sol`; el gas sólo paga los dos `bytes32` de calldata, porque un `immutable` se lee del bytecode y no toca `SLOAD` |
-| 6 | **Hecho en S-018.** T-1: guard de despliegue de custodia | `scripts/deploy_dryrun.sh`, `scripts/verify_fuji.sh` | El dry-run falla con un caso nuevo «manager sin custodia»; el caso queda en el README del script. ✔ El guard es de script (`MissingRole("CUSTODY")` fuera de la cadena local), con sus dos mitades en `DeployScripts.t.sol`; el dry run no puede probar la rama de Fuji sin roles vivos, así que esa mitad vive en el test |
+| 5 | **Hecho en root 5ff84501… (commit not recorded in the archived index).** T-2: `sourceChainId` y `activeFormulaDigest` inmutables en el registry | `AVIPRegistry.sol`, `IAVIPRegistry.sol`, tests Foundry, nota §5.12-style | Publicación con `sourceChainId` distinto revierte; con digest distinto revierte; la publicación válida no sube el gas más de un `SLOAD` medido. ✔ Los dos `revert` y el «no consume época» están en `AVIPRegistry.t.sol`; el gas sólo paga los dos `bytes32` de calldata, porque un `immutable` se lee del bytecode y no toca `SLOAD` |
+| 6 | **Hecho en root 5ff84501… (commit not recorded in the archived index).** T-1: guard de despliegue de custodia | `scripts/deploy_dryrun.sh`, `scripts/verify_fuji.sh` | El dry-run falla con un caso nuevo «manager sin custodia»; el caso queda en el README del script. ✔ El guard es de script (`MissingRole("CUSTODY")` fuera de la cadena local), con sus dos mitades en `DeployScripts.t.sol`; el dry run no puede probar la rama de Fuji sin roles vivos, así que esa mitad vive en el test |
 | 7 | T-3: `EpochMeta` con dominio separado | `src/datalayer/src/report.rs` (tests inline), `commitment.rs` | El digest viejo no cambia (test pineado verde); el nuevo está cubierto por un vector fijo |
 
 ### P2 — rechazado o diferido, con motivo escrito
