@@ -347,3 +347,13 @@ Questions, issues and discussions: use
 [GitHub Issues](https://github.com/ilichb/diamond-framework/issues).
 
 <div align="center"><sub>Research in progress — every measured number ships with its script; estimates are labelled.</sub></div>
+
+## AI-use disclosure
+
+This repository was developed with the assistance of AI tools (large language
+models) for technical drafting, code generation and review, and analysis. The
+author is responsible for the content and for verifying every claim; no
+authorship is attributed to AI tools. Numerical results are reproducible from
+the committed scripts and locks.
+
+_Disclosure approved by Ilich Blanco, 2026-12-11._
