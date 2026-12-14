@@ -94,6 +94,10 @@ verification program; claims in the paper without numerical backing are marked
 
 ---
 
+## Reviewer packet
+
+See [`docs/reviewer-packet.md`](docs/reviewer-packet.md) for the one-page state, reproduction commands, evidence map, known limits and questions for Avalanche developers.
+
 ## Repository layout
 
 ```
