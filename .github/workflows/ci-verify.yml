@@ -23,6 +23,11 @@ on:
       - 'verification/**'
       - 'verification/requirements.lock'
       - '.github/workflows/ci-verify.yml'
+  pull_request:
+    paths:
+      - 'verification/**'
+      - 'verification/requirements.lock'
+      - '.github/workflows/ci-verify.yml'
 
 permissions:
   contents: read
