@@ -1,0 +1,6 @@
+# structural only: LaTeX preamble/configuration
+docs/paper/main.tex:19
+docs/paper/main.tex:21
+docs/paper/main.tex:22
+docs/paper/main.tex:25
+docs/paper/main.tex:33

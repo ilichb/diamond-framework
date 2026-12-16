@@ -1,34 +1,1259 @@
 id,line,section,token,class,verified,evidence
-23,200,The Whitewashing Bound,1.415,UNIT,1.415225e+10 / 1e10 = 1.415,mfpt_bound_explicit_output.txt:27 (scientific notation)
-24,200,The Whitewashing Bound,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28 (implicit C*; scientific notation)
-31,207,The Whitewashing Bound,3.19,UNIT,3.1893e+07 / 1e7 = 3.19,mfpt_bound_explicit_output.txt:31; cited fref mfpt_jump_diffusion.py lacks it
-32,207,The Whitewashing Bound,7.5,ANALIT,log10(3.1893e+07) = 7.50,in-text: orders of magnitude of the factor 3.19e+07
-34,207,The Whitewashing Bound,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28; cited fref mfpt_jump_diffusion.py lacks it
-43,220,The Whitewashing Bound,26.6,UNIT,0.2655 x 100 = 26.6,dt_convergence_output.txt:26 (rel_err +0.2655)
-48,221,The Whitewashing Bound,13.5,UNIT,0.1351 x 100 = 13.5,dt_convergence_output.txt:27 (rel_err +0.1351)
-100,289,Integro-Differential Formulation,0.68,ANALIT,0.8 x 0.85 = 0.68,in-text: C_R(y r) = 0.8 y r / (1+0.85 r) with y = 0.85
-104,291,Integro-Differential Formulation,0.68,ANALIT,0.8 x 0.85 = 0.68,eq:running-reward (main.tex:286); cited fref cr_ide_solver.py lacks it
-117,318,Summary of the Section,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28 (restated in section summary)
-160,518,Repair Options,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39 (labelled estimado); thousands separators
-161,534,Repair Options,1.08,UNIT,1080501 / 1e6 = 1.08,soundness_zk_check_output.txt:20 (thousands separators)
-163,538,Repair Options,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39
-164,544,Recursive Verification,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39
+522,43,front,94438,DESIGN,parameter/definition,in-text: main.tex:43
+523,43,front,3.9,DESIGN,parameter/definition,in-text: main.tex:43
+524,119,Reproducibility,67,EMPIR,see source,main.tex:119; verification/README.md; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+525,119,Reproducibility,15,EMPIR,see source,main.tex:119; verification/README.md; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+526,119,Reproducibility,24,EMPIR,see source,main.tex:119; verification/README.md; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+527,119,Reproducibility,10,EMPIR,see source,main.tex:119; verification/README.md; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+528,132,The CIR Process,2,DESIGN,parameter/definition,in-text: main.tex:132
+530,153,Domain Validity Under Jumps,0.5,DESIGN,parameter/definition,in-text: main.tex:153
+531,153,Domain Validity Under Jumps,1.0,DESIGN,parameter/definition,in-text: main.tex:153
+532,153,Domain Validity Under Jumps,0.8,DESIGN,parameter/definition,in-text: main.tex:153
+533,153,Domain Validity Under Jumps,2,DESIGN,parameter/definition,in-text: main.tex:153
+536,153,Domain Validity Under Jumps,0.64,DESIGN,parameter/definition,in-text: main.tex:153
+538,153,Domain Validity Under Jumps,0.15,DESIGN,parameter/definition,in-text: main.tex:153
+539,153,Domain Validity Under Jumps,0.3,DESIGN,parameter/definition,in-text: main.tex:153
+540,153,Domain Validity Under Jumps,5,DESIGN,parameter/definition,in-text: main.tex:153
+541,163,Domain Validity Under Jumps,40.58,EMPIR,table value,table tab:positivity; verification/stochastics/sim_positivity.py
+542,164,Domain Validity Under Jumps,0.0000,EMPIR,table value,table tab:positivity; verification/stochastics/sim_positivity.py
+543,169,Domain Validity Under Jumps,100000,EMPIR,see source,main.tex:169; verification/stochastics/sim_positivity.py
+544,169,Domain Validity Under Jumps,0.001,EMPIR,see source,main.tex:169; verification/stochastics/sim_positivity.py
+545,171,Domain Validity Under Jumps,40.58,DESIGN,parameter/definition,in-text: main.tex:171
+546,174,The Whitewashing Bound,2,ANALIT,in-text,in-text: main.tex:174
+550,177,The Whitewashing Bound,2,ANALIT,equation,in-text: main.tex:177 (equation)
+551,181,The Whitewashing Bound,2,DESIGN,parameter/definition,in-text: main.tex:181
+552,186,The Whitewashing Bound,2,ANALIT,equation,in-text: main.tex:186 (equation)
+554,203,The Whitewashing Bound,0.5,EMPIR,table value,table tab:mfpt; main.tex:203
+555,203,The Whitewashing Bound,0.8,EMPIR,table value,table tab:mfpt; main.tex:203
+556,203,The Whitewashing Bound,11.2203,EMPIR,table value,table tab:mfpt; main.tex:203
+557,203,The Whitewashing Bound,19.965,EMPIR,table value,table tab:mfpt; main.tex:203
+558,203,The Whitewashing Bound,0.562,EMPIR,table value,table tab:mfpt; main.tex:203
+559,204,The Whitewashing Bound,2.0,EMPIR,table value,table tab:mfpt; main.tex:204
+560,204,The Whitewashing Bound,0.5,EMPIR,table value,table tab:mfpt; main.tex:204
+561,204,The Whitewashing Bound,443.7374,EMPIR,table value,table tab:mfpt; main.tex:204
+23,204,The Whitewashing Bound,1.415,UNIT,1.415225e+10 / 1e10 = 1.415,mfpt_bound_explicit_output.txt:27 (scientific notation)
+562,204,The Whitewashing Bound,10,EMPIR,table value,table tab:mfpt; main.tex:204
+24,204,The Whitewashing Bound,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28 (implicit C*; scientific notation)
+565,209,The Whitewashing Bound,0.8,EMPIR,see source,main.tex:209; verification/stochastics/mfpt_jump_diffusion.py
+566,209,The Whitewashing Bound,19.38,EMPIR,see source,main.tex:209; verification/stochastics/mfpt_jump_diffusion.py
+567,209,The Whitewashing Bound,710.5,EMPIR,see source,main.tex:209; verification/stochastics/mfpt_jump_diffusion.py
+568,209,The Whitewashing Bound,1.0,EMPIR,see source,main.tex:209; verification/stochastics/mfpt_jump_diffusion.py
+569,209,The Whitewashing Bound,0.82,EMPIR,see source,main.tex:209; verification/stochastics/mfpt_jump_diffusion.py
+570,211,The Whitewashing Bound,1.78,ANALIT,in-text,in-text: main.tex:211
+31,211,The Whitewashing Bound,3.19,UNIT,3.1893e+07 / 1e7 = 3.19,mfpt_bound_explicit_output.txt:31; cited fref mfpt_jump_diffusion.py lacks it
+571,211,The Whitewashing Bound,10,ANALIT,in-text,in-text: main.tex:211
+572,211,The Whitewashing Bound,7,ANALIT,in-text,in-text: main.tex:211
+32,211,The Whitewashing Bound,7.5,ANALIT,log10(3.1893e+07) = 7.50,in-text: orders of magnitude of the factor 3.19e+07
+573,211,The Whitewashing Bound,0.562,ANALIT,in-text,in-text: main.tex:211
+34,211,The Whitewashing Bound,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28; cited fref mfpt_jump_diffusion.py lacks it
+575,222,The Whitewashing Bound,0.5,EMPIR,table value,table tab:dt-convergence; main.tex:222
+576,222,The Whitewashing Bound,0.8,EMPIR,table value,table tab:dt-convergence; main.tex:222
+577,222,The Whitewashing Bound,2.0,EMPIR,table value,table tab:dt-convergence; main.tex:222
+579,224,The Whitewashing Bound,0.02,EMPIR,table value,table tab:dt-convergence; main.tex:224
+580,224,The Whitewashing Bound,12.3115,EMPIR,table value,table tab:dt-convergence; main.tex:224
+581,224,The Whitewashing Bound,9.7,EMPIR,table value,table tab:dt-convergence; main.tex:224
+582,224,The Whitewashing Bound,561.55,EMPIR,table value,table tab:dt-convergence; main.tex:224
+43,224,The Whitewashing Bound,26.6,UNIT,0.2655 x 100 = 26.6,dt_convergence_output.txt:26 (rel_err +0.2655)
+583,225,The Whitewashing Bound,0.005,EMPIR,table value,table tab:dt-convergence; main.tex:225
+584,225,The Whitewashing Bound,11.7708,EMPIR,table value,table tab:dt-convergence; main.tex:225
+585,225,The Whitewashing Bound,4.9,EMPIR,table value,table tab:dt-convergence; main.tex:225
+586,225,The Whitewashing Bound,503.71,EMPIR,table value,table tab:dt-convergence; main.tex:225
+48,225,The Whitewashing Bound,13.5,UNIT,0.1351 x 100 = 13.5,dt_convergence_output.txt:27 (rel_err +0.1351)
+587,226,The Whitewashing Bound,0.001,EMPIR,table value,table tab:dt-convergence; main.tex:226
+588,226,The Whitewashing Bound,11.3334,EMPIR,table value,table tab:dt-convergence; main.tex:226
+589,226,The Whitewashing Bound,1.0,EMPIR,table value,table tab:dt-convergence; main.tex:226
+590,226,The Whitewashing Bound,461.83,EMPIR,table value,table tab:dt-convergence; main.tex:226
+591,226,The Whitewashing Bound,4.1,EMPIR,table value,table tab:dt-convergence; main.tex:226
+592,227,The Whitewashing Bound,0.0005,EMPIR,table value,table tab:dt-convergence; main.tex:227
+593,227,The Whitewashing Bound,11.2453,EMPIR,table value,table tab:dt-convergence; main.tex:227
+594,227,The Whitewashing Bound,0.2,EMPIR,table value,table tab:dt-convergence; main.tex:227
+595,234,The Whitewashing Bound,300,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+596,234,The Whitewashing Bound,20000,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+597,234,The Whitewashing Bound,39.7,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+599,234,The Whitewashing Bound,0.9973,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+600,234,The Whitewashing Bound,2,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+601,234,The Whitewashing Bound,0.9858,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+602,234,The Whitewashing Bound,6,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+603,234,The Whitewashing Bound,0.9927,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+604,234,The Whitewashing Bound,0.0038,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+605,234,The Whitewashing Bound,0.9214,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+606,234,The Whitewashing Bound,635.7,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+607,234,The Whitewashing Bound,443.7,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+608,234,The Whitewashing Bound,43,EMPIR,see source,main.tex:234; verification/stochastics/censoring_test.py
+609,236,The Whitewashing Bound,2,ANALIT,in-text,in-text: main.tex:236
+610,236,The Whitewashing Bound,43,ANALIT,in-text,in-text: main.tex:236
+611,239,Stationary Distribution,2,ANALIT,in-text,in-text: main.tex:239
+613,242,Stationary Distribution,2,ANALIT,equation,in-text: main.tex:242 (equation)
+617,249,Stationary Distribution,2,ANALIT,equation,in-text: main.tex:249 (equation)
+620,253,Stationary Distribution,50,EMPIR,see source,main.tex:253; verification/stochastics/stationary_stats.py
+622,264,Stationary Distribution,0.5,EMPIR,table value,table tab:stationary-moments; main.tex:264
+623,264,Stationary Distribution,0.8,EMPIR,table value,table tab:stationary-moments; main.tex:264
+624,264,Stationary Distribution,1.000000,EMPIR,table value,table tab:stationary-moments; main.tex:264
+625,264,Stationary Distribution,0.998296,EMPIR,table value,table tab:stationary-moments; main.tex:264
+626,264,Stationary Distribution,0.17,EMPIR,table value,table tab:stationary-moments; main.tex:264
+627,264,Stationary Distribution,0.640000,EMPIR,table value,table tab:stationary-moments; main.tex:264
+628,264,Stationary Distribution,0.637595,EMPIR,table value,table tab:stationary-moments; main.tex:264
+629,264,Stationary Distribution,0.38,EMPIR,table value,table tab:stationary-moments; main.tex:264
+630,265,Stationary Distribution,2.0,EMPIR,table value,table tab:stationary-moments; main.tex:265
+631,265,Stationary Distribution,0.5,EMPIR,table value,table tab:stationary-moments; main.tex:265
+632,265,Stationary Distribution,1.000000,EMPIR,table value,table tab:stationary-moments; main.tex:265
+633,265,Stationary Distribution,1.000062,EMPIR,table value,table tab:stationary-moments; main.tex:265
+634,265,Stationary Distribution,0.006,EMPIR,table value,table tab:stationary-moments; main.tex:265
+635,265,Stationary Distribution,0.062500,EMPIR,table value,table tab:stationary-moments; main.tex:265
+636,265,Stationary Distribution,0.063097,EMPIR,table value,table tab:stationary-moments; main.tex:265
+637,265,Stationary Distribution,0.96,EMPIR,table value,table tab:stationary-moments; main.tex:265
+638,270,Stationary Distribution,2.2,ANALIT,in-text,in-text: main.tex:270
+639,270,Stationary Distribution,1.50,ANALIT,in-text,in-text: main.tex:270
+640,270,Stationary Distribution,4.80,ANALIT,in-text,in-text: main.tex:270
+641,270,Stationary Distribution,1.5050,ANALIT,in-text,in-text: main.tex:270
+642,270,Stationary Distribution,4.7770,ANALIT,in-text,in-text: main.tex:270
+643,272,Stationary Distribution,95,ANALIT,in-text,in-text: main.tex:272
+644,272,Stationary Distribution,0.00354,ANALIT,in-text,in-text: main.tex:272
+645,272,Stationary Distribution,0.557,ANALIT,in-text,in-text: main.tex:272
+646,272,Stationary Distribution,0.00479,ANALIT,in-text,in-text: main.tex:272
+647,272,Stationary Distribution,0.201,ANALIT,in-text,in-text: main.tex:272
+648,272,Stationary Distribution,50000,ANALIT,in-text,in-text: main.tex:272
+649,272,Stationary Distribution,2500,ANALIT,in-text,in-text: main.tex:272
+650,278,Integro-Differential Formulation,2,ANALIT,equation,in-text: main.tex:278 (equation)
+654,282,Integro-Differential Formulation,2,ANALIT,in-text,in-text: main.tex:282
+656,287,Integro-Differential Formulation,2,ANALIT,equation,in-text: main.tex:287 (equation)
+660,291,Integro-Differential Formulation,0.8,ANALIT,in-text,in-text: main.tex:291
+661,293,Integro-Differential Formulation,2,ANALIT,in-text,in-text: main.tex:293
+662,293,Integro-Differential Formulation,3,ANALIT,in-text,in-text: main.tex:293
+663,293,Integro-Differential Formulation,0.85,ANALIT,in-text,in-text: main.tex:293
+664,293,Integro-Differential Formulation,0.15,ANALIT,in-text,in-text: main.tex:293
+100,293,Integro-Differential Formulation,0.68,ANALIT,0.8 x 0.85 = 0.68,in-text: C_R(y r) = 0.8 y r / (1+0.85 r) with y = 0.85
+665,295,Integro-Differential Formulation,0.8,ANALIT,equation,in-text: main.tex:295 (equation)
+666,295,Integro-Differential Formulation,2,ANALIT,equation,in-text: main.tex:295 (equation)
+669,295,Integro-Differential Formulation,3,ANALIT,equation,in-text: main.tex:295 (equation)
+104,295,Integro-Differential Formulation,0.68,ANALIT,0.8 x 0.85 = 0.68,eq:running-reward (main.tex:286); cited fref cr_ide_solver.py lacks it
+673,298,Integro-Differential Formulation,2,EMPIR,see source,main.tex:298; verification/stochastics/cr_ide_solver.py
+675,298,Integro-Differential Formulation,0.33,EMPIR,see source,main.tex:298; verification/stochastics/cr_ide_solver.py
+676,298,Integro-Differential Formulation,0.61,EMPIR,see source,main.tex:298; verification/stochastics/cr_ide_solver.py
+677,298,Integro-Differential Formulation,0.8,EMPIR,see source,main.tex:298; verification/stochastics/cr_ide_solver.py
+678,298,Integro-Differential Formulation,1.0,EMPIR,see source,main.tex:298; verification/stochastics/cr_ide_solver.py
+679,316,Summary of the Section,0.9858,EMPIR,summary row,table tab:sec2-summary; censoring_test.py
+680,316,Summary of the Section,0.9973,EMPIR,summary row,table tab:sec2-summary; censoring_test.py
+681,322,Summary of the Section,40.58,ANALIT,in-text,in-text: main.tex:322
+682,322,Summary of the Section,0.0000,ANALIT,in-text,in-text: main.tex:322
+683,322,Summary of the Section,11.2203,ANALIT,in-text,in-text: main.tex:322
+684,322,Summary of the Section,443.7374,ANALIT,in-text,in-text: main.tex:322
+685,322,Summary of the Section,0.562,ANALIT,in-text,in-text: main.tex:322
+117,322,Summary of the Section,3.14,UNIT,3.135455e-08 / 1e-8 = 3.14,mfpt_bound_explicit_output.txt:28 (restated in section summary)
+686,322,Summary of the Section,10,ANALIT,in-text,in-text: main.tex:322
+687,322,Summary of the Section,11.2453,ANALIT,in-text,in-text: main.tex:322
+688,322,Summary of the Section,5,ANALIT,in-text,in-text: main.tex:322
+690,331,Tensor Representation of Reputation,"0,1",ANALIT,equation,in-text: main.tex:331 (equation)
+691,335,Tensor Representation of Reputation,20,DESIGN,parameter/definition,in-text: main.tex:335
+692,335,Tensor Representation of Reputation,5,DESIGN,parameter/definition,in-text: main.tex:335
+694,337,Tensor Representation of Reputation,500,ANALIT,in-text,in-text: main.tex:337
+696,343,Tucker Decomposition,2,ANALIT,equation,in-text: main.tex:343 (equation)
+697,347,Tucker Decomposition,2,DESIGN,parameter/definition,in-text: main.tex:347
+698,349,Tucker Decomposition,4,ANALIT,in-text,in-text: main.tex:349
+699,349,Tucker Decomposition,3,ANALIT,in-text,in-text: main.tex:349
+701,352,Tucker Decomposition,146,ANALIT,equation,in-text: main.tex:352 (equation)
+702,356,Tucker Decomposition,500,EMPIR,see source,main.tex:356; verification/tensor/tucker_analysis.py
+703,356,Tucker Decomposition,3.4247,EMPIR,see source,main.tex:356; verification/tensor/tucker_analysis.py
+704,356,Tucker Decomposition,70.8,EMPIR,see source,main.tex:356; verification/tensor/tucker_analysis.py
+705,366,Reconstruction Error,"4,3",ANALIT,in-text,in-text: main.tex:366
+706,366,Reconstruction Error,3,ANALIT,in-text,in-text: main.tex:366
+707,370,Reconstruction Error,"4,3",EMPIR,table value,table tab:tensor-error; main.tex:370
+708,370,Reconstruction Error,3,EMPIR,table value,table tab:tensor-error; main.tex:370
+709,377,Reconstruction Error,73.068,EMPIR,table value,table tab:tensor-error; main.tex:377
+710,377,Reconstruction Error,0.000,EMPIR,table value,table tab:tensor-error; main.tex:377
+711,377,Reconstruction Error,4.8,EMPIR,table value,table tab:tensor-error; main.tex:377
+712,377,Reconstruction Error,10,EMPIR,table value,table tab:tensor-error; main.tex:377
+713,378,Reconstruction Error,0.05,EMPIR,table value,table tab:tensor-error; main.tex:378
+714,378,Reconstruction Error,45.261,EMPIR,table value,table tab:tensor-error; main.tex:378
+715,378,Reconstruction Error,0.993,EMPIR,table value,table tab:tensor-error; main.tex:378
+716,378,Reconstruction Error,2.19,EMPIR,table value,table tab:tensor-error; main.tex:378
+717,379,Reconstruction Error,6.407,EMPIR,table value,table tab:tensor-error; main.tex:379
+718,379,Reconstruction Error,5.493,EMPIR,table value,table tab:tensor-error; main.tex:379
+719,379,Reconstruction Error,85.74,EMPIR,table value,table tab:tensor-error; main.tex:379
+720,380,Reconstruction Error,6.775,EMPIR,table value,table tab:tensor-error; main.tex:380
+721,380,Reconstruction Error,3.559,EMPIR,table value,table tab:tensor-error; main.tex:380
+722,380,Reconstruction Error,52.53,EMPIR,table value,table tab:tensor-error; main.tex:380
+723,385,Reconstruction Error,0.5,ANALIT,in-text,in-text: main.tex:385
+724,385,Reconstruction Error,"0,1",ANALIT,in-text,in-text: main.tex:385
+725,389,Reconstruction Error,4.8,ANALIT,in-text,in-text: main.tex:389
+726,389,Reconstruction Error,10,ANALIT,in-text,in-text: main.tex:389
+727,391,Reconstruction Error,200,ANALIT,in-text,in-text: main.tex:391
+728,391,Reconstruction Error,0.848,ANALIT,in-text,in-text: main.tex:391
+729,391,Reconstruction Error,0.938,ANALIT,in-text,in-text: main.tex:391
+730,391,Reconstruction Error,0.892,ANALIT,in-text,in-text: main.tex:391
+731,393,Reconstruction Error,3,ANALIT,in-text,in-text: main.tex:393
+732,393,Reconstruction Error,4,ANALIT,in-text,in-text: main.tex:393
+733,393,Reconstruction Error,52.53,ANALIT,in-text,in-text: main.tex:393
+735,393,Reconstruction Error,"4,5",ANALIT,in-text,in-text: main.tex:393
+736,393,Reconstruction Error,5,ANALIT,in-text,in-text: main.tex:393
+737,397,Reconstruction Error,"4,3",DESIGN,parameter/definition,in-text: main.tex:397
+738,397,Reconstruction Error,3,DESIGN,parameter/definition,in-text: main.tex:397
+739,411,Error Versus Rank,"1,1",EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+740,411,Error Versus Rank,31,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+741,411,Error Versus Rank,16.13,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+742,411,Error Versus Rank,5.02,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+743,412,Error Versus Rank,"2,2",EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+744,412,Error Versus Rank,2,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+745,412,Error Versus Rank,68,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+746,412,Error Versus Rank,7.35,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+747,412,Error Versus Rank,3.24,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+748,413,Error Versus Rank,"3,3",EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+749,413,Error Versus Rank,3,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+750,413,Error Versus Rank,117,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+751,413,Error Versus Rank,4.27,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+752,413,Error Versus Rank,2.32,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+753,414,Error Versus Rank,"4,3",EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+754,414,Error Versus Rank,3,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+755,414,Error Versus Rank,146,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+756,414,Error Versus Rank,3.42,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+757,414,Error Versus Rank,2.19,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+758,415,Error Versus Rank,"5,5",EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+759,415,Error Versus Rank,5,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+760,415,Error Versus Rank,275,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+761,415,Error Versus Rank,1.82,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+762,415,Error Versus Rank,1.52,EMPIR,table value,table tab:tensor-rank; verification/tensor/tucker_analysis.py
+763,420,Error Versus Rank,"4,3",DESIGN,parameter/definition,in-text: main.tex:420
+764,420,Error Versus Rank,3,DESIGN,parameter/definition,in-text: main.tex:420
+765,427,Tucker Is Not in the Security Path,3.42,ANALIT,in-text,in-text: main.tex:427
+766,429,Tucker Is Not in the Security Path,3.4247,ANALIT,in-text,in-text: main.tex:429
+767,443,Summary of the Section,500,EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+768,443,Summary of the Section,146,EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+769,445,Summary of the Section,85.7,EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+770,446,Summary of the Section,"4,3",EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+771,446,Summary of the Section,3,EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+772,446,Summary of the Section,52.5,EMPIR,summary row,table tab:sec3-summary; tucker_analysis.py
+773,461,Circuit Specification,500,ANALIT,equation,in-text: main.tex:461 (equation)
+774,467,Circuit Specification,500,ANALIT,in-text,in-text: main.tex:467
+775,469,Circuit Specification,306253,ANALIT,in-text,in-text: main.tex:469
+776,469,Circuit Specification,306275,ANALIT,in-text,in-text: main.tex:469
+777,471,Circuit Specification,0.5,DESIGN,parameter/definition,in-text: main.tex:471
+778,475,Circuit Specification,2,ANALIT,in-text,in-text: main.tex:475
+780,491,Soundness Failure,0.223607,EMPIR,table value,table tab:zk-soundness; main.tex:491
+781,491,Soundness Failure,0.5,EMPIR,table value,table tab:zk-soundness; main.tex:491
+782,492,Soundness Failure,1.000000,EMPIR,table value,table tab:zk-soundness; main.tex:492
+783,492,Soundness Failure,0.5,EMPIR,table value,table tab:zk-soundness; main.tex:492
+784,510,Repair Options,292,EMPIR,table value,table tab:primitive-gas; main.tex:510
+785,511,Repair Options,6142,EMPIR,table value,table tab:primitive-gas; main.tex:511
+786,512,Repair Options,45000,EMPIR,table value,table tab:primitive-gas; main.tex:512
+787,512,Repair Options,34000,EMPIR,table value,table tab:primitive-gas; main.tex:512
+788,512,Repair Options,142,EMPIR,table value,table tab:primitive-gas; main.tex:512
+789,517,Repair Options,4,DESIGN,parameter/definition,in-text: main.tex:517
+790,517,Repair Options,181142,DESIGN,parameter/definition,in-text: main.tex:517
+791,528,Repair Options,3621,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+792,528,Repair Options,0.20,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+793,529,Repair Options,1080501,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+794,529,Repair Options,0.20,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+795,530,Repair Options,240261,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+796,530,Repair Options,0.20,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+797,531,Repair Options,1.22,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+798,532,Repair Options,94438,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+799,532,Repair Options,256,EMPIR,table value,table tab:design-gas; verification/zk/soundness_zk_check.py; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+800,537,Repair Options,"247,211",DESIGN,parameter/definition,in-text: main.tex:537
+801,537,Repair Options,306253,DESIGN,parameter/definition,in-text: main.tex:537
+802,537,Repair Options,"223,403",DESIGN,parameter/definition,in-text: main.tex:537
+803,537,Repair Options,"286,144",DESIGN,parameter/definition,in-text: main.tex:537
+804,537,Repair Options,94438,DESIGN,parameter/definition,in-text: main.tex:537
+805,537,Repair Options,3.9,DESIGN,parameter/definition,in-text: main.tex:537
+806,537,Repair Options,256,DESIGN,parameter/definition,in-text: main.tex:537
+807,543,Repair Options,720,ANALIT,equation,in-text: main.tex:543 (equation)
+808,543,Repair Options,900,ANALIT,equation,in-text: main.tex:543 (equation)
+809,543,Repair Options,1500,ANALIT,equation,in-text: main.tex:543 (equation)
+810,543,Repair Options,500,ANALIT,equation,in-text: main.tex:543 (equation)
+811,547,Repair Options,2,ANALIT,in-text,in-text: main.tex:547
+812,547,Repair Options,573,ANALIT,in-text,in-text: main.tex:547
+813,549,Repair Options,1080501,ANALIT,in-text,in-text: main.tex:549
+814,551,Repair Options,240261,ANALIT,in-text,in-text: main.tex:551
+815,551,Repair Options,94438,ANALIT,in-text,in-text: main.tex:551
+816,551,Repair Options,3.9,ANALIT,in-text,in-text: main.tex:551
+817,551,Repair Options,153688,ANALIT,in-text,in-text: main.tex:551
+818,551,Repair Options,6.3,ANALIT,in-text,in-text: main.tex:551
+819,553,Repair Options,1.22,ANALIT,in-text,in-text: main.tex:553
+820,553,Repair Options,"1,248",ANALIT,in-text,in-text: main.tex:553
+821,553,Repair Options,0.72,ANALIT,in-text,in-text: main.tex:553
+822,553,Repair Options,500,ANALIT,in-text,in-text: main.tex:553
+823,553,Repair Options,31,ANALIT,in-text,in-text: main.tex:553
+824,555,Repair Options,94438,EMPIR,see source,main.tex:555; src/zk/src/bridge.rs
+825,555,Repair Options,256,EMPIR,see source,main.tex:555; src/zk/src/bridge.rs
+826,555,Repair Options,3.9,EMPIR,see source,main.tex:555; src/zk/src/bridge.rs
+827,555,Repair Options,"286,144",EMPIR,see source,main.tex:555; src/zk/src/bridge.rs
+828,555,Repair Options,306253,EMPIR,see source,main.tex:555; src/zk/src/bridge.rs
+829,559,Direct Verification and the Recursive Option,"286,144",DESIGN,parameter/definition,in-text: main.tex:559
+830,559,Direct Verification and the Recursive Option,"223,403",DESIGN,parameter/definition,in-text: main.tex:559
+831,559,Direct Verification and the Recursive Option,306253,DESIGN,parameter/definition,in-text: main.tex:559
+832,563,Succinctness and the Cost of Ingesting the Tensor,2,EMPIR,see source,main.tex:563; verification/zk/succinctness_comparison.py
+833,565,Succinctness and the Cost of Ingesting the Tensor,4,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+834,565,Succinctness and the Cost of Ingesting the Tensor,16,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+835,565,Succinctness and the Cost of Ingesting the Tensor,500,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+836,565,Succinctness and the Cost of Ingesting the Tensor,254,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+838,565,Succinctness and the Cost of Ingesting the Tensor,32,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+839,565,Succinctness and the Cost of Ingesting the Tensor,16000,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+840,565,Succinctness and the Cost of Ingesting the Tensor,256000,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+841,565,Succinctness and the Cost of Ingesting the Tensor,2,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+842,565,Succinctness and the Cost of Ingesting the Tensor,428064,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+843,565,Succinctness and the Cost of Ingesting the Tensor,684064,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+844,565,Succinctness and the Cost of Ingesting the Tensor,455430,EMPIR,see source,main.tex:565; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
 165,567,Succinctness and the Cost of Ingesting the Tensor,2.2,ANALIT,684064 / 306253 = 2.23,recompute.py paper_strings.txt ingest.306253; 684064 from succinctness_comparison_output.txt:28
-167,560,Succinctness and the Cost of Ingesting the Tensor,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39; cited fref GasBenchmarks.sol lacks it
-171,583,Summary of the Section,1.08,UNIT,1080501 / 1e6 = 1.08,soundness_zk_check_output.txt:20
-174,587,Summary of the Section,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39
-176,622,The Normalization Problem,0.037,ANALIT,1 / 27.2 = 0.0368,in-text: per-edge weight 1/27.2 (main.tex:590)
-182,634,The Normalization Problem,0.037,ANALIT,1 / 27.2 = 0.0368,in-text table restating main.tex:590
-232,724,Null Distribution and Calibration,2.52,ANALIT,(9.1371 - 8.8601) / 0.1101 = 2.52,calibration_modularity_output.txt:9 (q99 / mean / std)
-280,754,Detection Power,97.2,UNIT,0.9720 x 100 = 97.2,calibration_modularity_output.txt:18 and wilson_intervals_output.txt:12
-456,1168,Recommendation,77.6,UNIT,0.7764 x 100 = 77.6,simulate_bootstrap_net_gain_output.txt:19
-468,1263,On-Chain Gas Costs,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39
-486,1303,Summary of the Section,6.5,UNIT,6500000 / 1e6 = 6.5,succinctness_comparison_output.txt:39
-510,1408,Summary of the Section,10.2,REF,subsections 10.1-10.10 exist under Limitations (section 10),main.tex:1228-1304
-511,1409,Summary of the Section,10.2,REF,subsection 10.2 = Summary of the Section,main.tex:1304
-512,1303,Evaluation,730,ANALIT,k*omega*0.2236*1e18 / 306253 = 730.1 gwei,recompute.py paper_strings.txt gwei.306253; formula of gas_break_even.py:38
-513,1292,Evaluation,306253,UNIT,cold path of verifyThreshold under the installed four-input key = 306253 gas (warm 247211),M4dRealKey.t.sol (committed); logs/manager_admit_m4d.txt; recompute.py
-514,1303,Evaluation,395255,UNIT,manager.admit cold first admission under the installed key = 395255 gas (395220 with the blob helper excluded),docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/logs/manager_admit_m4d.txt; recompute.py
-515,1303,Evaluation,566,ANALIT,k*omega*0.2236*1e18 / 395255 = 565.7 gwei,recompute.py paper_strings.txt gwei.395255
-516,1294,Evaluation,286144,UNIT,cold path of verifyThreshold under V3's three-input key = 286144 gas (warm 223403); measured 2026-10-20 at commit 70f225c; cannot be installed today (PublicInputsMismatch 3 vs 4),docs/audit/evidence/2026-10-20-pocs/RUN-LOG.md (HEAD 70f225c); docs/audit/evidence/2026-10-20-pocs/logs/gas_break_even.txt rows 286144 and 223403; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/README.md; recompute.py
-517,1292,Evaluation,223403,UNIT,verifyThreshold warm under V3's three-input key = 223403 gas (installed key warm = 247211),docs/audit/evidence/2026-10-20-pocs/logs/gas_break_even.txt; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/logs/manager_admit_m4d.txt for 247211; recompute.py WARM
+845,567,Succinctness and the Cost of Ingesting the Tensor,306253,ANALIT,in-text,in-text: main.tex:567
+846,567,Succinctness and the Cost of Ingesting the Tensor,286144,ANALIT,in-text,in-text: main.tex:567
+847,571,Succinctness and the Cost of Ingesting the Tensor,43113,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+848,577,Succinctness and the Cost of Ingesting the Tensor,1636731,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+849,577,Succinctness and the Cost of Ingesting the Tensor,2.62,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+850,577,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+851,578,Succinctness and the Cost of Ingesting the Tensor,408820,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+852,578,Succinctness and the Cost of Ingesting the Tensor,6.54,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+853,578,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+854,579,Succinctness and the Cost of Ingesting the Tensor,2210748,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+855,579,Succinctness and the Cost of Ingesting the Tensor,3.54,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+856,579,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+857,580,Succinctness and the Cost of Ingesting the Tensor,1948628,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+858,580,Succinctness and the Cost of Ingesting the Tensor,3.12,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+859,580,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+860,581,Succinctness and the Cost of Ingesting the Tensor,1582073,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+861,581,Succinctness and the Cost of Ingesting the Tensor,2.53,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+862,581,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+863,583,Succinctness and the Cost of Ingesting the Tensor,7787000,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+864,583,Succinctness and the Cost of Ingesting the Tensor,1.25,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+865,583,Succinctness and the Cost of Ingesting the Tensor,10,EMPIR,table value,table tab:fuji-gas; integrations/avalanche/scripts/fuji_20261018/; verification/fuji/read_fuji_gas.py
+866,589,Estimates and Their Provenance,104963,EMPIR,see source,main.tex:589; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+867,589,Estimates and Their Provenance,240,EMPIR,see source,main.tex:589; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+868,589,Estimates and Their Provenance,60748,EMPIR,see source,main.tex:589; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+869,589,Estimates and Their Provenance,500,EMPIR,see source,main.tex:589; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+870,591,Estimates and Their Provenance,94438,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+871,591,Estimates and Their Provenance,128,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+872,591,Estimates and Their Provenance,256,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+873,591,Estimates and Their Provenance,3.9,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+874,591,Estimates and Their Provenance,1.22,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+875,591,Estimates and Their Provenance,0.72,EMPIR,see source,main.tex:591; src/zk/scripts/m4b_output.txt
+876,593,Estimates and Their Provenance,0.223607,ANALIT,in-text,in-text: main.tex:593
+877,593,Estimates and Their Provenance,1.000000,ANALIT,in-text,in-text: main.tex:593
+878,608,Summary of the Section,3621,EMPIR,summary row,table tab:sec4-summary; soundness_zk_check.py
+161,609,Summary of the Section,1.08,UNIT,1080501 / 1e6 = 1.08,soundness_zk_check_output.txt:20 (thousands separators)
+879,609,Summary of the Section,10,EMPIR,summary row,table tab:sec4-summary; soundness_zk_check.py
+880,609,Summary of the Section,6,EMPIR,summary row,table tab:sec4-summary; soundness_zk_check.py
+881,610,Summary of the Section,240261,EMPIR,summary row,table tab:sec4-summary; soundness_zk_check.py
+882,611,Summary of the Section,1.22,EMPIR,summary row,table tab:sec4-summary; soundness_zk_check.py
+883,612,Summary of the Section,94438,EMPIR,summary row,table tab:sec4-summary; src/zk/scripts/m4b_output.txt
+884,612,Summary of the Section,3.9,EMPIR,summary row,table tab:sec4-summary; src/zk/scripts/m4b_output.txt
+885,612,Summary of the Section,128,EMPIR,summary row,table tab:sec4-summary; src/zk/scripts/m4b_output.txt
+886,613,Summary of the Section,4,EMPIR,summary row,table tab:sec4-summary; GasBenchmarks.sol
+887,613,Summary of the Section,181142,EMPIR,summary row,table tab:sec4-summary; GasBenchmarks.sol
+888,615,Summary of the Section,684064,EMPIR,summary row,table tab:sec4-summary; succinctness_comparison.py
+889,635,The Collaboration Graph,500,DESIGN,parameter/definition,in-text: main.tex:635
+890,635,The Collaboration Graph,20,DESIGN,parameter/definition,in-text: main.tex:635
+176,651,The Normalization Problem,0.037,ANALIT,1 / 27.2 = 0.0368,in-text: per-edge weight 1/27.2 (main.tex:590)
+891,651,The Normalization Problem,0.050,ANALIT,in-text,in-text: main.tex:651
+892,651,The Normalization Problem,10,ANALIT,in-text,in-text: main.tex:651
+893,651,The Normalization Problem,20,ANALIT,in-text,in-text: main.tex:651
+895,661,The Normalization Problem,27.2,EMPIR,table value,table tab:per-pair; verification/rmt/asym_weights.py
+896,662,The Normalization Problem,20.0,EMPIR,table value,table tab:per-pair; verification/rmt/asym_weights.py
+182,663,The Normalization Problem,0.037,ANALIT,1 / 27.2 = 0.0368,in-text table restating main.tex:590
+897,664,The Normalization Problem,0.050,EMPIR,table value,table tab:per-pair; verification/rmt/asym_weights.py
+898,669,The Normalization Problem,10.0000,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+899,669,The Normalization Problem,20,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+900,669,The Normalization Problem,7.4478,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+901,669,The Normalization Problem,27.214,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+902,669,The Normalization Problem,10.1343,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+903,669,The Normalization Problem,10,EMPIR,see source,main.tex:669; verification/rmt/asym_weights.py
+904,671,The Normalization Problem,20,EMPIR,see source,main.tex:671; verification/rmt/clique_spectra.py
+905,671,The Normalization Problem,10,EMPIR,see source,main.tex:671; verification/rmt/clique_spectra.py
+906,671,The Normalization Problem,42,EMPIR,see source,main.tex:671; verification/rmt/clique_spectra.py
+907,675,The Normalization Problem,42,EMPIR,table value,table tab:clique-spectra; main.tex:675
+908,682,The Normalization Problem,8.6896,EMPIR,table value,table tab:clique-spectra; main.tex:682
+909,682,The Normalization Problem,10.6439,EMPIR,table value,table tab:clique-spectra; main.tex:682
+910,682,The Normalization Problem,8.9443,EMPIR,table value,table tab:clique-spectra; main.tex:682
+911,682,The Normalization Problem,1.6996,EMPIR,table value,table tab:clique-spectra; main.tex:682
+912,683,The Normalization Problem,0.4254,EMPIR,table value,table tab:clique-spectra; main.tex:683
+913,683,The Normalization Problem,0.4316,EMPIR,table value,table tab:clique-spectra; main.tex:683
+914,683,The Normalization Problem,0.4472,EMPIR,table value,table tab:clique-spectra; main.tex:683
+915,684,The Normalization Problem,8.6896,EMPIR,table value,table tab:clique-spectra; main.tex:684
+916,684,The Normalization Problem,10.7011,EMPIR,table value,table tab:clique-spectra; main.tex:684
+917,684,The Normalization Problem,8.9443,EMPIR,table value,table tab:clique-spectra; main.tex:684
+918,684,The Normalization Problem,1.7569,EMPIR,table value,table tab:clique-spectra; main.tex:684
+919,689,The Normalization Problem,200,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+920,689,The Normalization Problem,0.73,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+921,689,The Normalization Problem,0.39,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+922,689,The Normalization Problem,0.01,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+923,689,The Normalization Problem,0.77,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+924,689,The Normalization Problem,0.41,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+925,689,The Normalization Problem,0.0353,EMPIR,see source,main.tex:689; verification/rmt/clique_spectra_seeds.py
+926,693,The Normalization Problem,1.6996,ANALIT,in-text,in-text: main.tex:693
+927,693,The Normalization Problem,2,ANALIT,in-text,in-text: main.tex:693
+928,693,The Normalization Problem,8.9443,ANALIT,in-text,in-text: main.tex:693
+929,693,The Normalization Problem,0.4472,ANALIT,in-text,in-text: main.tex:693
+930,693,The Normalization Problem,1.7569,ANALIT,in-text,in-text: main.tex:693
+932,693,The Normalization Problem,99,ANALIT,in-text,in-text: main.tex:693
+933,693,The Normalization Problem,9.0542,ANALIT,in-text,in-text: main.tex:693
+934,695,The Normalization Problem,19.88,ANALIT,in-text,in-text: main.tex:695
+935,695,The Normalization Problem,4.22,ANALIT,in-text,in-text: main.tex:695
+936,695,The Normalization Problem,10,ANALIT,in-text,in-text: main.tex:695
+937,695,The Normalization Problem,20,ANALIT,in-text,in-text: main.tex:695
+938,707,The Modularity Matrix,2,DESIGN,parameter/definition,in-text: main.tex:707
+939,714,The Modularity Matrix,2,ANALIT,in-text,in-text: main.tex:714
+940,720,Null Distribution and Calibration,500,EMPIR,see source,main.tex:720; verification/rmt/calibration_modularity.py
+941,720,Null Distribution and Calibration,20,EMPIR,see source,main.tex:720; verification/rmt/calibration_modularity.py
+942,720,Null Distribution and Calibration,42,EMPIR,see source,main.tex:720; verification/rmt/calibration_modularity.py
+943,728,Null Distribution and Calibration,99,EMPIR,table value,table tab:null-calibration; main.tex:728
+944,730,Null Distribution and Calibration,8.7679,EMPIR,table value,table tab:null-calibration; main.tex:730
+945,730,Null Distribution and Calibration,0.1115,EMPIR,table value,table tab:null-calibration; main.tex:730
+946,730,Null Distribution and Calibration,9.0542,EMPIR,table value,table tab:null-calibration; main.tex:730
+947,731,Null Distribution and Calibration,8.8601,EMPIR,table value,table tab:null-calibration; main.tex:731
+948,731,Null Distribution and Calibration,0.1101,EMPIR,table value,table tab:null-calibration; main.tex:731
+949,731,Null Distribution and Calibration,9.1371,EMPIR,table value,table tab:null-calibration; main.tex:731
+950,747,Null Distribution and Calibration,0.01,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+951,747,Null Distribution and Calibration,9.0542,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+952,747,Null Distribution and Calibration,9.1371,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+953,748,Null Distribution and Calibration,0.05,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+954,748,Null Distribution and Calibration,8.9663,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+955,748,Null Distribution and Calibration,9.0428,EMPIR,table value,table tab:thresholds; verification/rmt/calibration_modularity.py
+956,753,Null Distribution and Calibration,99,ANALIT,in-text,in-text: main.tex:753
+957,753,Null Distribution and Calibration,9.0542,ANALIT,in-text,in-text: main.tex:753
+958,753,Null Distribution and Calibration,2.57,ANALIT,in-text,in-text: main.tex:753
+959,753,Null Distribution and Calibration,9.1371,ANALIT,in-text,in-text: main.tex:753
+232,753,Null Distribution and Calibration,2.52,ANALIT,(9.1371 - 8.8601) / 0.1101 = 2.52,calibration_modularity_output.txt:9 (q99 / mean / std)
+960,755,Null Distribution and Calibration,17.5,DESIGN,parameter/definition,in-text: main.tex:755
+961,755,Null Distribution and Calibration,8.6,DESIGN,parameter/definition,in-text: main.tex:755
+962,757,Null Distribution and Calibration,1.0,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+963,757,Null Distribution and Calibration,0.01,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+964,757,Null Distribution and Calibration,2.1,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+965,757,Null Distribution and Calibration,2.3,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+966,757,Null Distribution and Calibration,2.5,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+967,757,Null Distribution and Calibration,3.0,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+968,757,Null Distribution and Calibration,20,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+969,757,Null Distribution and Calibration,10,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+970,757,Null Distribution and Calibration,0.000,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+972,757,Null Distribution and Calibration,0.155,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+974,757,Null Distribution and Calibration,2,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+975,757,Null Distribution and Calibration,5000,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+976,757,Null Distribution and Calibration,99,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+977,757,Null Distribution and Calibration,9.20,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+985,757,Null Distribution and Calibration,500,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+986,757,Null Distribution and Calibration,200,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+987,757,Null Distribution and Calibration,4,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+988,757,Null Distribution and Calibration,1.000,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+989,757,Null Distribution and Calibration,0.085,EMPIR,see source,main.tex:757; verification/rmt/calibration_heavy_tail.py
+990,761,Detection Power,10,EMPIR,see source,main.tex:761; verification/rmt/calibration_modularity.py
+991,761,Detection Power,500,EMPIR,see source,main.tex:761; verification/rmt/calibration_modularity.py
+992,761,Detection Power,95,EMPIR,see source,main.tex:761; verification/rmt/calibration_modularity.py
+993,770,Detection Power,0.01,EMPIR,table value,table tab:power; main.tex:770
+994,770,Detection Power,95,EMPIR,table value,table tab:power; main.tex:770
+995,772,Detection Power,20,EMPIR,table value,table tab:power; main.tex:772
+996,772,Detection Power,9.7452,EMPIR,table value,table tab:power; main.tex:772
+997,772,Detection Power,0.972,EMPIR,table value,table tab:power; main.tex:772
+998,772,Detection Power,0.954,EMPIR,table value,table tab:power; main.tex:772
+999,772,Detection Power,0.983,EMPIR,table value,table tab:power; main.tex:772
+1000,773,Detection Power,3,EMPIR,table value,table tab:power; main.tex:773
+1001,773,Detection Power,20,EMPIR,table value,table tab:power; main.tex:773
+1002,773,Detection Power,10.2714,EMPIR,table value,table tab:power; main.tex:773
+1003,773,Detection Power,1.000,EMPIR,table value,table tab:power; main.tex:773
+1004,773,Detection Power,0.992,EMPIR,table value,table tab:power; main.tex:773
+1006,774,Detection Power,5,EMPIR,table value,table tab:power; main.tex:774
+1007,774,Detection Power,20,EMPIR,table value,table tab:power; main.tex:774
+1008,774,Detection Power,10.5294,EMPIR,table value,table tab:power; main.tex:774
+1009,774,Detection Power,1.000,EMPIR,table value,table tab:power; main.tex:774
+1010,774,Detection Power,0.992,EMPIR,table value,table tab:power; main.tex:774
+1012,775,Detection Power,40,EMPIR,table value,table tab:power; main.tex:775
+1013,775,Detection Power,14.2441,EMPIR,table value,table tab:power; main.tex:775
+1014,775,Detection Power,1.000,EMPIR,table value,table tab:power; main.tex:775
+1015,775,Detection Power,0.992,EMPIR,table value,table tab:power; main.tex:775
+1017,776,Detection Power,3,EMPIR,table value,table tab:power; main.tex:776
+1018,776,Detection Power,40,EMPIR,table value,table tab:power; main.tex:776
+1019,776,Detection Power,16.2281,EMPIR,table value,table tab:power; main.tex:776
+1020,776,Detection Power,1.000,EMPIR,table value,table tab:power; main.tex:776
+1021,776,Detection Power,0.992,EMPIR,table value,table tab:power; main.tex:776
+1023,781,Detection Power,0.972,ANALIT,in-text,in-text: main.tex:781
+1024,781,Detection Power,20,ANALIT,in-text,in-text: main.tex:781
+1025,781,Detection Power,10,ANALIT,in-text,in-text: main.tex:781
+280,783,Detection Power,97.2,UNIT,0.9720 x 100 = 97.2,calibration_modularity_output.txt:18 and wilson_intervals_output.txt:12
+1026,783,Detection Power,100,ANALIT,in-text,in-text: main.tex:783
+1027,785,Detection Power,20,ANALIT,in-text,in-text: main.tex:785
+1028,785,Detection Power,0.972,ANALIT,in-text,in-text: main.tex:785
+1029,785,Detection Power,95,ANALIT,in-text,in-text: main.tex:785
+1030,785,Detection Power,0.954,ANALIT,in-text,in-text: main.tex:785
+1031,785,Detection Power,0.983,ANALIT,in-text,in-text: main.tex:785
+1032,785,Detection Power,0.9,ANALIT,in-text,in-text: main.tex:785
+1034,787,Detection Power,20,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1035,787,Detection Power,500,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1037,787,Detection Power,0.033,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1038,787,Detection Power,0.01,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1039,787,Detection Power,30,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1040,787,Detection Power,0.972,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1042,787,Detection Power,29.2,EMPIR,see source,main.tex:787; verification/rmt/archive/calibracion_rmt.py
+1043,789,Detection Power,95,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1044,789,Detection Power,0.006,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1045,789,Detection Power,0.167,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1046,789,Detection Power,0.954,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1047,789,Detection Power,0.983,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1049,789,Detection Power,30,EMPIR,see source,main.tex:789; verification/rmt/wilson_intervals.py
+1050,794,The Detection Boundary,2,ANALIT,in-text,in-text: main.tex:794
+1052,794,The Detection Boundary,1.5,ANALIT,in-text,in-text: main.tex:794
+1053,796,The Detection Boundary,20,ANALIT,in-text,in-text: main.tex:796
+1054,796,The Detection Boundary,0.972,ANALIT,in-text,in-text: main.tex:796
+1056,803,Limitations,5000,ANALIT,in-text,in-text: main.tex:803
+1057,803,Limitations,0.6,ANALIT,in-text,in-text: main.tex:803
+1058,803,Limitations,0.2,ANALIT,in-text,in-text: main.tex:803
+1059,805,Limitations,2,EMPIR,see source,main.tex:805; verification/rmt/bipartite_power.py
+1060,805,Limitations,5,EMPIR,see source,main.tex:805; verification/rmt/bipartite_power.py
+1061,805,Limitations,10,EMPIR,see source,main.tex:805; verification/rmt/bipartite_power.py
+1062,805,Limitations,500,EMPIR,see source,main.tex:805; verification/rmt/bipartite_power.py
+1063,822,Summary of the Section,99,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1064,822,Summary of the Section,9.0542,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1065,823,Summary of the Section,20,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1066,823,Summary of the Section,0.972,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1067,824,Summary of the Section,3,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1068,824,Summary of the Section,20,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1069,824,Summary of the Section,1.000,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1070,825,Summary of the Section,40,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1071,825,Summary of the Section,1.000,EMPIR,summary row,table tab:sec5-summary; calibration_modularity.py
+1072,826,Summary of the Section,29.2,EMPIR,summary row,table tab:sec5-summary; wilson_intervals.py
+1073,870,Private Cost of Capital,0.8,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1075,870,Private Cost of Capital,1.0,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1077,870,Private Cost of Capital,0.2,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1079,870,Private Cost of Capital,0.5,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1081,870,Private Cost of Capital,0.0,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1085,870,Private Cost of Capital,80,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1086,870,Private Cost of Capital,0.4,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1087,870,Private Cost of Capital,0.6,EMPIR,see source,main.tex:870; verification/mechanism/financial_floor_sensitivity.py
+1090,872,Private Cost of Capital,0.2,ANALIT,in-text,in-text: main.tex:872
+1091,900,The Uniform Posted Price,0.15,DESIGN,parameter/definition,in-text: main.tex:900
+1092,900,The Uniform Posted Price,0.10,DESIGN,parameter/definition,in-text: main.tex:900
+1093,900,The Uniform Posted Price,1.0,DESIGN,parameter/definition,in-text: main.tex:900
+1094,903,The Uniform Posted Price,0.15,ANALIT,equation,in-text: main.tex:903 (equation)
+1095,903,The Uniform Posted Price,0.10,ANALIT,equation,in-text: main.tex:903 (equation)
+1096,903,The Uniform Posted Price,1.0,ANALIT,equation,in-text: main.tex:903 (equation)
+1097,903,The Uniform Posted Price,0.0500,ANALIT,equation,in-text: main.tex:903 (equation)
+1098,912,Individual Rationality,1000,ANALIT,in-text,in-text: main.tex:912
+1099,912,Individual Rationality,0.01,ANALIT,in-text,in-text: main.tex:912
+1100,912,Individual Rationality,0.10,ANALIT,in-text,in-text: main.tex:912
+1101,912,Individual Rationality,3,ANALIT,in-text,in-text: main.tex:912
+1103,912,Individual Rationality,0.7333,ANALIT,in-text,in-text: main.tex:912
+1104,912,Individual Rationality,0.0267,ANALIT,in-text,in-text: main.tex:912
+1105,922,Individual Rationality,0.009747,EMPIR,table value,table tab:utilities; main.tex:922
+1106,923,Individual Rationality,0.069152,EMPIR,table value,table tab:utilities; main.tex:923
+1107,924,Individual Rationality,0.095891,EMPIR,table value,table tab:utilities; main.tex:924
+1108,925,Individual Rationality,1.0000,EMPIR,table value,table tab:utilities; main.tex:925
+1109,930,Individual Rationality,10,ANALIT,in-text,in-text: main.tex:930
+1110,930,Individual Rationality,0.009747,ANALIT,in-text,in-text: main.tex:930
+1111,930,Individual Rationality,0.10,ANALIT,in-text,in-text: main.tex:930
+1112,943,Sensitivity,0.025,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1113,943,Sensitivity,0.0000,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1114,943,Sensitivity,25.00,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1116,944,Sensitivity,0.040,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1117,944,Sensitivity,0.0000,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1118,944,Sensitivity,40.00,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1120,945,Sensitivity,0.050,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1121,945,Sensitivity,0.0000,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1122,945,Sensitivity,50.00,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1124,946,Sensitivity,0.060,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1125,946,Sensitivity,0.0020,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1126,946,Sensitivity,60.00,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1127,946,Sensitivity,59.88,EMPIR,table value,table tab:fee-ir; verification/mechanism/fee_specification.py
+1128,951,Sensitivity,0.06,ANALIT,in-text,in-text: main.tex:951
+1129,951,Sensitivity,20,ANALIT,in-text,in-text: main.tex:951
+1130,951,Sensitivity,0.2,ANALIT,in-text,in-text: main.tex:951
+1132,951,Sensitivity,59.88,ANALIT,in-text,in-text: main.tex:951
+1133,951,Sensitivity,60.00,ANALIT,in-text,in-text: main.tex:951
+1134,971,Summary of the Section,0.2,EMPIR,summary row,table tab:sec6-summary; financial_floor_sensitivity.py
+1135,972,Summary of the Section,0.6,EMPIR,summary row,table tab:sec6-summary; financial_floor_sensitivity.py; fee_specification.py
+1136,976,Summary of the Section,1.2,EMPIR,summary row,table tab:sec6-summary; fee_specification.py
+1137,976,Summary of the Section,0.2,EMPIR,summary row,table tab:sec6-summary; fee_specification.py
+1138,995,Ingestion of Consensus Events,"0,1",DESIGN,parameter/definition,in-text: main.tex:995
+1139,997,Ingestion of Consensus Events,43113,ANALIT,in-text,in-text: main.tex:997
+1140,997,Ingestion of Consensus Events,1000,ANALIT,in-text,in-text: main.tex:997
+1141,1035,Numerical Verification,500,EMPIR,see source,main.tex:1035; verification/data-layer/simulate_data_layer_v3.py
+1142,1035,Numerical Verification,0.10,EMPIR,see source,main.tex:1035; verification/data-layer/simulate_data_layer_v3.py
+1144,1035,Numerical Verification,1.0,EMPIR,see source,main.tex:1035; verification/data-layer/simulate_data_layer_v3.py
+1145,1035,Numerical Verification,10.0,EMPIR,see source,main.tex:1035; verification/data-layer/simulate_data_layer_v3.py
+1146,1035,Numerical Verification,20,EMPIR,see source,main.tex:1035; verification/data-layer/simulate_data_layer_v3.py
+1149,1039,Numerical Verification,0.10,EMPIR,table value,table tab:equilibrium; main.tex:1039
+1150,1046,Numerical Verification,0.75,EMPIR,table value,table tab:equilibrium; main.tex:1046
+1151,1046,Numerical Verification,0.000,EMPIR,table value,table tab:equilibrium; main.tex:1046
+1152,1046,Numerical Verification,49.91,EMPIR,table value,table tab:equilibrium; main.tex:1046
+1153,1046,Numerical Verification,0.00,EMPIR,table value,table tab:equilibrium; main.tex:1046
+1154,1046,Numerical Verification,0.9002,EMPIR,table value,table tab:equilibrium; main.tex:1046
+1155,1047,Numerical Verification,1.00,EMPIR,table value,table tab:equilibrium; main.tex:1047
+1156,1047,Numerical Verification,1.000,EMPIR,table value,table tab:equilibrium; main.tex:1047
+1157,1047,Numerical Verification,0.20,EMPIR,table value,table tab:equilibrium; main.tex:1047
+1158,1047,Numerical Verification,1.0000,EMPIR,table value,table tab:equilibrium; main.tex:1047
+1159,1048,Numerical Verification,2.00,EMPIR,table value,table tab:equilibrium; main.tex:1048
+1160,1048,Numerical Verification,2,EMPIR,table value,table tab:equilibrium; main.tex:1048
+1161,1048,Numerical Verification,1.000,EMPIR,table value,table tab:equilibrium; main.tex:1048
+1162,1048,Numerical Verification,0.20,EMPIR,table value,table tab:equilibrium; main.tex:1048
+1163,1048,Numerical Verification,1.0000,EMPIR,table value,table tab:equilibrium; main.tex:1048
+1164,1049,Numerical Verification,5.00,EMPIR,table value,table tab:equilibrium; main.tex:1049
+1165,1049,Numerical Verification,5,EMPIR,table value,table tab:equilibrium; main.tex:1049
+1166,1049,Numerical Verification,1.000,EMPIR,table value,table tab:equilibrium; main.tex:1049
+1167,1049,Numerical Verification,0.20,EMPIR,table value,table tab:equilibrium; main.tex:1049
+1168,1049,Numerical Verification,1.0000,EMPIR,table value,table tab:equilibrium; main.tex:1049
+1169,1050,Numerical Verification,10.00,EMPIR,table value,table tab:equilibrium; main.tex:1050
+1170,1050,Numerical Verification,10,EMPIR,table value,table tab:equilibrium; main.tex:1050
+1171,1050,Numerical Verification,1.000,EMPIR,table value,table tab:equilibrium; main.tex:1050
+1172,1050,Numerical Verification,0.20,EMPIR,table value,table tab:equilibrium; main.tex:1050
+1173,1050,Numerical Verification,1.0000,EMPIR,table value,table tab:equilibrium; main.tex:1050
+1174,1051,Numerical Verification,20.00,EMPIR,table value,table tab:equilibrium; main.tex:1051
+1175,1051,Numerical Verification,20,EMPIR,table value,table tab:equilibrium; main.tex:1051
+1176,1051,Numerical Verification,1.000,EMPIR,table value,table tab:equilibrium; main.tex:1051
+1177,1051,Numerical Verification,0.20,EMPIR,table value,table tab:equilibrium; main.tex:1051
+1178,1051,Numerical Verification,1.0000,EMPIR,table value,table tab:equilibrium; main.tex:1051
+1179,1056,Numerical Verification,100,DESIGN,parameter/definition,in-text: main.tex:1056
+1180,1058,Numerical Verification,50,ANALIT,in-text,in-text: main.tex:1058
+1181,1058,Numerical Verification,0.20,ANALIT,in-text,in-text: main.tex:1058
+1182,1058,Numerical Verification,50.2,ANALIT,in-text,in-text: main.tex:1058
+1183,1058,Numerical Verification,50.0,ANALIT,in-text,in-text: main.tex:1058
+1184,1058,Numerical Verification,0.2,ANALIT,in-text,in-text: main.tex:1058
+1186,1061,Slashing and Integrity,10.0,EMPIR,see source,main.tex:1061; verification/data-layer/simulate_data_layer_v3.py; integrations/avalanche/contracts/AVIPValidatorManager.sol
+1187,1061,Slashing and Integrity,1.0,EMPIR,see source,main.tex:1061; verification/data-layer/simulate_data_layer_v3.py; integrations/avalanche/contracts/AVIPValidatorManager.sol
+1188,1061,Slashing and Integrity,0.6,EMPIR,see source,main.tex:1061; verification/data-layer/simulate_data_layer_v3.py; integrations/avalanche/contracts/AVIPValidatorManager.sol
+1191,1063,Slashing and Integrity,0.1,EMPIR,see source,main.tex:1063; integrations/avalanche/contracts/AVIPValidatorManager.sol
+1192,1070,Slashing and Integrity,0.10,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1193,1070,Slashing and Integrity,0.0625,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1194,1070,Slashing and Integrity,0.25,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1195,1070,Slashing and Integrity,0.375,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1196,1070,Slashing and Integrity,0.4,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1197,1070,Slashing and Integrity,0.6,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1198,1070,Slashing and Integrity,0.2857,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1199,1070,Slashing and Integrity,0.7826,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1200,1070,Slashing and Integrity,9,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1201,1070,Slashing and Integrity,15,EMPIR,see source,main.tex:1070; verification/mechanism/m05_attack_model.py
+1202,1081,Freshness as Second Line of Defense,0.10,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1203,1081,Freshness as Second Line of Defense,10,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1204,1081,Freshness as Second Line of Defense,1.0,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1206,1081,Freshness as Second Line of Defense,0.05,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1207,1081,Freshness as Second Line of Defense,0.5,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1209,1081,Freshness as Second Line of Defense,0.02,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1211,1081,Freshness as Second Line of Defense,0.375,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1212,1081,Freshness as Second Line of Defense,0.0625,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1213,1081,Freshness as Second Line of Defense,50,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1215,1081,Freshness as Second Line of Defense,7.07,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1216,1081,Freshness as Second Line of Defense,0.70,EMPIR,see source,main.tex:1081; verification/mechanism/m05_attack_model.py
+1217,1096,Summary of the Section,10,EMPIR,summary row,table tab:sec7-summary; simulate_data_layer_v3.py
+1218,1097,Summary of the Section,1.0,EMPIR,summary row,table tab:sec7-summary; simulate_data_layer_v3.py
+1219,1126,Reputation Models,2,EMPIR,table value,table tab:bootstrap-models; verification/bootstrap/compare_reputation_models.py
+1220,1141,Reputation Models,0.8,ANALIT,in-text,in-text: main.tex:1141
+1221,1143,Reputation Models,0.76,EMPIR,see source,main.tex:1143; verification/bootstrap/compare_reputation_models.py; verification/bootstrap/sweep_net_gain.py
+1222,1143,Reputation Models,0.01,EMPIR,see source,main.tex:1143; verification/bootstrap/compare_reputation_models.py; verification/bootstrap/sweep_net_gain.py
+1223,1143,Reputation Models,1.5,EMPIR,see source,main.tex:1143; verification/bootstrap/compare_reputation_models.py; verification/bootstrap/sweep_net_gain.py
+1225,1143,Reputation Models,0.015,EMPIR,see source,main.tex:1143; verification/bootstrap/compare_reputation_models.py; verification/bootstrap/sweep_net_gain.py
+1226,1145,Reputation Models,100,EMPIR,see source,main.tex:1145; verification/bootstrap/r_std_specification.py
+1227,1145,Reputation Models,500,EMPIR,see source,main.tex:1145; verification/bootstrap/r_std_specification.py
+1228,1148,Bootstrap Simulation,500,EMPIR,see source,main.tex:1148; verification/bootstrap/simulate_bootstrap_net_gain.py
+1229,1151,Bootstrap Simulation,100,ANALIT,in-text,in-text: main.tex:1151
+1230,1151,Bootstrap Simulation,10,ANALIT,in-text,in-text: main.tex:1151
+1231,1152,Bootstrap Simulation,0.03,ANALIT,in-text,in-text: main.tex:1152
+1232,1153,Bootstrap Simulation,0.5,ANALIT,in-text,in-text: main.tex:1153
+1233,1162,Bootstrap Simulation,50,ANALIT,in-text,in-text: main.tex:1162
+1234,1176,Results,500,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1235,1176,Results,0.1283,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1236,1176,Results,0.1367,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1237,1176,Results,1.0000,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1238,1176,Results,0.3936,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1239,1176,Results,0.5976,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1240,1177,Results,200,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1241,1177,Results,0.1283,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1242,1177,Results,0.1367,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1243,1177,Results,0.7764,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1244,1177,Results,0.3936,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1245,1177,Results,0.5976,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1246,1178,Results,200,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1247,1178,Results,0.1563,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1248,1178,Results,0.1477,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1249,1178,Results,0.8393,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1250,1178,Results,0.2553,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1251,1178,Results,0.4348,EMPIR,table value,table tab:policy; verification/bootstrap/simulate_bootstrap_net_gain.py
+1252,1183,Results,1.0,ANALIT,in-text,in-text: main.tex:1183
+1253,1183,Results,0.7764,ANALIT,in-text,in-text: main.tex:1183
+1254,1183,Results,22.4,ANALIT,in-text,in-text: main.tex:1183
+1255,1183,Results,0.8393,ANALIT,in-text,in-text: main.tex:1183
+1256,1183,Results,16.1,ANALIT,in-text,in-text: main.tex:1183
+1257,1183,Results,0.7714,ANALIT,in-text,in-text: main.tex:1183
+1258,1183,Results,0.4000,ANALIT,in-text,in-text: main.tex:1183
+1259,1185,Results,0.4,ANALIT,in-text,in-text: main.tex:1185
+1260,1192,Comparison of Policies,0.1563,ANALIT,in-text,in-text: main.tex:1192
+1261,1192,Comparison of Policies,0.1283,ANALIT,in-text,in-text: main.tex:1192
+1262,1192,Comparison of Policies,0.5976,ANALIT,in-text,in-text: main.tex:1192
+1263,1192,Comparison of Policies,0.4348,ANALIT,in-text,in-text: main.tex:1192
+1264,1192,Comparison of Policies,0.6,ANALIT,in-text,in-text: main.tex:1192
+1265,1192,Comparison of Policies,0.43,ANALIT,in-text,in-text: main.tex:1192
+1266,1194,Comparison of Policies,0.1563,ANALIT,in-text,in-text: main.tex:1194
+1267,1194,Comparison of Policies,0.1283,ANALIT,in-text,in-text: main.tex:1194
+1268,1194,Comparison of Policies,0.8393,ANALIT,in-text,in-text: main.tex:1194
+1269,1194,Comparison of Policies,0.7764,ANALIT,in-text,in-text: main.tex:1194
+1270,1197,Recommendation,22.4,ANALIT,in-text,in-text: main.tex:1197
+1271,1197,Recommendation,37,ANALIT,in-text,in-text: main.tex:1197
+1272,1197,Recommendation,0.4,ANALIT,in-text,in-text: main.tex:1197
+456,1199,Recommendation,77.6,UNIT,0.7764 x 100 = 77.6,simulate_bootstrap_net_gain_output.txt:19
+1273,1213,Summary of the Section,1.5,EMPIR,summary row,table tab:sec8-summary; sweep_net_gain.py
+1274,1214,Summary of the Section,0.7764,EMPIR,summary row,table tab:sec8-summary; simulate_bootstrap_net_gain.py
+1275,1215,Summary of the Section,22.4,EMPIR,summary row,table tab:sec8-summary; simulate_bootstrap_net_gain.py
+1276,1224,Summary of the Section,0.76,ANALIT,in-text,in-text: main.tex:1224
+1277,1224,Summary of the Section,0.0424,ANALIT,in-text,in-text: main.tex:1224
+1278,1224,Summary of the Section,1.5,ANALIT,in-text,in-text: main.tex:1224
+1280,1233,Reproducibility,38,EMPIR,see source,main.tex:1233; verification/; verification/README.md
+1281,1235,Reproducibility,22,EMPIR,see source,main.tex:1235; docs/audit/numerical-verification.md
+1282,1248,Reproducibility,24,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1283,1249,Reproducibility,15,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1284,1250,Reproducibility,10,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1285,1251,Reproducibility,3,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1286,1252,Reproducibility,2,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1287,1253,Reproducibility,400,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1288,1254,Reproducibility,130,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1289,1255,Reproducibility,90,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1290,1256,Reproducibility,60,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1291,1257,Reproducibility,34,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1292,1258,Reproducibility,21,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1293,1259,Reproducibility,17,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1294,1260,Reproducibility,17,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1295,1261,Reproducibility,12,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1296,1262,Reproducibility,5,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1297,1263,Reproducibility,5,EMPIR,table value,table tab:runtime; heavy_tail_scaled_clique.py; heavy_tail_n5000.py; recalibrate_top.py; bipartite_power.py; max_statistic.py; calibration_modularity.py; dt_convergence.py; mfpt_jump_diffusion.py; calibration_heavy_tail.py; sim_positivity.py; clique_spectra_seeds.py; censoring_test.py; clique_spectra.py; stationary_stats.py; r_std_specification.py
+1298,1268,Reproducibility,67,EMPIR,see source,main.tex:1268; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+1299,1268,Reproducibility,15,EMPIR,see source,main.tex:1268; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+1300,1268,Reproducibility,24,EMPIR,see source,main.tex:1268; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+1301,1268,Reproducibility,10,EMPIR,see source,main.tex:1268; heavy_tail_n5000.py; heavy_tail_scaled_clique.py; recalibrate_top.py
+1302,1283,On-Chain Gas Costs,292,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1303,1283,On-Chain Gas Costs,150,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1304,1284,On-Chain Gas Costs,6142,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1305,1284,On-Chain Gas Costs,6000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1306,1285,On-Chain Gas Costs,79142,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1307,1285,On-Chain Gas Costs,45000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1308,1285,On-Chain Gas Costs,34000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1309,1286,On-Chain Gas Costs,2,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1310,1286,On-Chain Gas Costs,113142,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1311,1286,On-Chain Gas Costs,45000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1312,1286,On-Chain Gas Costs,68000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1313,1287,On-Chain Gas Costs,4,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1314,1287,On-Chain Gas Costs,181142,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1315,1287,On-Chain Gas Costs,45000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1316,1287,On-Chain Gas Costs,136000,EMPIR,table value,table tab:gas-eip; integrations/avalanche/benchmarks/src/GasBenchmarks.sol
+1317,1292,On-Chain Gas Costs,142,ANALIT,in-text,in-text: main.tex:1292
+1318,1292,On-Chain Gas Costs,4,ANALIT,in-text,in-text: main.tex:1292
+1319,1292,On-Chain Gas Costs,181142,ANALIT,in-text,in-text: main.tex:1292
+517,1292,On-Chain Gas Costs,223403,UNIT,verifyThreshold warm under V3's three-input key = 223403 gas (installed key warm = 247211),docs/audit/evidence/2026-10-20-pocs/logs/gas_break_even.txt; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/logs/manager_admit_m4d.txt for 247211; recompute.py WARM
+1320,1292,On-Chain Gas Costs,286144,ANALIT,in-text,in-text: main.tex:1292
+1321,1292,On-Chain Gas Costs,247211,ANALIT,in-text,in-text: main.tex:1292
+513,1292,On-Chain Gas Costs,306253,UNIT,cold path of verifyThreshold under the installed four-input key = 306253 gas (warm 247211),M4dRealKey.t.sol (committed); logs/manager_admit_m4d.txt; recompute.py
+516,1294,On-Chain Gas Costs,286144,UNIT,cold path of verifyThreshold under V3's three-input key = 286144 gas (warm 223403); measured 2026-10-20 at commit 70f225c; cannot be installed today (PublicInputsMismatch 3 vs 4),docs/audit/evidence/2026-10-20-pocs/RUN-LOG.md (HEAD 70f225c); docs/audit/evidence/2026-10-20-pocs/logs/gas_break_even.txt rows 286144 and 223403; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/README.md; recompute.py
+1322,1294,On-Chain Gas Costs,223403,DESIGN,parameter/definition,in-text: main.tex:1294
+1323,1294,On-Chain Gas Costs,3,DESIGN,parameter/definition,in-text: main.tex:1294
+1324,1294,On-Chain Gas Costs,4,DESIGN,parameter/definition,in-text: main.tex:1294
+1325,1294,On-Chain Gas Costs,306253,DESIGN,parameter/definition,in-text: main.tex:1294
+1326,1294,On-Chain Gas Costs,247211,DESIGN,parameter/definition,in-text: main.tex:1294
+1327,1294,On-Chain Gas Costs,500,DESIGN,parameter/definition,in-text: main.tex:1294
+1328,1294,On-Chain Gas Costs,21,DESIGN,parameter/definition,in-text: main.tex:1294
+1329,1296,On-Chain Gas Costs,1.0,ANALIT,in-text,in-text: main.tex:1296
+1330,1296,On-Chain Gas Costs,0.7764,ANALIT,in-text,in-text: main.tex:1296
+1331,1296,On-Chain Gas Costs,0.2236,ANALIT,in-text,in-text: main.tex:1296
+1332,1296,On-Chain Gas Costs,10,ANALIT,in-text,in-text: main.tex:1296
+1333,1296,On-Chain Gas Costs,0.10,ANALIT,in-text,in-text: main.tex:1296
+1334,1299,On-Chain Gas Costs,10,ANALIT,equation,in-text: main.tex:1299 (equation)
+1335,1299,On-Chain Gas Costs,18,ANALIT,equation,in-text: main.tex:1299 (equation)
+1336,1303,On-Chain Gas Costs,10,DESIGN,parameter/definition,in-text: main.tex:1303
+1337,1303,On-Chain Gas Costs,18,DESIGN,parameter/definition,in-text: main.tex:1303
+1338,1303,On-Chain Gas Costs,306253,DESIGN,parameter/definition,in-text: main.tex:1303
+512,1303,On-Chain Gas Costs,730,ANALIT,k*omega*0.2236*1e18 / 306253 = 730.1 gwei,recompute.py paper_strings.txt gwei.306253; formula of gas_break_even.py:38
+514,1303,On-Chain Gas Costs,395255,UNIT,manager.admit cold first admission under the installed key = 395255 gas (395220 with the blob helper excluded),docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/logs/manager_admit_m4d.txt; recompute.py
+515,1303,On-Chain Gas Costs,566,ANALIT,k*omega*0.2236*1e18 / 395255 = 565.7 gwei,recompute.py paper_strings.txt gwei.395255
+1341,1303,On-Chain Gas Costs,781,DESIGN,parameter/definition,in-text: main.tex:1303
+1342,1303,On-Chain Gas Costs,"376,588",DESIGN,parameter/definition,in-text: main.tex:1303
+1343,1303,On-Chain Gas Costs,594,DESIGN,parameter/definition,in-text: main.tex:1303
+1344,1303,On-Chain Gas Costs,160,DESIGN,parameter/definition,in-text: main.tex:1303
+1345,1303,On-Chain Gas Costs,4.90,DESIGN,parameter/definition,in-text: main.tex:1303
+1347,1303,On-Chain Gas Costs,25,DESIGN,parameter/definition,in-text: main.tex:1303
+1348,1303,On-Chain Gas Costs,0.00766,DESIGN,parameter/definition,in-text: main.tex:1303
+1349,1303,On-Chain Gas Costs,29,DESIGN,parameter/definition,in-text: main.tex:1303
+1351,1311,Stability of Conclusions,100000,DESIGN,parameter/definition,in-text: main.tex:1311
+1352,1311,Stability of Conclusions,0.22,DESIGN,parameter/definition,in-text: main.tex:1311
+1353,1311,Stability of Conclusions,5,DESIGN,parameter/definition,in-text: main.tex:1311
+1354,1311,Stability of Conclusions,10,DESIGN,parameter/definition,in-text: main.tex:1311
+1355,1313,Stability of Conclusions,99,ANALIT,in-text,in-text: main.tex:1313
+1356,1313,Stability of Conclusions,9.0542,ANALIT,in-text,in-text: main.tex:1313
+1360,1313,Stability of Conclusions,2.568,ANALIT,in-text,in-text: main.tex:1313
+1361,1313,Stability of Conclusions,0.017,ANALIT,in-text,in-text: main.tex:1313
+1362,1313,Stability of Conclusions,0.186,ANALIT,in-text,in-text: main.tex:1313
+1363,1313,Stability of Conclusions,95,ANALIT,in-text,in-text: main.tex:1313
+1364,1313,Stability of Conclusions,9.021,ANALIT,in-text,in-text: main.tex:1313
+1365,1313,Stability of Conclusions,9.087,ANALIT,in-text,in-text: main.tex:1313
+1366,1313,Stability of Conclusions,2.326,ANALIT,in-text,in-text: main.tex:1313
+1367,1313,Stability of Conclusions,0.103,ANALIT,in-text,in-text: main.tex:1313
+1368,1313,Stability of Conclusions,0.972,ANALIT,in-text,in-text: main.tex:1313
+1369,1313,Stability of Conclusions,20,ANALIT,in-text,in-text: main.tex:1313
+1370,1313,Stability of Conclusions,0.01,ANALIT,in-text,in-text: main.tex:1313
+1371,1315,Stability of Conclusions,10,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1372,1315,Stability of Conclusions,49.91,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1373,1315,Stability of Conclusions,50.2,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1374,1315,Stability of Conclusions,50,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1375,1315,Stability of Conclusions,0.6,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1376,1315,Stability of Conclusions,1.0,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1378,1315,Stability of Conclusions,0.0625,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1379,1315,Stability of Conclusions,0.375,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1380,1315,Stability of Conclusions,0.2857,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1381,1315,Stability of Conclusions,0.7826,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1382,1315,Stability of Conclusions,100,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1384,1315,Stability of Conclusions,11.0,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1385,1315,Stability of Conclusions,28.0,EMPIR,see source,main.tex:1315; verification/mechanism/m05_attack_model.py
+1386,1317,Stability of Conclusions,0.3936,ANALIT,in-text,in-text: main.tex:1317
+1387,1317,Stability of Conclusions,0.4,ANALIT,in-text,in-text: main.tex:1317
+1388,1317,Stability of Conclusions,1.5,ANALIT,in-text,in-text: main.tex:1317
+1389,1329,Deferred Benchmarks,100,DESIGN,parameter/definition,in-text: main.tex:1329
+1390,1329,Deferred Benchmarks,1.0,DESIGN,parameter/definition,in-text: main.tex:1329
+1391,1329,Deferred Benchmarks,11.0,DESIGN,parameter/definition,in-text: main.tex:1329
+1392,1329,Deferred Benchmarks,0.0,DESIGN,parameter/definition,in-text: main.tex:1329
+1393,1329,Deferred Benchmarks,28.0,DESIGN,parameter/definition,in-text: main.tex:1329
+1396,1333,Deferred Benchmarks,2,EMPIR,see source,main.tex:1333; integrations/avalanche/scripts/fuji_20261024/
+1397,1333,Deferred Benchmarks,172,EMPIR,see source,main.tex:1333; integrations/avalanche/scripts/fuji_20261024/
+1398,1333,Deferred Benchmarks,800,EMPIR,see source,main.tex:1333; integrations/avalanche/scripts/fuji_20261024/
+1399,1347,Summary of the Section,22,EMPIR,summary row,table tab:sec9-summary; docs/audit/
+1400,1348,Summary of the Section,4,EMPIR,summary row,table tab:sec9-summary; GasBenchmarks.sol
+1401,1348,Summary of the Section,181142,EMPIR,summary row,table tab:sec9-summary; GasBenchmarks.sol
+1402,1349,Summary of the Section,306253,EMPIR,summary row,table tab:sec9-summary; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas
+1403,1349,Summary of the Section,286144,EMPIR,summary row,table tab:sec9-summary; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas
+1404,1351,Summary of the Section,94438,EMPIR,summary row,table tab:sec9-summary; src/zk/scripts/m4b_output.txt
+1405,1351,Summary of the Section,3.9,EMPIR,summary row,table tab:sec9-summary; src/zk/scripts/m4b_output.txt
+1406,1360,Summary of the Section,3,EMPIR,summary row,table tab:sec9-summary; verification/; docs/audit/; GasBenchmarks.sol; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas; src/zk/scripts/m4b_output.txt
+1407,1360,Summary of the Section,4,EMPIR,summary row,table tab:sec9-summary; verification/; docs/audit/; GasBenchmarks.sol; docs/audit/evidence/2026-10-28-v3-vs-m4d-gas; src/zk/scripts/m4b_output.txt
+1408,1382,Adversary Model,0.10,ANALIT,in-text,in-text: main.tex:1382
+1409,1386,Adversary Model,1.0,ANALIT,in-text,in-text: main.tex:1386
+1410,1386,Adversary Model,0.01,ANALIT,in-text,in-text: main.tex:1386
+1411,1392,Adversary Model,1.0,DESIGN,parameter/definition,in-text: main.tex:1392
+1412,1392,Adversary Model,11.0,DESIGN,parameter/definition,in-text: main.tex:1392
+1413,1392,Adversary Model,28.0,DESIGN,parameter/definition,in-text: main.tex:1392
+1414,1403,Collusion Detection Boundary,20,ANALIT,in-text,in-text: main.tex:1403
+1415,1403,Collusion Detection Boundary,0.972,ANALIT,in-text,in-text: main.tex:1403
+1416,1405,Collusion Detection Boundary,20,DESIGN,parameter/definition,in-text: main.tex:1405
+1417,1405,Collusion Detection Boundary,500,DESIGN,parameter/definition,in-text: main.tex:1405
+1419,1410,Collusion by Bipartite Polarization,9.1371,EMPIR,see source,main.tex:1410; verification/rmt/bipartite_power.py
+1420,1410,Collusion by Bipartite Polarization,2,EMPIR,see source,main.tex:1410; verification/rmt/bipartite_power.py
+1421,1410,Collusion by Bipartite Polarization,5,EMPIR,see source,main.tex:1410; verification/rmt/bipartite_power.py
+1422,1410,Collusion by Bipartite Polarization,10,EMPIR,see source,main.tex:1410; verification/rmt/bipartite_power.py
+1423,1410,Collusion by Bipartite Polarization,500,EMPIR,see source,main.tex:1410; verification/rmt/bipartite_power.py
+1424,1422,Reputation Model Selection,0.76,ANALIT,in-text,in-text: main.tex:1422
+1425,1422,Reputation Model Selection,0.0424,ANALIT,in-text,in-text: main.tex:1422
+1426,1422,Reputation Model Selection,1.5,ANALIT,in-text,in-text: main.tex:1422
+1427,1422,Reputation Model Selection,100,ANALIT,in-text,in-text: main.tex:1422
+1428,1422,Reputation Model Selection,0.043970,ANALIT,in-text,in-text: main.tex:1422
+1429,1422,Reputation Model Selection,95,ANALIT,in-text,in-text: main.tex:1422
+1430,1422,Reputation Model Selection,0.043351,ANALIT,in-text,in-text: main.tex:1422
+1431,1422,Reputation Model Selection,0.044588,ANALIT,in-text,in-text: main.tex:1422
+1432,1424,Reputation Model Selection,22.4,EMPIR,see source,main.tex:1424; verification/bootstrap/simulate_bootstrap_net_gain.py
+1433,1427,Community Structure and Tucker Compression,"4,3",ANALIT,in-text,in-text: main.tex:1427
+1434,1427,Community Structure and Tucker Compression,3,ANALIT,in-text,in-text: main.tex:1427
+1436,1427,Community Structure and Tucker Compression,4,ANALIT,in-text,in-text: main.tex:1427
+1437,1427,Community Structure and Tucker Compression,52.53,ANALIT,in-text,in-text: main.tex:1427
+1438,1434,Calibration on Synthetic Graphs,99,ANALIT,in-text,in-text: main.tex:1434
+1439,1434,Calibration on Synthetic Graphs,9.0542,ANALIT,in-text,in-text: main.tex:1434
+1440,1434,Calibration on Synthetic Graphs,9.1371,ANALIT,in-text,in-text: main.tex:1434
+1441,1440,Bootstrap Assumptions,0.5,ANALIT,in-text,in-text: main.tex:1440
+1442,1441,Bootstrap Assumptions,0.03,ANALIT,in-text,in-text: main.tex:1441
+1443,1447,Bootstrap Assumptions,0.7764,DESIGN,parameter/definition,in-text: main.tex:1447
+1444,1447,Bootstrap Assumptions,0.3936,DESIGN,parameter/definition,in-text: main.tex:1447
+1445,1447,Bootstrap Assumptions,0.7714,DESIGN,parameter/definition,in-text: main.tex:1447
+1446,1447,Bootstrap Assumptions,0.4000,DESIGN,parameter/definition,in-text: main.tex:1447
+1447,1447,Bootstrap Assumptions,0.1283,DESIGN,parameter/definition,in-text: main.tex:1447
+510,1477,Summary of the Section,10.2,REF,subsections 10.1-10.10 exist under Limitations (section 10),main.tex:1228-1304
+511,1478,Summary of the Section,10.2,REF,subsection 10.2 = Summary of the Section,main.tex:1304
+1448,1480,Summary of the Section,10.2,REF,section reference,table tab:sec10-summary; main.tex:1480 (section reference)
+1449,1481,Summary of the Section,10.2,REF,section reference,table tab:sec10-summary; main.tex:1481 (section reference)
+1450,1482,Summary of the Section,10.2,REF,section reference,table tab:sec10-summary; main.tex:1482 (section reference)
+1451,1483,Summary of the Section,10.2,REF,section reference,table tab:sec10-summary; main.tex:1483 (section reference)
+1452,1487,Summary of the Section,"4,3",EMPIR,summary row,table tab:sec10-summary; docs/paper/main.tex
+1453,1487,Summary of the Section,3,DESIGN,rank tuple,table tab:sec10-summary; main.tex:1487 (rank tuple)
+1454,1505,Summary,94438,ANALIT,in-text,in-text: main.tex:1505
+1455,1505,Summary,3.9,ANALIT,in-text,in-text: main.tex:1505
+1456,1506,Summary,0.01,ANALIT,in-text,in-text: main.tex:1506
+1457,1506,Summary,9.0542,ANALIT,in-text,in-text: main.tex:1506
+1458,1506,Summary,0.972,ANALIT,in-text,in-text: main.tex:1506
+1459,1509,Summary,22.4,ANALIT,in-text,in-text: main.tex:1509
+1460,1513,Methodology,22,EMPIR,see source,main.tex:1513; docs/audit/numerical-verification.md
+1461,1563,Summary of the Section,22,EMPIR,summary row,table tab:sec11-summary; docs/audit/
+1462,1635,Reproduction Protocol,99,ANALIT,in-text,in-text: main.tex:1635
+1463,1638,Reproduction Protocol,8617,ANALIT,in-text,in-text: main.tex:1638
+1464,1640,Reproduction Protocol,99,ANALIT,in-text,in-text: main.tex:1640
+1465,1640,Reproduction Protocol,25,ANALIT,in-text,in-text: main.tex:1640
+1466,1641,Reproduction Protocol,19,ANALIT,in-text,in-text: main.tex:1641
+1467,1641,Reproduction Protocol,2,ANALIT,in-text,in-text: main.tex:1641
+1468,1642,Reproduction Protocol,34,ANALIT,in-text,in-text: main.tex:1642
+1469,1642,Reproduction Protocol,3,ANALIT,in-text,in-text: main.tex:1642
+1470,1643,Reproduction Protocol,18,ANALIT,in-text,in-text: main.tex:1643
+1471,1647,Reproduction Protocol,13510,ANALIT,in-text,in-text: main.tex:1647
+1472,1649,Reproduction Protocol,6,DESIGN,parameter/definition,in-text: main.tex:1649
+1473,1652,Reproduction Protocol,34,ANALIT,in-text,in-text: main.tex:1652
+1474,1652,Reproduction Protocol,3,ANALIT,in-text,in-text: main.tex:1652
+1475,1653,Reproduction Protocol,159,ANALIT,in-text,in-text: main.tex:1653
+1476,1654,Reproduction Protocol,31,ANALIT,in-text,in-text: main.tex:1654
+1477,1654,Reproduction Protocol,3,ANALIT,in-text,in-text: main.tex:1654
+1478,1655,Reproduction Protocol,67,ANALIT,in-text,in-text: main.tex:1655
+1479,1655,Reproduction Protocol,2,ANALIT,in-text,in-text: main.tex:1655
+1480,1656,Reproduction Protocol,16,ANALIT,in-text,in-text: main.tex:1656
+1481,1656,Reproduction Protocol,7,ANALIT,in-text,in-text: main.tex:1656
+1482,21,F-log F-001,4.7,REF,F-001,F-001; verification/stochastics/sim_positivity.py
+1483,23,F-log F-001,4.7,REF,F-001,F-001; verification/stochastics/sim_positivity.py
+1484,25,F-log F-001,40.58,REF,F-001,F-001; verification/stochastics/sim_positivity.py
+1485,26,F-log F-001,40.58,REF,F-001,F-001; verification/stochastics/sim_positivity.py
+1486,37,F-log F-002,97.2,REF,F-002,F-002; verification/rmt/calibration_modularity.py; verification/rmt/clique_spectra.py; verification/rmt/archive/calibracion_rmt.py
+1487,38,F-log F-002,3.3,REF,F-002,F-002; verification/rmt/calibration_modularity.py; verification/rmt/clique_spectra.py; verification/rmt/archive/calibracion_rmt.py
+1488,65,F-log F-005,2,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1489,66,F-log F-005,1.5,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1490,69,F-log F-005,0.01,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1491,69,F-log F-005,5,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1492,69,F-log F-005,42,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1493,69,F-log F-005,46,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1494,69,F-log F-005,500,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1495,70,F-log F-005,0.0424,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1496,70,F-log F-005,1.5,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1497,70,F-log F-005,0.0405,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1498,70,F-log F-005,1.0,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1499,70,F-log F-005,0.0383,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1500,70,F-log F-005,0.8,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1501,70,F-log F-005,0.0190,REF,F-005,F-005; verification/bootstrap/sweep_net_gain.py
+1502,77,F-log F-006,6,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1503,78,F-log F-006,1000,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1504,78,F-log F-006,0.01,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1505,78,F-log F-006,0.10,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1506,78,F-log F-006,1.2,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1507,78,F-log F-006,0.2,REF,F-006,F-006; verification/mechanism/fee_specification.py
+1508,89,F-log F-007,11.2203,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1509,89,F-log F-007,2.2,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1510,90,F-log F-007,443.7374,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1511,90,F-log F-007,19.965,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1512,91,F-log F-007,1.415,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1513,91,F-log F-007,1.78,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1514,91,F-log F-007,2.2,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1515,92,F-log F-007,3.19,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1516,92,F-log F-007,7.5,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1517,93,F-log F-007,0.562,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1518,94,F-log F-007,3.14,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1519,94,F-log F-007,10,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1520,95,F-log F-007,2.3,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1521,99,F-log F-007,5000,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1522,100,F-log F-007,42,REF,F-007,F-007; verification/stochastics/mfpt_bound_explicit.py; verification/stochastics/dt_convergence.py; verification/stochastics/archive/mfpt_bound.py
+1523,110,F-log F-008,0.00354,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1524,110,F-log F-008,0.557,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1525,110,F-log F-008,0.00479,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1526,110,F-log F-008,0.201,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1527,110,F-log F-008,2,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1528,111,F-log F-008,95,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1529,115,F-log F-008,2500,REF,F-008,F-008; verification/stochastics/stationary_stats.py
+1530,122,F-log F-009,2,REF,F-009,F-009; verification/stochastics/mfpt_bound_explicit.py
+1531,129,F-log F-009,11.220298,REF,F-009,F-009; verification/stochastics/mfpt_bound_explicit.py
+1532,129,F-log F-009,443.737421,REF,F-009,F-009; verification/stochastics/mfpt_bound_explicit.py
+1533,129,F-log F-009,2,REF,F-009,F-009; verification/stochastics/mfpt_bound_explicit.py
+1534,130,F-log F-009,0.561998,REF,F-009,F-009; verification/stochastics/mfpt_bound_explicit.py
+1535,139,F-log F-010,2.2,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1536,140,F-log F-010,5000,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1537,140,F-log F-010,200,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1538,140,F-log F-010,0.02,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1539,140,F-log F-010,12.31,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1540,141,F-log F-010,9.7,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1541,142,F-log F-010,0.001,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1542,142,F-log F-010,11.3334,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1543,142,F-log F-010,1.01,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1544,143,F-log F-010,95,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1545,144,F-log F-010,0.02,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1546,144,F-log F-010,27.6,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1547,145,F-log F-010,4.1,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1548,149,F-log F-010,5,REF,F-010,F-010; verification/stochastics/dt_convergence.py
+1549,153,F-log F-011,2,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1550,156,F-log F-011,22.4406,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1551,156,F-log F-011,887.4748,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1552,156,F-log F-011,2,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1553,159,F-log F-011,2,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1554,160,F-log F-011,4,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1555,160,F-log F-011,2,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1556,161,F-log F-011,11.220298,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1557,163,F-log F-011,2,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1558,165,F-log F-011,5000,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1559,166,F-log F-011,200,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1560,166,F-log F-011,0.02,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1561,166,F-log F-011,0.005,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1562,167,F-log F-011,0.001,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1563,167,F-log F-011,0.0005,REF,F-011,F-011; verification/stochastics/dt_convergence.py
+1564,176,F-log F-012,500,REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1565,176,F-log F-012,146,REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1566,178,F-log F-012,4,REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1567,181,F-log F-012,3.5,REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1568,184,F-log F-012,"4,3",REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1569,184,F-log F-012,3,REF,F-012,F-012; verification/tensor/tucker_analysis.py
+1570,189,F-log F-013,2,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1571,191,F-log F-013,500,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1572,191,F-log F-013,20,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1573,192,F-log F-013,2,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1574,192,F-log F-013,20,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1576,193,F-log F-013,8.8537,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1577,198,F-log F-013,5.4,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1578,200,F-log F-013,42,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1579,200,F-log F-013,500,REF,F-013,F-013; verification/rmt/clique_spectra.py
+1580,208,F-log F-014,0.75,REF,F-014,F-014; verification/data-layer/simulate_data_layer_v3.py
+1581,221,F-log F-015,0.4348,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1582,221,F-log F-015,0.5976,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1583,222,F-log F-015,0.1563,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1584,222,F-log F-015,0.1283,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1585,223,F-log F-015,0.6,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1586,225,F-log F-015,8,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1587,227,F-log F-015,500,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1588,227,F-log F-015,100,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1589,227,F-log F-015,10,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1590,227,F-log F-015,0.03,REF,F-015,F-015; verification/bootstrap/simulate_bootstrap_net_gain.py
+1591,234,F-log F-016,1.0,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1592,234,F-log F-016,0.628,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1593,234,F-log F-016,37,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1594,238,F-log F-016,0.76,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1595,239,F-log F-016,0.01,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1596,239,F-log F-016,0.015,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1597,240,F-log F-016,0.7764,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1598,240,F-log F-016,22.4,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1599,241,F-log F-016,8,REF,F-016,F-016; verification/bootstrap/simulate_bootstrap_net_gain.py
+1600,249,F-log F-017,"113,142",REF,F-017,F-017
+1601,251,F-log F-017,384,REF,F-017,F-017
+1602,252,F-log F-017,2,REF,F-017,F-017
+1603,253,F-log F-017,"45,000",REF,F-017,F-017
+1604,254,F-log F-017,34,REF,F-017,F-017
+1605,254,F-log F-017,142,REF,F-017,F-017
+1606,255,F-log F-017,"113,142",REF,F-017,F-017
+1607,255,F-log F-017,2,REF,F-017,F-017
+1608,255,F-log F-017,"181,142",REF,F-017,F-017
+1609,255,F-log F-017,4,REF,F-017,F-017
+1611,256,F-log F-017,2,REF,F-017,F-017
+1612,257,F-log F-017,4,REF,F-017,F-017
+1613,258,F-log F-017,"181,142",REF,F-017,F-017
+1614,259,F-log F-017,2,REF,F-017,F-017
+1615,259,F-log F-017,4,REF,F-017,F-017
+1616,269,F-log F-018,17.5,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1617,269,F-log F-018,8.5,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1618,276,F-log F-018,4,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1619,276,F-log F-018,8,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1620,276,F-log F-018,3,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1621,277,F-log F-018,0.05,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1622,277,F-log F-018,10,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1623,277,F-log F-018,0.94,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1624,278,F-log F-018,0.01,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1625,278,F-log F-018,9.0542,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1626,279,F-log F-018,8.7679,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1627,279,F-log F-018,0.1115,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1628,280,F-log F-018,5.2,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1629,280,F-log F-018,9.4,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1630,280,F-log F-018,10.7,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1631,280,F-log F-018,11,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1632,288,F-log F-018,2,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1633,292,F-log F-018,8,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1634,293,F-log F-018,2.5677,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1635,293,F-log F-018,2.8603,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1636,294,F-log F-018,0.035,REF,F-018,F-018; verification/rmt/recalibrate_top.py
+1637,302,F-log F-019,9.0542,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1638,303,F-log F-019,5.4,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1639,306,F-log F-019,500,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1640,306,F-log F-019,20,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1641,307,F-log F-019,1.0000,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1642,307,F-log F-019,0.01,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1643,308,F-log F-019,14.4197,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1644,308,F-log F-019,12.9942,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1645,308,F-log F-019,12.0039,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1646,308,F-log F-019,11.3169,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1647,309,F-log F-019,2.1,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1648,309,F-log F-019,2.3,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1649,309,F-log F-019,2.5,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1650,309,F-log F-019,3.0,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1651,309,F-log F-019,9.0542,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1652,310,F-log F-019,2,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1653,310,F-log F-019,8.9443,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1654,312,F-log F-019,20,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1655,313,F-log F-019,0.000,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1657,313,F-log F-019,0.020,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1658,313,F-log F-019,0.155,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1659,313,F-log F-019,1.000,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1660,317,F-log F-019,8.7693,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1661,317,F-log F-019,8.7679,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1662,317,F-log F-019,0.1107,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1663,318,F-log F-019,0.1115,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1664,318,F-log F-019,0.960,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1665,319,F-log F-019,0.972,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1666,321,F-log F-019,5.4,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1667,327,F-log F-019,2.3,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1668,329,F-log F-019,42,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1669,329,F-log F-019,500,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1670,330,F-log F-019,20,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1671,330,F-log F-019,500,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1672,330,F-log F-019,200,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1673,333,F-log F-019,2.1,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1674,333,F-log F-019,2.3,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1675,334,F-log F-019,500,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1676,334,F-log F-019,1120,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1677,335,F-log F-019,694,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1678,335,F-log F-019,499,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1679,336,F-log F-019,7.32,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1680,338,F-log F-019,5000,REF,F-019,F-019; verification/rmt/calibration_heavy_tail.py; verification/rmt/sim_laplacian.py
+1681,342,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1682,345,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1683,346,F-log F-020,5.4,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1684,349,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1685,350,F-log F-020,20,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1686,350,F-log F-020,42,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1687,350,F-log F-020,500,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1688,350,F-log F-020,200,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1689,350,F-log F-020,0.01,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1690,351,F-log F-020,20,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1691,352,F-log F-020,2.1,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1692,352,F-log F-020,2.3,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1693,352,F-log F-020,2.5,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1694,352,F-log F-020,3.0,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1695,355,F-log F-020,2.1,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1696,356,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1697,356,F-log F-020,7445.8,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1698,356,F-log F-020,4999,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1699,357,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1700,358,F-log F-020,2.3,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1701,359,F-log F-020,9.1957,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1702,360,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1703,360,F-log F-020,1.0000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1704,361,F-log F-020,47.3792,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1705,361,F-log F-020,37.0298,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1706,361,F-log F-020,30.2631,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1707,362,F-log F-020,22.8598,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1708,362,F-log F-020,38.18,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1709,362,F-log F-020,27.83,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1710,362,F-log F-020,21.07,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1711,363,F-log F-020,13.66,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1712,363,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1713,365,F-log F-020,0.000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1714,365,F-log F-020,0.010,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1715,365,F-log F-020,0.015,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1716,365,F-log F-020,0.005,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1717,366,F-log F-020,2.1,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1718,366,F-log F-020,2.3,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1719,366,F-log F-020,2.5,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1720,366,F-log F-020,3.0,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1721,366,F-log F-020,95,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1722,367,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1723,368,F-log F-020,0.005,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1724,368,F-log F-020,20,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1725,369,F-log F-020,0.4,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1726,372,F-log F-020,5000,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1727,376,F-log F-020,42,REF,F-020,F-020; verification/rmt/heavy_tail_n5000.py; verification/rmt/results/heavy_tail_n5000_output.txt
+1728,382,F-log F-021,5000,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1729,383,F-log F-021,20,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1730,383,F-log F-021,0.4,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1731,386,F-log F-021,5000,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1732,387,F-log F-021,20,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1733,387,F-log F-021,42,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1734,387,F-log F-021,500,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1735,387,F-log F-021,200,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1736,387,F-log F-021,0.01,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1737,388,F-log F-021,20,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1738,388,F-log F-021,63,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1739,389,F-log F-021,200,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1740,393,F-log F-021,200,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1741,394,F-log F-021,1.000,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1742,394,F-log F-021,95,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1743,395,F-log F-021,0.085,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1744,396,F-log F-021,0.025,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1745,396,F-log F-021,0.035,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1747,396,F-log F-021,0.085,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1748,396,F-log F-021,2.1,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1749,396,F-log F-021,2.3,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1750,396,F-log F-021,2.5,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1751,396,F-log F-021,3.0,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1752,397,F-log F-021,0.132,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1753,400,F-log F-021,5000,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1754,401,F-log F-021,5.4,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1755,401,F-log F-021,5.7,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1756,404,F-log F-021,42,REF,F-021,F-021; verification/rmt/heavy_tail_scaled_clique.py; verification/rmt/results/heavy_tail_scaled_clique_output.txt
+1757,410,F-log F-022,7.5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1758,411,F-log F-022,1.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1759,411,F-log F-022,10.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1760,415,F-log F-022,10.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1761,418,F-log F-022,7.5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1762,422,F-log F-022,10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1763,422,F-log F-022,000,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1764,422,F-log F-022,42,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1765,425,F-log F-022,0.8,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1766,425,F-log F-022,0.2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1767,425,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1769,426,F-log F-022,0.01,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1770,426,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1771,427,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1772,431,F-log F-022,0.160,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1773,431,F-log F-022,0.267,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1774,431,F-log F-022,0.400,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1775,431,F-log F-022,0.533,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1776,431,F-log F-022,0.640,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1777,431,F-log F-022,0.25,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1778,431,F-log F-022,0.5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1779,431,F-log F-022,2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1780,431,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1781,432,F-log F-022,0.8,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1782,432,F-log F-022,0.2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1783,433,F-log F-022,0.2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1784,433,F-log F-022,1.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1785,434,F-log F-022,0.0066,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1786,435,F-log F-022,0.0132,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1787,435,F-log F-022,0.0196,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1788,435,F-log F-022,0.0323,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1789,435,F-log F-022,0.0625,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1790,435,F-log F-022,0.1176,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1791,435,F-log F-022,0.01,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1793,436,F-log F-022,0.1176,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1794,436,F-log F-022,0.1667,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1795,436,F-log F-022,0.2500,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1796,436,F-log F-022,0.4000,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1797,436,F-log F-022,0.5714,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1798,436,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1799,437,F-log F-022,2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1800,437,F-log F-022,3,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1801,437,F-log F-022,5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1802,437,F-log F-022,10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1803,437,F-log F-022,20,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1805,438,F-log F-022,1.667,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1806,438,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1808,439,F-log F-022,16.667,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1809,439,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1810,439,F-log F-022,0.01,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1811,439,F-log F-022,3,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1812,441,F-log F-022,0.0353,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1814,442,F-log F-022,5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1815,442,F-log F-022,0.1546,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1816,442,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1817,442,F-log F-022,3.039,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1818,444,F-log F-022,0.70,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1819,444,F-log F-022,0.80,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1820,444,F-log F-022,0.90,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1821,444,F-log F-022,2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1822,444,F-log F-022,3,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1823,445,F-log F-022,0.0625,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1824,445,F-log F-022,0.0426,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1825,445,F-log F-022,1.667,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1826,446,F-log F-022,2.500,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1827,446,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1828,447,F-log F-022,9,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1829,448,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1830,448,F-log F-022,0.01,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1831,448,F-log F-022,16.67,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1832,455,F-log F-022,100,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1833,456,F-log F-022,59670000,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1834,456,F-log F-022,59670099,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1835,456,F-log F-022,1.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1836,456,F-log F-022,11.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1837,457,F-log F-022,0.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1838,457,F-log F-022,28.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1839,457,F-log F-022,53,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1840,457,F-log F-022,99,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1841,458,F-log F-022,28,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1842,458,F-log F-022,2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1843,458,F-log F-022,3,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1844,458,F-log F-022,15,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1846,459,F-log F-022,1.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1847,460,F-log F-022,11.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1848,460,F-log F-022,28.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1849,464,F-log F-022,40,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1850,470,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1851,472,F-log F-022,7.5,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1852,476,F-log F-022,1.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1853,476,F-log F-022,11.0,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1854,480,F-log F-022,9.2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1855,480,F-log F-022,10.2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1856,482,F-log F-022,0.10,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1857,483,F-log F-022,0.0625,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1858,483,F-log F-022,0.25,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1859,483,F-log F-022,0.375,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1860,485,F-log F-022,15,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1861,487,F-log F-022,42,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1862,501,F-log F-022,2,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1863,503,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1864,503,F-log F-022,"181,142",REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
