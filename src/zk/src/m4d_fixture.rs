@@ -47,15 +47,13 @@ fn hex32(bytes: &[u8; 32]) -> String {
     s
 }
 
-
 /// Parse a 20-byte address from hex without adding a runtime dependency.
 fn parse_address(raw: &str) -> [u8; 20] {
     let raw = raw.trim().trim_start_matches("0x");
     assert_eq!(raw.len(), 40, "M4D_VALIDATOR must be 20-byte hex");
     let mut out = [0_u8; 20];
     for (i, b) in out.iter_mut().enumerate() {
-        *b = u8::from_str_radix(&raw[2 * i..2 * i + 2], 16)
-            .expect("M4D_VALIDATOR must be hex");
+        *b = u8::from_str_radix(&raw[2 * i..2 * i + 2], 16).expect("M4D_VALIDATOR must be hex");
     }
     out
 }
