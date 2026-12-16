@@ -47,6 +47,19 @@ fn hex32(bytes: &[u8; 32]) -> String {
     s
 }
 
+
+/// Parse a 20-byte address from hex without adding a runtime dependency.
+fn parse_address(raw: &str) -> [u8; 20] {
+    let raw = raw.trim().trim_start_matches("0x");
+    assert_eq!(raw.len(), 40, "M4D_VALIDATOR must be 20-byte hex");
+    let mut out = [0_u8; 20];
+    for (i, b) in out.iter_mut().enumerate() {
+        *b = u8::from_str_radix(&raw[2 * i..2 * i + 2], 16)
+            .expect("M4D_VALIDATOR must be hex");
+    }
+    out
+}
+
 /// One ABI word: a field element, big-endian, left-padded to 32 bytes.
 fn word(v: &Fq, out: &mut Vec<u8>) {
     let be = v.into_bigint().to_bytes_be();
@@ -138,7 +151,14 @@ fn g2(p: &G2Affine, indent: &str) -> String {
 }
 
 fn main() -> ExitCode {
-    let validators = fixture::validators();
+    let mut validators = fixture::validators();
+    // Optional demo override: replace the admission leaf with a validator
+    // address whose private key is controlled by the operator. This does not
+    // change the tensor or the proving key; it changes the admission statement
+    // root and the proof for the selected leaf.
+    if let Ok(raw) = std::env::var("M4D_VALIDATOR") {
+        validators[fixture::ADMISSION_INDEX] = parse_address(&raw);
+    }
     let norms = fixture::tensor().entries().to_vec();
     let params = native::poseidon_params();
 
