@@ -11,10 +11,13 @@ non-transferable, verifiable reputation commitment. The claim is about the
 **Cost of Attack per unit of locked capital**, not about lowering the capital
 entry barrier.
 
-The current Fuji deployment is the phase-2 registry/vault/manager/verifier set.
-The admission path is still closed because no epoch commitment has been posted;
-a verifier and a development Groth16 key are installed, but no end-to-end
-admission has been demonstrated.
+The original phase-2 deployment (2026-10-23) remains on chain without an epoch.
+A separate testnet run on 2026-12-16 deployed the same contract set with a new
+guardian and demonstrated the complete path: epoch 0, one M4d admission, the
+negative checks, and a 2-of-3 Safe slash. It is recorded in
+[`docs/audit/fuji-20261216.md`](audit/fuji-20261216.md). This is a single-validator
+testnet demonstration with a development key and a mock token, not a production
+deployment.
 
 ## What exists
 
@@ -22,11 +25,14 @@ admission has been demonstrated.
 |---|---|
 | M4d circuit | Rust/arkworks, BN254; 4 public inputs; `ic = 5`; 4,827 constraints |
 | Verifier | `Groth16Verifier` at `0x125f2054EaCFbd9e34F991cF7A437b3dC95E3eCa` |
-| Registry | `0x8DE8C8436D0cc9ED85ea630D5324B8A580EAd69a` |
-| Vault | `0xD560F40BfEd79D8a3b39279fc5Cd8149f71b7e60` |
+| Registry (2026-12-16 run) | `0x770504520D5b478755BA31F8faC4C87d926697B3` |
+| Vault (2026-12-16 run) | `0xED302CdCF9152ce6f4C4E0585C662784Afd0D48f` |
+| Manager (2026-12-16 run) | `0xaDb97F89c746ca64aEd64d9B8Dc3608D75237674` |
+| Slash authority | 2-of-3 Safe `0x673F7725CF17A481299c7073486F8Fb222a66813` |
+| Original phase-2 registry (2026-10-23) | `0x8DE8C8436D0cc9ED85ea630D5324B8A580EAd69a`; no epoch posted |
 | Sink | `0xE0297ab12fa987841e581B54bD7fC0969483fA4d` |
+| Token | `MockBurnableERC20` at `0xf1db80d21d8596fe1571cae2da0b1be089c8ca0c`; public mint |
 | Verifier key digest | `0x018ce1b832c244ea2697e03f964c5f7e393bd88e2624ad6cd72de5a9dd3a319d` |
-| Token | `MockBurnableERC20` on testnet; token address in deployment artifacts |
 | Foundry suite | 354 passed, 0 failed, 1 skipped (355) |
 | Lean portfolio | 7 machine-checked theorems; public repo `ilichb/diamond-lean` |
 | Deep invariant profile | 24/24 passed at 512 runs × 256 depth |
@@ -73,6 +79,8 @@ Expected: seven theorems, no `sorry`, allowed axioms only.
 
 ## Evidence map
 
+- `docs/audit/fuji-20261216.md` — the 2026-12-16 Fuji deployment, epoch,
+  admission, negative checks, Safe approvals and slash, with transaction hashes.
 - `docs/audit/test-registry/TR-001.md` — backing invariant and Halmos branch;
   status **inconclusive**, not a violation.
 - `docs/audit/test-registry/TR-002.md` — handler completeness, donations and
@@ -97,8 +105,9 @@ Expected: seven theorems, no `sorry`, allowed axioms only.
    security property.
 2. **Testnet token.** The Fuji token is `MockBurnableERC20` with public mint.
    Its stake has no economic value.
-3. **Admission not demonstrated.** `verifyThreshold` still reverts
-   `UnknownEpoch` until an epoch is posted and a proof is submitted.
+3. **Original phase-2 still has no epoch.** The 2026-10-23 registry remains at
+   `UnknownEpoch`. The 2026-12-16 run is a separate deployment; it exercised one
+   validator, one admission and one slash, not a multi-validator population.
 4. **Halmos is partial.** 8/9 invariants pass; one branch was cut off by an
    external timeout and is not a confirmed violation.
 5. **Effective fuzzing coverage.** The deep profile passes, but the
@@ -126,13 +135,20 @@ Expected: seven theorems, no `sorry`, allowed axioms only.
    verifier/key evidence?
 4. Which L1 or validator-manager team should see this first?
 
-## What would count as progress
+## Status against the previous checklist
 
-- a reproducible Fuji epoch + admission;
-- three negative paths and a penalty path with transaction hashes;
+Completed in the 2026-12-16 run:
+
+- a Fuji epoch + admission;
+- negative checks (unknown epoch, wrong validator, wrong norm, replay) and a
+  Safe-authorised slash, with transaction hashes in the run report.
+
+Still open:
+
 - gas compared with the standard `ValidatorManager`;
 - an ACP-99 spike and a written gap memo;
-- the paper/re-anchor batch completed.
+- the paper/re-anchor batch;
+- a multi-validator profile and production trust model.
 
-Until then, the honest description is: **a reproducible research integration
+The honest description remains: **a reproducible testnet research integration
 with measured components, not a protocol ready for adoption.**

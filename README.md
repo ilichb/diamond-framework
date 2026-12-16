@@ -60,7 +60,7 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 
 - **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10: external audit, real-data calibration, testnet benchmarks, the on-chain verifier, and the deferred recursive option.
 - **Not audited.** No external security review has been performed, and there is no mainnet deployment. Fuji phase 2 (chain 43113) is a testnet deployment only. The external audit is the one item the project cannot do for itself; the funding approach prepared for it, addressed to the Avalanche research programme, lives in [`docs/grants/`](docs/grants/) — the programme's call closed on 2026-10-24, so the package stands as the record of the ask, ready to send unchanged if it reopens — and is deliberately kept **out** of the paper and out of the anchor.
-- **Not formally verified.** All proofs are mathematical arguments, not machine-checked proofs.
+- **Partially machine-checked.** Seven algebraic models are checked in Lean 4 in the separate public repository [`ilichb/diamond-lean`](https://github.com/ilichb/diamond-lean); this is not a formalization of the full protocol, the RMT detector, the circuit or the contracts. The protocol and security arguments remain mathematical.
 - **Not a production implementation.** The off-chain components under `src/` (`reputation/`,
   `rmt/`, `zk/`, `datalayer/`) are built and tested against their own design notes, but they
   are research code: the protocol's Fuji phase 2 is deployed, nothing has been audited, and the V3 circuit is measured, the on-chain verifier carries a development key (no ceremony), and the
@@ -86,11 +86,22 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 | Data layer / fraud proofs | Equilibrium `n* = floor(B/B*)`; attacker profit `-502` (seed-42 mean with `S_slash = 10`; model bookkeeping, not an executable loss) | [`verification/data-layer/`](verification/data-layer) |
 | Bootstrap dynamics | Verified — δ/g sweep: R_std peaks at δ/g = 1.5 (0.0424, five seeds); 1.0–2.0 form a plateau | [`verification/bootstrap/`](verification/bootstrap) |
 | Mechanism design (payment) | Fee rule specified: posted price F0* = π_val − ω̄·Θ, saturated at highest-cost type | [`verification/mechanism/`](verification/mechanism) |
-| Avalanche integration | **Partial** — Fuji phase 2 deployed (chain 43113; 2-of-3 Safe as `slashAuthority`, development-key verifier announced 2026-10-24 and installed 2026-10-26 by `executeVerifierChange`; the admission path still reverts `UnknownEpoch` until an epoch is posted); `AVIPRegistry`, `AVIPStakeVault`, `AVIPValidatorManager` and `AVIPBurnSink` deployed and wired (Table 4.4), the three phase-2 contracts verified on Snowtrace; benchmarks done (ecPairing k=4: 181,142 gas; five creations: 7,787,000 gas total); transport latency pending | [`integrations/avalanche/contracts/`](integrations/avalanche/contracts) |
+| Avalanche integration | **Partial** — two Fuji testnet deployments. The original phase-2 set (2026-10-23) has a development-key verifier and no epoch. A separate 2026-12-16 run deployed new registry/vault/manager, posted epoch 0, admitted one validator, exercised the negative checks and executed a 2-of-3 Safe slash; see [`docs/audit/fuji-20261216.md`](docs/audit/fuji-20261216.md). Development key, mock token, one validator; no transport; no mainnet. | [`integrations/avalanche/contracts/`](integrations/avalanche/contracts) |
 
 Rows without a **Partial**/**Pending** marker carry numerical backing in the paper's
 verification program; claims in the paper without numerical backing are marked
 `[CONJECTURE]`.
+
+### Fuji run — 2026-12-16
+
+A fresh testnet deployment (`AVIPRegistry 0x7705…97B3`, `AVIPStakeVault 0xED30…D48f`,
+`AVIPValidatorManager 0xaDb9…7674`) with guardian `0xE600…8265` executed the
+complete path with the existing M4d development-key verifier and MockBurnableERC20:
+epoch 0, one admission for `0xD347…2F83`, the negative checks and a 2-of-3 Safe
+slash. The full transaction record and limits are in
+[`docs/audit/fuji-20261216.md`](docs/audit/fuji-20261216.md). This is a testnet
+demonstration, not a production deployment; the original phase-2 set remains as
+history.
 
 ---
 
@@ -226,10 +237,10 @@ The protocol integrates with Avalanche through:
 
 See [`docs/architecture/`](docs/architecture) for the design notes. The code under
 [`integrations/avalanche/`](integrations/avalanche) has **no mainnet deployment** and
-has **not** been audited. Fuji phase 2 (chain 43113) is a testnet deployment with a
-2-of-3 Safe as `slashAuthority`, a development-key verifier announced on 2026-10-24
-and installed on 2026-10-26 by `executeVerifierChange` — the path still reverts
-`UnknownEpoch` until an epoch is posted — and no transport.
+has **not** been audited. Fuji has two testnet deployments: the original phase-2
+set (2026-10-23) remains at `UnknownEpoch`; the 2026-12-16 run exercised epoch 0,
+one admission and a Safe slash, and is recorded in
+[`docs/audit/fuji-20261216.md`](docs/audit/fuji-20261216.md). There is no transport.
 
 ---
 
