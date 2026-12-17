@@ -3,6 +3,8 @@
 **Base de trabajo:** `audit/gap01-numbers`, commit `53dfbb1` + opción 2 de G3
 (ejecutada el 2026-12-17). **No es un cierre de v0.3.0.**
 El plan completo es `diamond-protocol/docs/v0.3.0-audit-orchestration-plan.md`.
+**DOI v0.3.0 reservado:** `10.5281/zenodo.25340637` (depósito manual pendiente);
+ver `2026-12-17-diamond-status.md` para el veredicto de preparación arXiv.
 
 ## Resumen ejecutivo
 
