@@ -104,6 +104,8 @@ def main():
         for r in rows:
             w.writerow({k: r[k] for k in ("run", "setup_s", "prove_s", "verify_s")})
     prove = [r["prove_s"] for r in rows]
+    for r in rows:
+        (out / f"{stamp}-m4b-prove-run{r['run']}.stderr.txt").write_text(r["stderr"], encoding="utf-8")
     md = out / f"{stamp}-m4b-prove.md"
     md.write_text(
         "# M4b proving-time measurement (V3)\n\n"
@@ -115,8 +117,7 @@ def main():
         f"- verify: median {statistics.median([r['verify_s'] for r in rows])*1000:.3f} ms\n\n"
         "## Environment\n\n```text\n" + "\n".join(f"{k}: {v}" for k, v in env.items()) + "\n```\n\n"
         "## Runs\n\n```text\n" + "\n".join(f"run {r['run']}: {r['prove_s']:.3f}s" for r in rows) +
-        "\n```\n\nRaw stderr per run is in the companion CSV (the `stderr` column was not "
-        "stored there; it is in the run log printed by the script).\n",
+        "\n```\n\nRaw stderr per run: `" + f"{stamp}-m4b-prove-runN.stderr.txt" + "` in this directory.\n",
         encoding="utf-8",
     )
     print("wrote", csvp, md)
