@@ -25,12 +25,9 @@ def main():
     ap.add_argument("--out-dir", default="docs/audit/evidence")
     args = ap.parse_args()
     before = sha(FIXTURE)
-    build = subprocess.run(["cargo", "build", "--release", "--bin", "m4d-fixture"],
-                           cwd=ROOT / "src/zk", text=True, capture_output=True)
-    if build.returncode != 0:
-        print(build.stdout + build.stderr, file=sys.stderr)
-        return 1
-    p = subprocess.run([str(ROOT / "src/zk/target/release/m4d-fixture")],
+    # Use the documented emitter script, not the bare binary: it runs
+    # `forge fmt` after emitting, so the committed fixture stays byte-identical.
+    p = subprocess.run(["bash", str(ROOT / "src/zk/scripts/m4d_fixture.sh")],
                        cwd=ROOT / "src/zk", text=True, capture_output=True, timeout=600)
     if p.returncode != 0:
         print(p.stderr, file=sys.stderr)
@@ -46,8 +43,7 @@ def main():
     md = out / f"{stamp}-m4d-constraints.md"
     md.write_text(
         "# M4d constraint count (installed admission circuit)\n\n"
-        f"**Constraints:** {m.group(1)}. **Command:** `src/zk/target/release/m4d-fixture` "
-        "(stderr capture).\n\n"
+        f"**Constraints:** {m.group(1)}. **Command:** `src/zk/scripts/m4d_fixture.sh` (binary + `forge fmt`; stderr capture).\n\n"
         f"- fixture before: `{before}`\n- fixture after:  `{after}`\n"
         f"- fixture unchanged: **{before == after}**\n\n"
         "Source: the emitter in `src/zk/src/m4d_fixture.rs` prints the circuit cost; "
