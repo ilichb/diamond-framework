@@ -153,9 +153,16 @@ quantiles require N >= 100 / alpha for reliable estimation.
 
 The determinism log covers 35 of the 38 catalogued outputs: the three
 `COMPARED 35` lines predate `m05_attack_model.py`, `read_fuji_gas.py` and
-`measure_block_time.py`. `G3` only counts `DRIFT`, so it passes. The 2026-11-02
-reproduction with `requirements.lock` compared all 38 with `cmp` (0 differences);
-this is a documented coverage limit of the gate, not a drift.
+`measure_block_time.py`. On 2026-12-17 those three outputs were re-run in a
+clean clone and compared byte-for-byte against `verification/baseline_verified/`:
+all three matched (0 differences; SHA-256 in
+`docs/audit/evidence/2026-12-17-determinism-gap2.md`). Together with the
+historical 35 comparisons, 38/38 outputs reproduce. `G3` still counts only
+`DRIFT` over the historical 35/38 log; requiring 38/38 coverage in the gate is
+a sealed harness/gate change deferred to P5 and the single re-anchor (plan:
+`docs/audit/evidence/2026-12-17-determinism-p5-plan.md`). The 2026-11-02
+reproduction with `requirements.lock` compared all 38 with `cmp` (0 differences).
+This is a documented coverage limit of the gate, not a drift.
 
 ## Archive
 

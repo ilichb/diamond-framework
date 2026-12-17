@@ -570,9 +570,14 @@ Nada de esto se toca ahora. Van juntos en el próximo re-anclaje:
    denominador; el registro sí está sellado, así que borrar filas mueve el root).
 4. `G12`: que el gate compruebe que `anchor_root.sha256.ots` corresponde al root
    actual (hoy el OTS se comprueba a mano).
-5. G3 35/38: regenerar la comparación para las 38 salidas o declarar las 3 que no
-   cubre; el arreglo toca `run_all.sh`/`audit-gate.sh` y va con el re-anclaje.
+5. G3 35/38: **auditado 2026-12-17**. Las tres salidas no comparadas
+   (`m05_attack_model.py`, `read_fuji_gas.py`, `measure_block_time.py`) se
+   re-ejecutaron en un clon limpio y coinciden byte a byte con
+   `verification/baseline_verified/`; no hay drift. La limitación es del
+   historial/arnés: `G3` solo cuenta `DRIFT` y el log conserva 35/38. La
+   declaración ya está en `verification/README.md`; exigir cobertura 38/38 en
+   el gate es clase B (`run_all.sh`/`audit-gate.sh`) y va con el re-anclaje.
+   Plan: `docs/audit/evidence/2026-12-17-determinism-p5-plan.md`.
 
 Fuera del re-anclaje, ya en carril libre: `deposit_check.py`, el lenguaje del
 README, el job de CI que re-ejecuta la suite y los escáneres informativos.
-

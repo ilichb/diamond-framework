@@ -1,6 +1,9 @@
 # Hueco 2 — determinismo G3 (35/38)
 
-**Estado:** auditado; **sin editar `fase1_determinism_evidence.txt`, `run_all.sh`, `audit-gate.sh` ni archivos sellados**.
+**Estado:** auditado; **opción 1 aplicada** (declaración en `verification/README.md`
+y `open-items.md`) y **opción 2 preparada para P5**
+(`2026-12-17-determinism-p5-plan.md`). Sin editar `fase1_determinism_evidence.txt`,
+`run_all.sh`, `audit-gate.sh` ni archivos sellados.
 **Base:** `audit/gap01-numbers` `297f55e`; clon temporal `/tmp/gap01-clean`.
 
 ## Qué dice el estado actual
