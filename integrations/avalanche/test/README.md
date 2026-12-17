@@ -110,7 +110,8 @@ block or comment:
 
 ```shell
 cd integrations/avalanche
-forge test --offline            # 317 tests (316 passed, 1 skipped)
+forge test --offline            # 355 tests (354 passed, 1 skipped)
+FUJI_RPC_URL="$(cat ~/.config/avip/fuji_rpc.txt)" forge test  # 355 passed, 0 skipped
 forge test --offline -vv --match-path 'test/DeployScripts*'
 forge test --offline --match-path 'test/M7dTransport*'
 forge test --offline --match-path 'test/M8StakeVault*'

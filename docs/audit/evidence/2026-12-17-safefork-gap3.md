@@ -27,6 +27,23 @@ Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.16s
 - Sin `FUJI_RPC_URL`, el `setUp` sigue haciendo `vm.skip(true)` y la suite offline
   muestra 1 skip; eso es el comportamiento documentado de B-9, no un fallo.
 
+## Suite completa (16 suites)
+
+Con el mismo RPC:
+
+```text
+Ran 16 test suites in 2.23s (6.89s CPU time): 355 tests passed, 0 failed, 0 skipped (355 total tests)
+```
+
+Sin RPC:
+
+```text
+Ran 16 test suites in 1.94s (5.66s CPU time): 354 tests passed, 0 failed, 1 skipped (355 total tests)
+```
+
+El único skip offline sigue siendo `SafeForkTest`; con RPC no queda ninguno.
+Esto cierra B-9 sin modificar tests ni contratos.
+
 ## Lectura para cierre
 
 - B-9 queda **ejecutado con RPC**: la política 2-de-3 del Safe funciona en la
