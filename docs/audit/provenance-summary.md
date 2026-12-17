@@ -7,17 +7,17 @@ La métrica se llama **cobertura de registro**, no «procedencia verificada».
 
 ```text
 1,286 filas
-literal 254 · rounded 150 · needs_label 315 · no_match 76 · ambiguous 72
+literal 259 · rounded 150 · needs_label 310 · no_match 76 · ambiguous 72
 uncheckable 416 · historical 2 · reference 1
 ```
 
-`literal + rounded = 404/1,286` (31.4%); **315 tokens de ≤2 cifras quedan en
+`literal + rounded = 409/1,286` (31.8%); **310 tokens de ≤2 cifras quedan en
 `needs_label`** y no se cuentan como verificados sin anclaje de etiqueta. La
 estratificación por cifras significativas:
 
 | Cifras | literal | rounded | needs_label |
 |---|---:|---:|---:|
-| ≤2 | 84 | 32 | 315 |
+| ≤2 | 89 | 32 | 310 |
 | 3 | 31 | 60 | 0 |
 | ≥4 | 139 | 58 | 0 |
 
@@ -32,14 +32,14 @@ Definido como abstract (`L38–44`), contribuciones (`L75–86`), todas las tabl
 conclusión (`L1496–1571`); 355 tokens.
 
 ```text
-literal 134 · rounded 62 · needs_label 83 · no_match 36 · ambiguous 13 · uncheckable 27
-verificados literal/redondeo: 196/355 = 55.2%
-pendientes: 159 (83 needs_label + 36 no_match + 13 ambiguous + 27 uncheckable)
+literal 139 · rounded 62 · needs_label 78 · no_match 36 · ambiguous 13 · uncheckable 27
+verificados literal/redondeo: 201/355 = 56.6%
+pendientes: 154 (78 needs_label + 36 no_match + 13 ambiguous + 27 uncheckable)
 ```
 
 La tabla completa con disposición está en
 `docs/audit/provenance-main-dispositions.csv`. Al añadir el anclaje de etiqueta,
-los pendientes suben de 94 a **159**; 83 son tokens de ≤2 cifras cuya etiqueta
+los pendientes suben de 94 a **154**; 78 son tokens de ≤2 cifras cuya etiqueta
 no está anclada y no se cuentan como verificados.
 
 ## Ocho `no_match` originales
