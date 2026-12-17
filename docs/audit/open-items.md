@@ -113,7 +113,7 @@ el final, y este fichero los define:
 | ID nuevo | Qué es | Carril |
 |---|---|---|
 | `B-8` | extender el gate (lo que el plan llamaba `V-8`) | `R4`, re-seal-gated |
-| `B-9` | `SafeForkTest` se salta por diseño sin `FUJI_RPC_URL`: omisión explícita en docs | `L5` |
+| `B-9` | `SafeForkTest` se salta por diseño sin `FUJI_RPC_URL`: omisión explícita en docs; **ejecutado con RPC 2026-12-17 → 1 passed / 0 skipped**, evidencia `docs/audit/evidence/2026-12-17-safefork-gap3.md` | `L5` |
 | `B-10` | getter de `MAX_NORM` (el límite está fijado por test, no legible on-chain) | `R4` |
 
 `B-8`…`B-10` no están en la tabla de `:677`; se pliegan en la próxima revisión
@@ -366,7 +366,7 @@ para los no asignados (30; `R5-1` contaba como `—` y pasó a `L5` al cerrarse 
 | B-6 | slash de liveness con token pausable/blacklisted | — |
 | B-7 | el docstring de `DeployCommon` llama «public, valueless» a anvil | `T1-M1` |
 | B-8 | extender el gate (antes `V-8`) | `T1-M4` |
-| B-9 | `SafeForkTest` se salta sin `FUJI_RPC_URL`: documentar la omisión | `L5` |
+| B-9 | `SafeForkTest` se salta sin `FUJI_RPC_URL`: documentado y ejecutado con RPC 2026-12-17 (1 passed / 0 skipped) | `L5` |
 | B-10 | getter de `MAX_NORM` | `T1-M4` |
 | R5-1 | el fondo del árbol keccak no coincidía entre contrato y data layer (`§3.7`) | `L5` — libre, cerrado 2026-10-28 |
 | R5-2 | el fixture duplicaba el nodo impar en vez de promocionarlo (`§3.7`) | `L5` — libre, cerrado 2026-10-28 |
