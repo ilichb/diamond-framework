@@ -1,8 +1,10 @@
 # Hueco 2 — opción 2 para P5 (cobertura de G3)
 
-**Estado:** plan preparado; **no aplicado**. Va con el re-anclaje único de P5.
-Los archivos `verification/run_all.sh`, `verification/audit-gate.sh` y
-`verification/fase1_determinism_evidence.txt` no se tocan en este pase.
+**Estado:** **implementado en la rama el 2026-12-17**; falta el re-anclaje
+único de P5. La corrida completa dio `COMPARED 38 DIFFERENCES 0`, 38/38 salidas
+idénticas; G3 ya exige cobertura 38. `run_all.sh` no sobrescribe
+`verification/output_manifest.txt` cuando `OUT_DIR` es externo. La evidencia
+está en `verification/fase1_determinism_evidence.txt`.
 
 ## Objetivo
 

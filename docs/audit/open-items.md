@@ -575,9 +575,11 @@ Nada de esto se toca ahora. Van juntos en el próximo re-anclaje:
    re-ejecutaron en un clon limpio y coinciden byte a byte con
    `verification/baseline_verified/`; no hay drift. La limitación es del
    historial/arnés: `G3` solo cuenta `DRIFT` y el log conserva 35/38. La
-   declaración ya está en `verification/README.md`; exigir cobertura 38/38 en
-   el gate es clase B (`run_all.sh`/`audit-gate.sh`) y va con el re-anclaje.
-   Plan: `docs/audit/evidence/2026-12-17-determinism-p5-plan.md`.
+   declaración ya está en `verification/README.md`. **2026-12-17:** opción 2
+   implementada en la rama (`run_all.sh --compare`, G3 exige
+   `COMPARED 38 DIFFERENCES 0`, corrida completa 38/38 con 0 diferencias);
+   el re-anclaje queda pendiente en P5. Plan:
+   `docs/audit/evidence/2026-12-17-determinism-p5-plan.md`.
 
 Fuera del re-anclaje, ya en carril libre: `deposit_check.py`, el lenguaje del
 README, el job de CI que re-ejecuta la suite y los escáneres informativos.

@@ -1,8 +1,8 @@
 # Hueco 2 — determinismo G3 (35/38)
 
 **Estado:** auditado; **opción 1 aplicada** (declaración en `verification/README.md`
-y `open-items.md`) y **opción 2 preparada para P5**
-(`2026-12-17-determinism-p5-plan.md`). Sin editar `fase1_determinism_evidence.txt`,
+y `open-items.md`) y **opción 2 ejecutada el 2026-12-17** (`run_all.sh --compare`,
+38/38, `COMPARED 38 DIFFERENCES 0`, G3 exige cobertura 38). Re-anclaje pendiente P5. Sin editar `fase1_determinism_evidence.txt`,
 `run_all.sh`, `audit-gate.sh` ni archivos sellados.
 **Base:** `audit/gap01-numbers` `297f55e`; clon temporal `/tmp/gap01-clean`.
 
