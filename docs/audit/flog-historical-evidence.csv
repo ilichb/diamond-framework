@@ -1,0 +1,4 @@
+f_entry,token,current_evidence,evidence_status,note
+F-013,8.8537,verification/baseline_verified/clique_spectra_output.txt,historical,"F-013 describes the s[-2] statistic at the time; current clique_spectra output does not contain 8.8537 (nearest 8.9443 / 8.6896). Keep as historical, not as a current output."
+F-019,694,docs/audit/numerical-verification.md,historical,"Degree cap for beta=2.3; appears only in F-019 caveat, not in current result outputs. Keep as historical; re-derive only with a new degree-sequence run."
+F-019,8.7679,verification/baseline_verified/max_statistic_output.txt:14,current,"Current output: mean = 8.7679, std = 0.1115, q99 = 9.0542; also calibration_modularity_output.txt:8. Re-derived, not historical."
