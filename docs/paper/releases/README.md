@@ -9,7 +9,7 @@ its bytes, once published, never change.
 - `diamond-framework-2026-12-18.pdf` — 46 pages, 642962 bytes (v0.3.0, **current
   release candidate; Zenodo DOI `10.5281/zenodo.25340637` reserved, deposit
   pending**).
-  `sha256 955a15aa7b3349222ea9f5e53523fa5480b8110adbcc55b3be123fa3565d5c13`
+  `sha256 ac9c561284976deab3adefb722315c55edc1e3816a02d926f7bcedbab4600a31`
 - `diamond-framework-2026-10-29.pdf` — 43 pages, 601340 bytes (v0.2.3, **current
   published artifact, deposited 2026-11-03 as `10.5281/zenodo.23931553`; the DOI
   names this file**).
@@ -45,10 +45,10 @@ derivable, not memorized:
 - **DOI reserved: `10.5281/zenodo.25340637`**; not verified in this environment
   (Zenodo requires authentication). The author performs the manual deposit.
 - Artifact: [`diamond-framework-2026-12-18.pdf`](diamond-framework-2026-12-18.pdf),
-  45 pages, 642761 bytes, sha256
+  46 pages, 642962 bytes, sha256
   `ac9c561284976deab3adefb722315c55edc1e3816a02d926f7bcedbab4600a31`; source
   `main.tex` sha256
-  `dbb3a737c87fe2fbd354404f8a64c20eecf62417f5c6331b84d9943134307e0c`.
+  `e8867dad4f8a31badbbf961dd5667214a0a625747b26403a5985abb548204772`.
 - Notes: [`v0.3.0-notes.md`](v0.3.0-notes.md); deposit checklist:
   [`v0.3.0-zenodo-deposit.md`](v0.3.0-zenodo-deposit.md).
 - Anchor/OTS pending at this commit. Halmos: bounded one-actor PASS; five-actor
