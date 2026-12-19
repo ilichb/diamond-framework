@@ -8,9 +8,8 @@ documento se integra al final del lote de revisión. DOI v0.3.0 reservado:
 
 - Diff completo contra el tag v0.2.3:
   [`2026-12-19-main-tex-v023-v030.diff`](2026-12-19-main-tex-v023-v030.diff)
-  (generado con `git diff v0.2.3..HEAD -- docs/paper/main.tex`; 108 inserciones,
-  36 eliminaciones en la edición inicial; el archivo se regenera tras los cambios
-  de claves/verificación).
+  (generado con `git diff v0.2.3..HEAD -- docs/paper/main.tex`; 110 inserciones,
+  38 eliminaciones en el HEAD actual).
 - Notas: [`docs/paper/releases/v0.3.0-notes.md`](../../paper/releases/v0.3.0-notes.md).
   Erratas: [`v0.3.0-errata.md`](../../paper/releases/v0.3.0-errata.md).
   Checklist de depósito: [`v0.3.0-zenodo-deposit.md`](../../paper/releases/v0.3.0-zenodo-deposit.md).
@@ -121,8 +120,8 @@ TIMEOUT/no veredicto.
 | 1 | 2 | **PASS** (corrida con log) | 3,253 paths, 285.73 s | completado |
 | 2 | 1 | **TIMEOUT** (Halmos interno) | 351 paths, 307.83 s; 0 passed/1 failed por timeout | <30 min |
 | 2 | 2 | **sin veredicto** | proceso detenido a ~32 min; sin PASS/FAIL | 30 min |
-| 3 | 1 | *en ejecución / a completar* | — | 30 min |
-| 3 | 2 | *en ejecución / a completar* | — | 30 min |
+| 3 | 1 | **TIMEOUT** (Halmos interno) | 401 paths, 309.33 s; 0 passed/1 failed por timeout | <30 min |
+| 3 | 2 | *en ejecución / sin veredicto al cierre* | — | 30 min |
 | 5 | 2 | sin veredicto | corrida previa >1 h, detenida | fuera de la tabla recomendada |
 
 La tabla no prueba seguridad; muestra dónde se corta Halmos. La decisión sobre
