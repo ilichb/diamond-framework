@@ -303,7 +303,7 @@ rotación/inventario no se ha verificado en un entorno privado. No confundir
 | **C. Inventario/rotación completa antes de v0.3.0** | Toca operación y posiblemente direcciones/deployment | Alto | Contradice la secuencia de ORCH-002 ("la rotación no se mezcla con la auditoría; va al final") |
 
 **Decisión que corresponde a Ilich:** cuándo se hace el backup/restore privado.
-En el release, la frase permitida es "gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha de corrida no versionada, sin incidente; backup
+En el release, la frase permitida es "gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha de corrida no versionada; no se afirma sin incidente; backup
 cifrado no auditado". No se debe escribir que hay un incidente ni que las claves
 están "verificadas como seguras" sin esa comprobación.
 
