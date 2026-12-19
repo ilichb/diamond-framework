@@ -1366,7 +1366,7 @@ Table~\ref{tab:sec9-summary} lists the claims of this section with their status 
 \toprule
 Claim & Status & Source \\
 \midrule
-Verification suite reproduces all claims & Verified & \spath{verification/} \\
+Numerical verification suite reproduces the 38 scripted outputs & Verified (38 scripts) & \spath{verification/} \\
 22 entries documented & Verified & \spath{docs/audit/} \\
 \texttt{ecPairing} $k=4 = 181{,}142$ gas & Measured & \spath{GasBenchmarks.sol} \\
 Groth16 verification, cold path: $306{,}253$ gas, installed key ($286{,}144$ under V3's) & Measured & \spath{docs/audit/evidence/2026-10-28-v3-vs-m4d-gas} \\
@@ -1606,7 +1606,7 @@ The limitations section (Section~\ref{sec:limitations}) and the deferred benchma
 \subsection{Closing Remark}
 The protocol is in revision. The current document reports the state of the design at the time of writing, with the measurements that have been performed and the claims that remain open. Further development depends on: multi-chain reputation data for calibration, testnet deployment for latency measurement, and external audit for the cryptographic components.
 
-The paper is intended to be readable as a record of what is verified and what is not. The distinction is maintained throughout, and every claim can be traced to a script, a benchmark, or a falsification log entry.
+The paper is intended to be readable as a record of what is verified and what is not. The distinction is maintained throughout: every scripted numerical claim can be traced to a script, a benchmark, or a falsification log entry, while definitions, estimates, models and historical entries are labelled as such and are not counted as mechanically verified.
 
 \subsection{Summary of the Section}
 Table~\ref{tab:sec11-summary} lists the components with their status and the evidence.
