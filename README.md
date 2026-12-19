@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23268373.svg)](https://doi.org/10.5281/zenodo.23268373)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](verification)
 [![Solidity 0.8.33](https://img.shields.io/badge/solidity-0.8.33-blue)](integrations/avalanche)
-[![Paper: v0.2.3](https://img.shields.io/badge/paper-v0.2.3-brightgreen)](https://doi.org/10.5281/zenodo.23931553)
+[![Paper: v0.3.0](https://img.shields.io/badge/paper-v0.3.0-brightgreen)](https://doi.org/10.5281/zenodo.25340637)
 
 [Overview](#overview) · [Status](#status) · [Repository layout](#repository-layout) ·
 [Reproducibility](#reproducibility) · [Falsification log](#falsification-log) ·
@@ -26,7 +26,7 @@ The **Diamond Framework** is a cryptoeconomic protocol that replaces a fraction 
 financial stake required to become a Proof-of-Stake validator with **verifiable,
 non-transferable reputation**. The goal is to lower the entry barrier for honest but
 capital-constrained validators by discounting the stake the rule requires. Whether this
-preserves the network's **Cost of Attack** is an open question in v0.2.3 (paper §7 and
+preserves the network's **Cost of Attack** is an open question in v0.3.0 (paper §7 and
 §10), not a claim of this release.
 
 The core insight is an opportunity-cost argument:
@@ -305,29 +305,33 @@ Two licenses, because the code and the paper are reused differently:
 
 ## Citation
 
-**v0.2.3 (2026-11-03) is the deposited version:**
-[10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553).
+**v0.3.0 (2026-12-18) is the current manuscript; Zenodo deposit pending by the
+author:** [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637).
+The artifact of record will be the frozen PDF under
+[`docs/paper/releases/`](docs/paper/releases) together with the `main.tex` it was
+built from. The final artifact hash is recorded in
+[`v0.3.0-notes.md`](docs/paper/releases/v0.3.0-notes.md) once frozen.
 
-The artifact of record is
-[`docs/paper/releases/diamond-framework-2026-10-29.pdf`](docs/paper/releases/diamond-framework-2026-10-29.pdf)
-— 43 pages, 601340 bytes, sha256 `dd071071…` — together with the `main.tex` it was
-built from. Those two files are the deposit; nothing else is.
+v0.3.0 incorporates the 2026-12-16 Fuji testnet run (development key, mock token,
+one validator), the full Foundry suite (355 passed with RPC; 354 passed, 1 skipped
+offline), the deep invariant profile (24/24 at runs=512, depth=256; the effective
+action figure is a sample, not an aggregate), a **bounded Halmos PASS** for a
+one-actor abstraction (the five-actor model remains open), seven Lean algebraic
+models in a separate repository, the AI-use disclosure, and the four evidence
+corrections (`26.55`, `<1e-14`, median `3.994 s`, M4d `4,827`). Provenance is
+closed: all 1,286 registry rows have a final disposition and zero rows are
+unresolved. No external audit and no mainnet deployment; limits are stated in the
+paper.
 
-v0.2.3 is an **errata release**: it changes no contract and no test, and corrects one
-label. The paper printed 286,144 gas as the deployed verification cost, which is
-V3's three-input key; the key the registry installs has four public inputs and
-measures 306,253 gas cold (247,211 warm), which is now the deployed figure. The
-complete admission path is measured for the first time at 395,255 gas cold. The
-v0.2.2 record keeps its own bytes and carries a description-only notice that points
-here.
+**v0.2.3** (2026-11-03) — [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553)
+— remains citable: its bytes never change. **v0.2.2** (2026-10-25) —
+[10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484) — and **v0.1.0**
+(2026-10-12) — [10.5281/zenodo.23268374](https://doi.org/10.5281/zenodo.23268374) —
+also stay citable. v0.2.1 was a GitHub Release that was never deposited; v0.2.0 was
+tagged without a release and must not be cited.
 
-**v0.2.2** (2026-10-25) — [10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484)
-— stays citable: its bytes never change. **v0.2.1** (2026-10-20) is a historical
-GitHub Release that was never deposited, because its §6.2 validator binding was not
-implemented (P-01); v0.2.2 rewrites that section in the paper. **v0.2.0** was
-tagged, has no release and no deposit, and must not be cited.
-
-- v0.2.3 (2026-11-03): [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553) — **current**
+- v0.3.0 (2026-12-18): [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637) — **current, deposit pending**
+- v0.2.3 (2026-11-03): [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553) — superseded, still citable
 - v0.2.2 (2026-10-25): [10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484) — superseded, still citable
 - v0.1.0 (2026-10-12): [10.5281/zenodo.23268374](https://doi.org/10.5281/zenodo.23268374) — superseded, still citable
 - Concept DOI (all versions, resolves to the latest deposit): [10.5281/zenodo.23268373](https://doi.org/10.5281/zenodo.23268373)
@@ -338,21 +342,19 @@ version is; use the **version** DOI when a claim has to be checked against
 exactly these bytes.
 
 Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff) and
-[`.zenodo.json`](.zenodo.json), both of which now carry the version DOI.
+[`.zenodo.json`](.zenodo.json).
 
 ```bibtex
 @software{blanco2026diamond,
   author  = {Blanco, Ilich},
   title   = {Diamond Framework: Reputation-Weighted Validator Selection via Verifiable Non-Transferable Reputation},
   year    = {2026},
-  version = {0.2.3},
-  doi     = {10.5281/zenodo.23931553},
-  url     = {https://zenodo.org/records/23931553},
-  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version}
+  version = {0.3.0},
+  doi     = {10.5281/zenodo.25340637},
+  url     = {https://zenodo.org/records/25340637},
+  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version; v0.3.0 deposit pending}
 }
 ```
-
----
 
 ## Contact
 
