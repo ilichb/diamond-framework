@@ -34,14 +34,14 @@ de P5, R1CS, fixture override y anclaje/OTS final.
 | AUD-03 Contratos, tokens y tests | **Parcial** | Foundry 355/0/0 con RPC; 354/0/1 offline; B-9 cerrado; ORCH-001/estático documentados y triaje de los 8 Medium/High | Posibles hallazgos ORCH-001/limitaciones de token/sink y gas de admisión (395,255 vs. nueva medición) pendientes de disposición final; no tocar fixes de protocolo en P5 |
 | AUD-04 Evidencia Fuji | **Parcial** | Run 2026-12-16 documentado con direcciones, hashes y estado; sin tx nuevas | Relectura independiente/hash-by-hash si se exige para el cierre final; distinguir deployment original `0x8DE8…` del nuevo `0x7705…` |
 | AUD-05 Reproducibilidad, backups y claves | **Parcial** | G3 38/38 ejecutado (`COMPARED 38 DIFFERENCES 0`); clon limpio y bundle verificados; X1 por índice de digests; índice 21 archivos sin nombres sensibles; claves no expuestas | Anclaje/OTS final; backup cifrado de claves; verificar que no hay secretos |
-| AUD-06 Paper y v0.3.0 | **Abierto** | Nota P5 con etiquetas V3/M4d y redacción de 3.9; 4 discrepancias identificadas | Edición única del paper, versión/DOI/CITATION/Zenodo, PDF, AI disclosure en release, anclaje único; 154 pendientes y 78 needs_label |
+| AUD-06 Paper y v0.3.0 | **Parcial** | Paper v0.3.0 aplicado; registro 1,331; PDF/notas/metadatos; G4/X2 PASS | Anclaje/OTS; Halmos 5 actores abierto; depósito manual |
 
 ## Gates G-Aud
 
 | Gate | Estado |
 |---|---|
 | G-Aud-1 0 Critical/High abiertos | **No declarado**; triaje y disposición final pendientes |
-| G-Aud-2 0 claims sin procedencia/etiqueta | **No**: 154 pendientes en conjunto principal; 310 `needs_label` globales |
+| G-Aud-2 0 claims sin procedencia/etiqueta | **Sí a nivel de disposición**: 1,286/1,286 con disposición final, 0 unresolved; 488 verificados mecánicos; 4 errata P5 |
 | G-Aud-3 0 contradicciones V3/M4d | Evidencia lista (94,438/3.9 V3; 4,827/306,253 M4d; 286,144 V3); **paper aún v0.2.3** |
 | G-Aud-4 354/0/1; skip justificado | **Cumplido offline** (354/0/1) y con RPC 355/0/0; deep/Halmos documentados en `audit-readiness.md` |
 | G-Aud-5 0 ORCH-001 sin fix/limitación | **Parcial**: triaje y tests en `SlitherTriage.t.sol`; disposición final de limitaciones pendiente |
