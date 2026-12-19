@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Reproduce the M4d constraint count and write a committed evidence file.
 
-PREPARED, NOT RUN.  Run only after Ilich authorizes:
+Executed 2026-12-17: evidence is
+docs/audit/evidence/2026-12-17-m4d-constraints.md (4,827 constraints; fixture
+unchanged). Re-run with:
     python3 tools/count_m4d_constraints.py
 
 The M4d fixture emitter writes its deterministic Solidity fixture and prints

@@ -1,6 +1,7 @@
 # M4d constraint count — TEMPLATE (NOT RUN)
 
-**Status:** prepared; **not executed**. Run only after Ilich authorizes:
+**Status:** historical template; the count WAS executed on 2026-12-17. Actual evidence: `2026-12-17-m4d-constraints.md` (4,827; fixture unchanged).
+Command used:
 
 ```bash
 python3 tools/count_m4d_constraints.py

@@ -1,6 +1,7 @@
 # M4b proving-time measurement — TEMPLATE (NOT RUN)
 
-**Status:** prepared; **not executed**. Run only after Ilich authorizes:
+**Status:** historical template; the measurement WAS executed on 2026-12-17. Actual evidence: `2026-12-17-m4b-prove.md` and `.csv`.
+Command used:
 
 ```bash
 python3 tools/measure_m4b_prove.py --runs 5

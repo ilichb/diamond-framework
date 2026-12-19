@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Repeat the M4b proving-time measurement (V3 variant) with full environment.
 
-PREPARED, NOT RUN.  Run only after Ilich authorizes the measurement:
+Executed 2026-12-17 (5 runs): evidence is
+docs/audit/evidence/2026-12-17-m4b-prove.{md,csv} and the per-run stderr files.
+Re-run with:
     python3 tools/measure_m4b_prove.py --runs 5
 
 It builds `m4b-report` once, runs it N times, captures stdout/stderr separately,
