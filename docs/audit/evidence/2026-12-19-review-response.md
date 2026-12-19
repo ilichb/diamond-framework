@@ -121,7 +121,7 @@ TIMEOUT/no veredicto.
 | 2 | 1 | **TIMEOUT** (Halmos interno) | 351 paths, 307.83 s; 0 passed/1 failed por timeout | <30 min |
 | 2 | 2 | **sin veredicto** | proceso detenido a ~32 min; sin PASS/FAIL | 30 min |
 | 3 | 1 | **TIMEOUT** (Halmos interno) | 401 paths, 309.33 s; 0 passed/1 failed por timeout | <30 min |
-| 3 | 2 | *en ejecución / sin veredicto al cierre* | — | 30 min |
+| 3 | 2 | **sin veredicto** | proceso detenido a ~31 min; sin PASS/FAIL | 30 min |
 | 5 | 2 | sin veredicto | corrida previa >1 h, detenida | fuera de la tabla recomendada |
 
 La tabla no prueba seguridad; muestra dónde se corta Halmos. La decisión sobre

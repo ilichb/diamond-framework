@@ -1,0 +1,32 @@
+START_UTC=2026-12-19T04:28:46Z
+Compiling 1 files with Solc 0.8.33
+Solc 0.8.33 finished in 1.27s
+Compiler run successful!
+
+Running 1 tests for test/invariant/AVIPInvariants.t.sol:AVIPInvariantsKeep
+
+
+╭─── Initial Invariant Target Functions ────╮
+│ AVIPInvariants.t.sol:Handler @ 0xaaaa0008 │
+│ ├── admit(uint256,uint256)                │
+│ ├── deposit(uint256,uint256)              │
+│ ├── donate(uint256)                       │
+│ ├── donateToSink(uint256)                 │
+│ ├── payFee(uint256)                       │
+│ ├── slash(uint256)                        │
+│ └── withdraw(uint256,uint256)             │
+╰───────────────────────────────────────────╯
+
+
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[32m[PASS][0m invariant_everyValidatorIsBacked() (paths: 62, time: 7.39s, bounds: [])
+Symbolic test result: 1 passed; 0 failed; time: 7.72s
+END_UTC=2026-12-19T04:28:59Z
+HALMOS_EXIT=0
