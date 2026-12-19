@@ -1,0 +1,50 @@
+START_UTC=2026-12-19T02:14:17Z
+Compiling 81 files with Solc 0.8.33
+Solc 0.8.33 finished in 7.69s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> scripts/CreateSafe.s.sol:270:5:
+    |
+270 |     function _initializer(address[] memory owners, uint256 threshold)
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> scripts/M7dReport.s.sol:217:5:
+    |
+217 |     function _wiring() internal {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/AVIPValidatorManager.t.sol:164:5:
+    |
+164 |     function _statement(uint256 root, uint256 epoch, address who, uint256 norm)
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/M7dTransport.t.sol:595:5:
+    |
+595 |     function testFuzz_theEnvelopeIsInjectiveInItsNonce(uint256 nonceA, uint256 nonceB) public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+    --> test/M7dTransport.t.sol:1199:5:
+     |
+1199 |     function testFuzz_theProvenanceIdIsInjective(
+     |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Running 1 tests for test/invariant/AVIPInvariants.t.sol:AVIPInvariantsKeep
+
+
+╭─── Initial Invariant Target Functions ────╮
+│ AVIPInvariants.t.sol:Handler @ 0xaaaa0008 │
+│ ├── admit(uint256,uint256)                │
+│ ├── deposit(uint256,uint256)              │
+│ ├── donate(uint256)                       │
+│ ├── donateToSink(uint256)                 │
+│ ├── payFee(uint256)                       │
+│ ├── slash(uint256)                        │
+│ └── withdraw(uint256,uint256)             │
+╰───────────────────────────────────────────╯
+
+
