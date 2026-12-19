@@ -40,6 +40,20 @@ derivable, not memorized:
 
     ls docs/paper/releases/*.pdf | tail -1
 
+## Publication status (v0.3.0) — release candidate, deposit pending
+
+- **DOI reserved: `10.5281/zenodo.25340637`**; not verified in this environment
+  (Zenodo requires authentication). The author performs the manual deposit.
+- Artifact: [`diamond-framework-2026-12-18.pdf`](diamond-framework-2026-12-18.pdf),
+  46 pages, 642892 bytes, sha256
+  `955a15aa7b3349222ea9f5e53523fa5480b8110adbcc55b3be123fa3565d5c13`; source
+  `main.tex` sha256
+  `dbb3a737c87fe2fbd354404f8a64c20eecf62417f5c6331b84d9943134307e0c`.
+- Notes: [`v0.3.0-notes.md`](v0.3.0-notes.md); deposit checklist:
+  [`v0.3.0-zenodo-deposit.md`](v0.3.0-zenodo-deposit.md).
+- Anchor/OTS pending at this commit. Halmos: bounded one-actor PASS; five-actor
+  model open. No external audit, mainnet or ceremony key is claimed.
+
 ## Publication status (v0.2.3)
 
 - **Zenodo version DOI: `10.5281/zenodo.23931553`** — deposited 2026-11-03 as
