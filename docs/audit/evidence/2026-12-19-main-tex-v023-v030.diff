@@ -1,5 +1,5 @@
 diff --git a/docs/paper/main.tex b/docs/paper/main.tex
-index 971217b..ad7600c 100644
+index 971217b..b8e784d 100644
 --- a/docs/paper/main.tex
 +++ b/docs/paper/main.tex
 @@ -30,7 +30,7 @@
@@ -238,7 +238,7 @@ index 971217b..ad7600c 100644
  Claim & Status & Source \\
  \midrule
 -Verification suite reproduces all claims & Verified & \spath{verification/} \\
-+Numerical verification suite reproduces the scripted outputs & Verified (scripted suite) & \spath{verification/} \\
++Numerical verification suite reproduces the 38 scripted outputs & Verified (38 scripts) & \spath{verification/} \\
  22 entries documented & Verified & \spath{docs/audit/} \\
  \texttt{ecPairing} $k=4 = 181{,}142$ gas & Measured & \spath{GasBenchmarks.sol} \\
  Groth16 verification, cold path: $306{,}253$ gas, installed key ($286{,}144$ under V3's) & Measured & \spath{docs/audit/evidence/2026-10-28-v3-vs-m4d-gas} \\
@@ -283,7 +283,7 @@ index 971217b..ad7600c 100644
 +
 +\textbf{Fuji fixture override.} The 2026-12-16 Fuji run used the optional \texttt{M4D\_VALIDATOR} override, with a new admission statement root and proof; the committed fixture is the default fixture with the default validator, and the tensor digest and the 4{,}827-constraint circuit did not change. The override is a demonstration instrument, not a production fixture. Source: \fref{docs/audit/fuji-20261216.md}.
 +
-+\textbf{Keys and custody.} The author reports a gitleaks 8.30.1 full-history scan with no private keys or GitHub tokens found; the scan date is not recorded in the repository, and the CI gitleaks job is informative and current-tree only (\texttt{--no-git}). This is not a claim of ``no incident'': exposure outside the repository (chats, terminals, logs) cannot be established from the repository evidence. There is no audited encrypted key backup and no rotation verified in a private environment, so this paper makes no claim that key custody has been audited.
++\textbf{Keys and custody.} Key custody was not audited. There is no audited encrypted key backup and no rotation verified in a private environment; this paper makes no claim that key custody is safe or audited.
 +
 +\textbf{External scope.} No external audit, mainnet deployment, ceremony, or ACP-99 integration is part of this release. The Fuji run is a testnet demonstration with a development key, a mock token, and one validator; the ceremony and a production verifier remain open.
 +
@@ -313,7 +313,7 @@ index 971217b..ad7600c 100644
  Bootstrap assumes LogNormal activity & Method & \ref{sec:bootstrap} \\
 +R1CS statement excluded (candidate, not frozen) & Scope & \ref{subsec:release-scope} \\
 +Fuji run used \texttt{M4D\_VALIDATOR} override & Scope & \ref{subsec:release-scope} \\
-+Key custody not audited; gitleaks 8.30.1 full-history scan reported no private keys or GitHub tokens (author report; scan date pending) & Scope & \ref{subsec:release-scope} \\
++Key custody not audited; no rotation or encrypted backup audited & Scope & \ref{subsec:release-scope} \\
 +No external audit, mainnet, ceremony, or ACP-99 & Scope & \ref{subsec:release-scope} \\
 +Token, sink, and harness assumptions (RT-01--RT-07) & Contract & \ref{subsec:token-limits} \\
 +Halmos bounded PASS is one-actor; five-actor model open & Formal & \ref{subsec:contract-evidence} \\
