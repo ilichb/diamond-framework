@@ -21,7 +21,7 @@ como arXiv-ready hasta cerrar el modelo de 5 actores y el ancla.
 | Fuji end-to-end 2026-12-16 | **Ejecutado y documentado**: nuevo registry/vault/manager, epoch 0, admisión, negativos, slash 2-de-3; key de desarrollo, mock token, un validador | `docs/audit/fuji-20261216.md` |
 | Foundry | **355 passed / 0 failed / 0 skipped** con RPC; **354/0/1** offline; 16 suites | `2026-12-17-safefork-gap3.md`; `forge test` |
 | Deep invariant profile | **24 passed / 0 failed** a runs=512, depth=256; la medición de acciones efectivas es muestra 20/11, no agregado; es fuzzing, no prueba | `docs/audit/test-registry/TR-003.md` |
-| Halmos | **PASS acotado real (1 actor, prof. 2, loop 1, Z3)**: 3,253 paths, 285.73 s, exit 0, bounds []; modelo completo de **5 actores abierto**; corrida larga Z3 6 hilos lanzada 2026-12-18 | `docs/audit/evidence/2026-12-18-halmos.md`; `TR-001.md` |
+| Halmos | **PASS acotado real (1 actor, prof. 2, loop 1, Z3)**: 3,253 paths, 285.73 s, exit 0, bounds []; modelo completo de **5 actores abierto**; corrida larga Z3 6 hilos >1 h sin veredicto | `docs/audit/evidence/2026-12-18-halmos.md`; `TR-001.md` |
 | Lean | **7 teoremas** de modelos algebraicos; `lake build` limpio (18,415 jobs), sin `sorry`, axiomas permitidos; repo separado `ilichb/diamond-lean`; no formaliza protocolo/RMT/circuito/contratos | `~/Escritorio/diamond-lean`; `./scripts/check.sh` 2026-12-17 |
 | AI disclosure | **En README y en el paper** (subsección AI-use Disclosure) | `README.md` §AI-use disclosure; `docs/paper/main.tex` |
 | Determinismo | **38/38** salidas comparadas byte a byte, `COMPARED 38 DIFFERENCES 0`; G3 exige cobertura 38; G11 pendiente de re-anclaje | `verification/fase1_determinism_evidence.txt`; `2026-12-17-determinism-gap2.md` |
