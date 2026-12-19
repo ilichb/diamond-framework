@@ -98,7 +98,7 @@ final**. Eso no significa 1,286 verificadas:
 | 1 | `content-audit-pending.md:515` “An independent agent” | **Cerrado en texto** (commit `2f5d0ed`): “A separate analysis run with another AI model instance under the same author…” |
 | 2 | `content-audit-pending.md:1741` enlace a `handoff.md` | **Cerrado en texto** (mismo commit): el worksheet se declara durable y sin handoff separado |
 | 3 | `audit-gate.sh:114` comentario de `session-report` | **Cerrado en texto** (mismo commit): “un recuento previo no versionado” |
-| 4 | Paper P-18 y wording “Verified” (1346/1542) | **Cerrado en texto**: P-18 verificado; L1369 ahora “38 scripted outputs”; L1609 distingue scripted vs definiciones/estimaciones/modelos |
+| 4 | Paper P-18 y wording “Verified” (1346/1542) | **Cerrado en texto**: P-18 verificado; L1369 ahora “scripted outputs”; L1609 distingue scripted vs definiciones/estimaciones/modelos |
 | 5 | AI disclosure | **Cerrado** (README + L1271) |
 | 6 | Hashes de scripts/lock | **Pendiente del ancla única**; G2/G3 pasan, pero los sellos deben rehacerse en el lote |
 | 7 | G3 35/38 | **Cerrado** (38/38, `COMPARED 38 DIFFERENCES 0`) |
