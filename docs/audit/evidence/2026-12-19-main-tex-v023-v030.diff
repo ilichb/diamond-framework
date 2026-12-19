@@ -1,5 +1,5 @@
 diff --git a/docs/paper/main.tex b/docs/paper/main.tex
-index 971217b..b3cfefc 100644
+index 971217b..c1c675e 100644
 --- a/docs/paper/main.tex
 +++ b/docs/paper/main.tex
 @@ -30,7 +30,7 @@
@@ -233,7 +233,13 @@ index 971217b..b3cfefc 100644
  \subsection{Summary of the Section}
  Table~\ref{tab:sec9-summary} lists the claims of this section with their status and their source.
  \begin{table}[H]
-@@ -1348,7 +1371,13 @@ Verification suite reproduces all claims & Verified & \spath{verification/} \\
+@@ -1343,12 +1366,18 @@ Table~\ref{tab:sec9-summary} lists the claims of this section with their status
+ \toprule
+ Claim & Status & Source \\
+ \midrule
+-Verification suite reproduces all claims & Verified & \spath{verification/} \\
++Numerical verification suite reproduces the 38 scripted outputs & Verified (38 scripts) & \spath{verification/} \\
+ 22 entries documented & Verified & \spath{docs/audit/} \\
  \texttt{ecPairing} $k=4 = 181{,}142$ gas & Measured & \spath{GasBenchmarks.sol} \\
  Groth16 verification, cold path: $306{,}253$ gas, installed key ($286{,}144$ under V3's) & Measured & \spath{docs/audit/evidence/2026-10-28-v3-vs-m4d-gas} \\
  Bulletproofs direct: $\sim$6.5M gas & Estimated & \spath{GasBenchmarks.sol} \\
@@ -277,7 +283,7 @@ index 971217b..b3cfefc 100644
 +
 +\textbf{Fuji fixture override.} The 2026-12-16 Fuji run used the optional \texttt{M4D\_VALIDATOR} override, with a new admission statement root and proof; the committed fixture is the default fixture with the default validator, and the tensor digest and the 4{,}827-constraint circuit did not change. The override is a demonstration instrument, not a production fixture. Source: \fref{docs/audit/fuji-20261216.md}.
 +
-+\textbf{Keys and custody.} No key exposure incident is recorded; the keys are not exposed. There is no audited encrypted key backup and no rotation verified in a private environment, so this paper makes no claim that key custody has been audited.
++\textbf{Keys and custody.} The author reports a gitleaks 8.30.1 full-history scan with no private keys or GitHub tokens found; the scan date is not recorded in the repository, and the CI gitleaks job is informative and current-tree only (\texttt{--no-git}). This is not a claim of ``no incident'': exposure outside the repository (chats, terminals, logs) cannot be established from the repository evidence. There is no audited encrypted key backup and no rotation verified in a private environment, so this paper makes no claim that key custody has been audited.
 +
 +\textbf{External scope.} No external audit, mainnet deployment, ceremony, or ACP-99 integration is part of this release. The Fuji run is a testnet demonstration with a development key, a mock token, and one validator; the ceremony and a production verifier remain open.
 +
@@ -307,7 +313,7 @@ index 971217b..b3cfefc 100644
  Bootstrap assumes LogNormal activity & Method & \ref{sec:bootstrap} \\
 +R1CS statement excluded (candidate, not frozen) & Scope & \ref{subsec:release-scope} \\
 +Fuji run used \texttt{M4D\_VALIDATOR} override & Scope & \ref{subsec:release-scope} \\
-+Key custody not audited; keys not exposed & Scope & \ref{subsec:release-scope} \\
++Key custody not audited; gitleaks 8.30.1 full-history scan reported no private keys or GitHub tokens (author report; scan date pending) & Scope & \ref{subsec:release-scope} \\
 +No external audit, mainnet, ceremony, or ACP-99 & Scope & \ref{subsec:release-scope} \\
 +Token, sink, and harness assumptions (RT-01--RT-07) & Contract & \ref{subsec:token-limits} \\
 +Halmos bounded PASS is one-actor; five-actor model open & Formal & \ref{subsec:contract-evidence} \\
@@ -335,7 +341,7 @@ index 971217b..b3cfefc 100644
  \item \textbf{Collusion detection} (Section~\ref{sec:collusion}). The modularity matrix $B = W - dd^{\top}/(2m)$ replaces the normalized adjacency matrix $A_{\mathrm{sym}}$. The empirical null quantile at $\alpha = 0.01$ is 9.0542 with $N_{H_0} = 2000$ replicates. The lowest true positive rate across the five simulated configurations is 0.972; the boundary below which detection degrades is below the tested range. The boundary is characterized as a conjecture.
  \item \textbf{Payment rule} (Section~\ref{sec:payment}). The payment rule is a saturated uniform posted price, not a Myerson auction.
  \item \textbf{Data layer} (Section~\ref{sec:datalayer}). The data layer equilibrium is $n^*(B) = \lfloor B/B^* \rfloor$ with $B^* = c_{\mathrm{audit}}/p_{\mathrm{fraud}}$.
-@@ -1534,6 +1599,8 @@ The limitations section (Section~\ref{sec:limitations}) and the deferred benchma
+@@ -1534,12 +1599,14 @@ The limitations section (Section~\ref{sec:limitations}) and the deferred benchma
  \item \textbf{Real reputation data.} The Tucker compression efficiency and the RMT calibration thresholds depend on empirical properties of the reputation tensor and the collaboration graph. Neither is available in this paper.
  \item \textbf{Recursive option.} The recursive construction of Section~\ref{subsec:recursive} is not used by the adopted design and is not benchmarked.
  \item \textbf{Teleporter latency.} Cross-subnet message propagation requires a live testnet deployment and is not measured.
@@ -344,6 +350,13 @@ index 971217b..b3cfefc 100644
  \end{itemize}
  
  \subsection{Closing Remark}
+ The protocol is in revision. The current document reports the state of the design at the time of writing, with the measurements that have been performed and the claims that remain open. Further development depends on: multi-chain reputation data for calibration, testnet deployment for latency measurement, and external audit for the cryptographic components.
+ 
+-The paper is intended to be readable as a record of what is verified and what is not. The distinction is maintained throughout, and every claim can be traced to a script, a benchmark, or a falsification log entry.
++The paper is intended to be readable as a record of what is verified and what is not. The distinction is maintained throughout: every scripted numerical claim can be traced to a script, a benchmark, or a falsification log entry, while definitions, estimates, models and historical entries are labelled as such and are not counted as mechanically verified.
+ 
+ \subsection{Summary of the Section}
+ Table~\ref{tab:sec11-summary} lists the components with their status and the evidence.
 @@ -1554,7 +1621,11 @@ Component & Status & Evidence \\
  \midrule
  Reputation dynamics & Verified & \spath{stochastics/} \\
