@@ -6,6 +6,10 @@ its bytes, once published, never change.
 
 ## Files
 
+- `diamond-framework-2026-12-18.pdf` — 46 pages, 642892 bytes (v0.3.0, **current
+  release candidate; Zenodo DOI `10.5281/zenodo.25340637` reserved, deposit
+  pending**).
+  `sha256 955a15aa7b3349222ea9f5e53523fa5480b8110adbcc55b3be123fa3565d5c13`
 - `diamond-framework-2026-10-29.pdf` — 43 pages, 601340 bytes (v0.2.3, **current
   published artifact, deposited 2026-11-03 as `10.5281/zenodo.23931553`; the DOI
   names this file**).
