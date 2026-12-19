@@ -10,28 +10,28 @@ its bytes, once published, never change.
   release candidate; Zenodo DOI `10.5281/zenodo.25340637` reserved, deposit
   pending**).
   `sha256 955a15aa7b3349222ea9f5e53523fa5480b8110adbcc55b3be123fa3565d5c13`
-- `diamond-framework-2026-10-29.pdf` — 45 pages, 642759 bytes (v0.2.3, **current
+- `diamond-framework-2026-10-29.pdf` — 43 pages, 601340 bytes (v0.2.3, **current
   published artifact, deposited 2026-11-03 as `10.5281/zenodo.23931553`; the DOI
   names this file**).
   `sha256 dd071071bf3b300d50b1355d3c094a84dcdd8ad708dfbf3d7b58a6a748d313d9`
-- `diamond-framework-2026-10-25.pdf` — 45 pages, 642759 bytes (v0.2.2, deposited
+- `diamond-framework-2026-10-25.pdf` — 43 pages, 591875 bytes (v0.2.2, deposited
   2026-10-25 as `10.5281/zenodo.23651484`; superseded by the 2026-10-29 snapshot,
   still citable).
   `sha256 89e718373158285821ac04d1a9280c7ff85baa8c03dbc4b8df9a6da481dd39b9`
-- `diamond-framework-2026-10-24.pdf` — 45 pages, 642759 bytes (v0.2.2, superseded
+- `diamond-framework-2026-10-24.pdf` — 43 pages, 591880 bytes (v0.2.2, superseded
   before publication: §9 said the Bulletproofs alternative costs `31×` the Groth16
   verification while the paragraph had just declared the 206k inline-key base not
   to be the deployed cost; the ratio over the deployed path is `23×`).
   `sha256 5651a2f31707d26c9ff9ca1009e385d046e7004e7dd5397226577670e4f3dd16`
-- `diamond-framework-2026-10-20.pdf` — 45 pages, 642759 bytes.
+- `diamond-framework-2026-10-20.pdf` — 41 pages, 579260 bytes.
   `sha256 1aa1cb6c52593203116a600eec11f980ab92a64945f480efd8e6cb856b864da5`
-- `diamond-framework-2026-10-19.pdf` — 45 pages, 642759 bytes (v0.2.0, historical).
+- `diamond-framework-2026-10-19.pdf` — 40 pages, 569259 bytes (v0.2.0, historical).
   `sha256 1b5ac7ac844ca3dedf846356ffe2a0f1fb1e04df3c70411e3124069cfbf9e10d`
-- `diamond-framework-2026-10-11.pdf` — 45 pages, 642759 bytes.
+- `diamond-framework-2026-10-11.pdf` — 37 pages, 545018 bytes.
   `sha256 13e85c757e2b6efbb717325e2a4e75062f5ad484e426b1c160e24ae7bfa5b56a`
-- `diamond-framework-2026-10-08.pdf` — 45 pages, 642759 bytes.
+- `diamond-framework-2026-10-08.pdf` — 34 pages, 530095 bytes.
   `sha256 4a442fe42d2183d5f486bbd359804f24228f71e0b267e38cc98548d994b32be7`
-- `diamond-framework-2026-10-03.pdf` — 45 pages, 642759 bytes.
+- `diamond-framework-2026-10-03.pdf` — 31 pages, 624450 bytes.
   `sha256 bacd6242e28b1948e599a021b2d543b7886593b3ee1024545ff0a72a55426cde`
 
 The current artifact of record is the most recent dated file; the earlier
@@ -86,7 +86,7 @@ derivable, not memorized:
   that moved, what did not change (the branch touches `docs/` and `verification/` only,
   and the contracts are identical to the `v0.2.2` tag) and the three things a reader must
   not conclude.
-- Release asset `diamond-framework-2026-10-29.pdf`: 45 pages, 642759 bytes, sha256
+- Release asset `diamond-framework-2026-10-29.pdf`: 43 pages, 601340 bytes, sha256
   `dd071071bf3b300d50b1355d3c094a84dcdd8ad708dfbf3d7b58a6a748d313d9` — downloaded from
   the Release and re-hashed on 2026-11-05, byte-identical to the file in the tree.
 
@@ -117,7 +117,7 @@ derivable, not memorized:
   `v0.2.2` (`268d3fb`) was pushed; `GET /releases` lists two releases, `v0.2.3` and
   `v0.2.1`, and no draft (authenticated as the owner, 2026-11-05). This paragraph used to
   describe a "Release asset `diamond-framework-2026-10-25.pdf`": the file is real and is
-  in the tree (45 pages, 642759 bytes, sha256
+  in the tree (43 pages, 591875 bytes, sha256
   `89e718373158285821ac04d1a9280c7ff85baa8c03dbc4b8df9a6da481dd39b9`) and in the Zenodo
   record, but no Release carries it. Corrected rather than back-filled: v0.2.2 is the
   version whose deployed gas figure is wrong (`E-01`), and attaching it to a Release
@@ -205,7 +205,7 @@ an artifact, so it stays in the tree as history and this file is the artifact.
 revision that corrects the ZK paper↔code mismatch, the Cost of Attack
 claim, the audit-table interpretation, the tensor domain and the
 mean/median labels. Three `pdflatex` passes over that source produce it:
-45 pages, 642759 bytes, 0 errors, 0 undefined references, and 0 overfull
+41 pages, 579260 bytes, 0 errors, 0 undefined references, and 0 overfull
 or underfull boxes.
 
     git rev-parse --short HEAD                             # the commit that added this file
@@ -219,7 +219,7 @@ or underfull boxes.
 revision that closes the pre-v0.2.0 consistency pass (F=22, 38 pinned
 outputs, softened ZK and recursive claims) and whose `main.tex` the R-11
 anchor root seals (`../audit/anchor-receipts.md`). Two `pdflatex` passes over
-that source produce it: 45 pages, 642759 bytes, 0 errors, 0 undefined
+that source produce it: 40 pages, 569259 bytes, 0 errors, 0 undefined
 references, and 0 overfull or underfull boxes.
 
     git rev-parse --short HEAD                             # the commit that added this file
@@ -247,7 +247,7 @@ R-11 (`../audit/anchor-receipts.md`). This snapshot supersedes
 `diamond-framework-2026-10-11.pdf` is frozen from the `main.tex` of the P7a
 batch: the revision the anchor root `5d6002ba…` seals, whose receipt is R-4
 (`../audit/anchor-receipts.md`). Three `pdflatex` passes over that source produce
-it: 45 pages, 642759 bytes, 0 errors, 0 overfull or underfull boxes.
+it: 37 pages, 545018 bytes, 0 errors, 0 overfull or underfull boxes.
 
     git rev-parse --short HEAD                             # the commit that added this file
     sha256sum docs/paper/main.tex                          # fb5cae97…8bde8, entry #1 of the root
