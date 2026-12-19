@@ -20,7 +20,7 @@ difieren, manda la medición del árbol y se explicita la diferencia.
 | D-04 | Hueco 1 — números/procedencia | cerrado a nivel de análisis con residuo; no es 0 unresolved | Cerrar con la disposición de provenance (agente A) y el registro regenerado | Sí para G-Aud-2 y para el paper |
 | D-05 | Hueco 2 — determinismo G3 (35/38) | **cerrado**: 38/38, `COMPARED 38 DIFFERENCES 0`; G3 ya exige cobertura 38 | No re-ejecutar si no cambian scripts; re-anclar en P5 | El re-anclaje está pendiente (G11); no requiere decisión nueva |
 | D-06 | Hueco 3 — `SafeForkTest` | **cerrado**: B-9; 355/0/0 con RPC, 354/0/1 offline | Registrar las dos cifras y el skip; sin decisión | No |
-| D-07 | Claves | **no expuestas; sin incidente**; no hay backup cifrado auditado | No afirmar exposición; dejar backup/rotación como operación aparte | No es bloqueo de release; sí para G-Aud-7 completo |
+| D-07 | Claves | gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha de corrida no versionada; no hay backup cifrado auditado | No afirmar exposición; dejar backup/rotación como operación aparte | No es bloqueo de release; sí para G-Aud-7 completo |
 | D-08 | Otros pendientes | ver §8 | Cada uno con su evidencia y coste | Algunos sí (paper, provenance, Halmos, gas) |
 
 ---
@@ -298,12 +298,12 @@ rotación/inventario no se ha verificado en un entorno privado. No confundir
 
 | Opción | Qué implica | Coste | Bloqueo |
 |---|---|---|---|
-| **A. Registrar "no expuestas; sin incidente" y dejar backup/rotación para operación aparte** (recomendada) | El release no afirma exposición ni seguridad absoluta; se declara que el backup cifrado no está auditado y que la rotación no se mezcla con P5 (como dice ORCH-002) | Bajo | No bloquea v0.3.0; mantiene G-Aud-7 en parcial hasta que se haga en privado |
+| **A. Registrar el alcance del escaneo y dejar backup/rotación para operación aparte** (recomendada) | El release cita gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos, con fecha pendiente; no afirma "sin incidente"; declara que el backup cifrado no está auditado | Bajo | No bloquea v0.3.0; mantiene G-Aud-7 en parcial hasta que se haga en privado |
 | **B. Verificar backup cifrado + restore antes del release** | Inventario y copia cifrada fuera del repo; prueba de restore en directorio limpio; se registra sólo una atestación no sensible, nunca material de clave | Medio | Puede bloquear el cierre de G-Aud-7; no es requisito del paper |
 | **C. Inventario/rotación completa antes de v0.3.0** | Toca operación y posiblemente direcciones/deployment | Alto | Contradice la secuencia de ORCH-002 ("la rotación no se mezcla con la auditoría; va al final") |
 
 **Decisión que corresponde a Ilich:** cuándo se hace el backup/restore privado.
-En el release, la frase permitida es "claves no expuestas, sin incidente; backup
+En el release, la frase permitida es "gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha de corrida no versionada, sin incidente; backup
 cifrado no auditado". No se debe escribir que hay un incidente ni que las claves
 están "verificadas como seguras" sin esa comprobación.
 
