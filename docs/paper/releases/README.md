@@ -51,8 +51,10 @@ derivable, not memorized:
   `e8867dad4f8a31badbbf961dd5667214a0a625747b26403a5985abb548204772`.
 - Notes: [`v0.3.0-notes.md`](v0.3.0-notes.md); deposit checklist:
   [`v0.3.0-zenodo-deposit.md`](v0.3.0-zenodo-deposit.md).
-- Anchor/OTS pending at this commit. Halmos: bounded one-actor PASS; five-actor
-  model open. No external audit, mainnet or ceremony key is claimed.
+- Anchor root `1148877e68c19eb9a63e022b72519445a91b868f2185e26c4dfde32961a44e69`
+  (11 pairs, 2026-12-19). OTS stamped; four `PendingAttestation`s, not yet confirmed
+  in Bitcoin. Halmos: bounded one-actor PASS; five-actor model open. No external
+  audit, mainnet or ceremony key is claimed.
 
 ## Publication status (v0.2.3)
 

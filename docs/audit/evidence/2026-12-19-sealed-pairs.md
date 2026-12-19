@@ -240,3 +240,9 @@ The v0.3.0 README hash inconsistency found in section 4 was corrected in commit
 rows remain byte-identical to `3849fda`. The regenerated diff is
 `2026-12-19-releases-readme-vs-3849fda.diff`. The 11-pair delta in this report is
 unchanged; at the current HEAD the README is not one of the 11 sealed pairs.
+
+## Final anchor
+
+After the report was written, the single v0.3.0 anchor was generated and verified:
+root `1148877e…`, `audit_manifest` HEAD `d699df0`, commit `2affaf6`; OTS stamped with
+four pending Bitcoin attestations. The 11-pair delta remains 5 changed / 6 unchanged.

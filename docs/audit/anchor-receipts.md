@@ -1736,3 +1736,20 @@ El sello externo se regeneró, pero **no está promovido**. Para convertirlo en 
 Bitcoin hay que volver a ejecutar `ots upgrade verification/anchor_root.sha256.ots`
 cuando los calendarios hayan agregado la transacción. No se declara como verificado
 hasta entonces.
+
+## R-19 — v0.3.0: root de 2026-12-19 (pendiente de Bitcoin)
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `1148877e68c19eb9a63e022b72519445a91b868f2185e26c4dfde32961a44e69` |
+| `audit_manifest.sha256` | sello UTC `2026-12-19T20:34:07Z`; HEAD anclado `d699df0589d50ff14a11053069bf2cffa43c6cd7` |
+| Recibo | `verification/anchor_root.sha256.ots` (4 `PendingAttestation`) |
+| Recibo anterior | `verification/ots-history/anchor_root-9ed62b81.sha256.ots` |
+| `ots verify` | exit 1: los cuatro calendarios reportan `Pending confirmation in Bitcoin blockchain`; no hay `BitcoinBlockHeaderAttestation` todavía |
+| Límite | El recibo no está promovido en Bitcoin; no se declara confirmado. No toca los 11 pares ni los 38 outputs. |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`bash verification/fase0_anchor.sh --check` (38/38 outputs, 11/11 pares).
+`dgate check --core` dio G1–G11 PASS después del ancla. El OTS `.ots` se selló con
+`ots stamp`; `ots verify` falló únicamente por confirmación pendiente de Bitcoin.
