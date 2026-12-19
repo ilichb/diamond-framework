@@ -16,7 +16,7 @@ Groth16 verification, plus the raw artefacts they come from.
 | `ecPairing` k = 1, EIP-197 (`0x08`) | `GasBenchmarks.benchEcPairing(1)` | 79,142 gas |
 | `ecPairing` k = 2, EIP-197 (`0x08`) | `GasBenchmarks.benchEcPairing(2)` | 113,142 gas |
 | `ecPairing` k = 4, EIP-197 (`0x08`) | `GasBenchmarks.benchEcPairing(4)` | 181,142 gas |
-| Poseidon-2 over BN254 (t = 2) | `GasBenchmarks.benchPoseidon2` | 104,963 gas |
+| Poseidon-2 over BN254 (t = 2) | `GasBenchmarks.benchPoseidon2` | 104,963 gas (baseline); 100-constant sweep 104,543–105,033 |
 | Tensor ingestion, `||T||_F^2` with N = 500 | `GasBenchmarks.benchmarkIngestFrobeniusNorm` | 428,064 gas (unoptimized) |
 
 Cited in `docs/paper/main.tex` (§9, Evaluation) and
@@ -37,6 +37,31 @@ forge test -vv
 
 No network access and no RPC are required. Each benchmark calls the precompile
 directly with `staticcall` and measures the delta with `gasleft()`.
+
+## Poseidon round-constant gas sweep
+
+`benchPoseidon2WithSeed(seed)` runs the same measured permutation as
+`benchPoseidon2`, but derives its 128 round constants deterministically from
+`keccak256(abi.encodePacked(seed, r, i)) % P`. Constant generation is outside
+the measured region. The new test measures seeds 1..100 and sorts the results:
+
+```shell
+cd integrations/avalanche/benchmarks
+forge test --match-test test_poseidon2_constant_sweep -vv
+```
+
+Result (100 seeds, 2026-12-19, Foundry 1.5.1-stable, solc 0.8.33):
+
+| Set | Gas |
+|---|---:|
+| Baseline `benchPoseidon2()` (placeholder constants) | 104,963 |
+| Sweep minimum | 104,543 |
+| Sweep median (100 values) | 104,809 |
+| Sweep maximum | 105,033 |
+
+The 490-gas spread quantifies the conditional-reduction effect; it does not
+claim that the standard Poseidon round constants are uniformly random. Full
+stdout: `results/poseidon_constant_sweep.txt`.
 
 ## Artefacts
 
@@ -64,8 +89,15 @@ projects pin 0.8.33, the version the paper cites.
   the *cost* of the call is claimed here, never the soundness of a proof.
 - `benchPoseidon2` uses the standard Poseidon structure (t = 2, RF = 8,
   RP = 56, x^5 S-box, Cauchy MDS) but deterministic placeholder round
-  constants, not the literal standard ones. Gas is unaffected because
-  `MULMOD`/`ADD` cost does not depend on operand values.
-- Teleporter / AWM latency is not measurable without a testnet
-  (`avalanche-integration.md` §7), and the recursive SNARK proving time is not
-  measurable before the circuit exists.
+  constants, not the literal standard ones. The EVM `MULMOD`/`ADD` opcode costs
+  are value-independent, but this Solidity implementation's `_addF` performs a
+  conditional modular reduction, so the measured gas can depend slightly on the
+  constants. A 100-seed sweep is in the section below; 104,963 is the baseline
+  with the placeholder constants, not a claim that all constant sets give the
+  same gas.
+- Teleporter / AWM latency is not measured: the Fuji C-Chain deployments do not
+  include a deployed Subnet L1 or Teleporter/AWM transport
+  (`avalanche-integration.md` §7). Recursive SNARK proving time is not measured
+  because the recursive construction is not implemented; the M4d and V3 base
+  circuits already exist, and no recursive proving time is claimed. Only the
+  estimate is retained.
