@@ -1,0 +1,450 @@
+id,disposition,evidence_for_disposition,note
+522,definition_parameter,"src/zk/scripts/m4b_output.txt:11 (94,438 constraints)","input/parameter/definition, not a result claim"
+579,definition_parameter,docs/paper/main.tex:224,"input/parameter/definition, not a result claim"
+583,definition_parameter,docs/paper/main.tex:225,"input/parameter/definition, not a result claim"
+587,definition_parameter,docs/paper/main.tex:226,"input/parameter/definition, not a result claim"
+592,definition_parameter,docs/paper/main.tex:227,"input/parameter/definition, not a result claim"
+707,definition_parameter,docs/paper/main.tex:370,rank tuple / rank parameter (tokenizer splits the tuple)
+713,definition_parameter,docs/paper/main.tex:378,"input/parameter/definition, not a result claim"
+739,definition_parameter,docs/paper/main.tex:411,rank tuple / rank parameter (tokenizer splits the tuple)
+743,definition_parameter,docs/paper/main.tex:412,rank tuple / rank parameter (tokenizer splits the tuple)
+744,definition_parameter,docs/paper/main.tex:412,rank tuple / rank parameter (tokenizer splits the tuple)
+748,definition_parameter,docs/paper/main.tex:413,rank tuple / rank parameter (tokenizer splits the tuple)
+749,definition_parameter,docs/paper/main.tex:413,rank tuple / rank parameter (tokenizer splits the tuple)
+753,definition_parameter,docs/paper/main.tex:414,rank tuple / rank parameter (tokenizer splits the tuple)
+754,definition_parameter,docs/paper/main.tex:414,rank tuple / rank parameter (tokenizer splits the tuple)
+758,definition_parameter,docs/paper/main.tex:415,rank tuple / rank parameter (tokenizer splits the tuple)
+759,definition_parameter,docs/paper/main.tex:415,rank tuple / rank parameter (tokenizer splits the tuple)
+770,definition_parameter,docs/paper/main.tex:446,rank tuple / rank parameter (tokenizer splits the tuple)
+783,definition_parameter,docs/paper/main.tex:492,"input/parameter/definition, not a result claim"
+786,definition_parameter,docs/paper/main.tex:512,"input/parameter/definition, not a result claim"
+787,definition_parameter,docs/paper/main.tex:512,"input/parameter/definition, not a result claim"
+788,definition_parameter,docs/paper/main.tex:512,"input/parameter/definition, not a result claim"
+904,definition_parameter,docs/paper/main.tex:613,"input/parameter/definition, not a result claim"
+926,definition_parameter,docs/paper/main.tex:675,"input/parameter/definition, not a result claim"
+1014,definition_parameter,docs/paper/main.tex:772,"input/parameter/definition, not a result claim"
+1020,definition_parameter,docs/paper/main.tex:773,"input/parameter/definition, not a result claim"
+1025,definition_parameter,docs/paper/main.tex:774,"input/parameter/definition, not a result claim"
+1026,definition_parameter,docs/paper/main.tex:774,"input/parameter/definition, not a result claim"
+1036,definition_parameter,docs/paper/main.tex:776,"input/parameter/definition, not a result claim"
+1082,definition_parameter,docs/paper/main.tex:822,"input/parameter/definition, not a result claim"
+1084,definition_parameter,docs/paper/main.tex:823,"input/parameter/definition, not a result claim"
+1086,definition_parameter,docs/paper/main.tex:824,"input/parameter/definition, not a result claim"
+1087,definition_parameter,docs/paper/main.tex:824,"input/parameter/definition, not a result claim"
+1131,definition_parameter,docs/paper/main.tex:943,"input/parameter/definition, not a result claim"
+1135,definition_parameter,docs/paper/main.tex:944,"input/parameter/definition, not a result claim"
+1139,definition_parameter,docs/paper/main.tex:945,"input/parameter/definition, not a result claim"
+1143,definition_parameter,docs/paper/main.tex:946,"input/parameter/definition, not a result claim"
+1155,definition_parameter,docs/paper/main.tex:976,"input/parameter/definition, not a result claim"
+1169,definition_parameter,docs/paper/main.tex:1046,"input/parameter/definition, not a result claim"
+1237,definition_parameter,docs/paper/main.tex:1096,"input/parameter/definition, not a result claim"
+1239,definition_parameter,docs/paper/main.tex:1126,"input/parameter/definition, not a result claim"
+1293,definition_parameter,docs/paper/main.tex:1213,"input/parameter/definition, not a result claim"
+1323,definition_parameter,docs/paper/main.tex:1283,"input/parameter/definition, not a result claim"
+1327,definition_parameter,docs/paper/main.tex:1285,"input/parameter/definition, not a result claim"
+1328,definition_parameter,docs/paper/main.tex:1285,"input/parameter/definition, not a result claim"
+1331,definition_parameter,docs/paper/main.tex:1286,"input/parameter/definition, not a result claim"
+1332,definition_parameter,docs/paper/main.tex:1286,"input/parameter/definition, not a result claim"
+1335,definition_parameter,docs/paper/main.tex:1287,"input/parameter/definition, not a result claim"
+1336,definition_parameter,docs/paper/main.tex:1287,"input/parameter/definition, not a result claim"
+1425,definition_parameter,docs/paper/main.tex:1348,"input/parameter/definition, not a result claim"
+1479,definition_parameter,docs/paper/main.tex:1487,rank tuple / rank parameter (tokenizer splits the tuple)
+1480,definition_parameter,docs/paper/main.tex:1487,rank tuple / rank parameter (tokenizer splits the tuple)
+1481,definition_parameter,"src/zk/scripts/m4b_output.txt:11 (94,438 constraints)","input/parameter/definition, not a result claim"
+1483,definition_parameter,docs/paper/main.tex:1506,"input/parameter/definition, not a result claim"
+542,derived,docs/paper/main.tex:164,computed/derived value; not a mechanically literal output match
+581,derived,docs/paper/main.tex:224,computed/derived value; not a mechanically literal output match
+585,derived,docs/paper/main.tex:225,computed/derived value; not a mechanically literal output match
+589,derived,docs/paper/main.tex:226,computed/derived value; not a mechanically literal output match
+591,derived,docs/paper/main.tex:226,computed/derived value; not a mechanically literal output match
+594,derived,docs/paper/main.tex:227,computed/derived value; not a mechanically literal output match
+626,derived,docs/paper/main.tex:264,computed/derived value; not a mechanically literal output match
+629,derived,docs/paper/main.tex:264,computed/derived value; not a mechanically literal output match
+634,derived,docs/paper/main.tex:265,computed/derived value; not a mechanically literal output match
+637,derived,docs/paper/main.tex:265,computed/derived value; not a mechanically literal output match
+740,derived,docs/paper/main.tex:411,computed/derived value; not a mechanically literal output match
+745,derived,docs/paper/main.tex:412,computed/derived value; not a mechanically literal output match
+1132,derived,docs/paper/main.tex:943,computed/derived value; not a mechanically literal output match
+1136,derived,docs/paper/main.tex:944,computed/derived value; not a mechanically literal output match
+1140,derived,docs/paper/main.tex:945,computed/derived value; not a mechanically literal output match
+1144,derived,docs/paper/main.tex:946,computed/derived value; not a mechanically literal output match
+1154,derived,docs/paper/main.tex:972,computed/derived value; not a mechanically literal output match
+1156,derived,docs/paper/main.tex:976,computed/derived value; not a mechanically literal output match
+1170,derived,docs/paper/main.tex:1046,computed/derived value; not a mechanically literal output match
+1172,derived,docs/paper/main.tex:1046,computed/derived value; not a mechanically literal output match
+1176,derived,docs/paper/main.tex:1047,computed/derived value; not a mechanically literal output match
+1179,derived,docs/paper/main.tex:1048,computed/derived value; not a mechanically literal output match
+1181,derived,docs/paper/main.tex:1048,computed/derived value; not a mechanically literal output match
+1184,derived,docs/paper/main.tex:1049,computed/derived value; not a mechanically literal output match
+1186,derived,docs/paper/main.tex:1049,computed/derived value; not a mechanically literal output match
+1189,derived,docs/paper/main.tex:1050,computed/derived value; not a mechanically literal output match
+1191,derived,docs/paper/main.tex:1050,computed/derived value; not a mechanically literal output match
+1194,derived,docs/paper/main.tex:1051,computed/derived value; not a mechanically literal output match
+1196,derived,docs/paper/main.tex:1051,computed/derived value; not a mechanically literal output match
+1238,derived,docs/paper/main.tex:1097,computed/derived value; not a mechanically literal output match
+1260,derived,docs/paper/main.tex:1177,computed/derived value; not a mechanically literal output match
+1266,derived,docs/paper/main.tex:1178,computed/derived value; not a mechanically literal output match
+1295,derived,verification/baseline_verified/simulate_bootstrap_net_gain_output.txt,1 - 0.7764 = 0.2236 -> 22.4% stake reduction
+1424,derived,docs/audit/numerical-verification.md; docs/audit/flog-status.csv,count of F-001..F-022 entries in docs/audit/numerical-verification.md = 22
+1486,derived,verification/baseline_verified/simulate_bootstrap_net_gain_output.txt,1 - 0.7764 = 0.2236 -> 22.4% stake reduction
+1487,derived,docs/audit/numerical-verification.md; docs/audit/flog-status.csv,count of F-001..F-022 entries in docs/audit/numerical-verification.md = 22
+1488,derived,docs/audit/numerical-verification.md; docs/audit/flog-status.csv,count of F-001..F-022 entries in docs/audit/numerical-verification.md = 22
+182,derived,docs/paper/main.tex:663,computed/derived value; not a mechanically literal output match
+793,estimate,docs/paper/main.tex:528,design estimate (paper uses ~ or Estimated)
+796,estimate,docs/paper/main.tex:529,design estimate (paper uses ~ or Estimated)
+797,estimate,docs/paper/main.tex:529,design estimate (paper uses ~ or Estimated)
+800,estimate,docs/paper/main.tex:530,design estimate (paper uses ~ or Estimated)
+801,estimate,docs/paper/main.tex:530,design estimate (paper uses ~ or Estimated)
+806,estimate,docs/paper/main.tex:532,design estimate (paper uses ~ or Estimated)
+906,estimate,docs/paper/main.tex:614,design estimate (paper uses ~ or Estimated)
+1302,estimate,docs/paper/main.tex:1248,"paper uses '~', 'approximately', or 'Estimated'"
+1303,estimate,docs/paper/main.tex:1249,"paper uses '~', 'approximately', or 'Estimated'"
+1305,estimate,docs/paper/main.tex:1251,"paper uses '~', 'approximately', or 'Estimated'"
+1307,estimate,docs/paper/main.tex:1253,"paper uses '~', 'approximately', or 'Estimated'"
+1308,estimate,docs/paper/main.tex:1254,"paper uses '~', 'approximately', or 'Estimated'"
+1309,estimate,docs/paper/main.tex:1255,"paper uses '~', 'approximately', or 'Estimated'"
+1310,estimate,docs/paper/main.tex:1256,"paper uses '~', 'approximately', or 'Estimated'"
+1311,estimate,docs/paper/main.tex:1257,"paper uses '~', 'approximately', or 'Estimated'"
+1312,estimate,docs/paper/main.tex:1258,"paper uses '~', 'approximately', or 'Estimated'"
+1313,estimate,docs/paper/main.tex:1259,"paper uses '~', 'approximately', or 'Estimated'"
+1314,estimate,docs/paper/main.tex:1260,"paper uses '~', 'approximately', or 'Estimated'"
+1315,estimate,docs/paper/main.tex:1261,"paper uses '~', 'approximately', or 'Estimated'"
+1316,estimate,docs/paper/main.tex:1262,"paper uses '~', 'approximately', or 'Estimated'"
+1317,estimate,docs/paper/main.tex:1263,"paper uses '~', 'approximately', or 'Estimated'"
+1429,estimate,docs/paper/main.tex:1350,design estimate (paper uses ~ or Estimated)
+1432,estimate,docs/paper/main.tex:1352,design estimate (paper uses ~ or Estimated)
+523,measured,"docs/audit/evidence/2026-12-17-m4b-prove.md (median 3.994 s, range 3.775-4.009 s)",3.9 s is a single observation superseded by the 5-run median; P5 rewording tracked in errata rows 902/1431
+905,measured,integrations/avalanche/benchmark_output_v2.txt:60 (181142 gas),measured gas
+1426,measured,integrations/avalanche/benchmark_output_v2.txt:60 (181142 gas),measured gas
+1427,measured,docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/gas_recompute.txt:10,"installed M4d key, measured 2026-10-28"
+1428,measured,docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/gas_recompute.txt:9,"V3 key, 3 inputs, not installable today"
+1482,measured,"docs/audit/evidence/2026-12-17-m4b-prove.md (median 3.994 s, range 3.775-4.009 s)",3.9 s is a single observation superseded by the 5-run median; P5 rewording tracked in errata rows 902/1431
+1484,measured,verification/baseline_verified/calibration_modularity_output.txt:8 (q99=9.0542),"empirical null quantile, N_H0=2000"
+1485,measured,verification/baseline_verified/calibration_modularity_output.txt:27 (TPR min 0.9720),simulated true positive rate
+562,reference,docs/paper/main.tex:204,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+712,reference,docs/paper/main.tex:377,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+867,reference,docs/paper/main.tex:577,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+870,reference,docs/paper/main.tex:578,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+873,reference,docs/paper/main.tex:579,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+876,reference,docs/paper/main.tex:580,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+879,reference,docs/paper/main.tex:581,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+882,reference,docs/paper/main.tex:583,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+897,reference,docs/paper/main.tex:609,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+898,reference,docs/paper/main.tex:609,"base/exponent of scientific notation, not an independent claim; mantissa is the claim token"
+510,reference,docs/paper/main.tex:1477,section/table/scenario/notation reference; not an independent numeric claim
+511,reference,docs/paper/main.tex:1478,section/table/scenario/notation reference; not an independent numeric claim
+1475,reference,docs/paper/main.tex:1480,section/table/scenario/notation reference; not an independent numeric claim
+1476,reference,docs/paper/main.tex:1481,section/table/scenario/notation reference; not an independent numeric claim
+1477,reference,docs/paper/main.tex:1482,section/table/scenario/notation reference; not an independent numeric claim
+1478,reference,docs/paper/main.tex:1483,section/table/scenario/notation reference; not an independent numeric claim
+43,errata_p5,dt_convergence_output.txt:26 (+0.2655),P5 correction: report 26.55% (0.2655 x 100); 4-decimal source does not determine 26.6
+711,errata_p5,verification/baseline_verified/tucker_analysis_output.txt (clean rel error 0.0000%; conclusion <1e-14),P5 correction: replace 4.8e-16 by <1e-14 (and 0.0000% in the table); 4.8e-16 is not printed in tucker_analysis_output
+902,errata_p5,docs/audit/evidence/2026-12-17-m4b-prove.md,"P5 correction: replace 3.9 s with median 3.994 s (range 3.775-4.009 s), 5 runs, environment documented; 3.9 s is a single observation, not in m4b_output"
+1431,errata_p5,docs/audit/evidence/2026-12-17-m4b-prove.md,"P5 correction: replace 3.9 s with median 3.994 s (range 3.775-4.009 s), 5 runs, environment documented; 3.9 s is a single observation, not in m4b_output"
+837,definition_parameter,docs/paper/main.tex:555,input/parameter/definition in the claim context
+838,measured,docs/paper/main.tex:555,measured/benchmark value
+841,measured,docs/paper/main.tex:555,measured/benchmark value
+842,measured,docs/paper/main.tex:555,measured/benchmark value
+839,measured,docs/paper/main.tex:555,measured/benchmark value
+890,measured,docs/paper/main.tex:591,measured/benchmark value
+544,definition_parameter,docs/paper/main.tex:169,input/parameter/definition in the claim context
+600,definition_parameter,docs/paper/main.tex:234,input/parameter/definition in the claim context
+849,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+850,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+851,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+852,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+854,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+857,definition_parameter,docs/paper/main.tex:565,input/parameter/definition in the claim context
+884,definition_parameter,docs/paper/main.tex:589,input/parameter/definition in the claim context
+886,definition_parameter,docs/paper/main.tex:589,input/parameter/definition in the claim context
+925,definition_parameter,docs/paper/main.tex:671,input/parameter/definition in the claim context
+959,definition_parameter,docs/paper/main.tex:720,input/parameter/definition in the claim context
+960,definition_parameter,docs/paper/main.tex:720,input/parameter/definition in the claim context
+961,definition_parameter,docs/paper/main.tex:720,input/parameter/definition in the claim context
+983,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+984,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+985,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+986,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+994,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+1006,definition_parameter,docs/paper/main.tex:757,input/parameter/definition in the claim context
+1009,definition_parameter,docs/paper/main.tex:761,input/parameter/definition in the claim context
+1010,definition_parameter,docs/paper/main.tex:761,input/parameter/definition in the claim context
+1011,definition_parameter,docs/paper/main.tex:761,input/parameter/definition in the claim context
+1054,definition_parameter,docs/paper/main.tex:787,input/parameter/definition in the claim context
+1057,definition_parameter,docs/paper/main.tex:787,input/parameter/definition in the claim context
+1058,definition_parameter,docs/paper/main.tex:787,input/parameter/definition in the claim context
+1078,definition_parameter,docs/paper/main.tex:805,input/parameter/definition in the claim context
+1079,definition_parameter,docs/paper/main.tex:805,input/parameter/definition in the claim context
+1081,definition_parameter,docs/paper/main.tex:805,input/parameter/definition in the claim context
+1210,definition_parameter,docs/paper/main.tex:1063,input/parameter/definition in the claim context
+1226,definition_parameter,docs/paper/main.tex:1081,input/parameter/definition in the claim context
+1229,definition_parameter,docs/paper/main.tex:1081,input/parameter/definition in the claim context
+1233,definition_parameter,docs/paper/main.tex:1081,input/parameter/definition in the claim context
+1243,definition_parameter,docs/paper/main.tex:1143,input/parameter/definition in the claim context
+1245,definition_parameter,docs/paper/main.tex:1143,input/parameter/definition in the claim context
+1247,definition_parameter,docs/paper/main.tex:1145,input/parameter/definition in the claim context
+1399,definition_parameter,docs/paper/main.tex:1315,input/parameter/definition in the claim context
+1421,definition_parameter,docs/paper/main.tex:1333,input/parameter/definition in the claim context
+1422,definition_parameter,interfaces / registry contract,"fragments of the 172,800 s CHANGE_DELAY constant (tokenizer split '172 800')"
+1423,definition_parameter,interfaces / registry contract,"fragments of the 172,800 s CHANGE_DELAY constant (tokenizer split '172 800')"
+1450,definition_parameter,docs/paper/main.tex:1410,input/parameter/definition in the claim context
+569,derived,docs/paper/main.tex:209,computed/simulation-derived value; not a literal output match
+605,derived,docs/paper/main.tex:234,computed/simulation-derived value; not a literal output match
+607,derived,docs/paper/main.tex:234,computed/simulation-derived value; not a literal output match
+608,derived,docs/paper/main.tex:234,computed/simulation-derived value; not a literal output match
+704,derived,docs/paper/main.tex:356,computed/simulation-derived value; not a literal output match
+855,derived,"paper arithmetic: 500 entries x 32 bytes = 16,000 bytes; x 16 gas = 256,000",calldata cost
+856,derived,"paper arithmetic: 500 entries x 32 bytes = 16,000 bytes; x 16 gas = 256,000",calldata cost
+859,derived,"paper arithmetic: 428,064 + 256,000 = 684,064",composed ingest gas
+885,derived,docs/paper/main.tex:589,computed/simulation-derived value; not a literal output match
+981,derived,docs/paper/main.tex:757,computed/simulation-derived value; not a literal output match
+996,derived,docs/paper/main.tex:757,computed/simulation-derived value; not a literal output match
+1008,derived,docs/paper/main.tex:757,computed/simulation-derived value; not a literal output match
+1059,derived,docs/paper/main.tex:787,computed/simulation-derived value; not a literal output match
+1061,derived,docs/paper/main.tex:787,computed/simulation-derived value; not a literal output match
+1105,derived,docs/paper/main.tex:870,computed/simulation-derived value; not a literal output match
+1106,derived,docs/paper/main.tex:870,computed/simulation-derived value; not a literal output match
+1207,derived,docs/paper/main.tex:1061,computed/simulation-derived value; not a literal output match
+1214,derived,docs/paper/main.tex:1070,computed/simulation-derived value; not a literal output match
+1215,derived,docs/paper/main.tex:1070,computed/simulation-derived value; not a literal output match
+1216,derived,docs/paper/main.tex:1070,computed/simulation-derived value; not a literal output match
+1218,derived,docs/paper/main.tex:1070,computed/simulation-derived value; not a literal output match
+1219,derived,docs/paper/main.tex:1070,computed/simulation-derived value; not a literal output match
+1227,derived,docs/paper/main.tex:1081,computed/simulation-derived value; not a literal output match
+1231,derived,docs/paper/main.tex:1081,computed/simulation-derived value; not a literal output match
+1235,derived,docs/paper/main.tex:1081,computed/simulation-derived value; not a literal output match
+1236,derived,docs/paper/main.tex:1081,computed/simulation-derived value; not a literal output match
+1241,derived,docs/paper/main.tex:1143,computed/simulation-derived value; not a literal output match
+1301,derived,docs/paper/main.tex:1235,computed/simulation-derived value; not a literal output match
+1397,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1398,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1400,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1404,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1405,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1406,derived,docs/paper/main.tex:1315,computed/simulation-derived value; not a literal output match
+1459,derived,docs/paper/main.tex:1424,computed/simulation-derived value; not a literal output match
+524,estimate,docs/paper/main.tex:119,"paper uses '~', 'approximately', or 'Estimated'"
+840,estimate,docs/paper/main.tex:555,"paper uses '~', 'approximately', or 'Estimated'"
+891,estimate,docs/paper/main.tex:591,"paper uses '~', 'approximately', or 'Estimated'"
+893,estimate,docs/paper/main.tex:591,"paper uses '~', 'approximately', or 'Estimated'"
+1318,estimate,docs/paper/main.tex:1268,"paper uses '~', 'approximately', or 'Estimated'"
+1319,estimate,docs/paper/main.tex:1268,"paper uses '~', 'approximately', or 'Estimated'"
+1320,estimate,docs/paper/main.tex:1268,"paper uses '~', 'approximately', or 'Estimated'"
+858,measured,"integrations/avalanche/benchmark_output_v2.txt (428,064 gas)",Foundry benchmark
+860,measured,"integrations/avalanche/benchmark_output_v2.txt (455,430 gas)",optimizer enabled
+883,measured,integrations/avalanche/benchmark_output_v2.txt (Poseidon-2 gas measurement),"104,963 gas upper bound"
+892,measured,docs/paper/main.tex:591,measured/benchmark value
+1409,measured,docs/audit/numerical-verification.md F-022; measure_block_time output,p95 block time 11.0 s
+1410,measured,docs/audit/numerical-verification.md F-022; measure_block_time output,observed maximum block time 28.0 s
+1529,reference,docs/audit/numerical-verification.md:77,section/table/scenario/notation reference; not an independent numeric claim
+1546,reference,docs/audit/numerical-verification.md:94,section/table/scenario/notation reference; not an independent numeric claim
+1554,reference,docs/audit/numerical-verification.md:110,section/table/scenario/notation reference; not an independent numeric claim
+1558,reference,docs/audit/numerical-verification.md:122,section/table/scenario/notation reference; not an independent numeric claim
+1563,reference,docs/audit/numerical-verification.md:139,section/table/scenario/notation reference; not an independent numeric claim
+1580,reference,docs/audit/numerical-verification.md:156,section/table/scenario/notation reference; not an independent numeric claim
+1594,reference,docs/audit/numerical-verification.md:178,section/table/scenario/notation reference; not an independent numeric claim
+1595,reference,docs/audit/numerical-verification.md:181,section/table/scenario/notation reference; not an independent numeric claim
+1605,reference,docs/audit/numerical-verification.md:198,section/table/scenario/notation reference; not an independent numeric claim
+1614,reference,docs/audit/numerical-verification.md:225,section/table/scenario/notation reference; not an independent numeric claim
+1627,reference,docs/audit/numerical-verification.md:241,section/table/scenario/notation reference; not an independent numeric claim
+1656,reference,docs/audit/numerical-verification.md:280,section/table/scenario/notation reference; not an independent numeric claim
+1657,reference,docs/audit/numerical-verification.md:280,section/table/scenario/notation reference; not an independent numeric claim
+1658,reference,docs/audit/numerical-verification.md:280,section/table/scenario/notation reference; not an independent numeric claim
+1659,reference,docs/audit/numerical-verification.md:280,section/table/scenario/notation reference; not an independent numeric claim
+1666,reference,docs/audit/numerical-verification.md:303,section/table/scenario/notation reference; not an independent numeric claim
+1694,reference,docs/audit/numerical-verification.md:321,section/table/scenario/notation reference; not an independent numeric claim
+1711,reference,docs/audit/numerical-verification.md:346,section/table/scenario/notation reference; not an independent numeric claim
+1782,reference,docs/audit/numerical-verification.md:401,section/table/scenario/notation reference; not an independent numeric claim
+1785,reference,docs/audit/numerical-verification.md:410,section/table/scenario/notation reference; not an independent numeric claim
+1789,reference,docs/audit/numerical-verification.md:418,section/table/scenario/notation reference; not an independent numeric claim
+1839,reference,docs/audit/numerical-verification.md:439,section/table/scenario/notation reference; not an independent numeric claim
+1878,reference,docs/audit/numerical-verification.md:470,section/table/scenario/notation reference; not an independent numeric claim
+1879,reference,docs/audit/numerical-verification.md:472,section/table/scenario/notation reference; not an independent numeric claim
+1882,reference,docs/audit/numerical-verification.md:480,section/table/scenario/notation reference; not an independent numeric claim
+1883,reference,docs/audit/numerical-verification.md:480,section/table/scenario/notation reference; not an independent numeric claim
+1509,historical,docs/audit/numerical-verification.md:21,refuted or superseded value recorded in the F-log
+1510,historical,docs/audit/numerical-verification.md:23,refuted or superseded value recorded in the F-log
+1577,historical,docs/audit/numerical-verification.md:153,refuted or superseded value recorded in the F-log
+1578,historical,docs/audit/numerical-verification.md:156,refuted or superseded value recorded in the F-log
+1579,historical,docs/audit/numerical-verification.md:156,refuted or superseded value recorded in the F-log
+1604,historical,docs/audit/numerical-verification.md:193,refuted or superseded value recorded in the F-log
+1608,historical,docs/audit/numerical-verification.md:208,refuted or superseded value recorded in the F-log
+1620,historical,docs/audit/numerical-verification.md:234,refuted or superseded value recorded in the F-log
+1621,historical,docs/audit/numerical-verification.md:234,refuted or superseded value recorded in the F-log
+1628,historical,docs/audit/numerical-verification.md:249,refuted or superseded value recorded in the F-log
+1629,historical,docs/audit/numerical-verification.md:251,refuted or superseded value recorded in the F-log
+1634,historical,docs/audit/numerical-verification.md:255,refuted or superseded value recorded in the F-log
+1705,historical,docs/audit/numerical-verification.md:335,refuted or superseded value recorded in the F-log
+1515,definition_parameter,docs/audit/numerical-verification.md:65,input/parameter/definition in the F-log claim context
+1516,definition_parameter,docs/audit/numerical-verification.md:66,input/parameter/definition in the F-log claim context
+1517,definition_parameter,docs/audit/numerical-verification.md:69,input/parameter/definition in the F-log claim context
+1519,definition_parameter,docs/audit/numerical-verification.md:69,input/parameter/definition in the F-log claim context
+1520,definition_parameter,docs/audit/numerical-verification.md:69,input/parameter/definition in the F-log claim context
+1523,definition_parameter,docs/audit/numerical-verification.md:70,input/parameter/definition in the F-log claim context
+1525,definition_parameter,docs/audit/numerical-verification.md:70,input/parameter/definition in the F-log claim context
+1527,definition_parameter,docs/audit/numerical-verification.md:70,input/parameter/definition in the F-log claim context
+1531,definition_parameter,docs/audit/numerical-verification.md:78,input/parameter/definition in the F-log claim context
+1532,definition_parameter,docs/audit/numerical-verification.md:78,input/parameter/definition in the F-log claim context
+1533,definition_parameter,docs/audit/numerical-verification.md:78,input/parameter/definition in the F-log claim context
+1548,definition_parameter,docs/audit/numerical-verification.md:99,input/parameter/definition in the F-log claim context
+1549,definition_parameter,docs/audit/numerical-verification.md:100,input/parameter/definition in the F-log claim context
+1555,definition_parameter,docs/audit/numerical-verification.md:111,input/parameter/definition in the F-log claim context
+1557,definition_parameter,docs/audit/numerical-verification.md:115,input/parameter/definition in the F-log claim context
+1569,definition_parameter,docs/audit/numerical-verification.md:142,input/parameter/definition in the F-log claim context
+1573,definition_parameter,docs/audit/numerical-verification.md:144,input/parameter/definition in the F-log claim context
+1576,definition_parameter,docs/audit/numerical-verification.md:149,input/parameter/definition in the F-log claim context
+1581,definition_parameter,docs/audit/numerical-verification.md:159,input/parameter/definition in the F-log claim context
+1583,definition_parameter,docs/audit/numerical-verification.md:160,input/parameter/definition in the F-log claim context
+1585,definition_parameter,docs/audit/numerical-verification.md:163,input/parameter/definition in the F-log claim context
+1590,definition_parameter,docs/audit/numerical-verification.md:167,input/parameter/definition in the F-log claim context
+1591,definition_parameter,docs/audit/numerical-verification.md:167,input/parameter/definition in the F-log claim context
+1596,definition_parameter,docs/audit/numerical-verification.md:184,input/parameter/definition in the F-log claim context
+1598,definition_parameter,docs/audit/numerical-verification.md:189,input/parameter/definition in the F-log claim context
+1599,definition_parameter,docs/audit/numerical-verification.md:191,input/parameter/definition in the F-log claim context
+1600,definition_parameter,docs/audit/numerical-verification.md:191,input/parameter/definition in the F-log claim context
+1606,definition_parameter,docs/audit/numerical-verification.md:200,input/parameter/definition in the F-log claim context
+1607,definition_parameter,docs/audit/numerical-verification.md:200,input/parameter/definition in the F-log claim context
+1619,definition_parameter,docs/audit/numerical-verification.md:234,input/parameter/definition in the F-log claim context
+1623,definition_parameter,docs/audit/numerical-verification.md:239,input/parameter/definition in the F-log claim context
+1624,definition_parameter,docs/audit/numerical-verification.md:239,input/parameter/definition in the F-log claim context
+1630,definition_parameter,docs/audit/numerical-verification.md:252,input/parameter/definition in the F-log claim context
+1631,definition_parameter,docs/audit/numerical-verification.md:253,input/parameter/definition in the F-log claim context
+1632,definition_parameter,docs/audit/numerical-verification.md:254,input/parameter/definition in the F-log claim context
+1635,definition_parameter,docs/audit/numerical-verification.md:255,input/parameter/definition in the F-log claim context
+1637,definition_parameter,docs/audit/numerical-verification.md:255,input/parameter/definition in the F-log claim context
+1639,definition_parameter,docs/audit/numerical-verification.md:256,input/parameter/definition in the F-log claim context
+1640,definition_parameter,docs/audit/numerical-verification.md:257,input/parameter/definition in the F-log claim context
+1642,definition_parameter,docs/audit/numerical-verification.md:259,input/parameter/definition in the F-log claim context
+1643,definition_parameter,docs/audit/numerical-verification.md:259,input/parameter/definition in the F-log claim context
+1647,definition_parameter,docs/audit/numerical-verification.md:276,input/parameter/definition in the F-log claim context
+1652,definition_parameter,docs/audit/numerical-verification.md:278,input/parameter/definition in the F-log claim context
+1660,definition_parameter,docs/audit/numerical-verification.md:288,input/parameter/definition in the F-log claim context
+1668,definition_parameter,docs/audit/numerical-verification.md:306,input/parameter/definition in the F-log claim context
+1675,definition_parameter,docs/audit/numerical-verification.md:309,input/parameter/definition in the F-log claim context
+1676,definition_parameter,docs/audit/numerical-verification.md:309,input/parameter/definition in the F-log claim context
+1677,definition_parameter,docs/audit/numerical-verification.md:309,input/parameter/definition in the F-log claim context
+1678,definition_parameter,docs/audit/numerical-verification.md:309,input/parameter/definition in the F-log claim context
+1680,definition_parameter,docs/audit/numerical-verification.md:310,input/parameter/definition in the F-log claim context
+1695,definition_parameter,docs/audit/numerical-verification.md:327,input/parameter/definition in the F-log claim context
+1697,definition_parameter,docs/audit/numerical-verification.md:329,input/parameter/definition in the F-log claim context
+1698,definition_parameter,docs/audit/numerical-verification.md:330,input/parameter/definition in the F-log claim context
+1699,definition_parameter,docs/audit/numerical-verification.md:330,input/parameter/definition in the F-log claim context
+1700,definition_parameter,docs/audit/numerical-verification.md:330,input/parameter/definition in the F-log claim context
+1701,definition_parameter,docs/audit/numerical-verification.md:333,input/parameter/definition in the F-log claim context
+1702,definition_parameter,docs/audit/numerical-verification.md:333,input/parameter/definition in the F-log claim context
+1703,definition_parameter,docs/audit/numerical-verification.md:334,input/parameter/definition in the F-log claim context
+1708,definition_parameter,docs/audit/numerical-verification.md:338,input/parameter/definition in the F-log claim context
+1710,definition_parameter,docs/audit/numerical-verification.md:345,input/parameter/definition in the F-log claim context
+1719,definition_parameter,docs/audit/numerical-verification.md:352,input/parameter/definition in the F-log claim context
+1720,definition_parameter,docs/audit/numerical-verification.md:352,input/parameter/definition in the F-log claim context
+1721,definition_parameter,docs/audit/numerical-verification.md:352,input/parameter/definition in the F-log claim context
+1722,definition_parameter,docs/audit/numerical-verification.md:352,input/parameter/definition in the F-log claim context
+1723,definition_parameter,docs/audit/numerical-verification.md:355,input/parameter/definition in the F-log claim context
+1724,definition_parameter,docs/audit/numerical-verification.md:356,input/parameter/definition in the F-log claim context
+1728,definition_parameter,docs/audit/numerical-verification.md:358,input/parameter/definition in the F-log claim context
+1740,definition_parameter,docs/audit/numerical-verification.md:363,input/parameter/definition in the F-log claim context
+1745,definition_parameter,docs/audit/numerical-verification.md:366,input/parameter/definition in the F-log claim context
+1746,definition_parameter,docs/audit/numerical-verification.md:366,input/parameter/definition in the F-log claim context
+1747,definition_parameter,docs/audit/numerical-verification.md:366,input/parameter/definition in the F-log claim context
+1748,definition_parameter,docs/audit/numerical-verification.md:366,input/parameter/definition in the F-log claim context
+1749,definition_parameter,docs/audit/numerical-verification.md:366,input/parameter/definition in the F-log claim context
+1752,definition_parameter,docs/audit/numerical-verification.md:368,input/parameter/definition in the F-log claim context
+1754,definition_parameter,docs/audit/numerical-verification.md:372,input/parameter/definition in the F-log claim context
+1759,definition_parameter,docs/audit/numerical-verification.md:386,input/parameter/definition in the F-log claim context
+1768,definition_parameter,docs/audit/numerical-verification.md:393,input/parameter/definition in the F-log claim context
+1770,definition_parameter,docs/audit/numerical-verification.md:394,input/parameter/definition in the F-log claim context
+1776,definition_parameter,docs/audit/numerical-verification.md:396,input/parameter/definition in the F-log claim context
+1778,definition_parameter,docs/audit/numerical-verification.md:396,input/parameter/definition in the F-log claim context
+1779,definition_parameter,docs/audit/numerical-verification.md:396,input/parameter/definition in the F-log claim context
+1786,definition_parameter,docs/audit/numerical-verification.md:411,input/parameter/definition in the F-log claim context
+1787,definition_parameter,docs/audit/numerical-verification.md:411,input/parameter/definition in the F-log claim context
+1788,definition_parameter,docs/audit/numerical-verification.md:415,input/parameter/definition in the F-log claim context
+1795,definition_parameter,docs/audit/numerical-verification.md:425,input/parameter/definition in the F-log claim context
+1797,definition_parameter,docs/audit/numerical-verification.md:426,input/parameter/definition in the F-log claim context
+1798,definition_parameter,docs/audit/numerical-verification.md:426,input/parameter/definition in the F-log claim context
+1805,definition_parameter,docs/audit/numerical-verification.md:431,input/parameter/definition in the F-log claim context
+1806,definition_parameter,docs/audit/numerical-verification.md:431,input/parameter/definition in the F-log claim context
+1807,definition_parameter,docs/audit/numerical-verification.md:431,input/parameter/definition in the F-log claim context
+1808,definition_parameter,docs/audit/numerical-verification.md:431,input/parameter/definition in the F-log claim context
+1819,definition_parameter,docs/audit/numerical-verification.md:435,input/parameter/definition in the F-log claim context
+1826,definition_parameter,docs/audit/numerical-verification.md:436,input/parameter/definition in the F-log claim context
+1827,definition_parameter,docs/audit/numerical-verification.md:437,input/parameter/definition in the F-log claim context
+1828,definition_parameter,docs/audit/numerical-verification.md:437,input/parameter/definition in the F-log claim context
+1829,definition_parameter,docs/audit/numerical-verification.md:437,input/parameter/definition in the F-log claim context
+1830,definition_parameter,docs/audit/numerical-verification.md:437,input/parameter/definition in the F-log claim context
+1831,definition_parameter,docs/audit/numerical-verification.md:437,input/parameter/definition in the F-log claim context
+1837,definition_parameter,docs/audit/numerical-verification.md:439,input/parameter/definition in the F-log claim context
+1838,definition_parameter,docs/audit/numerical-verification.md:439,input/parameter/definition in the F-log claim context
+1849,definition_parameter,docs/audit/numerical-verification.md:444,input/parameter/definition in the F-log claim context
+1850,definition_parameter,docs/audit/numerical-verification.md:444,input/parameter/definition in the F-log claim context
+1868,definition_parameter,docs/audit/numerical-verification.md:457,input/parameter/definition in the F-log claim context
+1877,definition_parameter,docs/audit/numerical-verification.md:464,input/parameter/definition in the F-log claim context
+1884,definition_parameter,docs/audit/numerical-verification.md:482,input/parameter/definition in the F-log claim context
+1890,definition_parameter,docs/audit/numerical-verification.md:501,input/parameter/definition in the F-log claim context
+1891,definition_parameter,docs/audit/numerical-verification.md:503,input/parameter/definition in the F-log claim context
+1514,derived,docs/audit/numerical-verification.md:38,computed/analysis-derived value in the F-log; not a literal output match
+1534,derived,docs/audit/numerical-verification.md:78,computed/analysis-derived value in the F-log; not a literal output match
+1539,derived,docs/audit/numerical-verification.md:91,computed/analysis-derived value in the F-log; not a literal output match
+1542,derived,docs/audit/numerical-verification.md:92,computed/analysis-derived value in the F-log; not a literal output match
+1543,derived,docs/audit/numerical-verification.md:92,computed/analysis-derived value in the F-log; not a literal output match
+1545,derived,docs/audit/numerical-verification.md:94,computed/analysis-derived value in the F-log; not a literal output match
+1562,derived,docs/audit/numerical-verification.md:130,computed/analysis-derived value in the F-log; not a literal output match
+1568,derived,docs/audit/numerical-verification.md:141,computed/analysis-derived value in the F-log; not a literal output match
+1574,derived,docs/audit/numerical-verification.md:144,computed/analysis-derived value in the F-log; not a literal output match
+1575,derived,docs/audit/numerical-verification.md:145,computed/analysis-derived value in the F-log; not a literal output match
+1582,derived,docs/audit/numerical-verification.md:160,computed/analysis-derived value in the F-log; not a literal output match
+1584,derived,docs/audit/numerical-verification.md:161,computed/analysis-derived value in the F-log; not a literal output match
+1613,derived,docs/audit/numerical-verification.md:223,computed/analysis-derived value in the F-log; not a literal output match
+1622,derived,docs/audit/numerical-verification.md:238,computed/analysis-derived value in the F-log; not a literal output match
+1626,derived,docs/audit/numerical-verification.md:240,computed/analysis-derived value in the F-log; not a literal output match
+1645,derived,docs/audit/numerical-verification.md:269,computed/analysis-derived value in the F-log; not a literal output match
+1648,derived,docs/audit/numerical-verification.md:276,computed/analysis-derived value in the F-log; not a literal output match
+1649,derived,docs/audit/numerical-verification.md:277,computed/analysis-derived value in the F-log; not a literal output match
+1651,derived,docs/audit/numerical-verification.md:277,computed/analysis-derived value in the F-log; not a literal output match
+1661,derived,docs/audit/numerical-verification.md:292,computed/analysis-derived value in the F-log; not a literal output match
+1662,derived,docs/audit/numerical-verification.md:293,computed/analysis-derived value in the F-log; not a literal output match
+1663,derived,docs/audit/numerical-verification.md:293,computed/analysis-derived value in the F-log; not a literal output match
+1664,derived,docs/audit/numerical-verification.md:294,computed/analysis-derived value in the F-log; not a literal output match
+1681,derived,docs/audit/numerical-verification.md:310,computed/analysis-derived value in the F-log; not a literal output match
+1685,derived,docs/audit/numerical-verification.md:313,computed/analysis-derived value in the F-log; not a literal output match
+1691,derived,docs/audit/numerical-verification.md:318,computed/analysis-derived value in the F-log; not a literal output match
+1693,derived,docs/audit/numerical-verification.md:319,computed/analysis-derived value in the F-log; not a literal output match
+1704,derived,docs/audit/numerical-verification.md:334,computed/analysis-derived value in the F-log; not a literal output match
+1706,derived,docs/audit/numerical-verification.md:335,computed/analysis-derived value in the F-log; not a literal output match
+1707,derived,docs/audit/numerical-verification.md:336,computed/analysis-derived value in the F-log; not a literal output match
+1751,derived,docs/audit/numerical-verification.md:368,computed/analysis-derived value in the F-log; not a literal output match
+1753,derived,docs/audit/numerical-verification.md:369,computed/analysis-derived value in the F-log; not a literal output match
+1758,derived,docs/audit/numerical-verification.md:383,computed/analysis-derived value in the F-log; not a literal output match
+1771,derived,docs/audit/numerical-verification.md:395,computed/analysis-derived value in the F-log; not a literal output match
+1772,derived,docs/audit/numerical-verification.md:396,computed/analysis-derived value in the F-log; not a literal output match
+1775,derived,docs/audit/numerical-verification.md:396,computed/analysis-derived value in the F-log; not a literal output match
+1809,derived,docs/audit/numerical-verification.md:432,computed/analysis-derived value in the F-log; not a literal output match
+1813,derived,docs/audit/numerical-verification.md:434,computed/analysis-derived value in the F-log; not a literal output match
+1846,derived,docs/audit/numerical-verification.md:444,computed/analysis-derived value in the F-log; not a literal output match
+1847,derived,docs/audit/numerical-verification.md:444,computed/analysis-derived value in the F-log; not a literal output match
+1848,derived,docs/audit/numerical-verification.md:444,computed/analysis-derived value in the F-log; not a literal output match
+1867,derived,docs/audit/numerical-verification.md:457,computed/analysis-derived value in the F-log; not a literal output match
+1869,derived,docs/audit/numerical-verification.md:458,computed/analysis-derived value in the F-log; not a literal output match
+1872,derived,docs/audit/numerical-verification.md:458,computed/analysis-derived value in the F-log; not a literal output match
+1886,derived,docs/audit/numerical-verification.md:483,computed/analysis-derived value in the F-log; not a literal output match
+1887,derived,docs/audit/numerical-verification.md:483,computed/analysis-derived value in the F-log; not a literal output match
+1888,derived,docs/audit/numerical-verification.md:485,computed/analysis-derived value in the F-log; not a literal output match
+1572,estimate,docs/audit/numerical-verification.md:143,F-log uses '~95%'
+1633,measured,F-017,"F-log: 142 gas constant harness overhead (derived from 181,142 - 45,000 - 4 x 34,000)"
+1636,measured,F-017 measured k=4,integrations/avalanche/benchmark_output_v2.txt:60 (181142 gas)
+1641,measured,F-017 measured k=4,integrations/avalanche/benchmark_output_v2.txt:60 (181142 gas)
+1870,measured,observed block times 2 s / 3 s,docs/audit/numerical-verification.md F-022; block-time histogram
+1871,measured,observed block times 2 s / 3 s,docs/audit/numerical-verification.md F-022; block-time histogram
+1892,measured,docs/audit/numerical-verification.md:503,measured/benchmark value recorded in the F-log
+525,estimate,docs/paper/main.tex:119,paper uses '~' for runtime
+526,estimate,docs/paper/main.tex:119,paper uses '~' for runtime
+527,estimate,docs/paper/main.tex:119,paper uses '~' for runtime
+1304,estimate,docs/paper/main.tex:1250,paper uses '~' for runtime
+1306,estimate,docs/paper/main.tex:1252,paper uses '~' for runtime
+1321,estimate,docs/paper/main.tex:1268,paper uses '~' for runtime
+803,estimate,docs/paper/main.tex:531,table says ~6.5M and summary says Estimated
+1790,definition_parameter,F-022,"fragments of the parameter 10,000 (tokenizer split '10 000')"
+1791,definition_parameter,F-022,"fragments of the parameter 10,000 (tokenizer split '10 000')"
+725,measured,verification/baseline_verified/tucker_analysis_output.txt,duplicate of errata row 711 (4.8e-16); P5 must replace with <1e-14; HOSVD clean low-rank error is 0.0000%
+813,measured,docs/audit/evidence/2026-12-17-m4b-prove.md,duplicate of errata rows 902/1431 (3.9 s); P5 must replace with median 3.994 s (range 3.775-4.009 s)
+826,measured,docs/audit/evidence/2026-12-17-m4b-prove.md,duplicate of errata rows 902/1431 (3.9 s); P5 must replace with median 3.994 s (range 3.775-4.009 s)

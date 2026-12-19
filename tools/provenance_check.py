@@ -8,6 +8,7 @@ real tensor; that is the data layer's fraud proof (gap A7).
 
 Usage:
     python3 tools/provenance_check.py [--root .] [--out CSV]
+    python3 tools/provenance_check.py --closure-out docs/audit/provenance-closure.csv
 """
 from __future__ import annotations
 
@@ -50,7 +51,8 @@ TABLE_OUTPUT = {
 }
 
 NUM_RE = re.compile(
-    r"[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s?(?:k|K|M|B))?(?!\w)"
+    r"[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s?(?:k|K|M|B))?"
+    r"(?:\s?[x×])?(?!\w)"
 )
 
 
@@ -188,9 +190,13 @@ class Checker:
             use = [(ln, lines[ln - 1])] if ln and 0 < ln <= len(lines) else list(enumerate(lines, 1))
             for n, line in use:
                 for hit in NUM_RE.finditer(line):
-                    v = parse_num(hit.group(0))
+                    raw = hit.group(0)
+                    # Outputs write ratios as "16.1290x"; strip the
+                    # multiplication marker before parsing/sig-figs.
+                    clean = raw.rstrip("x×").strip()
+                    v = parse_num(clean)
                     if v is not None:
-                        cands.append((v, hit.group(0), f"{p}:{n}", line))
+                        cands.append((v, clean, f"{p}:{n}", line))
         return cands
 
     def _line_at(self, where: str) -> str:
@@ -251,7 +257,13 @@ class Checker:
         for row in self.rows:
             m = self.mapping.get(row["id"], {})
             kind = (m.get("kind") or "").strip()
-            line_text = self.paper[int(row["line"]) - 1] if int(row["line"]) <= len(self.paper) else ""
+            # F-log rows index docs/audit/numerical-verification.md, not the
+            # paper.  Using the paper line here breaks label anchoring and
+            # cross-reference detection for the whole F-log chain.
+            source_lines = (self.flog if row["section"].startswith("F-log ")
+                            else self.paper)
+            line_text = (source_lines[int(row["line"]) - 1]
+                         if int(row["line"]) <= len(source_lines) else "")
             typ = "F-log" if row["section"].startswith("F-log ") else (
                 "text" if row["evidence"].startswith("in-text") else "script")
             if kind in ("historical", "reference"):
@@ -305,6 +317,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--out", default=None, help="write main-set unverified dispositions CSV")
+    ap.add_argument("--closure-out", default=None,
+                    help="write the full 1,286-row disposition table and a closure summary")
     args = ap.parse_args()
     root = Path(args.root).resolve()
     chk = Checker(root)
@@ -345,6 +359,19 @@ def main():
                 m = chk.mapping.get(r["id"], {})
                 w.writerow([r["id"], r["line"], r["token"], r["section"], st, r["evidence"], m.get("note", "")])
         print("wrote", out, len(unverified))
+    if args.closure_out:
+        from provenance_closure import write_closure
+        cout = Path(args.closure_out)
+        summary = write_closure(root, cout.resolve())
+        print("PROVENANCE_CLOSURE")
+        print("rows", summary["rows"], "registry_rows", summary["registry_rows"],
+              "unresolved", summary["unresolved"])
+        print("DISPOSITIONS", dict(sorted(summary["dispositions"].items())))
+        try:
+            shown = cout.resolve().relative_to(root)
+        except ValueError:
+            shown = cout
+        print("wrote", shown)
 
 
 if __name__ == "__main__":

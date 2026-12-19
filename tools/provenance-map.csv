@@ -1,5 +1,8 @@
 id,evidence_override,transform,label_anchor,kind,note
+23,,factor=1e-10,,,1.415225e+10 -> 1.415; scientific-notation mantissa (checker gap)
 24,,factor=1e8,C*,,3.135455e-08 x1e8 = 3.135455 -> 3.14; C* scale
+31,,factor=1e-7,,,3.1893e+07 -> 3.19; scientific-notation mantissa (checker gap)
+34,,factor=1e8,,,3.135455e-08 -> 3.14; scientific-notation mantissa (checker gap)
 117,,factor=1e8,C*,,same as 24
 161,,factor=1e-6,Opción A,,1,080,501 /1e6 = 1.080501 -> 1.08
 803,verification/baseline_verified/succinctness_comparison_output.txt:39,,Verificar Bulletproofs directo,,6,500,000 estimated; table evidence lacked this output
