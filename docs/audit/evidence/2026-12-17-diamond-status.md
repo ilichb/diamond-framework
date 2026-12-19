@@ -1,7 +1,7 @@
 # Diamond Framework — estado de progreso y preparación arXiv (2026-12-17)
 
 **Snapshot:** `audit/gap01-numbers` `ee6cf88` (paper v0.3.0 aplicado, registro
-1,331 filas, PDF congelado). **Sin anclaje ni push.**
+1,332 filas, PDF congelado). **Sin anclaje ni push.**
 **DOI v0.3.0 reservado por Ilich:** `10.5281/zenodo.25340637` (depósito manual
 pendiente; el registro devuelve HTTP 403 sin autenticación). DOI v0.2.3 publicado:
 `10.5281/zenodo.23931553`; concepto: `10.5281/zenodo.23268373`.
@@ -9,7 +9,7 @@ pendiente; el registro devuelve HTTP 403 sin autenticación). DOI v0.2.3 publica
 ## Veredicto
 
 **Entrega v0.3.0 preparada; no cerrada para arXiv.** El paper v0.3.0, el
-registro remapeado (1,331 filas, `dgate numbers` OK), el PDF congelado y las
+registro remapeado (1,332 filas, `dgate numbers` OK), el PDF congelado y las
 notas están en la rama. **Halmos de 5 actores sigue abierto**: solo hay PASS
 acotado de 1 actor. Faltan el ancla/OTS único y el depósito manual. No presentar
 como arXiv-ready hasta cerrar el modelo de 5 actores y el ancla.
@@ -31,7 +31,7 @@ como arXiv-ready hasta cerrar el modelo de 5 actores y el ancla.
 ## Lo que queda fuera o no está respaldado por script/test
 
 1. **Paper v0.3.0:** aplicado y compilado (46 pp). El registro se remapeó a
-   1,331 filas y `dgate numbers` da cobertura OK (1,328 claims); G4 y X2 PASS.
+   1,332 filas y `dgate numbers` da cobertura OK (1,329 claims); G4 y X2 PASS.
    Queda el re-anclaje (G10/G11).
 2. **4 discrepancias P5:** aplicadas en el paper (26.55; <1e-14; 3.994 mediana/
 rango con cita a `m4b-prove.md`). Quedan registradas como `errata_p5` en la
@@ -51,7 +51,7 @@ tabla de cierre; no se presentan como verificadas mecánicamente.
    sigue pendiente.
 7. **ORCH-001 / limitaciones token/sink:** RT-01…RT-07 declarados en el paper
    (Token, Sink and Harness Assumptions); no hay fixes de protocolo.
-8. **Claves:** gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos de claves privadas/tokens de GitHub; fecha no versionada. El CI del repo es informativo y `--no-git`; no prueba ausencia de exposición externa. No hay backup cifrado de claves verificado; no es bloqueo de este cierre.
+8. **Claves:** gitleaks 8.30.1 (historial completo, 2026-12-14, 561 commits): 42 hallazgos generic-api-key clasificados como no secretos de claves privadas/tokens de GitHub; fecha no versionada. El CI del repo es informativo y `--no-git`; no prueba ausencia de exposición externa. No hay backup cifrado de claves verificado; no es bloqueo de este cierre.
 9. **Release/ancla:** paper v0.3.0, PDF, notas y metadatos están congelados; G10
    y G11 fallan hasta el re-anclaje; el `.ots` actual no atestigua el root
    vigente y debe archivarse; el OTS final no se ha ejecutado. DOI 25340637

@@ -6,7 +6,7 @@ its bytes, once published, never change.
 
 ## Files
 
-- `diamond-framework-2026-12-18.pdf` — 45 pages, 642761 bytes (v0.3.0, **current
+- `diamond-framework-2026-12-18.pdf` — 46 pages, 642962 bytes (v0.3.0, **current
   release candidate; Zenodo DOI `10.5281/zenodo.25340637` reserved, deposit
   pending**).
   `sha256 955a15aa7b3349222ea9f5e53523fa5480b8110adbcc55b3be123fa3565d5c13`
@@ -46,7 +46,7 @@ derivable, not memorized:
   (Zenodo requires authentication). The author performs the manual deposit.
 - Artifact: [`diamond-framework-2026-12-18.pdf`](diamond-framework-2026-12-18.pdf),
   45 pages, 642761 bytes, sha256
-  `c332647070e061e71a26b076424af79f2403cc383f7a0d84658fca28bee4e0cc`; source
+  `ac9c561284976deab3adefb722315c55edc1e3816a02d926f7bcedbab4600a31`; source
   `main.tex` sha256
   `dbb3a737c87fe2fbd354404f8a64c20eecf62417f5c6331b84d9943134307e0c`.
 - Notes: [`v0.3.0-notes.md`](v0.3.0-notes.md); deposit checklist:

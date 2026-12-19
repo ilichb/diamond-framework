@@ -47,7 +47,7 @@ measurement file.
   solo lo puede responder Ilich con sus logs. La afirmación de seguridad fue
   retirada de paper, notas, README y documentos de estado.
 - Evidencia de alcance:
-  [`2026-12-19-secret-scan.md`](2026-12-19-secret-scan.md).
+  [`secret-scan.md`](secret-scan.md).
 
 ## 4. Provenance: 497 vs 488 y desglose de 798
 
