@@ -114,8 +114,8 @@ fi
 # Definicion: grep -c '^### F-' docs/audit/numerical-verification.md  ==  clave
 # `F-log` de verification/count_manifest.txt (sellada como 11o par del root).
 # (El valor 21 era un literal del cierre del Bloque B — D1: el artefacto
-# derivado daba 21 y el paper escribe "twenty-one" en main.tex L41/L80; la
-# cifra 19 provenia del session-report de la sesion 3.  Quedo obsoleto al anadir
+# derivado daba 21 y el paper escribe "twenty-one" en main.tex L41/L80; un
+# recuento previo no versionado daba 19.  Quedo obsoleto al anadir
 # F-022 en P9.6a: el esperado viaja ahora en el manifiesto sellado, de modo que
 # un F- nuevo sin actualizar el manifiesto es FAIL explicito.)
 G5="$(count '^### F-' docs/audit/numerical-verification.md)"

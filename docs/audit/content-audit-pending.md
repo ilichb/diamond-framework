@@ -512,8 +512,8 @@ of this finding.
 **Severity:** Moderate.
 
 **Original claim:** `R_std = 0.0282` and `0.0424` do not reproduce.
-An independent agent measured ~0.114 and placed the argmax at
-`mu/g ~ 1.0`.
+A separate analysis run with another AI model instance under the same
+author measured ~0.114 and placed the argmax at `mu/g ~ 1.0`.
 
 **Resolution:** All three parts are refuted.
 
@@ -1738,6 +1738,6 @@ residual gaps that were not findings in this worksheet:
 
 ## Handoff
 
-The entry point for the next session is `docs/audit/handoff.md`. This
-worksheet is the record of individual findings; the handoff is the
-durable pointer to rules, inventory, and the current closure state.
+This worksheet is the durable record of the individual findings; no separate
+handoff file is required. Rules, inventory and closure state are in the
+versioned documents linked from this repository.
