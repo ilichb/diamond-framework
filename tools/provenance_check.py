@@ -50,7 +50,7 @@ TABLE_OUTPUT = {
 }
 
 NUM_RE = re.compile(
-    r"[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s?(?:k|K|M|B))?"
+    r"[-+]?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?(?:\s?(?:k|K|M|B))?(?!\w)"
 )
 
 
@@ -60,7 +60,7 @@ def parse_num(s: str):
     if not m:
         return None
     v = float(m.group(1))
-    return v * {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2), 1)
+    return v * {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1}.get(m.group(2), 1)
 
 
 def sig_figs(s: str):
@@ -104,7 +104,7 @@ def token_parts(tok: str):
     if not m:
         return None, None, None
     base_str = m.group(1).replace(",", ".")
-    scale = {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1e9}.get(m.group(2), 1)
+    scale = {"k": 1e3, "K": 1e3, "M": 1e6, "B": 1}.get(m.group(2), 1)
     return float(base_str) * scale, base_str, m.group(2)
 
 

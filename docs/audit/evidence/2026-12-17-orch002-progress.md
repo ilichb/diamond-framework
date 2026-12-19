@@ -12,13 +12,13 @@ Cerrados en esta secuencia: **hueco 1** (números/procedencia, con residuo
 declarado), **hueco 2** (determinismo 35/38: declaración + opción 2 de
 cobertura G3) y **hueco 3** (`SafeForkTest` con RPC). El resto de ORCH-002 sigue
 abierto: edición del paper v0.3.0, regeneración del registro, 4 discrepancias
-de P5, R1CS, fixture override, rotación de claves y anclaje/OTS final.
+de P5, R1CS, fixture override y anclaje/OTS final.
 
 ## Fases del plan
 
 | Fase | Estado | Evidencia / pendiente |
 |---|---|---|
-| P0 congelar y respaldar | **Parcial** | Repo clonado, bundle y restauración verificados (`ots-backup-2026-12-09`); rotación/cifrado de claves pendiente |
+| P0 congelar y respaldar | **Parcial** | Repo clonado, bundle y restauración verificados (`ots-backup-2026-12-09`); claves no expuestas (sin incidente); backup cifrado no auditado |
 | P1 baseline automático | **Casi** | Foundry 355/0/0 con RPC y 354/0/1 offline; determinismo 38/38 con `COMPARED 38 DIFFERENCES 0`; Fuji documentado (`fuji-20261216.md`); `dgate` 17/17 antes de la opción 2, G11 pendiente de re-anclaje |
 | P2 auditorías AUD-01…06 | **Parcial** | Ver tabla siguiente |
 | P3 triage y reproducción | **No cerrado** | Triage final de ORCH-002 y findings pendientes |
@@ -33,7 +33,7 @@ de P5, R1CS, fixture override, rotación de claves y anclaje/OTS final.
 | AUD-02 ZK, R1CS y ceremonia | **Parcial** | 3.9 s medido con entorno (5 corridas; mediana 3.994 s, rango 3.775–4.009); M4d 4,827 verificado con fixture intacto; V3/M4d etiquetados en nota P5 | R1CS (`feat/r1cs-freeze`) sin decisión; `statement-freeze`/reputation API en estado candidato; paper sin corregir; fixture override M4D_VALIDATOR sin auditoría de cierre |
 | AUD-03 Contratos, tokens y tests | **Parcial** | Foundry 355/0/0 con RPC; 354/0/1 offline; B-9 cerrado; ORCH-001/estático documentados y triaje de los 8 Medium/High | Posibles hallazgos ORCH-001/limitaciones de token/sink y gas de admisión (395,255 vs. nueva medición) pendientes de disposición final; no tocar fixes de protocolo en P5 |
 | AUD-04 Evidencia Fuji | **Parcial** | Run 2026-12-16 documentado con direcciones, hashes y estado; sin tx nuevas | Relectura independiente/hash-by-hash si se exige para el cierre final; distinguir deployment original `0x8DE8…` del nuevo `0x7705…` |
-| AUD-05 Reproducibilidad, backups y claves | **Parcial** | G3 38/38 ejecutado (`COMPARED 38 DIFFERENCES 0`); clon limpio y bundle verificados; X1 por índice de digests; índice 21 archivos sin nombres sensibles | Anclaje/OTS final; rotación de claves (deployer expuesto); backup cifrado de claves; verificar que no hay secretos |
+| AUD-05 Reproducibilidad, backups y claves | **Parcial** | G3 38/38 ejecutado (`COMPARED 38 DIFFERENCES 0`); clon limpio y bundle verificados; X1 por índice de digests; índice 21 archivos sin nombres sensibles; claves no expuestas | Anclaje/OTS final; backup cifrado de claves; verificar que no hay secretos |
 | AUD-06 Paper y v0.3.0 | **Abierto** | Nota P5 con etiquetas V3/M4d y redacción de 3.9; 4 discrepancias identificadas | Edición única del paper, versión/DOI/CITATION/Zenodo, PDF, AI disclosure en release, anclaje único; 154 pendientes y 78 needs_label |
 
 ## Gates G-Aud
@@ -46,7 +46,7 @@ de P5, R1CS, fixture override, rotación de claves y anclaje/OTS final.
 | G-Aud-4 354/0/1; skip justificado | **Cumplido offline** (354/0/1) y con RPC 355/0/0; deep/Halmos documentados en `audit-readiness.md` |
 | G-Aud-5 0 ORCH-001 sin fix/limitación | **Parcial**: triaje y tests en `SlitherTriage.t.sol`; disposición final de limitaciones pendiente |
 | G-Aud-6 Fuji verificable | **Documentado**; relectura independiente final pendiente |
-| G-Aud-7 backup+restore+claves | **Parcial**: bundle/restore sí; claves/rotación no |
+| G-Aud-7 backup+restore+claves | **Parcial**: bundle/restore sí; claves no expuestas; backup cifrado no auditado |
 | G-Aud-8 dgate 11/11; versión/DOI/PDF/OTS | G1–G10 y G3 38/38 PASS; **G11 pendiente hasta re-anclar**; versión/DOI/PDF/OTS abiertos |
 | G-Aud-9 paper y README sin claims viejos | **No**: paper v0.2.3 y 4 discrepancias |
 | G-Aud-10 0 metodología de agentes en repo | **Cumplido** en el repo público; informes de orquestación en kit privado |

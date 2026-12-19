@@ -19,3 +19,14 @@ id,evidence_override,transform,label_anchor,kind,note
 1037,,,m=40,,label review sample: TPR row k=3,m=40 (table power)
 1089,,,m=40,,label review sample: TPR summary k=1,m=40
 1254,,,N_EPOCHS,,label review sample: N_EPOCHS=500 (bootstrap)
+804,src/zk/scripts/m4b_output.txt:11,,constraints,,94,438 constraints in the M4b output
+805,src/zk/scripts/m4b_output.txt:24,,on-chain encoding,,256 bytes on-chain
+903,src/zk/scripts/m4b_output.txt:23,,compressed,,128 bytes compressed
+900,verification/baseline_verified/soundness_zk_check_output.txt:22,,Opción B,,1.22 KB proof size
+802,verification/baseline_verified/soundness_zk_check_output.txt:22,,Opción B,,1.22 KB proof size
+792,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+795,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+799,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+869,,factor=1e11,AVIPBurnSink,,6.54e-11 AVAX from read_fuji_gas_output:3
+878,,factor=1e10,AVIPValidatorManager,,2.53e-10 AVAX from read_fuji_gas_output:6
+1146,verification/mechanism/results/fee_specification_net_output.txt:17,,net_revenue,,59.88 net revenue

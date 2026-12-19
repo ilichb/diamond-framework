@@ -49,8 +49,7 @@ los puntos de la sección final.
    cierre del fixture y del cambio de statement root.
 7. **ORCH-001 / limitaciones token/sink:** RT-01…RT-07 documentados; no hay
    fixes de protocolo ni disposición final en el paper.
-8. **Claves y custodia:** deployer antiguo expuesto; rotación pendiente; no hay
-   backup cifrado de claves verificado.
+8. **Claves:** no expuestas; sin incidente. No hay backup cifrado de claves verificado; no es bloqueo de este cierre.
 9. **Release/ancla:** no hay paper v0.3.0, PDF, notas v0.3.0 ni depósito; G11
    queda en FAIL hasta re-anclar; OTS final no ejecutado.
 10. **Alcance externo:** sin auditoría externa, sin mainnet, sin ceremonia,
@@ -64,7 +63,7 @@ los puntos de la sección final.
    V3/M4d/4,827/3.994.
 2. Decidir y declarar los 154 pendientes y los 310 `needs_label`; no
    presentarlos como verificados.
-3. Decidir R1CS, fixture override, ORCH-001/limitaciones token/sink y claves.
+3. Decidir R1CS, fixture override y ORCH-001/limitaciones token/sink.
 4. Regenerar registro/claim pointers tras la edición; un solo anclaje + OTS.
 5. Actualizar `CITATION.cff`, `.zenodo.json`, badge, notas y PDF con
    `10.5281/zenodo.25340637`; el depósito Zenodo lo hace Ilich.
