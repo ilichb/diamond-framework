@@ -38,14 +38,14 @@ measurement file.
   como **informativo** (`continue-on-error: true`) y con `--no-git` sobre el árbol
   actual; no fija la versión 8.30.1 ni ejecuta historial completo. No encontré un
   log versionado de la corrida 8.30.1 en el repositorio.
-- **Lo que reporta el autor:** gitleaks 8.30.1 sobre el historial completo, sin
-  hallazgos de claves privadas ni tokens de GitHub. **La fecha de esa corrida no
-  está registrada en el repo**; falta que Ilich la aporte.
+- **El escaneo:** gitleaks 8.30.1 sobre el historial completo, **561 commits**,
+  **2026-12-14**; **42 hallazgos `generic-api-key`**, clasificados como
+  **no secretos** tras derivación y búsqueda dirigida.
 - **Lo que NO se puede afirmar:** “sin incidente”, “nunca expuesta” o cualquier
   conclusión sobre chats, terminales, logs o sistemas fuera del repositorio. No
   puedo confirmar por mi cuenta si la clave estuvo expuesta fuera del repo; eso
-  solo lo puede responder Ilich con sus logs. La afirmación de seguridad fue
-  retirada de paper, notas, README y documentos de estado.
+  requiere logs fuera del repositorio. La afirmación de seguridad fue retirada
+  del paper, notas, README y documentos de estado.
 - Evidencia de alcance:
   [`secret-scan.md`](secret-scan.md).
 
@@ -131,5 +131,5 @@ debe registrarse como DEC-13 (o siguiente) antes del ancla.
 ## 9. Lo que sigue bloqueado por decisión
 
 - Sin ancla, push ni depósito.
-- Pendiente: decisión Halmos y registro DEC; confirmación de fecha de gitleaks
-  8.30.1; confirmación de Ilich sobre exposición fuera del repo; ancla única/OTS.
+- Pendiente: decisión Halmos y registro DEC; respuesta sobre exposición fuera del
+  repo; ancla única/OTS.

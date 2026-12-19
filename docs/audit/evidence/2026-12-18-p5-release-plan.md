@@ -398,7 +398,7 @@ confirma después, añádelo en el commit de propagación sin tocar el ancla.
 | **Cifras del paper sin cierre** | 4 discrepancias P5 (26.6; 4.8e-16; 3.9 s ×2 citas), 149 pendientes del conjunto principal (303 `needs_label` globales, estado medido en `45e1fde`) y Halmos inconcluso | No imprimir/cerrar el paper hasta la disposición; declarar lo que siga abierto; no sustituir una cifra por otra sin script/salida; revisar etiquetas V3/M4d |
 | **Fecha de snapshot** | El nombre del PDF usa la fecha local de freeze; `date -u` puede dar el día siguiente | Fijar `REL` explícitamente; no sobrescribir; registrar la fecha y su depósito |
 | **Alcance externo** | Verifier de desarrollo, token mock, un validador, sin auditoría externa, sin mainnet, sin ceremonia | Declararlo en notas/paper; no llamar "auditado" ni "production"; no heredar de v0.2.3 frases que ya no aplican |
-| **Backup/restore** | Bundle y restore verificados (`ots-backup-2026-12-09`); backup cifrado de claves no auditado; gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha de corrida no versionada; no se afirma sin incidente | No convertir "no auditado" en "expuesto"; no afirmar un incidente que no consta; registrar el límite y no mezclar la rotación con P5 |
+| **Backup/restore** | Bundle y restore verificados (`ots-backup-2026-12-09`); backup cifrado de claves no auditado; gitleaks 8.30.1 (historial completo, 2026-12-14, 561 commits): 42 hallazgos generic-api-key clasificados como no secretos; no se afirma sin incidente | No convertir "no auditado" en "expuesto"; no afirmar un incidente que no consta; registrar el límite y no mezclar la rotación con P5 |
 
 ## 6. Lo que este plan no hace
 

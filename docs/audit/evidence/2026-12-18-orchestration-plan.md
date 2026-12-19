@@ -51,7 +51,7 @@ regeneración del registro, build/PDF, anclaje y OTS finales.
   timeout se llama PASS.
 - Paper: v0.3.0 con las secciones/etiquetas y DOI; sin claims nuevos sin script.
 - Custodia: un solo ancla/OTS; `PASS=11 FAIL=0`; bundle/restore.
-- Claves: gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha no versionada; no se afirma "sin incidente".
+- Claves: gitleaks 8.30.1 (historial completo, 2026-12-14, 561 commits): 42 hallazgos generic-api-key clasificados como no secretos; 2026-12-14; no se afirma "sin incidente".
 
 ## Estado de partida
 
