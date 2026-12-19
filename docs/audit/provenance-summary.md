@@ -20,7 +20,7 @@ La métrica se llama **cobertura de registro**, no «procedencia auditada».
 | `errata_p5` | 4 |
 | **Total** | **1,286** |
 
-- **Verificados mecánicos:** 324 + 164 = **488**. El checker mecánico reporta
+- **Verificados mecánicos:** 324 + 164 = **488 (488/1,286 = 37.95%; citar 38%)**. El checker mecánico reporta
   **497/1,286** literal+rounded; 9 filas se degradan a `estimate` o
   `definition_parameter` por ser estimaciones (`~`/`Estimated`) o fragmentos de
   tokenización. No se cuentan como verificados.

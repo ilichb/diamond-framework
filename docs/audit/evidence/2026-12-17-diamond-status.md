@@ -51,7 +51,7 @@ tabla de cierre; no se presentan como verificadas mecánicamente.
    sigue pendiente.
 7. **ORCH-001 / limitaciones token/sink:** RT-01…RT-07 declarados en el paper
    (Token, Sink and Harness Assumptions); no hay fixes de protocolo.
-8. **Claves:** no expuestas; sin incidente. No hay backup cifrado de claves verificado; no es bloqueo de este cierre.
+8. **Claves:** gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos de claves privadas/tokens de GitHub; fecha no versionada. El CI del repo es informativo y `--no-git`; no prueba ausencia de exposición externa. No hay backup cifrado de claves verificado; no es bloqueo de este cierre.
 9. **Release/ancla:** paper v0.3.0, PDF, notas y metadatos están congelados; G10
    y G11 fallan hasta el re-anclaje; el `.ots` actual no atestigua el root
    vigente y debe archivarse; el OTS final no se ha ejecutado. DOI 25340637

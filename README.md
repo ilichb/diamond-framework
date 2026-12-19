@@ -320,7 +320,9 @@ one-actor abstraction (the five-actor model remains open), seven Lean algebraic
 models in a separate repository, the AI-use disclosure, and the four evidence
 corrections (`26.55`, `<1e-14`, median `3.994 s`, M4d `4,827`). Provenance is
 closed: all 1,286 registry rows have a final disposition and zero rows are
-unresolved. No external audit and no mainnet deployment; limits are stated in the
+unresolved; mechanically verified literal/rounded values are 488/1,286 (38%),
+while 798 are derived, measured, definition/reference, estimate, historical or
+errata. "0 unresolved" is not a verification rate. No external audit and no mainnet deployment; limits are stated in the
 paper.
 
 **v0.2.3** (2026-11-03) — [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553)

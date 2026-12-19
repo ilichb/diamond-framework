@@ -18,7 +18,7 @@ de P5, R1CS, fixture override y anclaje/OTS final.
 
 | Fase | Estado | Evidencia / pendiente |
 |---|---|---|
-| P0 congelar y respaldar | **Parcial** | Repo clonado, bundle y restauración verificados (`ots-backup-2026-12-09`); claves no expuestas (sin incidente); backup cifrado no auditado |
+| P0 congelar y respaldar | **Parcial** | Repo clonado, bundle y restauración verificados (`ots-backup-2026-12-09`); gitleaks 8.30.1 (historial completo, reporte del autor) sin hallazgos; fecha no versionada; backup cifrado no auditado |
 | P1 baseline automático | **Casi** | Foundry 355/0/0 con RPC y 354/0/1 offline; determinismo 38/38 con `COMPARED 38 DIFFERENCES 0`; Fuji documentado (`fuji-20261216.md`); `dgate` 17/17 antes de la opción 2, G11 pendiente de re-anclaje |
 | P2 auditorías AUD-01…06 | **Parcial** | Ver tabla siguiente |
 | P3 triage y reproducción | **No cerrado** | Triage final de ORCH-002 y findings pendientes |
