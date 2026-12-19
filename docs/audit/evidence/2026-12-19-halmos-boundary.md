@@ -17,6 +17,7 @@ PASS. The table includes exact solver parameters and the higher-limit cell.
 | 3 | 2 | S2 | **no verdict** | — | ~31 min | operator stop at budget; no PASS/FAIL |
 | 5 | 2 | S3 | **no verdict** | — | >1 h | three attempts, all stopped; open |
 | 2 | 1 | S4 | **TIMEOUT** (external wall, no Halmos verdict) | — | 1200 s (wall) | 4 solver `returncode=-15` lines; no PASS/FAIL/TIMEOUT line |
+| 2 | 1 | S5 | **TIMEOUT** (external wall, no Halmos verdict) | — | 1200 s (wall) | assertion 900s only; default branching 1ms; 4 `returncode=-15`; no verdict |
 
 ### Solver parameters (exact)
 
@@ -37,6 +38,7 @@ is set in the temporary copy of `AVIPInvariants.t.sol`):
 | S2 | 3×1, 3×2 | `--solver z3 --solver-threads 3`; no explicit timeout flags | `timeout 1800s`; 3×2 stopped by operator at ~31 min |
 | S3 | 5×2 | z3 and yices with defaults; lead run `--solver z3 --solver-threads 6` | z3/yices stopped at 40.93/34.70 min; lead run stopped >1 h |
 | S4 | 2×1 higher | `--solver z3 --solver-timeout-assertion 900s --solver-timeout-branching 60s --solver-threads 6` | `timeout 1200s` |
+| S5 | 2×1 higher assertion-only | `--solver z3 --solver-timeout-assertion 900s --solver-threads 6` (branching default 1ms) | `timeout 1200s` |
 
 Where no timeout flag is passed, Halmos 0.3.3 defaults are
 `--solver-timeout-assertion 60s` and `--solver-timeout-branching 1ms`;
@@ -68,3 +70,5 @@ branching timeout and threads); it does not isolate which one limits the run.
 finish at two actors within the solver/time budget. The higher limits did not
 change that within 1200 s. The table is a boundary of the tool/model, not a security
 proof. The five-actor branch remains open.
+
+S5 was a follow-up isolation of S4: only the assertion timeout was raised (900 s); branching stayed at the Halmos default 1 ms. It also ended by the 1200 s external wall without a Halmos PASS/FAIL/TIMEOUT line. Output: `2026-12-19-halmos-2x1-higher-assertion.stdout.txt`.

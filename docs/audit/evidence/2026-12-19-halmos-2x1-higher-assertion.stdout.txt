@@ -1,0 +1,62 @@
+START_UTC=2026-12-19T20:12:27Z
+No files changed, compilation skipped
+
+Running 1 tests for test/invariant/AVIPInvariants.t.sol:AVIPInvariantsKeep
+
+
+╭─── Initial Invariant Target Functions ────╮
+│ AVIPInvariants.t.sol:Handler @ 0xaaaa0008 │
+│ ├── admit(uint256,uint256)                │
+│ ├── deposit(uint256,uint256)              │
+│ ├── donate(uint256)                       │
+│ ├── donateToSink(uint256)                 │
+│ ├── payFee(uint256)                       │
+│ ├── slash(uint256)                        │
+│ └── withdraw(uint256,uint256)             │
+╰───────────────────────────────────────────╯
+
+
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
+ERROR    solver_output.error='executor has been shutdown'                       
+         (solver_output.returncode=-1)                                          
