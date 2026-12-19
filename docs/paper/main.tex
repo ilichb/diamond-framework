@@ -30,7 +30,7 @@
 
 \title{\textbf{Diamond Framework:}\\[0.5em]Reputation-Weighted Validator Selection\\via Verifiable Non-Transferable Reputation}
 \author{Ilich Blanco\thanks{Andromeda Computer, \texttt{ilichblanco@andromedacomputer.net}}}
-\date{December 2026}
+\date{December 2026\\[0.3em] Version 0.3.0\\[0.2em] DOI: 10.5281/zenodo.25340637}
 
 \begin{document}
 \maketitle
@@ -40,8 +40,12 @@ The Diamond Framework addresses the structural tension in Proof-of-Stake between
 
 The paper makes four contributions: a cryptoeconomic protocol in which reputation lowers the financial stake that admission requires --- a reputation-weighted access cost, not collateral at risk; a numerical verification suite that pairs every claim backed by a reproducible script with that script and states the status of the rest; a falsification log documenting twenty-two claims that were made, tested, and corrected during development; and a set of design decisions with explicit boundaries, stating where the protocol cannot deliver a guarantee.
 
-The protocol is verified numerically for the reputation dynamics, the tensor representation, the collusion detection, the payment rule, the data layer, and the bootstrap transition. The zero-knowledge threshold proof is analysed: the original circuit is shown unsound, the delivered admission circuit (M4d, 4{,}827 constraints) is measured in the repository, and the earlier V3 circuit (94{,}438 constraints, median 3.994~s proving over five runs, range 3.775--4.009~s, 128-byte proof) is retained for comparison; the on-chain verifier is not deployed with a ceremony key, although a development-key M4d verifier is installed on a separate Fuji testnet deployment where one validator was admitted and a 2-of-3 Safe slash was executed; EVM precompile costs are measured locally with Foundry. Two benchmarks are deferred: the recursive SNARK proving time (not used by the adopted design) and the Teleporter latency, both requiring infrastructure not available in this paper.
+The protocol is verified numerically for the reputation dynamics, the tensor representation, the collusion detection, the payment rule, the data layer, and the bootstrap transition. The zero-knowledge threshold proof is analysed: the original circuit is shown unsound, the delivered admission circuit (M4d, 4{,}827 constraints) is measured in the repository, and the earlier V3 circuit (94{,}438 constraints, median 3.994~s proving over five runs, range 3.775--4.009~s, 128-byte proof) is retained for comparison; the on-chain verifier is not deployed with a ceremony key, although a development-key M4d verifier is installed on a separate Fuji testnet deployment where one validator was admitted and a slash was executed through a test-key 2-of-3 Safe; EVM precompile costs are measured locally with Foundry. Two benchmarks are deferred: the recursive SNARK proving time (not used by the adopted design) and the Teleporter latency, both requiring infrastructure not available in this paper.
 \end{abstract}
+
+\subsection*{AI-use Disclosure}
+\label{subsec:ai-disclosure}
+This work was developed with the assistance of AI tools (large language models) for technical drafting, code generation and review, and analysis. The author is responsible for the content and for verifying every claim; no authorship is attributed to AI tools. Numerical results are reproducible from the committed scripts and locks.
 
 \tableofcontents
 \newpage
@@ -548,7 +552,7 @@ The first three terms are the mode products $G \times_0 A^{(0)}$, $\times_1 A^{(
 
 \textbf{Option A} commits to $T$ with a Merkle tree of Poseidon hashes and opens all $N = C \cdot D \cdot H$ leaves inside the circuit. The circuit requires 1{,}080{,}501 constraints. Even if a Groth16 proof of that circuit is feasible, direct verification of the proof is $\sim$206k gas; the $\sim$470M figure is the cost of performing the full opening natively on-chain, not of verifying a proof. The circuit is at the edge of practical proving and the native opening is not needed; it is not adopted.
 
-\textbf{Option A$'$} commits to $T$ with a Poseidon tree over the entire tensor inside the circuit, at 240{,}261 constraints. The earlier claim that this is ``too large for practical Groth16 proving'' is withdrawn: the measured V3 Poseidon-sponge circuit is 94{,}438 constraints and proves in a median of 3.994~s over five runs (range 3.775--4.009~s), and the measured V2$'$ circuit is 153{,}688 constraints and proves in 6.3~s. A 240k tree is in the same range, not an impractical outlier. Direct Groth16 verification is $\sim$206k gas. A$'$ is the natural candidate if one Poseidon Merkle root is used for both the norm proof and the per-entry fraud proofs.
+\textbf{Option A$'$} commits to $T$ with a Poseidon tree over the entire tensor inside the circuit, at 240{,}261 constraints. The earlier claim that this is ``too large for practical Groth16 proving'' is withdrawn: the measured V3 Poseidon-sponge circuit is 94{,}438 constraints and proves in a median of 3.994~s over five runs (range 3.775--4.009~s), and the measured V2$'$ circuit is 153{,}688 constraints and proves in 6.3~s in an earlier run whose environment was not recorded. A 240k tree is in the same broad range, not an impractical outlier; this is a coarse comparison, not a same-machine measurement. Direct Groth16 verification is $\sim$206k gas. A$'$ is the natural candidate if one Poseidon Merkle root is used for both the norm proof and the per-entry fraud proofs.
 
 \textbf{Option B} replaces the R1CS circuit with a Pedersen commitment to the flattened tensor and a Bulletproofs inner-product argument. The measured aggregated range proof is 1.22~KB (1,248 bytes), not the earlier 0.72~KB estimate. The R1CS constraint count is zero because there is no circuit; soundness is provided by the special-soundness of the Bulletproofs protocol and the binding property of the Pedersen commitment under the discrete logarithm assumption. Direct verification on-chain requires $2N$ scalar multiplications and $2N$ point additions, or approximately 6.5M gas for $N = 500$. This is $31\times$ the cost of Groth16 verification, so B is not adopted.
 
@@ -586,7 +590,7 @@ Total & 7{,}787{,}000 & $1.25 \times 10^{-9}$ \\
 \end{table}
 
 \subsection{Estimates and Their Provenance}
-The gas measurements for the EVM precompiles are exact: they match the EIP-1108 revision of EIP-196/197 to the gas unit. The Poseidon-2 measurement of 104{,}963 gas \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol} is an upper bound from an unoptimized Solidity implementation; production implementations are 20--40k gas. The relevant constraint on Poseidon in this paper is the R1CS count of 240 per hash, which is independent of the on-chain gas cost; the V3 sponge amortizes this to 60{,}748 constraints over 500 entries.
+The gas measurements for the EVM precompiles are exact: they match the EIP-1108 revision of EIP-196/197 to the gas unit. The Poseidon-2 measurement is approximately 105k gas (104{,}543--105{,}033 over 100 constant sets; unoptimized Solidity implementation) \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}. The 104{,}963 single-set value is not an upper bound; the sweep quantifies the conditional-reduction variation. Production implementations at 20--40k gas are an estimate, not measured here. The relevant constraint on Poseidon in this paper is the R1CS count of 240 per hash, which is independent of the on-chain gas cost; the V3 sponge amortizes this to 60{,}748 constraints over 500 entries.
 
 The V3 circuit and proof size are measured in \spath{src/zk/scripts/m4b_output.txt}: 94{,}438 constraints and 128 bytes compressed (256 bytes on-chain). Its proving time is measured separately over five runs on an Intel Core i5-8500 / 15~GiB / Linux Mint 21.3 host: median 3.994~s, range 3.775--4.009~s \fref{docs/audit/evidence/2026-12-17-m4b-prove.md}; the time is load-dependent and is not part of the pinned table. The recursive SNARK cost of $\sim$250k gas and its ``tens of seconds'' proving time remain estimates and are not used by the adopted design. The Bulletproofs range proof is measured at 1.22~KB, not the earlier 0.72~KB estimate.
 
@@ -1231,7 +1235,7 @@ The selection criterion is the activity--reputation correlation reported in Sect
 This section evaluates the reproducibility of the numerical claims, the measured on-chain gas costs of the cryptographic primitives, the contract and formal evidence, the Fuji testnet runs, and the stability of the conclusions under parameter variation. Two benchmarks are deferred to future work because they require a live network: the proving time of the recursive option (not used by the adopted design), and the latency of cross-chain message propagation.
 
 \subsection{Reproducibility}
-Every claim in Sections~\ref{sec:reputation} through~\ref{sec:bootstrap} that is backed by a script is accompanied by it in \spath{verification/}. The scripts are self-contained: they depend only on NumPy and SciPy, and they declare their seeds and sample sizes at the top of each file. Running \texttt{pip install -r verification/requirements.txt} followed by the commands listed in \spath{verification/README.md} reproduces every number reported in the paper. The README lists the 38 scripts and their expected runtimes.
+Every claim in Sections~\ref{sec:reputation} through~\ref{sec:bootstrap} that is backed by a script is accompanied by it in \spath{verification/}. The scripts are self-contained: they depend only on NumPy and SciPy, and they declare their seeds and sample sizes at the top of each file. Running \texttt{pip install -r verification/requirements.txt} followed by the commands listed in \spath{verification/README.md} reproduces every scripted number of Sections~\ref{sec:reputation}--\ref{sec:bootstrap}. The README lists the 38 scripts and their expected runtimes.
 
 The project documents its own falsifications in \spath{docs/audit/numerical-verification.md}. As of this writing the log contains 22 entries (F-001 through F-022), each one a claim that was made, tested, and corrected. The log exists because the numerical verification is the primary defense against errors of the kind that would otherwise propagate through the paper unchallenged.
 
@@ -1267,10 +1271,6 @@ All others & $< 5$ s each \\
 \end{table}
 
 Total runtime for the full suite: approximately 67 minutes on a single core. The dominant costs are the heavy-tailed recalibrations (\spath{heavy_tail_n5000.py}, $\sim$15 min; \spath{heavy_tail_scaled_clique.py}, $\sim$24 min) and the RMT calibration (\spath{recalibrate_top.py}, $\sim$10 min).
-
-\subsection{AI-use Disclosure}
-\label{subsec:ai-disclosure}
-This work was developed with the assistance of AI tools (large language models) for technical drafting, code generation and review, and analysis. The author is responsible for the content and for verifying every claim; no authorship is attributed to AI tools. Numerical results are reproducible from the committed scripts and locks. This disclosure was approved on 11 December 2026.
 
 \subsection{On-Chain Gas Costs}
 \label{subsec:evalgas}
@@ -1314,9 +1314,9 @@ The measurement uses a local Foundry instance with Solc 0.8.33. The precompile g
 
 \textbf{Contract test suite.} The Foundry suite in \spath{integrations/avalanche} contains 16 suites. With a Fuji RPC endpoint configured it reports 355 passed, 0 failed, 0 skipped; without the endpoint it reports 354 passed, 0 failed, 1 skipped. The single offline skip is \texttt{SafeForkTest}, which needs live Fuji state and calls \texttt{vm.skip(true)} when \texttt{FUJI\_RPC\_URL} is unset; the RPC run sends no transactions and uses throwaway keys. The counts are recorded in \fref{docs/audit/evidence/2026-12-17-safefork-gap3.md}. The offline profile is the reproducible one; the RPC count depends on the live fork and is not part of the 38-script deterministic manifest.
 
-\textbf{Deep invariant profile.} The deep profile runs two suites (24 tests) at \texttt{runs = 512} and \texttt{depth = 256}; all 24 pass, and each invariant reports 512 runs and 131{,}072 calls with 0 reverts. The seeded run uses \texttt{--fuzz-seed 20261211}. The measurement of effective actions is a sample of the \texttt{afterInvariant} hook, $N = 20$ for the common actions and $N = 11$ for \texttt{thirdPartyBurn}, not an aggregate over the 512 internal runs; the earlier below-0.3\% figure is retracted. This is fuzzing evidence on bounded random walks, not a proof. Source: \fref{docs/audit/test-registry/TR-003.md}.
+\textbf{Deep invariant profile.} The deep profile runs two suites (24 tests) at \texttt{runs = 512} and \texttt{depth = 256}; all 24 pass, and each invariant reports 512 runs and 131{,}072 calls with 0 reverts. The seeded run uses \texttt{--fuzz-seed 20261211}. The measurement of effective actions is a sample of the \texttt{afterInvariant} hook, $N = 20$ for the common actions and $N = 11$ for \texttt{thirdPartyBurn}, not an aggregate over the 512 internal runs. This is fuzzing evidence on bounded random walks, not a proof. Source: \fref{docs/audit/test-registry/TR-003.md}.
 
-\textbf{Symbolic verification.} Halmos 0.3.3 reports a bounded PASS for \texttt{invariant\_everyValidatorIsBacked} on a one-actor abstraction at invariant depth 2, loop bound 1, with Z3: 3,253 paths, 285.73~s, exit 0, and \texttt{bounds: []}. The run used a temporary copy of the harness with the one-actor reduction and only this invariant because Halmos 0.3.3 does not support \texttt{vm.toString} in \texttt{setUp}; no repository test or contract was modified. The five-actor model was attempted with Z3 and Yices and stopped by the operator after a time budget without a verdict; the branch from the original five-actor run remains undecided. The concrete test of one explicit transition sequence (\texttt{deposit} $\to$ \texttt{admit} $\to$ \texttt{payFee} $\to$ \texttt{slash} $\to$ \texttt{admit} $\to$ \texttt{withdraw}) passes, but it does not replay the five-actor Halmos branch. Sources: \fref{docs/audit/evidence/2026-12-18-halmos.md}, \fref{docs/audit/test-registry/TR-001.md}.
+\textbf{Symbolic verification.} Halmos 0.3.3 reports a bounded PASS for \texttt{invariant\_everyValidatorIsBacked} on a one-actor abstraction at invariant depth 2, loop bound 1, with Z3: 3,253 paths, 285.73~s, exit 0, and \texttt{bounds: []}. The property checked is that, for the single modeled actor, \texttt{vault.isBacked(actor)}---equivalently \texttt{escrowed(actor) >= manager.stakeOf(actor)}---holds after every action. The actor-depth boundary records that 2 and 3 actors at depth 1 already time out, and that 2 and 3 actors at depth 2 and 5 actors at depth 2 did not complete \fref{docs/audit/evidence/2026-12-19-halmos-boundary.md}. The reduced harness and its exact command are committed at \fref{docs/audit/evidence/2026-12-19-halmos-reduced-harness.sh}; it creates a temporary copy and changes only the actor loop and the \texttt{vm.toString} workaround, so no repository test or contract is modified. The five-actor model was attempted with Z3 and Yices and stopped by the operator after a time budget without a verdict; the branch from the original five-actor run remains undecided. The concrete test of one explicit transition sequence (\texttt{deposit} $\to$ \texttt{admit} $\to$ \texttt{payFee} $\to$ \texttt{slash} $\to$ \texttt{admit} $\to$ \texttt{withdraw}) passes, but it does not replay the five-actor Halmos branch. Sources: \fref{docs/audit/evidence/2026-12-18-halmos.md}, \fref{docs/audit/test-registry/TR-001.md}.
 
 \textbf{Machine-checked algebraic models.} The separate public repository \texttt{ilichb/diamond-lean} contains seven machine-checked theorems in Lean~4 (toolchain \texttt{4.37.0-rc2}) over three small models: a convex PoS/PoR hybrid score bounded in $[0,1]$, conservation of a slash and its remainder, and a toy collusion penalty. \texttt{lake build} completes cleanly, the check script reports no \texttt{sorry}, and the theorems depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These are algebraic models, not a formalization of the protocol, the RMT detector, the circuit or the contracts. Source: \texttt{PORTFOLIO.md} and \texttt{scripts/check.sh} in that repository.
 
@@ -1341,7 +1341,7 @@ Fuji phase 1 is a deployment and gas test, not an incentive test. It demonstrate
 
 Fuji phase 2 adds three things and no fourth. It re-deploys the registry, the vault and the manager with a 2-of-3 Safe as \texttt{slashAuthority} (Table~\ref{tab:fuji-gas}, 2026-10-23); it repeats the \texttt{verifier = address(0)} guard on the new registry; and on 2026-10-24 it deploys a \texttt{Groth16Verifier} and announces it through the registry's guardian rotation (Section~\ref{sec:limitations}). The announcement is a proposal, not an installation: the registry accepts \texttt{executeVerifierChange} only after \texttt{CHANGE\_DELAY} (172\,800~s), and until then \texttt{verifier()} still reads zero. The key behind that verifier is the committed development setup of the repository, not a ceremony, so the deployment answers whether the wired admission path can be reached at all, not whether the proof system is sound. It is not reached yet: with no epoch posted, \texttt{verifyThreshold} reverts \texttt{UnknownEpoch} before it consults the verifier, so what remains missing is a posted commitment and a proof, and installing the verifier is a precondition for that test rather than a substitute for it. The two transactions, their receipts and the reads after them are in \spath{integrations/avalanche/scripts/fuji_20261024/}. The 2026-10-23 phase-2 deployment described here remains at \texttt{UnknownEpoch}; the 2026-12-16 run below is a separate deployment and does not change that state.
 
-A separate deployment on 2026-12-16 exercised the admission path end to end \fref{docs/audit/fuji-20261216.md}. With the M4d development-key verifier and a \texttt{MockBurnableERC20} token, the run posted epoch 0, admitted one validator (\texttt{0xD347\dots 2F83}), and executed a 2-of-3 Safe slash; the negative checks (unknown epoch, wrong norm, wrong validator, replay and double slash) behaved as specified, and the full $10^{18}$ stake was debited and burned. The run used the optional \texttt{M4D\_VALIDATOR} override: the 4{,}827-constraint circuit and the tensor digest are unchanged, while the admission statement root and proof are new. This is a single-validator integration demonstration, not a production deployment: the verifier key is the deterministic development key, the token has a public mint, no transport or ACP-99 module is exercised, and no independent audit exists. The 2026-12-16 deployment is separate from the 2026-10-23 set, which remains untouched.
+A separate deployment on 2026-12-16 exercised the admission path end to end \fref{docs/audit/fuji-20261216.md}. With the M4d development-key verifier and a \texttt{MockBurnableERC20} token, the run posted epoch 0, admitted one validator (\texttt{0xD347\dots 2F83}), and executed a slash through a 2-of-3 Safe; the two owners who signed this run are test keys controlled by the author, and the third owner's custody is not documented in this repository. The multisig therefore exercises the transaction path, not separation of duties; the negative checks (unknown epoch, wrong norm, wrong validator, replay and double slash) behaved as specified, and the full $10^{18}$ stake was debited and burned. The run used the optional \texttt{M4D\_VALIDATOR} override: the 4{,}827-constraint circuit and the tensor digest are unchanged, while the admission statement root and proof are new. This is a single-validator integration demonstration, not a production deployment: the verifier key is the deterministic development key, the token has a public mint, no transport or ACP-99 module is exercised, and no independent audit exists. The 2026-12-16 deployment is separate from the 2026-10-23 set, which remains untouched.
 
 The 2026-12-16 run does not document an effective gas price or deployment gas; the 160~wei figure in Section~\ref{subsec:evalgas} comes from the 2026-10-23 receipts, not from this run.
 
@@ -1351,7 +1351,7 @@ Two benchmarks are not reported in this paper because they require a live networ
 
 \textbf{Recursive option proving time.} The recursive construction of Section~\ref{subsec:recursive} is not used by the adopted design. Its proving time depends on the recursion framework and the inner circuit; measuring it requires implementing the recursive circuit, which is outside the scope of the current paper.
 
-\textbf{Teleporter latency.} The protocol uses Avalanche Warp Messaging (AWM) through the Teleporter contract to propagate reputation commitments across subnets. The message latency depends on the Avalanche consensus timing and is bounded by the finality time of the source subnet. This is not measurable without a live testnet deployment.
+\textbf{Teleporter latency.} The protocol uses Avalanche Warp Messaging (AWM) through the Teleporter contract to propagate reputation commitments across subnets. The message latency depends on the Avalanche consensus timing and is bounded by the finality time of the source subnet. This requires a deployed Teleporter/AWM transport and is not measured here.
 
 Both benchmarks are declared as future work. The protocols for measuring them are defined in the repository.
 
@@ -1377,7 +1377,7 @@ Foundry suite: 355/0/0 with Fuji RPC; 354/0/1 offline (16 suites) & Measured & \
 Deep invariant profile: 24/24 at 512$\times$256; sample $N=20/11$, not aggregate & Measured & \spath{docs/audit/test-registry/TR-003.md} \\
 Halmos: bounded PASS, one actor, depth 2, loop 1 (Z3); five-actor model open & Bounded PASS & \spath{docs/audit/evidence/2026-12-18-halmos.md} \\
 Lean algebraic models: 7 theorems in a separate repository & Verified (build recorded) & \texttt{ilichb/diamond-lean} \\
-Fuji 2026-12-16: one admission, negative checks, 2-of-3 Safe slash & Testnet run & \spath{docs/audit/fuji-20261216.md} \\
+Fuji 2026-12-16: one admission, negative checks, test-key 2-of-3 Safe slash & Testnet run & \spath{docs/audit/fuji-20261216.md} \\
 Recursive option: $\sim$250k gas (not adopted) & Estimated & --- \\
 Conclusions stable under parameter variation & Verified & Multiple \\
 Break-even gas price at mean stake reduction & Analytical & Section~\ref{subsec:evalgas} \\
@@ -1424,7 +1424,7 @@ The protocol assumes a rational, profit-maximizing adversary. Every security arg
 
 \textbf{The number in the leaf is attributed by the publisher, not proved.} The admission circuit certifies that a leaf $\mathrm{Poseidon}(i,r)$ is in the epoch's root and that $0 \leq r < 1$; it does not certify that $r$ is the validator's true reputation, because the epoch's entries are written by the sequencer from the ingestion of Section~\ref{sec:datalayer} and the circuit never sees the events. The map from consensus events to $T(i)$ is an off-chain computation. Three consequences follow that the protocol does not close on-chain: the epoch may hold the same address more than once with different norms, and the prover then proves the leaf that favours it; the certificate binds an entry, not a validator's tenure, so a validator that acquires a good leaf by any off-chain means is admitted; and the Frobenius norm of the epoch is not what admission prices, so no on-chain quantity measures the reputation of the whole state. Closing the first requires a uniqueness constraint on the epoch and in the circuit; closing the third requires the commitment itself as a circuit input, which is the construction of Section~\ref{sec:zk} that the delivered circuit does not use.
 
-\textbf{The contract batch is tested offline and was exercised on Fuji with a development key, not with a production verifier.} M9a--M9c (registry authority, full-stake slash, and ejection surcharge) are implemented and pass the offline test suite. The phase-2 registry was deployed with \texttt{verifier = address(0)}; a development-key \texttt{Groth16Verifier} was deployed and announced on 2026-10-24, but the registry installs it only after \texttt{CHANGE\_DELAY}, and no epoch has been posted, so \texttt{verifyThreshold} reverts either way --- \texttt{VerifierNotSet} until the change lands, \texttt{UnknownEpoch} after it --- and no admission has been certified on that registry. On 2026-12-16 a separate Fuji deployment admitted one validator, ran the negative checks and executed a 2-of-3 Safe slash with the development-key M4d verifier and a mock token \fref{docs/audit/fuji-20261216.md}; that is a single-validator integration demonstration, not a production deployment. The offline suite remains the evidence for the contract logic; a production exercise with a ceremony key remains open.
+\textbf{The contract batch is tested offline and was exercised on Fuji with a development key, not with a production verifier.} M9a--M9c (registry authority, full-stake slash, and ejection surcharge) are implemented and pass the offline test suite. The phase-2 registry was deployed with \texttt{verifier = address(0)}; a development-key \texttt{Groth16Verifier} was deployed and announced on 2026-10-24, but the registry installs it only after \texttt{CHANGE\_DELAY}, and no epoch has been posted, so \texttt{verifyThreshold} reverts either way --- \texttt{VerifierNotSet} until the change lands, \texttt{UnknownEpoch} after it --- and no admission has been certified on that registry. On 2026-12-16 a separate Fuji deployment admitted one validator, ran the negative checks and executed a slash through a test-key 2-of-3 Safe with the development-key M4d verifier and a mock token \fref{docs/audit/fuji-20261216.md}; that is a single-validator integration demonstration, not a production deployment. The offline suite remains the evidence for the contract logic; a production exercise with a ceremony key remains open.
 
 These assumptions are standard in the cryptoeconomic literature but they are not universal. The protocol's guarantees do not extend to adversaries that violate them.
 
@@ -1495,24 +1495,20 @@ Each of these is a direction for future work. The protocols for addressing them 
 \subsection{Release Scope}
 \label{subsec:release-scope}
 
-\textbf{R1CS statement.} The deterministic R1CS serializer and candidate statement hash developed on the separate, unmerged \texttt{feat/r1cs-freeze} branch are excluded from this release. That branch's statement document describes the statement as a candidate, not frozen; this paper presents no frozen R1CS digest and treats the statement as an open item. Source: \fref{docs/audit/evidence/2026-12-18-open-decisions.md}.
+\textbf{R1CS statement.} The deterministic R1CS serializer and candidate statement hash developed at the unmerged candidate commit \texttt{12a2f30} (document \texttt{docs/architecture/statement-freeze.md}) are excluded from this release. The statement document describes the statement as a candidate, not frozen; this paper presents no frozen R1CS digest and treats the statement as an open item. Source: \fref{docs/audit/evidence/2026-12-18-open-decisions.md}.
 
 \textbf{Fuji fixture override.} The 2026-12-16 Fuji run used the optional \texttt{M4D\_VALIDATOR} override, with a new admission statement root and proof; the committed fixture is the default fixture with the default validator, and the tensor digest and the 4{,}827-constraint circuit did not change. The override is a demonstration instrument, not a production fixture. Source: \fref{docs/audit/fuji-20261216.md}.
-
-\textbf{Keys and custody.} Key custody was not audited. There is no audited encrypted key backup and no rotation verified in a private environment; this paper makes no claim that key custody is safe or audited.
 
 \textbf{External scope.} No external audit, mainnet deployment, ceremony, or ACP-99 integration is part of this release. The Fuji run is a testnet demonstration with a development key, a mock token, and one validator; the ceremony and a production verifier remain open.
 
 \subsection{Token, Sink, and Harness Assumptions}
 \label{subsec:token-limits}
 
-The contract and invariant evidence assumes token and sink behaviour; the assumptions are not guarantees of the contracts. The review findings \texttt{RT-01}--\texttt{RT-07} are declared here as limitations or scope notes; no protocol fix is included in this release, and none of the findings is presented as resolved.
+The contract and invariant evidence assumes token and sink behaviour; the assumptions are not guarantees of the contracts. The review findings \texttt{RT-01}, \texttt{RT-02}, \texttt{RT-05}, \texttt{RT-06} and \texttt{RT-07} are declared here as limitations or scope notes; no protocol fix is included in this release, and none of the findings is presented as resolved.
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{\texttt{RT-01} (fee-on-transfer tokens).} The vault measures the receiver's balance delta; a token that charges a fee on transfer paid by the sender can break solvency. The suite assumes a standard token without fee-on-transfer, rebase, or hooks.
 \item \textbf{\texttt{RT-02} (minimum slash).} With \texttt{WAD\_PER\_UNIT = 1e18} and the floor, a minimum slash can move zero units; the deployment parameter is unchanged.
-\item \textbf{\texttt{RT-03} (Lean check script).} The separate Lean check script does not reject \texttt{admit} and does not enumerate lemmas or examples; the seven theorems are the models of Section~\ref{subsec:contract-evidence}.
-\item \textbf{\texttt{RT-04} (wording).} This is a duplicate wording finding on the Lean portfolio, not a new defect.
 \item \textbf{\texttt{RT-05} (burn ABI).} The no-return \texttt{burn} branch has no dedicated test; the \texttt{MockERC20} fixture documents one non-return case, but the dedicated control is absent.
 \item \textbf{\texttt{RT-06} (EOA sink).} The constructor accepts an EOA sink; debit and fee payment then revert. The deployment scripts do not validate the sink.
 \item \textbf{\texttt{RT-07} (handler coverage).} The invariant handler caps withdrawals at \texttt{withdrawable}, so the lock-regression path is not reached; the covered state space is bounded by that handler.
@@ -1546,9 +1542,8 @@ RMT calibrated on synthetic graphs & Method & \ref{sec:collusion} \\
 Bootstrap assumes LogNormal activity & Method & \ref{sec:bootstrap} \\
 R1CS statement excluded (candidate, not frozen) & Scope & \ref{subsec:release-scope} \\
 Fuji run used \texttt{M4D\_VALIDATOR} override & Scope & \ref{subsec:release-scope} \\
-Key custody not audited; no rotation or encrypted backup audited & Scope & \ref{subsec:release-scope} \\
 No external audit, mainnet, ceremony, or ACP-99 & Scope & \ref{subsec:release-scope} \\
-Token, sink, and harness assumptions (RT-01--RT-07) & Contract & \ref{subsec:token-limits} \\
+Token, sink, and harness assumptions (RT-01, RT-02, RT-05--RT-07) & Contract & \ref{subsec:token-limits} \\
 Halmos bounded PASS is one-actor; five-actor model open & Formal & \ref{subsec:contract-evidence} \\
 Deep invariant evidence is fuzzing with an $N=20/11$ sample & Method & \ref{subsec:contract-evidence} \\
 Lean models are algebraic, not a protocol formalization & Formal & \ref{subsec:contract-evidence} \\
@@ -1556,7 +1551,7 @@ Lean models are algebraic, not a protocol formalization & Formal & \ref{subsec:c
 \end{tabular}}
 \end{table}
 
-The methodological limitations (calibration on synthetic data, specific model choices) are separated from the design limitations (non-rational adversary, sub-boundary collusion) because the two require different responses. The methodological limits can be addressed by collecting more data and recalibrating. The design limits require different mechanisms or different claims. Release-scope limits (R1CS, fixture override, key custody, external scope) and token/sink assumptions are declared separately and are not resolved by the numerical method.
+The methodological limitations (calibration on synthetic data, specific model choices) are separated from the design limitations (non-rational adversary, sub-boundary collusion) because the two require different responses. The methodological limits can be addressed by collecting more data and recalibrating. The design limits require different mechanisms or different claims. Release-scope limits (R1CS, fixture override, external scope) and token/sink assumptions are declared separately and are not resolved by the numerical method.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -1598,7 +1593,7 @@ The limitations section (Section~\ref{sec:limitations}) and the deferred benchma
 \item \textbf{Bipartite polarization.} The left-tail test is calibrated and its power has been measured (0.990--1.000 across tested block configurations).
 \item \textbf{Real reputation data.} The Tucker compression efficiency and the RMT calibration thresholds depend on empirical properties of the reputation tensor and the collaboration graph. Neither is available in this paper.
 \item \textbf{Recursive option.} The recursive construction of Section~\ref{subsec:recursive} is not used by the adopted design and is not benchmarked.
-\item \textbf{Teleporter latency.} Cross-subnet message propagation requires a live testnet deployment and is not measured.
+\item \textbf{Teleporter latency.} Cross-subnet message propagation requires a deployed Teleporter/AWM transport and is not measured.
 \item \textbf{Five-actor symbolic verification.} Halmos reports a bounded PASS for a one-actor abstraction; the five-actor model did not complete within the time budget and its branch remains undecided.
 \item \textbf{Token and sink assumptions.} Fee-on-transfer and rebase tokens, the minimum-slash scale, non-returning \texttt{burn} branches, an EOA sink, and the bounded invariant handler are declared limitations, not fixed in this release (Section~\ref{subsec:token-limits}).
 \end{itemize}
@@ -1635,12 +1630,12 @@ Falsification log & 22 entries & \spath{docs/audit/} \\
 External audit & Not performed & --- \\
 Real-data calibration & Open & --- \\
 Multi-validator and latency benchmarks & Open & --- \\
-Fuji testnet run & one admission, negative checks, 2-of-3 Safe slash; dev key, mock token, one validator & \spath{docs/audit/fuji-20261216.md} \\
+Fuji testnet run & one admission, negative checks, test-key 2-of-3 Safe slash; dev key, mock token, one validator & \spath{docs/audit/fuji-20261216.md} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The protocol is ready for external audit of the cryptographic components. The V3 and M4d circuits are measured, a development-key M4d verifier admitted one validator and executed one slash on a separate Fuji testnet deployment, and no ceremony key is deployed; the recursive option is deferred. The remaining open problems are stated in Section~\ref{sec:limitations} and listed in Section~\ref{sec:conclusion}.
+The protocol is ready for external review of the specification and the current implementation; the circuit is not frozen. The V3 and M4d circuits are measured, a development-key M4d verifier admitted one validator and executed one slash on a separate Fuji testnet deployment, and no ceremony key is deployed; the recursive option is deferred. The remaining open problems are stated in Section~\ref{sec:limitations} and listed in Section~\ref{sec:conclusion}.
 
 \appendix
 
