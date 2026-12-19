@@ -159,13 +159,13 @@ Each script prints its parameters, its sample size, its seed and its result summ
 Result summaries are committed next to the script; raw `.csv` / `.npy` / `.pkl` dumps are
 git-ignored.
 
-**Determinism evidence.** The three `COMPARED 35` lines in
-`verification/fase1_determinism_evidence.txt` cover the 35 scripts of the 2026-10-06
-frozen baseline. The three scripts added afterwards (`m05_attack_model.py`,
-`read_fuji_gas.py`, `measure_block_time.py`) are not in those lines. `G3` does not flag
-this: it counts `DRIFT` and requires the log to be non-empty. The 2026-11-02 reproduction
-with the locked environment compared all 38 outputs with `cmp` (0 differences), so this
-is a coverage limit of the gate, not evidence of drift.
+**Determinism evidence.** `verification/fase1_determinism_evidence.txt` preserves the
+three historical `COMPARED 35` lines for the 2026-10-06 frozen baseline and appends
+the 2026-12-17 full comparison `COMPARED 38 DIFFERENCES 0` against
+`verification/baseline_verified`. `G3` now requires an existing non-empty evidence
+log with that exact 38-line coverage and zero `DRIFT`; the previous 35-coverage gap
+is closed. The 38 scripts are exactly those listed in `verification/output_manifest.txt`
+(38 lines) and hashed in `verification/output_manifest.sha256`.
 
 ### Quickstart
 

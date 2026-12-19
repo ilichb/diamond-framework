@@ -231,3 +231,12 @@ No se tocaron los 11 pares ni el paper; no se regeneró el ancla, no se ejecutó
 generador de ancla que escribió fue en una copia temporal para comprobar el root
 re-derivado. Las cifras y hashes de este documento corresponden a `32df2ab`; si
 `HEAD` avanza, hay que repetir la tabla y el diff.
+
+## Update — 2026-12-19 (after task-4)
+
+The v0.3.0 README hash inconsistency found in section 4 was corrected in commit
+`99266cd`: the `Files` entry now uses `ac9c5612…` (46 pages, 642962 bytes) and the
+`Publication status` block uses the same values with source `e8867dad…`. Historical
+rows remain byte-identical to `3849fda`. The regenerated diff is
+`2026-12-19-releases-readme-vs-3849fda.diff`. The 11-pair delta in this report is
+unchanged; at the current HEAD the README is not one of the 11 sealed pairs.

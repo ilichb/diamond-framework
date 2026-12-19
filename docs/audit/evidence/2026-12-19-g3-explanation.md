@@ -799,3 +799,10 @@ históricas y los conteos del README/count_manifest. No es una re-ejecución ni 
 correctitud; el EVID no está sellado en el root de 11 pares y el ancla está
 pendiente de re-derivar. Esos límites están declarados y no cambian el hecho de
 que la cobertura 35/38 dejó de satisfacer G3.
+
+## Update — 2026-12-19
+
+`README.md` was updated to remove the stale paragraph that said G3 did not enforce
+38/38 coverage. It now states that the 2026-12-17 evidence line covers 38 outputs,
+that the three historical `COMPARED 35` lines are preserved, and that G3 requires
+the exact `COMPARED 38 DIFFERENCES 0` line with zero `DRIFT`.
