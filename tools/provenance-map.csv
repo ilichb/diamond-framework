@@ -1,0 +1,35 @@
+id,evidence_override,transform,label_anchor,kind,note
+23,,factor=1e-10,,,1.415225e+10 -> 1.415; scientific-notation mantissa (checker gap)
+24,,factor=1e8,C*,,3.135455e-08 x1e8 = 3.135455 -> 3.14; C* scale
+31,,factor=1e-7,,,3.1893e+07 -> 3.19; scientific-notation mantissa (checker gap)
+34,,factor=1e8,,,3.135455e-08 -> 3.14; scientific-notation mantissa (checker gap)
+117,,factor=1e8,C*,,same as 24
+161,,factor=1e-6,Opción A,,1,080,501 /1e6 = 1.080501 -> 1.08
+803,verification/baseline_verified/succinctness_comparison_output.txt:39,,Verificar Bulletproofs directo,,6,500,000 estimated; table evidence lacked this output
+866,,factor=1e10,MockBurnableERC20,,2.6187696e-10 in 1e-10 units -> 2.62
+872,,factor=1e10,AVIPRegistry,,3.5371968e-10 in 1e-10 units -> 3.54
+875,,factor=1e10,AVIPStakeVault,,3.1178048e-10 in 1e-10 units -> 3.12
+881,,factor=1e9,TOTAL,,1.24592e-09 in 1e-9 units -> 1.25
+916,,invert,d_bg = 20.000,,1/20.000 = 0.050; derived from d_bg
+43,,factor=100,,,26.6 = 0.2655 x100; ambiguous precision (row 43)
+1604,,,,historical,"F-013 8.8537: current clique_spectra_output lacks it; nearest 8.9443; historical evidence"
+1605,,,,reference,"F-013 5.4: Section 5.4 cross-reference, not a measurement"
+1689,verification/baseline_verified/max_statistic_output.txt:14,,s[-1],,F-019 8.7679 current output: mean 8.7679, std 0.1115, q99 9.0542
+1705,,,,historical,"F-019 694: degree cap in F-019 caveat; not present in current outputs"
+1783,,factor=100,0.057,,F-021 5.7 = 0.057 x100; boundary rounding
+1019,,,k=3,,label review sample: TPR row k=3 (table power)
+1031,,,m=40,,label review sample: TPR row m=40 (table power)
+1037,,,m=40,,label review sample: TPR row k=3,m=40 (table power)
+1089,,,m=40,,label review sample: TPR summary k=1,m=40
+1254,,,N_EPOCHS,,label review sample: N_EPOCHS=500 (bootstrap)
+804,src/zk/scripts/m4b_output.txt:11,,constraints,,94,438 constraints in the M4b output
+805,src/zk/scripts/m4b_output.txt:24,,on-chain encoding,,256 bytes on-chain
+903,src/zk/scripts/m4b_output.txt:23,,compressed,,128 bytes compressed
+900,verification/baseline_verified/soundness_zk_check_output.txt:22,,Opción B,,1.22 KB proof size
+802,verification/baseline_verified/soundness_zk_check_output.txt:22,,Opción B,,1.22 KB proof size
+792,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+795,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+799,verification/baseline_verified/soundness_zk_check_output.txt:20,,Opción A,,0.20 KB proof size
+869,,factor=1e11,AVIPBurnSink,,6.54e-11 AVAX from read_fuji_gas_output:3
+878,,factor=1e10,AVIPValidatorManager,,2.53e-10 AVAX from read_fuji_gas_output:6
+1146,verification/mechanism/results/fee_specification_net_output.txt:17,,net_revenue,,59.88 net revenue

@@ -89,6 +89,10 @@ contract GasBenchmarks {
         return uint256(keccak256(abi.encodePacked(r, i))) % P;
     }
 
+    function _rcWithSeed(uint256 seed, uint256 r, uint256 i) internal pure returns (uint256) {
+        return uint256(keccak256(abi.encodePacked(seed, r, i))) % P;
+    }
+
     function benchPoseidon2() external view returns (uint256 gasUsed) {
         uint256 nrc = (RF + RP) * 2;
         uint256[] memory rc = new uint256[](nrc);
@@ -122,6 +126,41 @@ contract GasBenchmarks {
         require(s[0] != s0in || s[1] != s1in, "poseidon: permutation eliminated");
     }
 
+    /**
+     * Same measured permutation as benchPoseidon2, with round constants derived
+     * from `seed`. The constant precomputation is outside the measured region.
+     * Seeds 1..100 are used by test/PoseidonConstantSweep.t.sol to measure how
+     * much the conditional reductions in _addF can move the gas.
+     */
+    function benchPoseidon2WithSeed(uint256 seed) external view returns (uint256 gasUsed) {
+        uint256 nrc = (RF + RP) * 2;
+        uint256[] memory rc = new uint256[](nrc);
+        for (uint256 j = 0; j < nrc; j++) {
+            rc[j] = _rcWithSeed(seed, j / 2, j % 2); // outside the measured region
+        }
+
+        uint256[2] memory s = [uint256(1), uint256(2)];
+        uint256 s0in = s[0];
+        uint256 s1in = s[1];
+
+        uint256 gasBefore = gasleft();
+        for (uint256 r = 0; r < RF; r++) {
+            s[0] = _addF(s[0], rc[2 * r]);
+            s[1] = _addF(s[1], rc[2 * r + 1]);
+            s[0] = _sbox(s[0]);
+            s[1] = _sbox(s[1]);
+            (s[0], s[1]) = _mds(s[0], s[1]);
+        }
+        for (uint256 r = RF; r < RF + RP; r++) {
+            s[0] = _addF(s[0], rc[2 * r]);
+            s[0] = _sbox(s[0]);
+            (s[0], s[1]) = _mds(s[0], s[1]);
+        }
+        gasUsed = gasBefore - gasleft();
+
+        require(s[0] != s0in || s[1] != s1in, "poseidon: permutation eliminated");
+    }
+
     // ------------------------------------------------------------------
     // Coste de ingerir el tensor T (C*D*H = 500 entradas) en la cadena
     // destino y calcular su norma de Frobenius al cuadrado, sum T[i]^2.
@@ -136,4 +175,3 @@ contract GasBenchmarks {
         }
     }
 }
-

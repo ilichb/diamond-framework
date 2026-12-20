@@ -1,0 +1,13 @@
+--- /home/ilich/Documentos/deepseek-harness/default-workspace/halmos-gap01/test/invariant/AVIPInvariants.t.sol	2026-12-10 20:51:30.509492791 -0400
++++ test/invariant/AVIPInvariants.t.sol	2026-12-18 21:59:46.899799660 -0400
+@@ -375,8 +375,8 @@
+         vm.warp(block.timestamp + registry.CHANGE_DELAY());
+         registry.executeVerifierChange();
+ 
+-        for (uint256 i = 0; i < 5; i++) {
+-            address a = makeAddr(string.concat("actor", vm.toString(i)));
++        for (uint256 i = 0; i < 1; i++) {
++            address a = address(uint160(0x1000 + i));
+             actors.push(a);
+             token.mint(a, ACTOR_FUNDING);
+             vm.prank(a);

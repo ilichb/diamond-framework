@@ -1,0 +1,4 @@
+f_entry,status,note,recorded_after_seal
+F-020,open,Remedy refuted; recoverability carried as C-23,2026-12-17
+F-021,resolved,Structural heavy-tail failure; remedy removed,2026-12-17
+F-022,partial,Model confirmed; N_b and Teleporter remain open,2026-12-17

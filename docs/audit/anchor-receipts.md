@@ -1736,3 +1736,90 @@ El sello externo se regeneró, pero **no está promovido**. Para convertirlo en 
 Bitcoin hay que volver a ejecutar `ots upgrade verification/anchor_root.sha256.ots`
 cuando los calendarios hayan agregado la transacción. No se declara como verificado
 hasta entonces.
+
+## R-19 — v0.3.0: root de 2026-12-19 (pendiente de Bitcoin)
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `1148877e68c19eb9a63e022b72519445a91b868f2185e26c4dfde32961a44e69` |
+| `audit_manifest.sha256` | sello UTC `2026-12-19T20:34:07Z`; HEAD anclado `d699df0589d50ff14a11053069bf2cffa43c6cd7` |
+| Recibo | `verification/anchor_root.sha256.ots` (4 `PendingAttestation`) |
+| Recibo anterior | `verification/ots-history/anchor_root-9ed62b81.sha256.ots` |
+| `ots verify` | exit 1: los cuatro calendarios reportan `Pending confirmation in Bitcoin blockchain`; no hay `BitcoinBlockHeaderAttestation` todavía |
+| Límite | El recibo no está promovido en Bitcoin; no se declara confirmado. No toca los 11 pares ni los 38 outputs. |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`bash verification/fase0_anchor.sh --check` (38/38 outputs, 11/11 pares).
+`dgate check --core` dio G1–G11 PASS después del ancla. El OTS `.ots` se selló con
+`ots stamp`; `ots verify` falló únicamente por confirmación pendiente de Bitcoin.
+
+
+## R-20 — v0.3.0 second review pass, intermediate root (superseded by R-21)
+
+El root `4684e17e…` fue el primer re-anclaje del pase; se sustituyó tras corregir
+dos IDs duplicados del registro (`533`, `1577`), que X5 detectó. Su recibo queda en
+`verification/ots-history/anchor_root-4684e17e.sha256.ots`; R-22 es el root final.
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `4684e17ed8284295170e54a55c765fcf51eebf36450a479054a80b4088eeac73` |
+| `audit_manifest.sha256` | sello UTC `2026-12-20T01:16:27Z`; HEAD anclado `624ed8045997c3b5e530a93d2858f284dc2cc92a`; SHA-256 `f14826762449086f8bd4bdcd90e146c9ae6bb5083f20f63da457be12d77039cc` |
+| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (875 bytes, sha256 `75d9f6f88c465a55f267a9749393459adccf0da91467899bbec86f1aa1a8dcf4`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
+| Recibo anterior | `verification/ots-history/anchor_root-1148877e.sha256.ots` (910 B; root anterior `1148877e…`) |
+| `ots verify` | exit 1: pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| PDF | `docs/paper/releases/diamond-framework-2026-12-19.pdf`, 46 páginas, 648666 bytes, sha256 `e620d8262d92877575608f6dc2af02aa6f6da360433d22ee2e9147371543bdec` |
+| Fuente | `docs/paper/main.tex`, 174845 bytes, sha256 `12dfe0a054a242645189a78ce5e661b7719c38c922d35a52cd6e41ea6ad308b4` |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`--check`: 38/38 outputs, 11/11 pares, HEAD anclado `624ed80`. `dgate numbers`
+dio cobertura OK (2 documentos, 1,315 claims; registro de 1,333 filas). El `.ots`
+se selló con `ots stamp`; `ots verify` solo falla por confirmación pendiente de
+Bitcoin. El ancla anterior `1148877e…` se conserva en el historial; no se reescribe.
+
+
+## R-21 — v0.3.0 second review pass, intermediate root (superseded by R-22)
+
+El root `e4357908…` se generó tras corregir los IDs duplicados; se sustituyó al
+normalizar el CSV de CRLF a LF. Su recibo queda en
+`verification/ots-history/anchor_root-e4357908.sha256.ots`; R-22 es el root final.
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `e435790800c6995b650e180a38ccdf6df567ea606b6241ea9e68a1ca7cdd59b0` |
+| `audit_manifest.sha256` | sello UTC `2026-12-20T01:22:11Z`; HEAD anclado `624ed8045997c3b5e530a93d2858f284dc2cc92a`; SHA-256 `8bc9f460add2b873f3dfeb4d42cb012a073d7a9908dd5e824df497265afb75d9` |
+| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (1015 bytes, sha256 `e4c3af86e121c6d92a08d940aa3c7fb6478f638d70a754d4dc7742eb28583a31`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
+| Recibo anterior | `verification/ots-history/anchor_root-4684e17e.sha256.ots` (root intermedio `4684e17e…`); antes `anchor_root-1148877e.sha256.ots` |
+| `ots verify` | exit 1: pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| PDF | `docs/paper/releases/diamond-framework-2026-12-19.pdf`, 46 páginas, 648666 bytes, sha256 `e620d8262d92877575608f6dc2af02aa6f6da360433d22ee2e9147371543bdec` |
+| Fuente | `docs/paper/main.tex`, 174845 bytes, sha256 `12dfe0a054a242645189a78ce5e661b7719c38c922d35a52cd6e41ea6ad308b4` |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`--check`: 38/38 outputs, 11/11 pares, HEAD anclado `624ed80`. `dgate numbers`
+dio cobertura OK (2 documentos, 1,315 claims; registro de 1,333 filas). X5 pasa
+sin IDs duplicados. El `.ots` se selló con `ots stamp`; `ots verify` solo falla por
+confirmación pendiente de Bitcoin. El ancla anterior `1148877e…` y el intermedio
+`4684e17e…` se conservan en el historial; no se reescriben.
+
+
+## R-22 — v0.3.0 second review pass: final root of 2026-12-20 (pending Bitcoin)
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `085304e2ce1dd94d30a85273ca1df366bafff0b8338180522dd2e296ab1cd878` |
+| `audit_manifest.sha256` | sello UTC `2026-12-20T01:24:18Z`; HEAD anclado `624ed8045997c3b5e530a93d2858f284dc2cc92a`; SHA-256 `b826a07b5b112adf75bff0978f63be1e86c65023885f52fafb121845666f571a` |
+| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (875 bytes, sha256 `304f1d3a1e279e498fe731b7add733172111e23f53d9efcf357bc4eda6ce1053`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
+| Recibo anterior | `verification/ots-history/anchor_root-e4357908.sha256.ots` (root intermedio); antes `anchor_root-4684e17e.sha256.ots` y `anchor_root-1148877e.sha256.ots` |
+| `ots verify` | exit 1: pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| PDF | `docs/paper/releases/diamond-framework-2026-12-19.pdf`, 46 páginas, 648666 bytes, sha256 `e620d8262d92877575608f6dc2af02aa6f6da360433d22ee2e9147371543bdec` |
+| Fuente | `docs/paper/main.tex`, 174845 bytes, sha256 `12dfe0a054a242645189a78ce5e661b7719c38c922d35a52cd6e41ea6ad308b4` |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`--check`: 38/38 outputs, 11/11 pares, HEAD anclado `624ed80`. `dgate numbers`
+dio cobertura OK (2 documentos, 1,315 claims; registro de 1,333 filas). X5 pasa
+sin IDs duplicados y el CSV quedó en LF. El `.ots` se selló con `ots stamp`;
+`ots verify` solo falla por confirmación pendiente de Bitcoin. Los roots anteriores
+se conservan en `verification/ots-history/`; no se reescriben.

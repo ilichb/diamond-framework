@@ -76,9 +76,10 @@ else
     emit G2 FAIL "EXIT 0 = ${G2:-0}/${want} (manifiesto; esperado: todos)"
 fi
 
-# ---- G3: Reproducibilidad (0 DRIFT) ----------------------------------------
-# Definicion: grep -c "DRIFT" "${EVID}"  -> debe ser 0.
-# El log solo escribe "DRIFT <fichero>" cuando el cmp byte a byte discrepa.
+# ---- G3: Reproducibilidad (cobertura 38 y 0 DRIFT) --------------------------
+# Definicion: grep -c "DRIFT" "${EVID}" == 0, y una linea
+# "COMPARED 38 DIFFERENCES 0" que acredite que la comparación cubre las 38
+# salidas. Un "COMPARED 35" historico no satisface la cobertura.
 # [ADAPTED] precondicion de existencia: un conteo de cero es satisfacible sin
 # log.  Antes de contar se exige que ${EVID} exista y no este vacio (-s); si no,
 # G3 es FAIL.  Sin esta precondicion la guarda pasaba en vacio con un EVID
@@ -87,10 +88,13 @@ fi
 # por G2 (que tambien cae a 0/${want}), pero G2 podria relajarse a un ratio y
 # entonces G3 seria un PASS falso.
 G3="$(count 'DRIFT' "${EVID}")"
+G3C="$(count 'COMPARED 38 DIFFERENCES 0' "${EVID}")"
 if [ ! -s "${EVID}" ]; then
     emit G3 FAIL "log de evidencia ausente o vacio: ${EVID}"
+elif [ "${G3C:-0}" -lt 1 ]; then
+    emit G3 FAIL "sin COMPARED 38 DIFFERENCES 0 (cobertura 35/38 o incompleta)"
 elif [ "${G3:-0}" -eq 0 ]; then
-    emit G3 PASS "lineas DRIFT = 0"
+    emit G3 PASS "COMPARED 38 DIFFERENCES 0; lineas DRIFT = 0"
 else
     emit G3 FAIL "lineas DRIFT = ${G3}"
 fi
@@ -110,8 +114,8 @@ fi
 # Definicion: grep -c '^### F-' docs/audit/numerical-verification.md  ==  clave
 # `F-log` de verification/count_manifest.txt (sellada como 11o par del root).
 # (El valor 21 era un literal del cierre del Bloque B — D1: el artefacto
-# derivado daba 21 y el paper escribe "twenty-one" en main.tex L41/L80; la
-# cifra 19 provenia del session-report de la sesion 3.  Quedo obsoleto al anadir
+# derivado daba 21 y el paper escribe "twenty-one" en main.tex L41/L80; un
+# recuento previo no versionado daba 19.  Quedo obsoleto al anadir
 # F-022 en P9.6a: el esperado viaja ahora en el manifiesto sellado, de modo que
 # un F- nuevo sin actualizar el manifiesto es FAIL explicito.)
 G5="$(count '^### F-' docs/audit/numerical-verification.md)"
@@ -252,4 +256,3 @@ echo "--------------------------------------------------------------------------
 printf 'PASS=%d FAIL=%d SKIP=%d\n' "${PASS}" "${FAIL}" "${SKIP}"
 [ "${FAIL}" -eq 0 ] || exit 1
 exit 0
-

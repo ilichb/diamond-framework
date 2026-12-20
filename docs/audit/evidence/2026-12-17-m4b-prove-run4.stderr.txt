@@ -1,0 +1,6 @@
+timings — V3 (wall-clock, load-dependent — not part of the pinned table):
+  setup / prove / verify : 6.496s / 4.001s / 1.327ms
+  §5.5.4 outer prove ≤ 120 s : PASS (4.001s)
+timings — V2′ (wall-clock, load-dependent — not part of the pinned table):
+  setup / prove / verify : 10.071s / 6.384s / 1.295ms
+  §5.5.4 outer prove ≤ 120 s : PASS (6.384s)

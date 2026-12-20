@@ -1,0 +1,63 @@
+START_UTC=2026-12-19T04:28:46Z
+Compiling 1 files with Solc 0.8.33
+Solc 0.8.33 finished in 1.25s
+Compiler run successful!
+
+Running 1 tests for test/invariant/AVIPInvariants.t.sol:AVIPInvariantsKeep
+
+
+╭─── Initial Invariant Target Functions ────╮
+│ AVIPInvariants.t.sol:Handler @ 0xaaaa0008 │
+│ ├── admit(uint256,uint256)                │
+│ ├── deposit(uint256,uint256)              │
+│ ├── donate(uint256)                       │
+│ ├── donateToSink(uint256)                 │
+│ ├── payFee(uint256)                       │
+│ ├── slash(uint256)                        │
+│ └── withdraw(uint256,uint256)             │
+╰───────────────────────────────────────────╯
+
+
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[console.log] [95madmit reverted, selector:[0m
+[33m[TIMEOUT][0m invariant_everyValidatorIsBacked() (paths: 351, time: 307.83s, bounds: [])
+[36mTimeout queries saved in: /tmp/invariant_everyValidatorIsBacked-pa_4kdbq-timeout[0m
+WARNING  invariant_everyValidatorIsBacked(): paths have not been fully explored 
+         due to the loop unrolling bound: 1                                     
+         (see https://github.com/a16z/halmos/wiki/warnings#loop-bound)          
+Symbolic test result: 0 passed; 1 failed; time: 308.20s

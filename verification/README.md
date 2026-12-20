@@ -153,9 +153,17 @@ quantiles require N >= 100 / alpha for reliable estimation.
 
 The determinism log covers 35 of the 38 catalogued outputs: the three
 `COMPARED 35` lines predate `m05_attack_model.py`, `read_fuji_gas.py` and
-`measure_block_time.py`. `G3` only counts `DRIFT`, so it passes. The 2026-11-02
-reproduction with `requirements.lock` compared all 38 with `cmp` (0 differences);
-this is a documented coverage limit of the gate, not a drift.
+`measure_block_time.py`. On 2026-12-17 those three outputs were re-run in a
+clean clone and compared byte-for-byte against `verification/baseline_verified/`:
+all three matched (0 differences; SHA-256 in
+`docs/audit/evidence/2026-12-17-determinism-gap2.md`). Together with the
+historical 35 comparisons, 38/38 outputs reproduce. On 2026-12-17 the harness
+was extended (`run_all.sh --compare`) and G3 now requires
+`COMPARED 38 DIFFERENCES 0` in addition to `DRIFT=0`; the full 16-suite Foundry
+run gives 355 passed / 0 skipped with `FUJI_RPC_URL` and 354/0/1 offline.
+The 2026-11-02 reproduction with `requirements.lock` also compared all 38 with
+`cmp` (0 differences). The 35/38 coverage limit is closed in the working tree;
+re-anchoring is part of P5.
 
 ## Archive
 

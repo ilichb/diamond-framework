@@ -1,0 +1,18 @@
+START_UTC=2026-12-19T02:20:31Z
+No files changed, compilation skipped
+
+Running 1 tests for test/invariant/AVIPInvariants.t.sol:AVIPInvariantsKeep
+
+
+╭─── Initial Invariant Target Functions ────╮
+│ AVIPInvariants.t.sol:Handler @ 0xaaaa0008 │
+│ ├── admit(uint256,uint256)                │
+│ ├── deposit(uint256,uint256)              │
+│ ├── donate(uint256)                       │
+│ ├── donateToSink(uint256)                 │
+│ ├── payFee(uint256)                       │
+│ ├── slash(uint256)                        │
+│ └── withdraw(uint256,uint256)             │
+╰───────────────────────────────────────────╯
+
+

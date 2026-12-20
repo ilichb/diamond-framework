@@ -10,10 +10,10 @@ Comprueba, para el registro de la versión de `CITATION.cff`:
   * relaciones de `.zenodo.json` contra `metadata.related_identifiers`;
   * relaciones autorreferentes (`isContinuedBy`/`isIdenticalTo` al propio DOI).
 
-Y para el registro anterior (v0.2.2):
+Y para el registro anterior (v0.2.3):
   * que exista `isCorrectedBy` o `isObsoletedBy` -> DOI actual (Zenodo no
     soporta `isCorrectedBy`; no `isSupplementedBy` -> URL);
-  * md5 del PDF histórico.
+  * md5 del PDF histórico (v0.2.3).
 
 Uso:
     python3 verification/deposit_check.py
@@ -34,11 +34,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ZENODO = "https://zenodo.org/api/records/"
 UA = "diamond-framework-deposit-check/1.0"
-PREVIOUS_ID = 23651484
-PREVIOUS_DOI = "10.5281/zenodo.23651484"
+PREVIOUS_ID = 23931553
+PREVIOUS_DOI = "10.5281/zenodo.23931553"
 
 LOCAL_FILES = {
     "main.tex": ROOT / "docs/paper/main.tex",
+    "diamond-framework-2026-12-18.pdf": ROOT / "docs/paper/releases/diamond-framework-2026-12-18.pdf",
     "diamond-framework-2026-10-29.pdf": ROOT / "docs/paper/releases/diamond-framework-2026-10-29.pdf",
     "diamond-framework-2026-10-25.pdf": ROOT / "docs/paper/releases/diamond-framework-2026-10-25.pdf",
 }
@@ -114,7 +115,7 @@ def check_files(record: dict, report: Report, *, historical: bool = False) -> No
             report.skip(f"md5 {key}", "sin copia local")
             continue
         if historical and key == "main.tex":
-            report.skip("md5 main.tex (v0.2.2)", "main.tex actual es v0.2.3; no comparable")
+            report.skip("md5 main.tex (previous version)", "main.tex actual es v0.3.0; no comparable")
             continue
         actual = md5(local)
         report.check(

@@ -58,3 +58,5 @@ read_fuji_gas.py EXIT 0
 # --- P10b (2026-10-18): block time de Fuji incorporado al pipeline (38 scripts) ---
 # run_all.sh -> 38 scripts, 38 codigos de salida cero (ver baseline_verified/manifest.txt)
 measure_block_time.py EXIT 0
+# --- comparación byte a byte 2026-12-17T18:03:43Z contra verification/baseline_verified ---
+COMPARED 38 DIFFERENCES 0

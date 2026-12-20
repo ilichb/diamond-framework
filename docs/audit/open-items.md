@@ -113,7 +113,7 @@ el final, y este fichero los define:
 | ID nuevo | Qué es | Carril |
 |---|---|---|
 | `B-8` | extender el gate (lo que el plan llamaba `V-8`) | `R4`, re-seal-gated |
-| `B-9` | `SafeForkTest` se salta por diseño sin `FUJI_RPC_URL`: omisión explícita en docs | `L5` |
+| `B-9` | `SafeForkTest` se salta por diseño sin `FUJI_RPC_URL`: omisión explícita en docs; **ejecutado con RPC 2026-12-17 → test 1 passed / 0 skipped; suite 355/0/0 con RPC, 354/0/1 offline**, evidencia `docs/audit/evidence/2026-12-17-safefork-gap3.md` | `L5` |
 | `B-10` | getter de `MAX_NORM` (el límite está fijado por test, no legible on-chain) | `R4` |
 
 `B-8`…`B-10` no están en la tabla de `:677`; se pliegan en la próxima revisión
@@ -366,7 +366,7 @@ para los no asignados (30; `R5-1` contaba como `—` y pasó a `L5` al cerrarse 
 | B-6 | slash de liveness con token pausable/blacklisted | — |
 | B-7 | el docstring de `DeployCommon` llama «public, valueless» a anvil | `T1-M1` |
 | B-8 | extender el gate (antes `V-8`) | `T1-M4` |
-| B-9 | `SafeForkTest` se salta sin `FUJI_RPC_URL`: documentar la omisión | `L5` |
+| B-9 | `SafeForkTest` se salta sin `FUJI_RPC_URL`: documentado y ejecutado con RPC 2026-12-17 (suite 355/0/0 con RPC; 354/0/1 offline) | `L5` |
 | B-10 | getter de `MAX_NORM` | `T1-M4` |
 | R5-1 | el fondo del árbol keccak no coincidía entre contrato y data layer (`§3.7`) | `L5` — libre, cerrado 2026-10-28 |
 | R5-2 | el fixture duplicaba el nodo impar en vez de promocionarlo (`§3.7`) | `L5` — libre, cerrado 2026-10-28 |
@@ -570,9 +570,16 @@ Nada de esto se toca ahora. Van juntos en el próximo re-anclaje:
    denominador; el registro sí está sellado, así que borrar filas mueve el root).
 4. `G12`: que el gate compruebe que `anchor_root.sha256.ots` corresponde al root
    actual (hoy el OTS se comprueba a mano).
-5. G3 35/38: regenerar la comparación para las 38 salidas o declarar las 3 que no
-   cubre; el arreglo toca `run_all.sh`/`audit-gate.sh` y va con el re-anclaje.
+5. G3 35/38: **auditado 2026-12-17**. Las tres salidas no comparadas
+   (`m05_attack_model.py`, `read_fuji_gas.py`, `measure_block_time.py`) se
+   re-ejecutaron en un clon limpio y coinciden byte a byte con
+   `verification/baseline_verified/`; no hay drift. La limitación es del
+   historial/arnés: `G3` solo cuenta `DRIFT` y el log conserva 35/38. La
+   declaración ya está en `verification/README.md`. **2026-12-17:** opción 2
+   implementada en la rama (`run_all.sh --compare`, G3 exige
+   `COMPARED 38 DIFFERENCES 0`, corrida completa 38/38 con 0 diferencias);
+   el re-anclaje queda pendiente en P5. Plan:
+   `docs/audit/evidence/2026-12-17-determinism-p5-plan.md`.
 
 Fuera del re-anclaje, ya en carril libre: `deposit_check.py`, el lenguaje del
 README, el job de CI que re-ejecuta la suite y los escáneres informativos.
-
