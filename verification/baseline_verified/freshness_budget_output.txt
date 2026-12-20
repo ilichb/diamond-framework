@@ -1,0 +1,83 @@
+==============================================================================
+FRESHNESS COUNT BUDGET - CONTRACT SCOPE, ARITHMETIC, AND PER-LEAF NORM
+==============================================================================
+
+Provenance (parsed from the repository, not typed):
+  registry: integrations/avalanche/contracts/AVIPRegistry.sol
+    TENSOR_SIZE = 500, GAMMA_BPS = 1000, BPS_DENOMINATOR = 10000
+    gamma = 1000/10000 = 1/10, gamma * N = 50/1 = 50
+  manager:  integrations/avalanche/contracts/AVIPValidatorManager.sol
+    THETA = 1, CR_INF = 4/5, S_MIN = 1/5, THETA_R = 1/2
+  model:    integrations/avalanche/contracts/AVIPValidatorManager.sol (used for the per-leaf C_R / S_f*)
+
+1. WHAT THE DELIVERED CONTRACT CHECKS (source inspection)
+------------------------------------------------------------------------------
+  signature inputs: uint256 epoch, bytes32 root, uint256 statementRoot, uint32 changedEntries, bytes32 sourceChainId_, bytes32 formulaDigest_
+  [ok] bounded declared delta
+  [ok] genesis count exactly TENSOR_SIZE
+  [ok] declared count stored
+  [ok] no inclusion check in the commitment path
+  => the registry enforces only the declared count; it cannot recompute
+     the difference between the two stored roots. P-12 is open.
+  => no age/expiry/re-attestation field exists in the epoch record;
+     a fraud leaf left unchanged is never expired by this path (P-21).
+
+2. CONDITIONAL COUNT ARITHMETIC (POLICY ASSUMPTION)
+------------------------------------------------------------------------------
+  Assumption: the declared changedEntries is truthful and equals the
+  number of entries whose value differs between consecutive epochs.
+  Under fresh fraud inserted each epoch, after k epochs at most
+  min(gamma*k, 1) * N entries differ from epoch t; at most
+  min(gamma*N*k, N) entries can have changed at least once.
+
+    k    gamma*k min(gamma k,1) max changed entries     frac of tensor
+  ----------------------------------------------------------------
+    1     0.1000       0.1000          50.0000             0.1000
+    2     0.2000       0.2000         100.0000             0.2000
+    3     0.3000       0.3000         150.0000             0.3000
+    4     0.4000       0.4000         200.0000             0.4000
+    5     0.5000       0.5000         250.0000             0.5000
+    6     0.6000       0.6000         300.0000             0.6000
+    7     0.7000       0.7000         350.0000             0.7000
+    8     0.8000       0.8000         400.0000             0.8000
+    9     0.9000       0.9000         450.0000             0.9000
+   10     1.0000       1.0000         500.0000             1.0000
+   11     1.1000       1.0000         500.0000             1.0000
+   12     1.2000       1.0000         500.0000             1.0000
+
+  largest k with gamma*k < 1 = 9; first k with gamma*k >= 1 = 10
+  k = 9 and k = 10 are arithmetic points of the count expression, NOT a
+  bound on detection latency or fraud duration: the constraint says nothing
+  about a leaf that is published and then left unchanged (P-21).
+
+3. P0-06: FROBENIUS NORM VS PER-LEAF ADMISSION QUANTITY
+------------------------------------------------------------------------------
+  Example: 50 entries move from 0 to 1 (the other 450 stay 0).
+    ||T||_F = sqrt(50) = 7.071067811865
+    C_R(||T||_F) = 0.700880526  [NOT an admission quantity; withdrawn claim]
+  Admission prices the per-validator leaf r = T(i), certified as 0 <= r < 1:
+             r         C_R(r)        S_f*(r)    stake credit vs T=0
+    ----------------------------------------------------------------
+        0.5000       0.266667       0.733333               0.266667
+        0.7500       0.342857       0.657143               0.342857
+        0.9000       0.378947       0.621053               0.378947
+      r -> 1^-       0.400000       0.600000               0.400000
+  For every r < 1: C_R(r) < C_R(1) = 0.4 and S_f*(r) > 0.6.
+  If 50 distinct admitted leaves each approached r = 1, the aggregate
+  credit would be at most 50 * 0.4 = 20.0; the per-validator credit is
+  bounded by 0.4, not by C_R(||T||_F) = 0.70. The Frobenius norm is an
+  audit quantity (Section 3), not the argument of the admission C_R.
+
+==============================================================================
+VERIFICATION
+==============================================================================
+
+                               gamma*N (MAX_DELTA_ENTRIES) = 50.0         (expected)
+                                largest k with gamma*k < 1 = 9            (expected 9)
+                                 first k with gamma*k >= 1 = 10           (expected 10)
+                               ||T||_F for 50 entries at 1 = 7.071068     (expected 7.071068)
+                              C_R(||T||_F) [non-admission] = 0.700881     (expected 0.700881)
+                      C_R(1) [limit over certified domain] = 0.400000     (expected 0.4)
+                     S_f*(1) [limit over certified domain] = 0.600000     (expected 0.6)
+
+All assertions passed (deterministic rational arithmetic and source checks).

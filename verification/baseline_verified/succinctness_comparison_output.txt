@@ -36,7 +36,7 @@ Transmisión como field elements de 254 bits: 32 bytes por entrada
    Verificar Groth16 directo (constante)              206,000   constante
    Paso ecPairing k=4 aislado                         181,142   medido
    SNARK recursivo on-chain                           250,000   estimado
-   Verificar Bulletproofs directo (N=500)           6,500,000   estimado
+   Verificar Bulletproofs directo (N=500)           6,434,000   derivado
 
 5. VEREDICTO
 ------------------------------------------------------------------------------
@@ -45,7 +45,7 @@ Transmisión como field elements de 254 bits: 32 bytes por entrada
      - el paso ecPairing k=4 (181,142), y
      - el SNARK recursivo (250,000).
 
-   Solo la verificación directa de Bulletproofs (6,500,000)
+   Solo la verificación directa de Bulletproofs (6,434,000)
    es más cara que ingerir T; y ésa es precisamente la ruta que el
    paper descarta en favor de la recursión.
 

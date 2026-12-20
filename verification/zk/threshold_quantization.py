@@ -22,7 +22,7 @@ hermano fee_specification.py):
   - Theta = 1.0, VaR_tech = 0.2, C_R(x) = 0.8x/(1+x)  (fee_specification.py:37-43)
   - gas Groth16 en cadena ~206k                       (main.tex:500)
   - gas recursion ~250k                               (main.tex:534)
-  - Bulletproofs N=500: ~6.5M gas, 0.72 KB            (main.tex:526)
+  - Bulletproofs N=500: derived 6,434,000 gas, 1.22 KB (main.tex:558; M4a 1,248 B)
 
 Reproducibilidad: calculo determinista (aritmetica cerrada, sin Monte Carlo); no
 declara semilla ni tamano de muestra. El barrido de k es exhaustivo sobre K_GRID.
@@ -44,8 +44,8 @@ VAR_TECH = 0.2     # piso tecnico de stake (fee_specification.py:38)
 
 GAS_GROTH16_VERIFY = 206_000        # main.tex:500 ("~206k", constante)
 GAS_RECURSIVE = 250_000             # main.tex:534 ("~250k gas")
-GAS_BULLETPROOFS_N500 = 6_500_000   # main.tex:526 (verificacion O(N) off-chain)
-KB_BULLETPROOFS_N500 = 0.72         # main.tex:526 (tamano de prueba)
+GAS_BULLETPROOFS_N500 = 6_434_000   # derived: 2N*(6,142+292) for N=500 (main.tex:558)
+KB_BULLETPROOFS_N500 = 1.22         # M4a measured 1,248 B -> 1.22 KB; paper:558
 
 K_GRID = [1, 2, 4, 8, 16, 32, 64]
 

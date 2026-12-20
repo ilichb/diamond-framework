@@ -15,7 +15,7 @@ pragma solidity ^0.8.24;
 ///          commitment to the flattened tensor plus a Bulletproofs
 ///          inner-product argument.
 ///        - Direct on-chain Bulletproofs verification is rejected as too
-///          expensive (~6.5M gas at n = 500, ~31x a Groth16 verification).
+///          expensive (derived ~6.434M gas at n = 500 for the bare IPA, ~21x the installed-key Groth16 verification).
 ///        - The Bulletproofs verification is performed OFF-CHAIN and a
 ///          **recursive SNARK** attests to it. Only the recursive proof is
 ///          posted (~250k gas).

@@ -8,6 +8,8 @@ Verifica:
   3. Error de reconstruccion ||T - That||_F / ||T||_F para rank-(4,3,3)
      sobre 4 tipos de tensor
   4. Error vs rank (R1=R2=R3=R) para R=1..5
+  5. Ratio error/(||N||_F/||T||_F) sobre 200 sorteos (seeds 42..241)
+  6. Rank (4,5,5) sobre el tensor blocky sin ruido (mismo sorteo que la fila)
 
 Parametros:
   - (C,D,H) = (20,5,5)
@@ -62,6 +64,14 @@ def reconstruct(G, factors):
     return T_hat
 
 
+def generate_blocky_clean(rng):
+    """Clean blocky tensor (mode-C community structure, K = 3 clusters)."""
+    n_clusters = 3
+    cluster_ids = rng.integers(0, n_clusters, size=C)
+    profiles = rng.random((n_clusters, D, H)) - 0.5
+    return profiles[cluster_ids]
+
+
 def generate_tensor(scenario, rng):
     if scenario == "random_uniform":
         return rng.random((C, D, H)) - 0.5
@@ -78,10 +88,7 @@ def generate_tensor(scenario, rng):
         T = generate_tensor("low_rank_clean", rng)
         return T + rng.normal(0, 0.05, T.shape)
     elif scenario == "blocky":
-        n_clusters = 3
-        cluster_ids = rng.integers(0, n_clusters, size=C)
-        profiles = rng.random((n_clusters, D, H)) - 0.5
-        T = profiles[cluster_ids]
+        T = generate_blocky_clean(rng)
         return T + 0.05 * rng.normal(0, 1, T.shape)
     else:
         raise ValueError(f"Unknown scenario: {scenario}")
@@ -119,16 +126,24 @@ def main():
     print("with zero mean. Non-zero mean introduces a rank-1 DC")
     print("component that dominates the reconstruction.")
     print()
-    print("Note: blocky tensors have community structure in mode C,")
-    print("not low-rank structure. HOSVD does not capture block")
-    print("structure; the error at rank (4,3,3) is dominated by")
-    print("truncation of modes 1 and 2, not by noise.")
+    print("Note: blocky tensors have community structure in mode C")
+    print("with mode-0 rank at most K=3<R1=4; the mode-C structure")
+    print("is captured, and the error at (4,3,3) is dominated by")
+    print("truncating modes D and H to 3 (both have rank 5).")
     print()
     print(f"{'Scenario':<20} {'||T||_F':>12} {'||T-That||_F':>15} "
           f"{'rel error':>12}")
     print("-" * 80)
+    T_blocky_clean = None
+    T_blocky_noisy = None
     for scenario in scenarios:
-        T = generate_tensor(scenario, rng)
+        if scenario == "blocky":
+            T_blocky_clean = generate_blocky_clean(rng)
+            T_blocky_noisy = (T_blocky_clean
+                              + 0.05 * rng.normal(0, 1, T_blocky_clean.shape))
+            T = T_blocky_noisy
+        else:
+            T = generate_tensor(scenario, rng)
         G, factors = hosvd(T, [R1, R2, R3])
         T_hat = reconstruct(G, factors)
         err = compute_error(T, T_hat)
@@ -152,6 +167,59 @@ def main():
     print()
 
     print("=" * 80)
+    print("ROBUSTNESS: 200 DRAWS OF error / (||N||_F / ||T||_F)")
+    print("=" * 80)
+    print("N_DRAWS = 200; seeds = 42 + draw (42..241); noise sigma = 0.05;")
+    print("ratio = epsilon / (||N||_F / ||T||_F), rank = (4,3,3).")
+    ratios = []
+    for draw in range(200):
+        draw_rng = np.random.default_rng(RNG_SEED + draw)
+        T_clean = generate_tensor("low_rank_clean", draw_rng)
+        N = draw_rng.normal(0, 0.05, T_clean.shape)
+        T = T_clean + N
+        G, factors = hosvd(T, [R1, R2, R3])
+        T_hat = reconstruct(G, factors)
+        err = compute_error(T, T_hat)
+        nsr = np.linalg.norm(N) / np.linalg.norm(T)
+        ratios.append(err / nsr)
+    ratios = np.array(ratios)
+    print(f"ratio min = {ratios.min():.6f}, max = {ratios.max():.6f}, "
+          f"mean = {ratios.mean():.6f}")
+    print(f"reported to 3 decimals: [{ratios.min():.3f}, {ratios.max():.3f}], "
+          f"mean {ratios.mean():.3f}")
+    print(f"draws with ratio >= 1: {int((ratios >= 1).sum())} / {len(ratios)}")
+    print()
+
+    print("=" * 80)
+    print("CLEAN BLOCKY TENSOR AT RANK (4,5,5) (same draw as the blocky row)")
+    print("=" * 80)
+    print("Note: the table row above is the noisy blocky tensor; the clean")
+    print("blocky tensor of the same draw has mode-0 rank 3 (< R1=4) and")
+    print("modes D and H of rank 5.")
+    print()
+    for n in range(3):
+        s = np.linalg.svd(unfold(T_blocky_clean, n), compute_uv=False)
+        rank_n = int((s > 1e-10 * s[0]).sum())
+        top = " ".join(f"{v:.4f}" for v in s[:6])
+        print(f"mode {n}: singular values (top 6) = {top}; numerical rank = {rank_n}")
+    print()
+    G, factors = hosvd(T_blocky_clean, [R1, R2, R3])
+    T_hat = reconstruct(G, factors)
+    err_clean_433 = compute_error(T_blocky_clean, T_hat)
+    G, factors = hosvd(T_blocky_clean, [4, 5, 5])
+    T_hat = reconstruct(G, factors)
+    err_clean_455 = compute_error(T_blocky_clean, T_hat)
+    G, factors = hosvd(T_blocky_noisy, [4, 5, 5])
+    T_hat = reconstruct(G, factors)
+    err_noisy_455 = compute_error(T_blocky_noisy, T_hat)
+    print(f"clean blocky rel error at (4,3,3) = {err_clean_433*100:.4f}%")
+    print(f"clean blocky rel error at (4,5,5) = {err_clean_455:.6e} ("
+          f"{'< 1e-14' if err_clean_455 < 1e-14 else '>= 1e-14'})")
+    print(f"noisy blocky rel error at (4,5,5) = {err_noisy_455*100:.4f}% "
+          f"(residual noise)")
+    print()
+
+    print("=" * 80)
     print("CONCLUSION")
     print("=" * 80)
     print()
@@ -161,12 +229,14 @@ def main():
     print("     - random (zero mean): large, ~85%")
     print("     - low-rank clean:     0%")
     print("     - low-rank noisy:     ~ ||noise||_F / ||T||_F")
-    print("     - blocky:             ~53% (block structure not")
-    print("                            captured by HOSVD)")
+    print("     - blocky:             ~53% at (4,3,3); noiseless tensor")
+    print("                            reconstructs to machine precision at (4,5,5)")
     print("  4. Tucker is used for storage and transmission, not for")
     print("     security. Soundness is provided by the ZK proof")
     print("     (Section 4) and the modularity-based collusion test")
     print("     (Section 5).")
+    print("  5. Low-rank noisy ratio over 200 draws (seeds 42..241):")
+    print("     [0.848, 0.938], mean 0.892; no draw reaches 1.")
     print()
     print("=" * 80)
 

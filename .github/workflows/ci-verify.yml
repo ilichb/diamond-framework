@@ -5,7 +5,7 @@
 #
 # La comparacion fuerte es contra `verification/output_manifest.sha256`, que es
 # el par 2 del ancla: primero se verifica el baseline committed contra el sello
-# y despues se comparan las 38 salidas nuevas por sha256. No se compara solo
+# y despues se comparan las 41 salidas nuevas por sha256. No se compara solo
 # contra `baseline_verified/`, que no esta sellado.
 #
 # Los dos scripts de Fuji del catalogo son offline: `read_fuji_gas.py` lee los
@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   reproduce:
-    name: Reproducir 38 salidas contra output_manifest.sha256
+    name: Reproducir 41 salidas contra output_manifest.sha256
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -83,7 +83,8 @@ jobs:
           done < verification/output_manifest.sha256
 
           echo "compared $n outputs against the seal"
-          [ "$n" -eq 38 ] || { echo "EXPECTED 38, got $n"; fail=1; }
+          expected=$(awk '!/^#/ && $1 == "scripts" {print $2}' verification/count_manifest.txt)
+          [ "$n" -eq "${expected:-41}" ] || { echo "EXPECTED ${expected:-41}, got $n"; fail=1; }
           exit "$fail"
 
   security:

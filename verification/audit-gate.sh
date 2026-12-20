@@ -76,7 +76,7 @@ else
     emit G2 FAIL "EXIT 0 = ${G2:-0}/${want} (manifiesto; esperado: todos)"
 fi
 
-# ---- G3: Reproducibilidad (cobertura 38 y 0 DRIFT) --------------------------
+# ---- G3: Reproducibilidad (cobertura = scripts del manifiesto y 0 DRIFT) ----
 # Definicion: grep -c "DRIFT" "${EVID}" == 0, y una linea
 # "COMPARED 38 DIFFERENCES 0" que acredite que la comparación cubre las 38
 # salidas. Un "COMPARED 35" historico no satisface la cobertura.
@@ -88,13 +88,14 @@ fi
 # por G2 (que tambien cae a 0/${want}), pero G2 podria relajarse a un ratio y
 # entonces G3 seria un PASS falso.
 G3="$(count 'DRIFT' "${EVID}")"
-G3C="$(count 'COMPARED 38 DIFFERENCES 0' "${EVID}")"
+G3_EXPECTED="COMPARED ${want} DIFFERENCES 0"
+G3C="$(count "${G3_EXPECTED}" "${EVID}")"
 if [ ! -s "${EVID}" ]; then
     emit G3 FAIL "log de evidencia ausente o vacio: ${EVID}"
 elif [ "${G3C:-0}" -lt 1 ]; then
-    emit G3 FAIL "sin COMPARED 38 DIFFERENCES 0 (cobertura 35/38 o incompleta)"
+    emit G3 FAIL "sin ${G3_EXPECTED} (cobertura ${want} o incompleta)"
 elif [ "${G3:-0}" -eq 0 ]; then
-    emit G3 PASS "COMPARED 38 DIFFERENCES 0; lineas DRIFT = 0"
+    emit G3 PASS "${G3_EXPECTED}; lineas DRIFT = 0"
 else
     emit G3 FAIL "lineas DRIFT = ${G3}"
 fi

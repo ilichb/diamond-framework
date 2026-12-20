@@ -17,7 +17,7 @@ with G the gain if undetected, L the loss if detected and q the per-epoch
 detection probability. The delivered step convention (paper lines 999-1000) is
 q = 1 whenever an auditor is active; what this script adds is that under the
 *declared* quantities the detection latency k, in epochs, is the binding
-parameter, and the freshness parameter gamma bounds it from the other side.
+parameter. The freshness parameter gamma does not bound it (P-21): `freshness_window()` below is only the arithmetic horizon `gamma*k < 1`, not a fraud-lifetime bound.
 
 The declared model, term by term:
 
@@ -238,7 +238,7 @@ def main():
     print("=" * 78)
     print()
     print("{:<44} = {:<11} (expected {})".format(
-        "freshness window (gamma*k < 1)",
+        "gamma*k < 1 count arithmetic (not a fraud-lifetime bound; P-21)",
         "{} epochs".format(window), "9 epochs"))
     print("{:<44} = {:<11} (expected 0.200000)".format(
         "S_f*(r) -> S_MIN, unfloored at r = 1e9",
@@ -262,7 +262,7 @@ def main():
         "ratio L/G at the worst-case type (k=1)",
         "{:.6f}".format(float(loss(R_REF) / (OMEGA_MAX * ref_ds)))))
     print("{:<44} = {:<11} (expected True)".format(
-        "k_be(0.10, omega=0.01) exceeds the window",
+        "k_be(0.10, omega=0.01) exceeds the gamma*k<1 horizon",
         "{}".format(k_break_even(F(1, 10), OMEGA_MIN, R_REF) > window)))
     print()
 

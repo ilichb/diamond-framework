@@ -1,0 +1,128 @@
+==============================================================================
+BOOTSTRAP REPUTATION MODEL COMPARISON — REFERENCE & SELECTION PROCESSES
+==============================================================================
+
+RNG_SEED=42, N_SEEDS=100 (seeds 42..141), N_EPOCHS=500, N_MAX=100, N_INIT=10
+ENTRY_RATE=0.03, THETA=1.0, VAR_TECH=0.2, G_GAIN=0.01, DELTA_REF=0.015
+selection process: sigma=0.7, persistence=0.95, innovation_sd=0.1
+reference process: genesis_activity=1.0, entrant_sigma=0.5, no AR(1)
+model constants: K=1.0, gamma=0.5, a_min=0.5
+
+==============================================================================
+1. REPRODUCTION OF THE COMMITTED OUTPUTS
+==============================================================================
+
+1a. compare_reputation_models.py configuration
+    process=selection (sigma_a=0.7, log-AR(1)=0.95), mu=0.05,
+    seed 42, six models. Expected: committed output file.
+    model            corr   R_mean    R_std     Gini  S_f_red  match
+    lineal         0.1128   0.9926   0.0040   0.0021   0.3987     OK
+    decreciente    0.1015   0.8329   0.0146   0.0098   0.3638     OK
+    net_gain       0.7599   0.1638   0.0282   0.0982   0.1122     OK
+    michaelis      0.0816   0.9053   0.0166   0.0100   0.3805     OK
+    power          0.0914   0.9914   0.0033   0.0017   0.3984     OK
+    threshold      0.1076   0.9227   0.0349   0.0206   0.3855     OK
+    -> matches compare_reputation_models_output.txt at 4 decimals: OK
+
+1b. simulate_bootstrap_net_gain.py configuration (net_gain)
+    process=reference (sigma_a=0.5, fixed activity after entry),
+    g=0.01, delta=0.015, seed 42. Expected: committed output file.
+    corr(a,R) = 0.981538   (not printed by the committed script)
+    R_mean    = 0.393574   (committed: 0.3936)
+    R_std     = 0.088921   (not printed by the committed script)
+    Gini      = 0.128313   (committed: 0.1283)
+    S_f mean  = 0.776446   (committed: 0.7764)
+    R_max     = 0.597588   (committed: 0.5976)
+    -> matches simulate_bootstrap_net_gain_output.txt at 4 decimals: OK
+
+1c. sweep_net_gain.py configuration (net_gain at delta/g=1.5)
+    process=selection, g=0.01, mu=0.015, seeds 42..46 (N_SEEDS=5).
+    per-seed R_std = [0.039299, 0.042856, 0.041621, 0.044937, 0.043284]
+    expected       = [0.039299, 0.042856, 0.041621, 0.044937, 0.043284]   (r_std_specification_output.txt)
+    5-seed mean: corr=0.6352 (committed 0.6352), R_mean=0.4061 (0.4061), R_std=0.0424 (0.0424), Gini=0.0586 (0.0586), S_f_red=0.2303 (0.2303)
+    -> matches sweep_net_gain_output.txt at 4 decimals: OK
+
+==============================================================================
+2. CONSISTENT SIX-RULE COMPARISON AT THE REFERENCE OPERATING POINT
+==============================================================================
+
+    g=0.01, delta=0.015 (delta/g=1.50), N_MAX=100, N_INIT=10, T=500, entry=0.03
+    N_SEEDS=100, seeds=42..141, CI95 = mean +/- 1.96*SE across seeds (ddof=1)
+
+------------------------------------------------------------------------------
+PROCESS = selection  (activity LogNormal(0,0.7) at entry + log-AR(1) 0.95)
+------------------------------------------------------------------------------
+model                 corr_mean                CI95 corr_s42   R_std    Gini  S_f_red  R_mean   R_max
+lineal (saturating)      0.0898 [ 0.0711, 0.1086]   0.1128  0.0055  0.0026   0.3987  0.9920  0.9984
+decreciente              0.1058 [ 0.0867, 0.1250]   0.1015  0.0169  0.0111   0.3636  0.8316  0.8661
+net_gain                 0.5850 [ 0.5717, 0.5983]   0.6352  0.0440  0.0604   0.2311  0.4085  0.5324
+michaelis                0.0610 [ 0.0425, 0.0796]   0.0816  0.0207  0.0115   0.3807  0.9038  0.9346
+power                    0.0516 [ 0.0334, 0.0699]   0.0914  0.0047  0.0021   0.3984  0.9910  0.9962
+threshold                0.1244 [ 0.1049, 0.1440]   0.1076  0.0403  0.0235   0.3849  0.9190  0.9815
+
+------------------------------------------------------------------------------
+PROCESS = reference  (genesis a=1.0, entrants LogNormal(0,0.5), fixed after entry)
+------------------------------------------------------------------------------
+model                 corr_mean                CI95 corr_s42   R_std    Gini  S_f_red  R_mean   R_max
+lineal (saturating)      0.5780 [ 0.5675, 0.5885]   0.7070  0.0441  0.0189   0.3985  0.9736  1.0000
+decreciente              0.8505 [ 0.8443, 0.8567]   0.9027  0.0699  0.0467   0.3629  0.8157  0.9396
+net_gain                 0.9610 [ 0.9582, 0.9638]   0.9815  0.1059  0.1462   0.2288  0.4058  0.6865
+michaelis                0.7494 [ 0.7409, 0.7579]   0.8216  0.0624  0.0364   0.3813  0.8912  0.9751
+power                    0.6393 [ 0.6270, 0.6516]   0.7279  0.0155  0.0073   0.3984  0.9863  0.9998
+threshold                0.6737 [ 0.6638, 0.6837]   0.7925  0.2973  0.1888   0.3821  0.7724  1.0000
+
+==============================================================================
+3. FOUR DIAGNOSTIC PREDICATES OF compare_reputation_models.py
+==============================================================================
+
+    R_std > 0.05; Gini < 0.30; S_f_reduction > 0.10; corr(a,R) > 0.50
+    evaluated on the 100-seed means at g=0.01, delta=0.015.
+
+    process=selection
+      lineal       R_std=N Gini=Y S_f_red=Y corr=N -> 2/4
+      decreciente  R_std=N Gini=Y S_f_red=Y corr=N -> 2/4
+      net_gain     R_std=N Gini=Y S_f_red=Y corr=Y -> 3/4
+      michaelis    R_std=N Gini=Y S_f_red=Y corr=N -> 2/4
+      power        R_std=N Gini=Y S_f_red=Y corr=N -> 2/4
+      threshold    R_std=N Gini=Y S_f_red=Y corr=N -> 2/4
+
+    process=reference
+      lineal       R_std=N Gini=Y S_f_red=Y corr=Y -> 3/4
+      decreciente  R_std=Y Gini=Y S_f_red=Y corr=Y -> 4/4
+      net_gain     R_std=Y Gini=Y S_f_red=Y corr=Y -> 4/4
+      michaelis    R_std=Y Gini=Y S_f_red=Y corr=Y -> 4/4
+      power        R_std=N Gini=Y S_f_red=Y corr=Y -> 3/4
+      threshold    R_std=Y Gini=Y S_f_red=Y corr=Y -> 4/4
+
+==============================================================================
+4. SUMMARY (exact values for the correction dossier)
+==============================================================================
+
+    Where the old figures come from:
+      0.7599 = compare_reputation_models.py, net_gain, selection process,
+               MU_NET=0.05 (mu/g=5), seed 42 (R_std=0.0282).
+      0.0816..0.1128 = the other five rules in the same run:
+               michaelis 0.0816, power 0.0914, decreciente 0.1015,
+               threshold 0.1076, lineal 0.1128.
+
+    Reference bootstrap process (simulate_bootstrap_net_gain.py),
+    g=0.01, delta=0.015, seed 42:
+      corr(a,R) = 0.981538   (100-seed mean 0.9610, CI95 [0.9582,0.9638])
+      the other five rules, 100-seed means: lineal 0.5780, decreciente 0.8505, michaelis 0.7494, power 0.6393, threshold 0.6737
+
+    Selection experiment at the reference operating point (g=0.01,
+    delta=0.015), 100-seed means:
+      lineal (saturating)   corr=0.0898 CI95 [0.0711,0.1086] seed42=0.1128
+      decreciente           corr=0.1058 CI95 [0.0867,0.1250] seed42=0.1015
+      net_gain              corr=0.5850 CI95 [0.5717,0.5983] seed42=0.6352   <-- only rule above 0.5
+      michaelis             corr=0.0610 CI95 [0.0425,0.0796] seed42=0.0816
+      power                 corr=0.0516 CI95 [0.0334,0.0699] seed42=0.0914
+      threshold             corr=0.1244 CI95 [0.1049,0.1440] seed42=0.1076
+
+    Note: net_gain R_std (selection, 100-seed mean) = 0.0440, below the script's 0.05 heuristic;
+    the 5-seed sweep value is 0.0424. The heuristic is not the declared
+    selection rule.
+
+==============================================================================
+END
+==============================================================================
