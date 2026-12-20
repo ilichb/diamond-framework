@@ -1823,3 +1823,25 @@ dio cobertura OK (2 documentos, 1,315 claims; registro de 1,333 filas). X5 pasa
 sin IDs duplicados y el CSV quedó en LF. El `.ots` se selló con `ots stamp`;
 `ots verify` solo falla por confirmación pendiente de Bitcoin. Los roots anteriores
 se conservan en `verification/ots-history/`; no se reescriben.
+
+## R-23 — v0.3.1 corrected evidence and manuscript: final root (pending Bitcoin)
+
+| campo | valor |
+|---|---|
+| Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
+| SHA-256 del artefacto | `09e032d1658ddc2774d37258c1af2b317c5b5ce313597abce2c86c8f57f5b873` |
+| `audit_manifest.sha256` | sello UTC `2026-12-20T23:19:21Z`; HEAD anclado `8384ffb65f49412403a76d32f778324e58dcd99b`; SHA-256 `80247aca539a2e03cb421082e0b553076f2df3276f90eaab49286653a73a4419` |
+| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (910 bytes, sha256 `c8112ae7d209f9b570a416f559970f12f1dd62267ea4dd3e627ceab3d87edb64`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
+| Recibo anterior | `verification/ots-history/anchor_root-085304e2.sha256.ots` (875 B; root v0.3.0 `085304e2…`) |
+| `ots verify` | pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| PDF | `docs/paper/releases/diamond-framework-2026-12-20.pdf`, 50 páginas, 681422 bytes, sha256 `eb6d9a9146541c53c4ef7d2772ea6a6de3946a33d20c16b50130d9269b781d6e` |
+| Fuente | `docs/paper/main.tex`, 199338 bytes, sha256 `d2e2b32dada8be8bd2a7463de7f4da82dedba37246fdf39e0d65150ee7af1a57` |
+
+El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
+`--check`: 41/41 outputs, 11/11 pares, HEAD anclado `8384ffb`. `dgate check`:
+**PASS=17 FAIL=0 SKIP=0**; `dgate numbers`: cobertura OK (2 documentos, 1,591
+claims; registro de 1,591 filas). El `.ots` se selló con `ots stamp`; `ots verify`
+solo falla por confirmación pendiente de Bitcoin. El ancla anterior `085304e2…`
+(v0.3.0) se conserva en el historial; no se reescribe. v0.3.0 nunca se depositó
+en Zenodo; su DOI 25340637 fue eliminado. Este es el primer root de v0.3.1,
+antes de la publication del release.

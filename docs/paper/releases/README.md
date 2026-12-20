@@ -54,7 +54,7 @@ derivable, not memorized:
   `main.tex` sha256 `d2e2b32dada8be8bd2a7463de7f4da82dedba37246fdf39e0d65150ee7af1a57`.
 - Notes: [`v0.3.1-notes.md`](v0.3.1-notes.md); deposit checklist:
   [`v0.3.1-zenodo-deposit.md`](v0.3.1-zenodo-deposit.md).
-- Anchor: `[[ANCHOR_ROOT]]` (11 pairs, [[ANCHOR_TS]]); OTS: [[OTS_PENDING]] `PendingAttestation`, [[OTS_BTC]] Bitcoin confirmations. No external audit, mainnet or ceremony key is claimed.
+- Anchor: `09e032d1658ddc2774d37258c1af2b317c5b5ce313597abce2c86c8f57f5b873` (11 pairs, 2026-12-20T23:19:21Z); OTS: 4 `PendingAttestation`, 0 Bitcoin confirmations. No external audit, mainnet or ceremony key is claimed.
 - **v0.3.0** was a GitHub pre-release only; never deposited; DOI 25340637 abandoned and superseded.
 
 ## Publication status (v0.2.3)
