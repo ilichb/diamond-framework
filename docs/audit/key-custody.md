@@ -12,3 +12,5 @@ full history, 561 commits, 2026-12-14, 42 `generic-api-key` findings classified 
 non-secret after derivation and targeted search. That record is not a claim about
 exposure outside the repository (chats, terminals, logs, CI systems or credentials
 outside git), and it is not a claim of "no incident".
+
+The exposure of the old deployer key outside the repository remains **not verified**.

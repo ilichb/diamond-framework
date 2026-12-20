@@ -305,7 +305,7 @@ Two licenses, because the code and the paper are reused differently:
 
 ## Citation
 
-**v0.3.0 (2026-12-18) is the current manuscript; Zenodo deposit pending by the
+**v0.3.0 (2026-12-19) is the current manuscript; Zenodo deposit pending by the
 author:** [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637).
 The artifact of record will be the frozen PDF under
 [`docs/paper/releases/`](docs/paper/releases) together with the `main.tex` it was
@@ -332,7 +332,7 @@ paper.
 also stay citable. v0.2.1 was a GitHub Release that was never deposited; v0.2.0 was
 tagged without a release and must not be cited.
 
-- v0.3.0 (2026-12-18): [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637) — **current, deposit pending**
+- v0.3.0 (2026-12-19): [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637) — **current, deposit pending**
 - v0.2.3 (2026-11-03): [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553) — superseded, still citable
 - v0.2.2 (2026-10-25): [10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484) — superseded, still citable
 - v0.1.0 (2026-10-12): [10.5281/zenodo.23268374](https://doi.org/10.5281/zenodo.23268374) — superseded, still citable
