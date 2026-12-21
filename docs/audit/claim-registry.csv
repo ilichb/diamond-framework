@@ -1267,9 +1267,9 @@ id,line,section,token,class,verified,evidence
 1236,520,Freshness as Second Line of Defense,0.70,EMPIR,see source,main.tex:1082; verification/mechanism/m05_attack_model.py
 1296,555,Summary of the Section,0.76,ANALIT,in-text,in-text: main.tex:1225
 686,560,Summary of the Section,10,ANALIT,in-text,in-text: main.tex:322
-1891,632,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
-1892,632,F-log F-022,"181,142",REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
-1950,122,Paper,2558.2,EMPIR,in-text,in-text: main.tex:122
+1891,634,F-log F-022,4,REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1892,634,F-log F-022,"181,142",REF,F-022,F-022; verification/mechanism/m05_attack_model.py; verification/fuji/fixtures/block_times_59670000_59670099.json; verification/baseline_verified/m05_attack_model_output.txt; verification/fuji/measure_block_time.py
+1950,122,Paper,2558.0,EMPIR,in-text,in-text: main.tex:122
 1951,122,Paper,42.6,EMPIR,in-text,in-text: main.tex:122
 1952,122,Paper,41,EMPIR,in-text,in-text: main.tex:122
 1953,122,Paper,75.4,EMPIR,in-text,in-text: main.tex:122
@@ -1403,7 +1403,7 @@ id,line,section,token,class,verified,evidence
 2081,1276,Paper,41,EMPIR,in-text,in-text: main.tex:1276
 2082,1278,Paper,27,EMPIR,in-text,in-text: main.tex:1278
 2083,1299,Paper,60,EMPIR,in-text,in-text: main.tex:1299
-2084,1311,Paper,2558.2,EMPIR,in-text,in-text: main.tex:1311
+2084,1311,Paper,2558.0,EMPIR,in-text,in-text: main.tex:1311
 2085,1311,Paper,42.6,EMPIR,in-text,in-text: main.tex:1311
 2086,1311,Paper,41,EMPIR,in-text,in-text: main.tex:1311
 2087,1311,Paper,75.4,EMPIR,in-text,in-text: main.tex:1311
@@ -1580,13 +1580,13 @@ id,line,section,token,class,verified,evidence
 2258,597,Audit,5,REF,in-text,in-text: numerical-verification.md:597
 2259,597,Audit,50.5160,REF,in-text,in-text: numerical-verification.md:597
 2260,598,Audit,12.9907,REF,in-text,in-text: numerical-verification.md:598
-2261,602,Audit,200,REF,in-text,in-text: numerical-verification.md:602
-2262,607,Audit,"100,000",REF,in-text,in-text: numerical-verification.md:607
-2263,615,Audit,0.0000,REF,in-text,in-text: numerical-verification.md:615
-2264,616,Audit,9.99,REF,in-text,in-text: numerical-verification.md:616
-2265,617,Audit,0.0002,REF,in-text,in-text: numerical-verification.md:617
-2266,617,Audit,0.05,REF,in-text,in-text: numerical-verification.md:617
-2267,617,Audit,2.0,REF,in-text,in-text: numerical-verification.md:617
-2268,619,Audit,"0,1",REF,in-text,in-text: numerical-verification.md:619
-2269,623,Audit,"100,000",REF,in-text,in-text: numerical-verification.md:623
-2270,630,Audit,2,REF,in-text,in-text: numerical-verification.md:630
+2261,604,Audit,200,REF,in-text,in-text: numerical-verification.md:604
+2262,609,Audit,"100,000",REF,in-text,in-text: numerical-verification.md:609
+2263,617,Audit,0.0000,REF,in-text,in-text: numerical-verification.md:617
+2264,618,Audit,9.99,REF,in-text,in-text: numerical-verification.md:618
+2265,619,Audit,0.0002,REF,in-text,in-text: numerical-verification.md:619
+2266,619,Audit,0.05,REF,in-text,in-text: numerical-verification.md:619
+2267,619,Audit,2.0,REF,in-text,in-text: numerical-verification.md:619
+2268,621,Audit,"0,1",REF,in-text,in-text: numerical-verification.md:621
+2269,625,Audit,"100,000",REF,in-text,in-text: numerical-verification.md:625
+2270,632,Audit,2,REF,in-text,in-text: numerical-verification.md:632

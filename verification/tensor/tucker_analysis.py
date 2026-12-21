@@ -213,8 +213,11 @@ def main():
     T_hat = reconstruct(G, factors)
     err_noisy_455 = compute_error(T_blocky_noisy, T_hat)
     print(f"clean blocky rel error at (4,3,3) = {err_clean_433*100:.4f}%")
-    print(f"clean blocky rel error at (4,5,5) = {err_clean_455:.6e} ("
-          f"{'< 1e-14' if err_clean_455 < 1e-14 else '>= 1e-14'})")
+    if err_clean_455 < 1e-14:
+        print("clean blocky rel error at (4,5,5) = < 1e-14 "
+              "(machine precision; platform-dependent at the 1e-15 level)")
+    else:
+        print(f"clean blocky rel error at (4,5,5) = {err_clean_455:.6e} (>= 1e-14)")
     print(f"noisy blocky rel error at (4,5,5) = {err_noisy_455*100:.4f}% "
           f"(residual noise)")
     print()

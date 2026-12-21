@@ -30,7 +30,7 @@ q99_standard_error.py                       0       0.07          1006
 bipartite_power.py                          0      51.61          1698
 heavy_tail_n5000.py                         0    1051.10          2287
 heavy_tail_scaled_clique.py                 0     878.59          2781
-tucker_analysis.py                          0       0.20          4219
+tucker_analysis.py 0 0.02 4263
 simulate_data_layer_v3.py                   0       0.09          2051
 attacker_profit_analytical.py               0       0.66          2543
 compare_reputation_models.py                0       0.16          3373

@@ -119,7 +119,7 @@ The paper is accompanied by a public repository containing:
 \item The paper source (\spath{docs/paper/main.tex}).
 \end{itemize}
 
-Every claim backed by a script, a benchmark, or a log entry can be traced to that source. The commands to reproduce the claims are listed in \spath{verification/README.md}. The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.2~s (42.6~min) for the 41 scripts, with the two heavy-tailed recalibrations accounting for 75.4\% of the total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s); the component table (Table~\ref{tab:runtime}) is an indicative 2020-era desktop estimate, not the current cost. The contract-test evidence is in \spath{docs/audit/test-registry/} and \spath{docs/audit/evidence/}; the machine-checked algebraic models are in the separate public repository \texttt{ilichb/diamond-lean}.
+Every claim backed by a script, a benchmark, or a log entry can be traced to that source. The commands to reproduce the claims are listed in \spath{verification/README.md}. The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.0~s (42.6~min) for the 41 scripts, with the two heavy-tailed recalibrations accounting for 75.4\% of the total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s); the component table (Table~\ref{tab:runtime}) is an indicative 2020-era desktop estimate, not the current cost. The contract-test evidence is in \spath{docs/audit/test-registry/} and \spath{docs/audit/evidence/}; the machine-checked algebraic models are in the separate public repository \texttt{ilichb/diamond-lean}.
 
 \section{Reputation Dynamics}
 \label{sec:reputation}
@@ -1308,7 +1308,7 @@ All others & $< 5$ s each \\
 \end{tabular}
 \end{table}
 
-The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.2~s (42.6~min) for the 41 scripts; the two heavy-tailed recalibrations account for 75.4\% of that total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s), and \spath{recalibrate_top.py} takes 59.8~s. The table above is the indicative 2020-era desktop estimate, not the current cost; the manifest run is not a single-core measurement, because \spath{heavy_tail_scaled_clique.py} parallelises over the available cores.
+The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.0~s (42.6~min) for the 41 scripts; the two heavy-tailed recalibrations account for 75.4\% of that total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s), and \spath{recalibrate_top.py} takes 59.8~s. The table above is the indicative 2020-era desktop estimate, not the current cost; the manifest run is not a single-core measurement, because \spath{heavy_tail_scaled_clique.py} parallelises over the available cores.
 
 \subsection{On-Chain Gas Costs}
 \label{subsec:evalgas}

@@ -101,7 +101,7 @@ which is committed in git but is not one of the eleven files in the anchor:
 
     ver=verification/baseline_verified          # OUT_DIR of run_all.sh (durable run)
     awk 'NR>1{printf "%-34s %9.2f\n", $1,$3}' $ver/manifest.txt | sort -k2 -nr | head
-    awk 'NR>1{s+=$3} END{printf "total %.1f s\n", s}' $ver/manifest.txt    # total 2558.2 s (41 scripts, 2026-12-20)
+    awk 'NR>1{s+=$3} END{printf "total %.1f s\n", s}' $ver/manifest.txt    # total 2558.0 s (41 scripts, 2026-12-20)
 
 Drift against the table is real, and mostly toward being faster:
 `recalibrate_top.py` ~10 min → 59.75 s, `calibration_modularity.py` ~400 s

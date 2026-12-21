@@ -59,7 +59,7 @@ mode 1: singular values (top 6) = 4.0736 3.5566 2.6726 2.2603 1.6352; numerical 
 mode 2: singular values (top 6) = 4.3218 3.3568 2.6226 2.1485 1.6520; numerical rank = 5
 
 clean blocky rel error at (4,3,3) = 50.5160%
-clean blocky rel error at (4,5,5) = 9.435952e-16 (< 1e-14)
+clean blocky rel error at (4,5,5) = < 1e-14 (machine precision; platform-dependent at the 1e-15 level)
 noisy blocky rel error at (4,5,5) = 12.9907% (residual noise)
 
 ================================================================================

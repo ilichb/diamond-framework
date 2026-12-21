@@ -594,9 +594,11 @@ claim that fails its test is corrected or removed, not quietly reworded.
   200-draw ratio is `[0.847899, 0.938071]`, mean `0.891842` (rounding
   `[0.848, 0.938]`, `0.892`); a single sequential stream would give
   `[0.8286, 0.9605]`, so the protocol is now declared. The clean blocky tensor
-  gives `9.435952e-16` at `(4,5,5)` and `50.5160%` at `(4,3,3)`; the noisy
-  blocky tensor gives `12.9907%` at `(4,5,5)`. The old output lacked the loop
-  and the case.
+  gives `< 1e-14` at `(4,5,5)` and `50.5160%` at `(4,3,3)`; the noisy
+  blocky tensor gives `12.9907%` at `(4,5,5)`. The raw machine-epsilon value is
+  platform-dependent at the 1e-15 level (9.235055e-16 on the CI runner,
+  9.435952e-16 locally; both `< 1e-14`); the output prints only the bound.
+  The old output lacked the loop and the case.
 - **Resolution:** `tucker_analysis.py` now emits both; §3.3, Table 3.1 and the
   §3 summary use the declared protocol; the attribution is corrected.
 - **Sample:** `N = 200`, seeds 42-241; output in
