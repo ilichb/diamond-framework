@@ -45,10 +45,9 @@ derivable, not memorized:
 
     ls docs/paper/releases/*.pdf | tail -1
 
-## Publication status (v0.3.1) — GitHub Release published; Zenodo deposit pending
+## Publication status (v0.3.1) — GitHub Release and Zenodo deposited (2026-12-21)
 
-- **DOI reserved: `10.5281/zenodo.25464249`**; not verified in this environment
-  (Zenodo requires authentication). The author performs the manual deposit.
+- **DOI: `10.5281/zenodo.25464249`** — **deposited 2026-12-21:** https://zenodo.org/records/25464249 (files verified: PDF md5 `3ca4d473…`, `main.tex` md5 `8e7910ee…`).
 - Artifact: [`diamond-framework-2026-12-20.pdf`](diamond-framework-2026-12-20.pdf),
   50 pages, 681422 bytes, sha256 `64d38de5ef5e22889b52cfbac68587b4db87c24c4bdc3eb059e75082282d2394`; source
   `main.tex` sha256 `295a06e4daea76e610410e297a1eebe3de4dc46dcbad062fd1d24ce0bce10b5e`.

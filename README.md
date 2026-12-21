@@ -305,8 +305,7 @@ Two licenses, because the code and the paper are reused differently:
 
 ## Citation
 
-**v0.3.1 (2026-12-20) is the current manuscript; GitHub Release:** [https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1](https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1); **Zenodo deposit pending by the
-author:** [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249).
+**v0.3.1 (2026-12-20) is the current manuscript; GitHub Release:** [https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1](https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1); **Zenodo record (deposited 2026-12-21):** [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249).
 The artifact of record is the frozen PDF under
 [`docs/paper/releases/`](docs/paper/releases) together with the `main.tex` it was
 built from. The hashes and correction summary are in
@@ -339,7 +338,7 @@ paper.
 also stay citable. v0.2.1 was a GitHub Release that was never deposited; v0.2.0 was
 tagged without a release and must not be cited.
 
-- v0.3.1 (2026-12-20): [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249) — **current, deposit pending**
+- v0.3.1 (2026-12-20): [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249) — **current, deposited 2026-12-21**
 - v0.3.0 (2026-12-19): GitHub pre-release only, **never deposited, superseded**; DOI 25340637 abandoned
 - v0.2.3 (2026-11-03): [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553) — superseded, still citable
 - v0.2.2 (2026-10-25): [10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484) — superseded, still citable
@@ -362,7 +361,7 @@ Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff) and
   version = {0.3.1},
   doi     = {10.5281/zenodo.25464249},
   url     = {https://zenodo.org/records/25464249},
-  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version; v0.3.1 deposit pending}
+  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version; v0.3.1 deposited 2026-12-21}
 }
 ```
 

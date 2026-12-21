@@ -15,7 +15,7 @@ license: MIT
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25464249"
-    description: "v0.3.1 (2026-12-20) — deposit pending"
+    description: "v0.3.1 (2026-12-20) — deposited 2026-12-21"
   - type: doi
     value: "10.5281/zenodo.23931553"
     description: "v0.2.3 (2026-11-03)"
@@ -42,10 +42,10 @@ preferred-citation:
   identifiers:
     - type: doi
       value: "10.5281/zenodo.25464249"
-      description: "v0.3.1 (2026-12-20) — deposit pending"
+      description: "v0.3.1 (2026-12-20) — deposited 2026-12-21"
 # v0.3.1 is the current manuscript: M4d is the installed circuit (4,827
 # constraints), Fuji run 2026-12-16 is documented, Halmos has a bounded one-actor
 # PASS (five-actor model open), and the four evidence errata are applied.
-# DOI 10.5281/zenodo.25464249 is reserved for the author's manual Zenodo deposit;
-# it is not recorded here as already deposited. The previous version remains
+# DOI 10.5281/zenodo.25464249 is the deposited v0.3.1 record (2026-12-21).
+# The previous version remains
 # citable at 10.5281/zenodo.23931553; its bytes never change.
