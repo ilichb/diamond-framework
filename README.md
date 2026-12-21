@@ -305,7 +305,7 @@ Two licenses, because the code and the paper are reused differently:
 
 ## Citation
 
-**v0.3.1 (2026-12-20) is the current manuscript; Zenodo deposit pending by the
+**v0.3.1 (2026-12-20) is the current manuscript; GitHub Release:** [https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1](https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1); **Zenodo deposit pending by the
 author:** [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249).
 The artifact of record is the frozen PDF under
 [`docs/paper/releases/`](docs/paper/releases) together with the `main.tex` it was

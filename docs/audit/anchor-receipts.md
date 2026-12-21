@@ -1867,3 +1867,5 @@ solo falla por confirmación pendiente de Bitcoin. R-23 (`09e032d1…`, HEAD
 `8384ffb`) fue un root intermedio antes de hacer portable la salida de
 `tucker_analysis.py` (`< 1e-14` en vez del dígito de máquina 9.4e-16); su OTS se
 conserva en `ots-history/`. El ancla v0.3.0 `085304e2…` también se conserva.
+
+Publicación: tag `v0.3.1` (objeto anotado `e47eb0b`, commit merge `2895c72`), GitHub Release https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1 con PDF adjunto verificado (sha256 `64d38de5…`); CI del tag `50890799088` PASS (41/41 salidas). Zenodo: depósito manual pendiente con DOI `10.5281/zenodo.25464249`.

@@ -45,13 +45,14 @@ derivable, not memorized:
 
     ls docs/paper/releases/*.pdf | tail -1
 
-## Publication status (v0.3.1) — release candidate, deposit pending
+## Publication status (v0.3.1) — GitHub Release published; Zenodo deposit pending
 
 - **DOI reserved: `10.5281/zenodo.25464249`**; not verified in this environment
   (Zenodo requires authentication). The author performs the manual deposit.
 - Artifact: [`diamond-framework-2026-12-20.pdf`](diamond-framework-2026-12-20.pdf),
   50 pages, 681422 bytes, sha256 `64d38de5ef5e22889b52cfbac68587b4db87c24c4bdc3eb059e75082282d2394`; source
   `main.tex` sha256 `295a06e4daea76e610410e297a1eebe3de4dc46dcbad062fd1d24ce0bce10b5e`.
+- GitHub Release: https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1 (stable; PDF asset).
 - Notes: [`v0.3.1-notes.md`](v0.3.1-notes.md); deposit checklist:
   [`v0.3.1-zenodo-deposit.md`](v0.3.1-zenodo-deposit.md).
 - Anchor: `a1d9a9a3a93da56d1737556e76762bd6eeadde76b48e880911838d343f0e4743` (11 pairs, 2026-12-21T19:21:50Z); OTS: 4 `PendingAttestation`, 0 Bitcoin confirmations. No external audit, mainnet or ceremony key is claimed.
