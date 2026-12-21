@@ -173,15 +173,20 @@ claim that fails its test is corrected or removed, not quietly reworded.
 - **Test:** `verification/tensor/tucker_analysis.py`,
   `integrations/avalanche/benchmarks/src/GasBenchmarks.sol`
 - **Verdict:** **Partially refuted.** The storage reduction is real
-  (500 -> 146 entries, ratio 3.4247x, error 4.8e-16 for clean
-  low-rank tensors). The circuit cost reduction is zero: the ZK
-  proof (Section 4) verifies the norm of the raw committed tensor,
-  not its Tucker approximation. A prover who fabricates the factors
-  cannot produce a sound proof against the commitment.
+  (500 -> 146 entries, ratio 3.4247x, error <1e-14 for clean
+  low-rank tensors). The circuit cost reduction is zero. The delivered
+  admission circuit (M4d, 4,827 constraints) proves a per-validator
+  Poseidon leaf and does not verify the global norm; the Frobenius
+  norm is an off-chain audit quantity. The earlier V3 circuit
+  (94,438 constraints) certified a global floor norm over the tensor
+  and is retained only for comparison. Neither circuit uses the
+  Tucker approximation. A prover who fabricates the factors cannot
+  change the committed leaf or its root.
 - **Resolution:** Section 3.5 distinguishes storage optimization
-  (Tucker, outside the circuit) from security (commitment + proof,
-  inside the circuit).
-- **Sample:** `tucker_analysis.py`, rank (4,3,3), seed 42.
+  (Tucker, outside the circuit) from admission (per-validator leaf,
+  M4d); the global norm is an audit quantity, not an admission input.
+- **Sample:** `tucker_analysis.py`, rank (4,3,3), seed 42; M4d count
+  in `docs/audit/evidence/2026-12-17-m4d-constraints.md`.
 
 ### F-013 — Empirical vs asymptotic bulk edge in sparse graphs
 
@@ -242,6 +247,7 @@ claim that fails its test is corrected or removed, not quietly reworded.
   retained in the repository as a historical record; it is not cited
   in the paper.
 - **Sample:** identical parameters; the difference is the gain rule.
+- **Superseded in part by F-025:** the selection justification "corr = 0.76" belongs to the earlier comparison at a different operating point; F-025 gives the declared selection comparison (0.5850 over 100 seeds) and supersedes the attribution.
 
 ### F-017 — ecPairing mismeasurement in v1 benchmark
 
@@ -266,7 +272,7 @@ claim that fails its test is corrected or removed, not quietly reworded.
 - **Test:** `verification/rmt/recalibrate_top.py`
 - **Verdict:** **Refuted.** For a balanced two-block assortative
   structure (250/250, intra-density 10x the cross-density), the
-  signal is at s[-1] = 17.5 while s[-2] = 8.5 sits inside the bulk.
+  signal is at s[-1] = 17.5 while s[-2] = 8.6 sits inside the bulk.
   The paper's statistic is blind to the most natural collusion
   topology. The "skip Perron" convention is valid for the adjacency
   matrix, where s[-1] is the trivial Perron eigenvalue d_max. For
@@ -493,6 +499,131 @@ claim that fails its test is corrected or removed, not quietly reworded.
   is the sealed one in `output_manifest.sha256`, and
   `verification/baseline_verified/fuji_block_time_output.txt` is the
   byte-identical convenience copy, not sealed.
+- **Superseded in part by F-023:** freshness does not cap `k` (P-21); the
+  `k = 9` `q_min` value is only a grid point, not a freshness bound. The
+  delivered registry bounds only the declared `changedEntries` (P-12).
+
+### F-023 — Freshness bounds the declared count, not the root or fraud lifetime
+
+- **Claim as originally made:** §7.2 said that two consecutive epochs
+  cannot differ in more than `gamma*N` entries; §7.6 treated `gamma` as a
+  bound on detection latency `k` ("nine epochs", "capping k").
+- **Test:** `verification/mechanism/freshness_budget.py` (constants parsed
+  from `AVIPRegistry.sol`; `N = 500`, `gamma = 0.10`, `gamma*N = 50`; source
+  inspection of `postCommitment`) and `docs/architecture/p12-freshness-binding.md`
+  / `docs/audit/audit-2026-10-20-in-progress.md` (P-12, P-21).
+- **Verdict:** **Refuted as stated.** `postCommitment` bounds only the
+  declared `changedEntries`; it receives no tensor, changed set or inclusion
+  proof, and a different root with `changedEntries = 0` is accepted (P-12
+  open). Even with a truthful count, an unchanged fraudulent leaf does not
+  expire: there is no age or re-attestation rule, so `gamma` does not bound
+  `k` (P-21 open). The former `C_R(||T||_F) ~ 0.70` was not an admission
+  quantity: admission prices the per-leaf `r = T(i) in [Theta_r, 1)`, with
+  `C_R(r) < C_R(1) = 0.4` and `S_f*(r) > 0.6`.
+- **Resolution:** §7.2, §7.6, the §7 summary, §9.5, §10 and §11 separate
+  contract, policy and open item; "cannot differ", "nine epochs", "capping k"
+  and "second line of defense" are removed; `7.07` is kept only as
+  `||T||_F` and `C_R(||T||_F) ~ 0.70` is withdrawn. P-12 and P-21 remain
+  open.
+- **Sample:** deterministic arithmetic; output in
+  `verification/baseline_verified/freshness_budget_output.txt`.
+
+### F-024 — The optimal fee was computed on an inadmissible type
+
+- **Claim as originally made:** §6.4 set `F0* = pi_val - omega_max*Theta =
+  0.0500` as the optimum and "IR holds for all types"; §6.5 reported 0.2% IR
+  violations at `F0 = 0.06`.
+- **Test:** `verification/mechanism/admissible_fee.py` (constants from
+  `AVIPValidatorManager.sol`; exact `Fraction` arithmetic and `N = 1000`,
+  seed 42 on `r in [Theta_r, 1)`); the manager reverts
+  `certifiedNorm < Theta_r = 0.5`.
+- **Verdict:** **Refuted on the admissible domain.** `T = 0` is inadmissible;
+  the IR-saturating optimum is `F0*_adm = 23/300 = 0.07667` at
+  `(omega_max, Theta_r)`. `0.05` is the unconstrained-domain IR limit and a
+  safe lower bound. At `F0 = 0.06`, `U(omega_max, Theta_r) = +0.016667` and
+  0/1000 admitted types violate IR; the 0.2% legacy figure comes from
+  `r < 1/7 < Theta_r`.
+- **Resolution:** §6.4, §6.5, `tab:utilities`, `tab:fee-ir`, the §6 summary and
+  §11 are rewritten; `F0_STAR = 0.05` is declared a lower bound;
+  `fee_specification.py` is retained for the unrestricted model.
+- **Sample:** `N_VALIDATORS = 1000`, `RNG_SEED = 42`; output in
+  `verification/baseline_verified/admissible_fee_output.txt`.
+
+### F-025 — Bootstrap correlation was attributed to the wrong operating point
+
+- **Claim as originally made:** net_gain was selected because it was the only
+  bootstrap model with a high activity-reputation correlation: 0.76, versus
+  0.08-0.11 for the saturating models, attributed to the reference
+  simulation (F-016; §8.2 and §8.7).
+- **Test:** `verification/bootstrap/compare_reputation_models.py`,
+  `sweep_net_gain.py`, `simulate_bootstrap_net_gain.py` and
+  `compare_reputation_models_reference.py`; `N_MAX = 100`, `N_INIT = 10`,
+  `T = 500`, `ENTRY_RATE = 0.03`, `g = 0.01`, `delta = 0.015`; `N = 100`
+  seeds (42-141).
+- **Verdict:** **Refuted as stated; attribution and operating point
+  corrected.** The committed compare run has six rules, a different activity
+  process (LogNormal(0, 0.7) plus log-space AR(1), persistence 0.95) and
+  `MU_NET = 0.05`; its net_gain correlation is 0.7599 at seed 42 and the other
+  five rules are 0.0816-0.1128. The reference simulation prints no
+  correlation; under its process net_gain gives 0.981538, and the other five
+  rules are also correlated (seed-42 values 0.7070-0.9027). At the declared
+  selection operating point, the 100-seed mean is 0.5850 (95% CI
+  [0.5717, 0.5983]) for net_gain and 0.0516-0.1244 for the other five; seed 42
+  gives 0.6352 and 0.0816-0.1128. `cong2021` did not support the correlation
+  statement and is removed.
+- **Resolution:** §8.2 tabulates all six rules under both processes
+  (`tab:bootstrap-selection`) with `0.585`, `0.6352` and `0.9815`, the
+  operating point, process, seed count and intervals declared; the
+  reference-simulation attribution and "order of magnitude" claim are
+  removed; net_gain is a design choice informed by the selection experiment.
+  `R_std = 0.0424` is identified as the five-seed sweep estimate.
+- **Sample:** `N = 100` seeds 42-141; output in
+  `verification/baseline_verified/compare_reputation_models_reference_output.txt`.
+
+### F-026 — Tucker 200-draw and (4,5,5) claims lacked a committed script
+
+- **Claim as originally made:** the noisy low-rank Tucker ratio over 200 draws
+  lies in [0.848, 0.938] with mean 0.892, and the blocky tensor reconstructs
+  at `(4,5,5)` to machine precision; the table attributed the row to
+  `tucker_analysis.py`.
+- **Test:** `verification/tensor/tucker_analysis.py` extended with the
+  200-draw canonical protocol (fresh RNG per draw, seeds 42-241, observed
+  `||T||_F`) and the `(4,5,5)` and `(4,3,3)` blocky cases; deterministic
+  double run.
+- **Verdict:** **Claim confirmed numerically; provenance gap closed.** The
+  200-draw ratio is `[0.847899, 0.938071]`, mean `0.891842` (rounding
+  `[0.848, 0.938]`, `0.892`); a single sequential stream would give
+  `[0.8286, 0.9605]`, so the protocol is now declared. The clean blocky tensor
+  gives `< 1e-14` at `(4,5,5)` and `50.5160%` at `(4,3,3)`; the noisy
+  blocky tensor gives `12.9907%` at `(4,5,5)`. The raw machine-epsilon value is
+  platform-dependent at the 1e-15 level (9.235055e-16 on the CI runner,
+  9.435952e-16 locally; both `< 1e-14`); the output prints only the bound.
+  The old output lacked the loop and the case.
+- **Resolution:** `tucker_analysis.py` now emits both; §3.3, Table 3.1 and the
+  §3 summary use the declared protocol; the attribution is corrected.
+- **Sample:** `N = 200`, seeds 42-241; output in
+  `verification/baseline_verified/tucker_analysis_output.txt`.
+
+### F-027 — Positivity universal claim was read off a clipped single-set simulation
+
+- **Claim as originally made:** §9.5, "0 of 100,000 trajectories leave the
+  positive domain for any parameter choice that satisfies Feller".
+- **Test:** `verification/stochastics/sim_positivity.py`; audit sweep of
+  clipped and pre-clip Euler counts over eight Feller sets
+  (`docs/audit/evidence/2026-12-20-positivity-feller-sweep.py`;
+  output `docs/audit/evidence/2026-12-20-positivity-feller-sweep.txt`).
+- **Verdict:** **Refuted as a simulation claim.** The committed simulation
+  runs one parameter set and clips negative values to zero before measuring;
+  its 0.0000% is forced by the clip. Pre-clip Euler counts range 0-20.185%
+  across the sweep and shrink with `dt` (9.99% at `dt = 0.005`, 1.495% at
+  `dt = 0.0002` for set S7, `R0 = 0.05`, `T = 2.0`). Positivity itself is an analytic
+  result: under Feller, the CIR component stays in `(0,inf)` and a
+  multiplicative jump with `y in (0,1]` maps `(0,inf)` into itself.
+- **Resolution:** §9.5 separates the analytic theorem from the illustrative
+  single-set Monte Carlo, states the clip and the finite-grid effect; the
+  universal simulation wording is removed.
+- **Sample:** `N = 100,000`, seed/deck declared by the script; the sweep is
+  supporting audit evidence, not part of the 41-script manifest.
 
 ## Open items
 

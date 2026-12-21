@@ -11,6 +11,6 @@
 # Formato: <clave> <valor>. '#' inicia comentario. El orden de las claves no
 # es significativo (se busca por clave); el fichero es determinista byte a
 # byte porque no lleva fecha.
-F-log 22
+F-log 27
 C-log 50
-scripts 38
+scripts 41

@@ -15,10 +15,10 @@ Note: random_uniform and blocky tensors are generated
 with zero mean. Non-zero mean introduces a rank-1 DC
 component that dominates the reconstruction.
 
-Note: blocky tensors have community structure in mode C,
-not low-rank structure. HOSVD does not capture block
-structure; the error at rank (4,3,3) is dominated by
-truncation of modes 1 and 2, not by noise.
+Note: blocky tensors have community structure in mode C
+with mode-0 rank at most K=3<R1=4; the mode-C structure
+is captured, and the error at (4,3,3) is dominated by
+truncating modes D and H to 3 (both have rank 5).
 
 Scenario                  ||T||_F    ||T-That||_F    rel error
 --------------------------------------------------------------------------------
@@ -39,6 +39,30 @@ R1=R2=R3        storage      ratio    rel error
 5                   275     1.8182x      1.5180%
 
 ================================================================================
+ROBUSTNESS: 200 DRAWS OF error / (||N||_F / ||T||_F)
+================================================================================
+N_DRAWS = 200; seeds = 42 + draw (42..241); noise sigma = 0.05;
+ratio = epsilon / (||N||_F / ||T||_F), rank = (4,3,3).
+ratio min = 0.847899, max = 0.938071, mean = 0.891842
+reported to 3 decimals: [0.848, 0.938], mean 0.892
+draws with ratio >= 1: 0 / 200
+
+================================================================================
+CLEAN BLOCKY TENSOR AT RANK (4,5,5) (same draw as the blocky row)
+================================================================================
+Note: the table row above is the noisy blocky tensor; the clean
+blocky tensor of the same draw has mode-0 rank 3 (< R1=4) and
+modes D and H of rank 5.
+
+mode 0: singular values (top 6) = 5.1168 3.2328 2.7452 0.0000 0.0000 0.0000; numerical rank = 3
+mode 1: singular values (top 6) = 4.0736 3.5566 2.6726 2.2603 1.6352; numerical rank = 5
+mode 2: singular values (top 6) = 4.3218 3.3568 2.6226 2.1485 1.6520; numerical rank = 5
+
+clean blocky rel error at (4,3,3) = 50.5160%
+clean blocky rel error at (4,5,5) = < 1e-14 (machine precision; platform-dependent at the 1e-15 level)
+noisy blocky rel error at (4,5,5) = 12.9907% (residual noise)
+
+================================================================================
 CONCLUSION
 ================================================================================
 
@@ -48,11 +72,13 @@ CONCLUSION
      - random (zero mean): large, ~85%
      - low-rank clean:     0%
      - low-rank noisy:     ~ ||noise||_F / ||T||_F
-     - blocky:             ~53% (block structure not
-                            captured by HOSVD)
+     - blocky:             ~53% at (4,3,3); noiseless tensor
+                            reconstructs to machine precision at (4,5,5)
   4. Tucker is used for storage and transmission, not for
      security. Soundness is provided by the ZK proof
      (Section 4) and the modularity-based collusion test
      (Section 5).
+  5. Low-rank noisy ratio over 200 draws (seeds 42..241):
+     [0.848, 0.938], mean 0.892; no draw reaches 1.
 
 ================================================================================

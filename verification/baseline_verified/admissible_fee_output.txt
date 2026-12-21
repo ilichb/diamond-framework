@@ -1,0 +1,89 @@
+==============================================================================
+ADMISSIBLE FEE - IR-SATURATING POSTED PRICE ON r in [Theta_r, 1)
+==============================================================================
+
+Provenance of the parameters (parsed, not typed):
+  manager: integrations/avalanche/contracts/AVIPValidatorManager.sol
+    ONE = 1000000000000000000, THETA = 1000000000000000000, CR_INF = 800000000000000000, S_MIN = 200000000000000000, THETA_R = 500000000000000000
+    F0_STAR (deployed, WAD) = 50000000000000000 = 0.0500
+  model:   verification/mechanism/fee_specification.py
+    PI_VAL = 0.1500, OMEGA = [0.0100, 0.1000], N_VALIDATORS = 1000, RNG_SEED = 42
+  domain:  r in [Theta_r, 1) = [0.5000, 1); r < 1 is the upper bound on the certified entry
+  fee grid: 0.05 (deployed), 0.06, F0*_adm, 1.2 * F0*_adm
+  IR tolerance in the Monte Carlo: U < -1e-9 (same as fee_specification.py)
+
+1. UNCONSTRAINED REFERENCE (T = 0, NOT ADMISSIBLE)
+------------------------------------------------------------------------------
+  manager rejects certifiedNorm < Theta_r = 0.5000; T = 0 is not admitted.
+  C_R(0) = 0.000000, S_f*(0) = 1.000000
+  F0*_uncon = pi_val - omega_max * S_f*(0) = 1/20 = 0.050000
+  deployed F0_STAR = 0.050000 (equals the unconstrained IR limit)
+
+2. ADMISSIBLE WORST-CASE TYPE AND OPTIMUM
+------------------------------------------------------------------------------
+  worst admissible type: (omega_max, r = Theta_r) = (0.1000, 0.5000)
+  C_R(Theta_r) = 4/15 = 0.266667
+  S_f*(Theta_r) = max(S_min, Theta - C_R(Theta_r)) = 11/15 = 0.733333
+  F0*_adm = pi_val - omega_max * S_f*(Theta_r) = 23/300 = 0.076666667
+  F0*_adm in WAD (nearest integer) = 76666666666666667 (implementation-plan 5.2.3)
+  F0*_adm / F0*_uncon = 23/15 = 1.5333x
+  deployed 0.05 as fraction of F0*_adm = 15/23 = 0.6522
+  F0*_adm - 0.05 = 2/75 = 0.026667
+
+3. EXACT IR THRESHOLD AND MARGIN OVER THE ADMITTED DOMAIN
+------------------------------------------------------------------------------
+  For omega = omega_max, U >= 0 iff r >= r_min_IR(F0); at r = Theta_r
+  the admissible fee maxima are F0*_adm = 0.076667.
+
+              F0     F0 value      r_min_IR r_min>=Theta_r U(omega_max,Theta_r)
+  ----------------------------------------------------------------------------
+        deployed     0.050000      0.000000            yes        0.026666667
+     stress 0.06     0.060000      0.142857            yes        0.016666667
+         F0*_adm     0.076667      0.500000            yes        0.000000000
+   1.2 * F0*_adm     0.092000      1.105263             no       -0.015333333
+
+  At F0 = 0.06 the worst-case type (omega=0.10, r=0.5) has U = +0.016667;
+  the unfloored IR boundary is r = 1/7 = 0.142857, below Theta_r = 0.5.
+  At F0 = 0.06, r < 1/7 would violate IR; no admitted type has r < 0.5.
+
+4. MONTE CARLO ON THE ADMITTED DOMAIN
+------------------------------------------------------------------------------
+  N_VALIDATORS = 1000, RNG_SEED = 42
+  omega ~ Uniform[0.01, 0.10]
+  r     ~ Uniform[0.50, 1)  (admitted domain)
+
+  Fee table (tab:fee-ir): fraction U<0, gross and net revenue
+         F0      U_min     excluded   frac U<0        gross         net
+  ------------------------------------------------------------------------
+    0.05000   0.028249            0     0.0000        50.00       50.00
+    0.06000   0.018249            0     0.0000        60.00       60.00
+    0.07667   0.001582            0     0.0000        76.67       76.67
+    0.09200  -0.013751          123     0.1230        92.00       80.68
+
+  Sample utility statistics at F0 = F0*_adm:
+    U_min = 0.001582, U_mean = 0.037251, U_max = 0.067224, fraction U>=0 = 1.0000
+  Sample utility statistics at the deployed F0 = 0.05:
+    U_min = 0.028249, U_mean = 0.063917, U_max = 0.093891, fraction U>=0 = 1.0000
+
+5. LEGACY REPRODUCTION (UNCONSTRAINED DOMAIN r ~ Uniform[0, 3])
+------------------------------------------------------------------------------
+  same draw order and seed as fee_specification.py; r ~ Uniform[0.0, 3.0]
+  F0 = 0.05: U_min = 0.009747, U_mean = 0.069152, U_max = 0.095891, U>=0 fraction = 1.0000
+  F0 = 0.06: U_min = -0.000253, excluded = 2, frac U<0 = 0.0020, net = 59.88
+  -> the old 0.2% violations at F0 = 0.06 are draws with r < 1/7,
+     which the manager does not admit (Theta_r = 0.5).
+
+==============================================================================
+VERIFICATION
+==============================================================================
+
+                                                 F0*_uncon = 0.0500       (expected)
+                                                   F0*_adm = 0.076667     (expected 0.076667)
+                                          deployed F0_STAR = 0.0500       (expected 0.0500)
+                        U(omega_max, Theta_r) at F0 = 0.06 = 0.016667     (expected 0.016667)
+                        U(omega_max, Theta_r) at F0 = 0.05 = 0.026667     (expected 0.026667)
+                     U(omega_max, Theta_r) at F0 = F0*_adm = 0.000000     (expected 0)
+                            MC fraction U < 0 at F0 = 0.06 = 0.0000       (expected 0.0000)
+                                          legacy F0 = 0.06 = 59.88        (expected 59.88 / 60.00, 2 excluded)
+
+All assertions passed (exact rational arithmetic + seeded MC; legacy outputs matched).

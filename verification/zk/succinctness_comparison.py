@@ -51,7 +51,7 @@ GAS_ZERO_BYTE = 4
 # Costos de verificación citados por el paper (ver §4.5 y §8.3)
 GROTH16_DIRECT = 206_000           # verificación Groth16 directa, constante (~ecPairing k=4 + lógica)
 ECPAIRING_K4 = 181_142             # paso de pairing k=4, medido (EIP-197)
-BULLETPROOFS_DIRECT = 6_500_000    # verificación directa de Bulletproofs para N=500 (estimado)
+BULLETPROOFS_DIRECT = 6_434_000    # derivado: 2N*(6,142+292) para N=500; no hay verificador Bulletproofs implementado
 RECURSIVE_SNARK = 250_000          # SNARK recursivo on-chain (estimado)
 
 
@@ -149,7 +149,7 @@ def main():
         ("Verificar Groth16 directo (constante)", GROTH16_DIRECT, "constante"),
         ("Paso ecPairing k=4 aislado", ECPAIRING_K4, "medido"),
         ("SNARK recursivo on-chain", RECURSIVE_SNARK, "estimado"),
-        ("Verificar Bulletproofs directo (N=500)", BULLETPROOFS_DIRECT, "estimado"),
+        ("Verificar Bulletproofs directo (N=500)", BULLETPROOFS_DIRECT, "derivado"),
     ]
     print(f"   {'Método':<44}{'Gas':>14}   Naturaleza")
     print(f"   {'-'*44}{'-'*14}   ----------")

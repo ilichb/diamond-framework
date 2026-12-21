@@ -65,7 +65,7 @@ Population omega ~ Uniform[0.01, 0.1], N = 10000, seed = 42
 VERIFICATION
 ==============================================================================
 
-freshness window (gamma*k < 1)               = 9 epochs    (expected 9 epochs)
+gamma*k < 1 count arithmetic (not a fraud-lifetime bound; P-21) = 9 epochs    (expected 9 epochs)
 S_f*(r) -> S_MIN, unfloored at r = 1e9       = 0.200000    (expected 0.200000)
 DeltaS -> C_R^inf, value at r = 1e9          = 0.800000    (expected 0.800000)
 q_min(k=1, omega=0.10)                       = 0.062500    (expected 0.062500)
@@ -73,6 +73,6 @@ q_min(k=5, omega=0.10)                       = 0.250000    (expected 0.250000)
 k_be(0.10, omega=0.10)                       = 1.666667    (expected 1.666667)
 k_be(0.10, omega=0.01)                       = 16.666667   (expected 16.666667)
 ratio L/G at the worst-case type (k=1)       = 15.000000   (expected 15.000000)
-k_be(0.10, omega=0.01) exceeds the window    = True        (expected True)
+k_be(0.10, omega=0.01) exceeds the gamma*k<1 horizon = True        (expected True)
 
 All assertions passed (Tables 1-4 in exact rational arithmetic).

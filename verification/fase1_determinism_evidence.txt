@@ -60,3 +60,10 @@ read_fuji_gas.py EXIT 0
 measure_block_time.py EXIT 0
 # --- comparación byte a byte 2026-12-17T18:03:43Z contra verification/baseline_verified ---
 COMPARED 38 DIFFERENCES 0
+# --- comparación byte a byte 2026-12-20T22:53:09Z contra verification/baseline_verified ---
+COMPARED 41 DIFFERENCES 0
+
+# --- P11 (2026-12-20): new v0.3.1 scripts ---
+admissible_fee.py EXIT 0
+freshness_budget.py EXIT 0
+compare_reputation_models_reference.py EXIT 0

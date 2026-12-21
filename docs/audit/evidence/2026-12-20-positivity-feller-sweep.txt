@@ -1,0 +1,81 @@
+==========================================================================================================
+POSITIVITY DIAGNOSTIC — P0-03 / main.tex:1326
+==========================================================================================================
+
+Source of update logic: verification/stochastics/sim_positivity.py
+Jump support in the multiplicative simulation: y ~ U(0.5, 1.0)
+Deterministic: no clock, no entropy, no disk I/O; seeds printed below.
+The analytic statement concerns the continuous-time process, not a
+clipped Euler discretization.
+
+==========================================================================================================
+1. BASELINE REPRODUCTION (canonical set; shared RNG sequence as in sim_positivity.py)
+==========================================================================================================
+Parameters: alpha=0.5, Rbar=1.0, sigma0=0.8, lambda=0.8, jump_mean=0.15, R0=0.3, T=5.0, dt=0.001, paths=100000, seed=42
+Feller condition: 2*alpha*Rbar = 1.0000 >= sigma0^2 = 0.6400; ratio = 1.5625, margin = +0.3600
+Additive (committed logic):        40.5800% paths touch R<0 (min R = -2.756800)
+Multiplicative (committed logic):  0.000000% paths touch R<0 (min R after clip = 0.000000)
+Multiplicative (pre-clip raw step): 3.1830% paths have R + drift + diff < 0 before the clip (min raw = -0.002491)
+
+Reading: the additive branch tests R_new < 0 BEFORE clipping, while the
+multiplicative branch clips R_new to >= 0 and then tests min_R < 0.
+The reported 0.0000% is therefore enforced by the clip; it is not a
+pathwise positivity measurement of the continuous-time process.
+
+==========================================================================================================
+2. FELLER-SATISFYING SWEEP (fresh RNG per (config, scheme), seed=42)
+==========================================================================================================
+N = 20000 paths per scheme, T = 2.0, dt = 0.001 (T=5.0 for canonical).
+All configurations satisfy 2*alpha*Rbar >= sigma0^2.
+
+config                                           Feller    add_neg   mul_clip    mul_pre     min_raw
+----------------------------------------------------------------------------------------------------------
+S1 Feller ratio 1.5625, lambda=0.8, R0=0.3       1.5625   22.0950%    0.0000%    1.2850%   -0.003058
+S2 Feller ratio 1.5625, lambda=0.0, R0=0.3       1.5625    0.9400%    0.0000%    0.9400%   -0.002176
+S3 Feller ratio 4.0000, lambda=0.8, R0=0.3       4.0000   13.8250%    0.0000%    0.0000%    0.007626
+S4 Feller ratio 1.0000 (equality), lambda=0.8, R0=0.3   1.0000   37.5900%    0.0000%   20.1850%   -0.004618
+S5 Feller ratio 16.0000, lambda=0.8, R0=0.3     16.0000    2.9000%    0.0000%    0.0000%    0.083612
+S6 Feller ratio 1.2500 (near), lambda=0.8, R0=0.2   1.2500   38.7700%    0.0000%    1.2700%   -0.000548
+S7 Feller ratio 2.0000, lambda=0.8, R0=0.05      2.0000   20.4550%    0.0000%    0.8100%   -0.004622
+S8 Feller ratio 1.5625, lambda=0.8, R0=1.0       1.5625    8.5350%    0.0000%    0.3750%   -0.001680
+
+Reading: for every Feller-satisfying set, the clipped multiplicative
+metric is 0.0000% by construction. The pre-clip Euler rate varies by
+parameter set and is not a property of the continuous-time SDE.
+
+==========================================================================================================
+3. dt-SENSITIVITY OF THE PRE-CLIP EULER VIOLATIONS (multiplicative scheme)
+==========================================================================================================
+Parameters: alpha=0.5, Rbar=1.0, sigma0=0.8, lambda=0.8, R0=0.05, T=2.0, paths=20000, seed=42
+Feller ratio = 1.5625, margin = +0.3600
+
+        dt    steps   mul_preclip   mul_clipped      min_raw
+----------------------------------------------------------------------------------------------------------
+   0.00500      400       9.9900%       0.0000%    -0.018456
+   0.00100     2000       4.0150%       0.0000%    -0.002763
+   0.00020    10000       1.4950%       0.0000%    -0.000560
+
+Reading: the pre-clip rate decreases as dt -> 0, consistent with a
+discretization artifact rather than a failure of the specification.
+A clipped metric cannot be used to support a universal pathwise claim.
+
+==========================================================================================================
+CONCLUSION
+==========================================================================================================
+1. The committed simulation cannot establish '0 of 100,000 paths leave
+   the positive domain for any Feller parameter': the multiplicative
+   branch clips to zero before the test, the run uses one parameter set,
+   and the script's own docstring says the parameters are an example,
+   not the real system parameters.
+2. The universal positive-domain statement is analytic: for the
+   finite-activity (compound-Poisson) multiplicative specification, under
+   the Feller condition 2*alpha*Rbar >= sigma0^2 the CIR component stays
+   in (0,inf), and a multiplicative jump with y in (0,1] maps (0,inf)
+   into (0,inf); with R(0)>0 the process is strictly positive a.s.
+   This does not follow from, and is not tested by, the clipped Euler run.
+3. A sweep of the clipped metric is uninformative: it returns 0.0000% for
+   every set by construction. If empirical support is wanted, the
+   discretization must be positivity-preserving (or pre-clip violations
+   reported as discretization error), and multiple parameter sets must
+   be declared with N and seeds.
+

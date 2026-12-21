@@ -10,7 +10,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23268373.svg)](https://doi.org/10.5281/zenodo.23268373)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](verification)
 [![Solidity 0.8.33](https://img.shields.io/badge/solidity-0.8.33-blue)](integrations/avalanche)
-[![Paper: v0.3.0](https://img.shields.io/badge/paper-v0.3.0-brightgreen)](https://doi.org/10.5281/zenodo.25340637)
+[![Paper: v0.3.1](https://img.shields.io/badge/paper-v0.3.1-brightgreen)](https://doi.org/10.5281/zenodo.25464249)
 
 [Overview](#overview) · [Status](#status) · [Repository layout](#repository-layout) ·
 [Reproducibility](#reproducibility) · [Falsification log](#falsification-log) ·
@@ -26,7 +26,7 @@ The **Diamond Framework** is a cryptoeconomic protocol that replaces a fraction 
 financial stake required to become a Proof-of-Stake validator with **verifiable,
 non-transferable reputation**. The goal is to lower the entry barrier for honest but
 capital-constrained validators by discounting the stake the rule requires. Whether this
-preserves the network's **Cost of Attack** is an open question in v0.3.0 (paper §7 and
+preserves the network's **Cost of Attack** is an open question in v0.3.1 (paper §7 and
 §10), not a claim of this release.
 
 The core insight is an opportunity-cost argument:
@@ -79,13 +79,13 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 
 | Component | Result | Verification artifact |
 |-----------|--------|-----------------------|
-| Reputation dynamics | Positive under multiplicative jumps (0% violations) | [`verification/stochastics/`](verification/stochastics) |
+| Reputation dynamics | Analytic positivity under multiplicative jumps; single-set clipped MC illustrative | [`verification/stochastics/`](verification/stochastics) |
 | Tensor compression | Tucker reduces storage by 70.8%; **not** used in the security path | [`verification/`](verification) |
-| ZK threshold proof | **Measured** — V3/Groth16: 94,438 constraints, 3.9 s proving, 128 B compressed proof (256 B on-chain); the circuit installed in the Fuji registry is M4d: 4,827 constraints, four public inputs (ic = 5); original circuit unsound; development-key verifier on Fuji, no ceremony key | [`src/zk/`](src/zk), [`verification/zk/`](verification/zk) |
+| ZK threshold proof | **Measured** — V3/Groth16: 94,438 constraints, median 3.994 s proving, 128 B compressed proof (256 B on-chain); the circuit installed in the Fuji registry is M4d: 4,827 constraints, four public inputs (ic = 5); original circuit unsound; development-key verifier on Fuji, no ceremony key | [`src/zk/`](src/zk), [`verification/zk/`](verification/zk) |
 | RMT collusion detection | Modularity matrix; TPR characterized for cliques | [`verification/rmt/`](verification/rmt) |
 | Data layer / fraud proofs | Equilibrium `n* = floor(B/B*)`; attacker profit `-502` (seed-42 mean with `S_slash = 10`; model bookkeeping, not an executable loss) | [`verification/data-layer/`](verification/data-layer) |
 | Bootstrap dynamics | Verified — δ/g sweep: R_std peaks at δ/g = 1.5 (0.0424, five seeds); 1.0–2.0 form a plateau | [`verification/bootstrap/`](verification/bootstrap) |
-| Mechanism design (payment) | Fee rule specified: posted price F0* = π_val − ω̄·Θ, saturated at highest-cost type | [`verification/mechanism/`](verification/mechanism) |
+| Mechanism design (payment) | Posted price; deployed F0*=0.05 is an IR-safe lower bound; admissible optimum 0.07667 | [`verification/mechanism/`](verification/mechanism) |
 | Avalanche integration | **Partial** — two Fuji testnet deployments. The original phase-2 set (2026-10-23) has a development-key verifier and no epoch. A separate 2026-12-16 run deployed new registry/vault/manager, posted epoch 0, admitted one validator, exercised the negative checks and executed a 2-of-3 Safe slash; see [`docs/audit/fuji-20261216.md`](docs/audit/fuji-20261216.md). Development key, mock token, one validator; no transport; no mainnet. | [`integrations/avalanche/contracts/`](integrations/avalanche/contracts) |
 
 Rows without a **Partial**/**Pending** marker carry numerical backing in the paper's
@@ -161,11 +161,11 @@ git-ignored.
 
 **Determinism evidence.** `verification/fase1_determinism_evidence.txt` preserves the
 three historical `COMPARED 35` lines for the 2026-10-06 frozen baseline and appends
-the 2026-12-17 full comparison `COMPARED 38 DIFFERENCES 0` against
-`verification/baseline_verified`. `G3` now requires an existing non-empty evidence
-log with that exact 38-line coverage and zero `DRIFT`; the previous 35-coverage gap
-is closed. The 38 scripts are exactly those listed in `verification/output_manifest.txt`
-(38 lines) and hashed in `verification/output_manifest.sha256`.
+the current full comparison `COMPARED 41 DIFFERENCES 0` against
+`verification/baseline_verified` (2026-12-20). `G3` requires an existing non-empty evidence
+log with that exact 41-output coverage and zero `DRIFT`; the previous 35/38 coverage gap
+is closed. The 41 scripts are exactly those listed in `verification/output_manifest.txt`
+(41 lines) and hashed in `verification/output_manifest.sha256`.
 
 ### Quickstart
 
@@ -269,7 +269,7 @@ second column, headed `Status` everywhere except in the Limitations table, which
 `Measured` (once `Measured + estimate`), `Estimated` (once `Estimate`), `Arithmetic`,
 `Analytical`, `Logical`, `Design`, `Selection`, `Method`, `Deferred`, `Conjecture`. The
 Conclusion's table also uses that column for repository-level items: `Open`,
-`Not performed`, `22 entries`. The third column names the backing script, source path
+`Not performed`, `27 entries`. The third column names the backing script, source path
 or section — `---` when there is none. Claims that resist measurement are marked
 `[CONJECTURE]` in the prose. The paper closes with an appendix, *Reproduction Protocol*: it
 states the chain of custody end to end and pins the outputs of the suite in the order of the
@@ -305,22 +305,29 @@ Two licenses, because the code and the paper are reused differently:
 
 ## Citation
 
-**v0.3.0 (2026-12-19) is the current manuscript; Zenodo deposit pending by the
-author:** [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637).
-The artifact of record will be the frozen PDF under
+**v0.3.1 (2026-12-20) is the current manuscript; Zenodo deposit pending by the
+author:** [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249).
+The artifact of record is the frozen PDF under
 [`docs/paper/releases/`](docs/paper/releases) together with the `main.tex` it was
-built from. The final artifact hash is recorded in
-[`v0.3.0-notes.md`](docs/paper/releases/v0.3.0-notes.md) once frozen.
+built from. The hashes and correction summary are in
+[`v0.3.1-notes.md`](docs/paper/releases/v0.3.1-notes.md).
+**v0.3.0 was never deposited** (its GitHub Release is a superseded pre-release;
+DOI 25340637 was deleted).
 
-v0.3.0 incorporates the 2026-12-16 Fuji testnet run (development key, mock token,
+v0.3.1 corrects the v0.3.0 paper after a line-by-line paper/repo audit: freshness
+is declared policy, not an on-chain guarantee (P-12/P-21); the admissible fee
+optimum is 0.07667 and 0.05 is a lower bound; bootstrap correlation is 0.585 at
+the declared selection point; Tucker 200-draw and (4,5,5) evidence is committed;
+positivity is analytic plus illustrative simulation; M4d is per-validator leaf,
+not global norm. It also incorporates the 2026-12-16 Fuji testnet run (development key, mock token,
 one validator), the full Foundry suite (355 passed with RPC; 354 passed, 1 skipped
 offline), the deep invariant profile (24/24 at runs=512, depth=256; the effective
 action figure is a sample, not an aggregate), a **bounded Halmos PASS** for a
 one-actor abstraction (the five-actor model remains open), seven Lean algebraic
 models in a separate repository, the AI-use disclosure, and the four evidence
 corrections (`26.55`, `<1e-14`, median `3.994 s`, M4d `4,827`). Provenance is
-closed: all 1,286 registry rows have a final disposition and zero rows are
-unresolved; mechanically verified literal/rounded values are 488/1,286 (38%),
+closed over the original 1,286 provenance rows with zero unresolved; the current
+registry has 1,591 rows (41 scripts). Mechanically verified literal/rounded values are 488/1,286 (38%),
 while 798 are derived, measured, definition/reference, estimate, historical or
 errata. "0 unresolved" is not a verification rate. No external audit and no mainnet deployment; limits are stated in the
 paper.
@@ -332,7 +339,8 @@ paper.
 also stay citable. v0.2.1 was a GitHub Release that was never deposited; v0.2.0 was
 tagged without a release and must not be cited.
 
-- v0.3.0 (2026-12-19): [10.5281/zenodo.25340637](https://doi.org/10.5281/zenodo.25340637) — **current, deposit pending**
+- v0.3.1 (2026-12-20): [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249) — **current, deposit pending**
+- v0.3.0 (2026-12-19): GitHub pre-release only, **never deposited, superseded**; DOI 25340637 abandoned
 - v0.2.3 (2026-11-03): [10.5281/zenodo.23931553](https://doi.org/10.5281/zenodo.23931553) — superseded, still citable
 - v0.2.2 (2026-10-25): [10.5281/zenodo.23651484](https://doi.org/10.5281/zenodo.23651484) — superseded, still citable
 - v0.1.0 (2026-10-12): [10.5281/zenodo.23268374](https://doi.org/10.5281/zenodo.23268374) — superseded, still citable
@@ -351,10 +359,10 @@ Machine-readable metadata lives in [`CITATION.cff`](CITATION.cff) and
   author  = {Blanco, Ilich},
   title   = {Diamond Framework: Reputation-Weighted Validator Selection via Verifiable Non-Transferable Reputation},
   year    = {2026},
-  version = {0.3.0},
-  doi     = {10.5281/zenodo.25340637},
-  url     = {https://zenodo.org/records/25340637},
-  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version; v0.3.0 deposit pending}
+  version = {0.3.1},
+  doi     = {10.5281/zenodo.25464249},
+  url     = {https://zenodo.org/records/25464249},
+  note    = {Concept DOI 10.5281/zenodo.23268373 resolves to the latest deposited version; v0.3.1 deposit pending}
 }
 ```
 

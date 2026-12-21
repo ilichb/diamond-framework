@@ -6,9 +6,11 @@ its bytes, once published, never change.
 
 ## Files
 
-- `diamond-framework-2026-12-19.pdf` — 46 pages, 648666 bytes (v0.3.0, **current
-  release candidate; Zenodo DOI `10.5281/zenodo.25340637` reserved, deposit
-  pending**).
+- `diamond-framework-2026-12-20.pdf` — 50 pages, 681422 bytes (v0.3.1, **current
+  release candidate; Zenodo DOI `10.5281/zenodo.25464249` reserved, deposit pending**).
+  `sha256 64d38de5ef5e22889b52cfbac68587b4db87c24c4bdc3eb059e75082282d2394`
+- `diamond-framework-2026-12-19.pdf` — 46 pages, 648666 bytes (v0.3.0, **never
+  deposited; superseded by the 2026-12-20 snapshot; historical**).
   `sha256 e620d8262d92877575608f6dc2af02aa6f6da360433d22ee2e9147371543bdec`
 - `diamond-framework-2026-12-18.pdf` — 46 pages, 642962 bytes (v0.3.0, **previous
   release candidate; superseded by the 2026-12-19 snapshot; historical**).
@@ -43,21 +45,17 @@ derivable, not memorized:
 
     ls docs/paper/releases/*.pdf | tail -1
 
-## Publication status (v0.3.0) — release candidate, deposit pending
+## Publication status (v0.3.1) — release candidate, deposit pending
 
-- **DOI reserved: `10.5281/zenodo.25340637`**; not verified in this environment
+- **DOI reserved: `10.5281/zenodo.25464249`**; not verified in this environment
   (Zenodo requires authentication). The author performs the manual deposit.
-- Artifact: [`diamond-framework-2026-12-19.pdf`](diamond-framework-2026-12-19.pdf),
-  46 pages, 648666 bytes, sha256
-  `e620d8262d92877575608f6dc2af02aa6f6da360433d22ee2e9147371543bdec`; source
-  `main.tex` sha256
-  `12dfe0a054a242645189a78ce5e661b7719c38c922d35a52cd6e41ea6ad308b4`.
-- Notes: [`v0.3.0-notes.md`](v0.3.0-notes.md); deposit checklist:
-  [`v0.3.0-zenodo-deposit.md`](v0.3.0-zenodo-deposit.md).
-- Anchor root `085304e2ce1dd94d30a85273ca1df366bafff0b8338180522dd2e296ab1cd878`
-  (11 pairs, 2026-12-20T01:24:18Z). OTS stamped; four `PendingAttestation`s, not yet confirmed
-  in Bitcoin. Halmos: bounded one-actor PASS; five-actor model open. No external
-  audit, mainnet or ceremony key is claimed.
+- Artifact: [`diamond-framework-2026-12-20.pdf`](diamond-framework-2026-12-20.pdf),
+  50 pages, 681422 bytes, sha256 `64d38de5ef5e22889b52cfbac68587b4db87c24c4bdc3eb059e75082282d2394`; source
+  `main.tex` sha256 `295a06e4daea76e610410e297a1eebe3de4dc46dcbad062fd1d24ce0bce10b5e`.
+- Notes: [`v0.3.1-notes.md`](v0.3.1-notes.md); deposit checklist:
+  [`v0.3.1-zenodo-deposit.md`](v0.3.1-zenodo-deposit.md).
+- Anchor: `a1d9a9a3a93da56d1737556e76762bd6eeadde76b48e880911838d343f0e4743` (11 pairs, 2026-12-21T19:21:50Z); OTS: 4 `PendingAttestation`, 0 Bitcoin confirmations. No external audit, mainnet or ceremony key is claimed.
+- **v0.3.0** was a GitHub pre-release only; never deposited; DOI 25340637 abandoned and superseded.
 
 ## Publication status (v0.2.3)
 

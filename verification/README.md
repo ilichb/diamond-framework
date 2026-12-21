@@ -29,8 +29,8 @@ recomputes the EIP gas cost recorded as F-017 and exits 0. A fifth,
 diagnostic, not part of the numbered suite. It exits 1 while the Zenodo
 relations remain unreconciled; that is the expected signal, not a suite failure.
 That is why
-`find verification -maxdepth 2 -name '*.py'` counts 40 while the catalogue lists
-38 — neither extra `.py` writes an output (see
+`find verification -maxdepth 2 -name '*.py'` counts 43 while the catalogue lists
+41 — neither extra `.py` writes an output (see
 `docs/audit/post-closure-audit.md:136`).
 
 ## Running
@@ -46,8 +46,10 @@ That is why
     python3 mechanism/frobenius_counterexample.py
     python3 mechanism/fee_specification.py
     python3 mechanism/fee_specification_net.py
+    python3 mechanism/admissible_fee.py
     python3 mechanism/financial_floor_sensitivity.py
     python3 mechanism/m05_attack_model.py
+    python3 mechanism/freshness_budget.py
     python3 zk/constraint_count_check.py
     python3 zk/soundness_zk_check.py
     python3 zk/threshold_quantization.py
@@ -72,6 +74,7 @@ That is why
     python3 bootstrap/sweep_net_gain.py
     python3 bootstrap/simulate_bootstrap_net_gain.py
     python3 bootstrap/r_std_specification.py
+    python3 bootstrap/compare_reputation_models_reference.py
     python3 fuji/read_fuji_gas.py
     python3 fuji/measure_block_time.py
 
@@ -93,18 +96,18 @@ can query Alchemy, falling back to the fixture; the harness never uses
 The table below is the one quoted in the paper's §9.2: measured on the
 reference 2020-era desktop, single core, and indicative. It is *not* a
 description of what the current suite costs. The measured runtimes are not
-transcribed here — the harness writes them, and the anchored copy is
-verifiable:
+transcribed here — the harness writes them to `verification/baseline_verified/manifest.txt`,
+which is committed in git but is not one of the eleven files in the anchor:
 
     ver=verification/baseline_verified          # OUT_DIR of run_all.sh (durable run)
     awk 'NR>1{printf "%-34s %9.2f\n", $1,$3}' $ver/manifest.txt | sort -k2 -nr | head
-    awk 'NR>1{s+=$3} END{printf "total %.1f s\n", s}' $ver/manifest.txt    # total 2074.6 s
+    awk 'NR>1{s+=$3} END{printf "total %.1f s\n", s}' $ver/manifest.txt    # total 2558.0 s (41 scripts, 2026-12-20)
 
 Drift against the table is real, and mostly toward being faster:
-`recalibrate_top.py` ~10 min → 62.93 s, `calibration_modularity.py` ~400 s
-→ 103.70 s, `clique_spectra.py` ~17 s → 0.16 s. What has not changed is
-where the cost sits: the two heavy-tail scripts are 68.4% of the total
-(`heavy_tail_n5000.py` 920.13 s, `heavy_tail_scaled_clique.py` 499.23 s,
+`recalibrate_top.py` ~10 min → 59.75 s, `calibration_modularity.py` ~400 s
+→ 76.42 s, `clique_spectra.py` ~17 s → 0.16 s. What has not changed is
+where the cost sits: the two heavy-tail scripts are 75.4% of the total
+(`heavy_tail_n5000.py` 1051.10 s, `heavy_tail_scaled_clique.py` 878.59 s,
 which parallelises as the table notes).
 
 | Script | Reference desktop, single core (paper §9.2) |
@@ -151,19 +154,20 @@ All scripts use numpy.random.default_rng with declared seeds. Monte
 Carlo sample sizes are declared at the top of each file. Tail
 quantiles require N >= 100 / alpha for reliable estimation.
 
-The determinism log covers 35 of the 38 catalogued outputs: the three
+The determinism log covers 35 of the earlier 38 catalogued outputs: the three
 `COMPARED 35` lines predate `m05_attack_model.py`, `read_fuji_gas.py` and
 `measure_block_time.py`. On 2026-12-17 those three outputs were re-run in a
 clean clone and compared byte-for-byte against `verification/baseline_verified/`:
 all three matched (0 differences; SHA-256 in
 `docs/audit/evidence/2026-12-17-determinism-gap2.md`). Together with the
-historical 35 comparisons, 38/38 outputs reproduce. On 2026-12-17 the harness
+historical 35 comparisons, all 38 historical outputs reproduce. The three new scripts are covered by the current 41-output comparison. On 2026-12-17 the harness
 was extended (`run_all.sh --compare`) and G3 now requires
-`COMPARED 38 DIFFERENCES 0` in addition to `DRIFT=0`; the full 16-suite Foundry
+`COMPARED 41 DIFFERENCES 0` in addition to `DRIFT=0`; the full 16-suite Foundry
 run gives 355 passed / 0 skipped with `FUJI_RPC_URL` and 354/0/1 offline.
-The 2026-11-02 reproduction with `requirements.lock` also compared all 38 with
-`cmp` (0 differences). The 35/38 coverage limit is closed in the working tree;
-re-anchoring is part of P5.
+The 2026-11-02 historical reproduction with `requirements.lock` compared all 38 with
+`cmp` (0 differences). The earlier 35/38 coverage limit is closed; the current 41-output
+comparison is recorded in `verification/fase1_determinism_evidence.txt` and will be
+re-anchored as part of v0.3.1.
 
 ## Archive
 

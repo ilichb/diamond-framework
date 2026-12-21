@@ -30,7 +30,7 @@
 
 \title{\textbf{Diamond Framework:}\\[0.5em]Reputation-Weighted Validator Selection\\via Verifiable Non-Transferable Reputation}
 \author{Ilich Blanco\thanks{Andromeda Computer, \texttt{ilichblanco@andromedacomputer.net}}}
-\date{December 2026\\[0.3em] Version 0.3.0\\[0.2em] DOI: 10.5281/zenodo.25340637}
+\date{December 2026\\[0.3em] Version 0.3.1\\[0.2em] DOI: 10.5281/zenodo.25464249}
 
 \begin{document}
 \maketitle
@@ -38,7 +38,7 @@
 \begin{abstract}
 The Diamond Framework addresses the structural tension in Proof-of-Stake between security and accessibility. High collateral requirements deter honest but capital-constrained validators; low requirements expose the network to Sybil attacks. The framework replaces a fraction of the financial stake with verifiable, non-transferable reputation.
 
-The paper makes four contributions: a cryptoeconomic protocol in which reputation lowers the financial stake that admission requires --- a reputation-weighted access cost, not collateral at risk; a numerical verification suite that pairs every claim backed by a reproducible script with that script and states the status of the rest; a falsification log documenting twenty-two claims that were made, tested, and corrected during development; and a set of design decisions with explicit boundaries, stating where the protocol cannot deliver a guarantee.
+The paper makes four contributions: a cryptoeconomic protocol in which reputation lowers the financial stake that admission requires --- a reputation-weighted access cost, not collateral at risk; a numerical verification suite that pairs every claim backed by a reproducible script with that script and states the status of the rest; a falsification log documenting twenty-seven claims that were made, tested, and corrected during development; and a set of design decisions with explicit boundaries, stating where the protocol cannot deliver a guarantee.
 
 The protocol is verified numerically for the reputation dynamics, the tensor representation, the collusion detection, the payment rule, the data layer, and the bootstrap transition. The zero-knowledge threshold proof is analysed: the original circuit is shown unsound, the delivered admission circuit (M4d, 4{,}827 constraints) is measured in the repository, and the earlier V3 circuit (94{,}438 constraints, median 3.994~s proving over five runs, range 3.775--4.009~s, 128-byte proof) is retained for comparison; the on-chain verifier is not deployed with a ceremony key, although a development-key M4d verifier is installed on a separate Fuji testnet deployment where one validator was admitted and a slash was executed through a test-key 2-of-3 Safe; EVM precompile costs are measured locally with Foundry. Two benchmarks are deferred: the recursive SNARK proving time (not used by the adopted design) and the Teleporter latency, both requiring infrastructure not available in this paper.
 \end{abstract}
@@ -82,7 +82,7 @@ The paper makes four contributions.
 
 \textbf{A numerical verification suite.} Every claim backed by a reproducible script is paired with it. The scripts are self-contained, depend only on NumPy and SciPy, and declare their seeds and sample sizes. The suite covers stochastic simulation, spectral calibration, game-theoretic equilibrium, and EVM gas benchmarks. Claims that are estimates, design choices, deferred benchmarks, or conjectures state their status and, where applicable, the source of the estimate. The paper also reports a Foundry contract test suite, a bounded deep invariant fuzzing profile, a bounded symbolic check, and seven machine-checked algebraic theorems over three small models in a separate repository; their scope, and what they do not prove, are stated in Section~\ref{sec:evaluation}.
 
-\textbf{A falsification log.} During development, twenty-two quantitative claims were made, tested, and either confirmed or corrected. The corrections include a fabricated simulation figure, a mismeasurement of a gas cost, a factor of two in an integral, a rounding rule that shifted a phase transition, and an unverified projection of a multidimensional type. The log is part of the paper's record, not a supplement to it.
+\textbf{A falsification log.} During development, twenty-seven quantitative claims were made, tested, and either confirmed or corrected. The corrections include a fabricated simulation figure, a mismeasurement of a gas cost, a factor of two in an integral, a rounding rule that shifted a phase transition, and a refuted projection of a multidimensional type. The log is part of the paper's record, not a supplement to it.
 
 \textbf{Design decisions with explicit boundaries.} Where the protocol cannot deliver a guarantee---for adversaries that are not rational, for collusion below the Kesten--Stigum boundary, for real reputation data that is not available---the paper states the boundary and does not claim the guarantee. The limitations section separates methodological limits (the numerical methods could be improved) from design limits (the protocol does not solve these problems even with perfect methods).
 
@@ -91,15 +91,15 @@ The paper makes four contributions.
 \subsection{Paper Structure}
 Section~\ref{sec:reputation} presents the reputation dynamics: a CIR diffusion with multiplicative downward jumps, the positivity proof, and the exact mean first-passage time.
 
-Section~\ref{sec:tensor} introduces the tensor representation and the Tucker compression, and shows that the compression fails for block structure while remaining useful for low-rank tensors.
+Section~\ref{sec:tensor} introduces the tensor representation and the Tucker compression, and shows that the reference rank $(4,3,3)$ does not capture the blocky test tensor because it truncates modes $D$ and $H$, while the decomposition remains exact for low-rank tensors and captures the noiseless blocky tensor at $(4,5,5)$.
 
 Section~\ref{sec:zk} specifies the zero-knowledge threshold proof. The original circuit is unsound; the delivered admission circuit is M4d (4{,}827 constraints), and the earlier V3 Poseidon-sponge circuit (94{,}438 constraints) is measured for comparison. The EVM precompile costs are measured locally.
 
-Section~\ref{sec:collusion} develops the collusion detection. The modularity matrix $B = W - dd^{\top}/(2m)$ replaces the normalized adjacency matrix $A_{\mathrm{sym}}$. The null quantile is calibrated by Monte Carlo, and the detection boundary is characterized.
+Section~\ref{sec:collusion} develops the collusion detection. The modularity matrix $B = W - dd^{\top}/(2m)$ replaces the normalized adjacency matrix $A_{\mathrm{sym}}$. The null quantile is calibrated by Monte Carlo and detection power is measured on the tested configurations; the detection boundary lies below the tested range and is not located [CONJECTURE].
 
 Section~\ref{sec:payment} specifies the payment rule: a saturated uniform posted price. Incentive Compatibility is tautological because reputation is verified on-chain and the allocation does not depend on any private type.
 
-Section~\ref{sec:datalayer} describes the data layer: the ingestion of consensus events, the transport via state inclusion proofs, and the fraud proof mechanism with its audit equilibrium.
+Section~\ref{sec:datalayer} describes the data layer: the ingestion of consensus events, the transport of the commitment root via Avalanche Warp Messaging (Teleporter) on Avalanche L1 source chains and via a light client or zero-knowledge bridge otherwise, and the fraud proof mechanism with its audit equilibrium.
 
 Section~\ref{sec:bootstrap} presents the bootstrap simulation under the net\_gain reputation model, with the comparison of three policies for the transition from pure proof-of-stake to hybrid.
 
@@ -119,7 +119,7 @@ The paper is accompanied by a public repository containing:
 \item The paper source (\spath{docs/paper/main.tex}).
 \end{itemize}
 
-Every claim backed by a script, a benchmark, or a log entry can be traced to that source. The commands to reproduce the claims are listed in \spath{verification/README.md}. Running the full suite takes approximately 67 minutes on a single core, dominated by the heavy-tailed recalibrations (\spath{heavy_tail_n5000.py}, $\sim$15 min; \spath{heavy_tail_scaled_clique.py}, $\sim$24 min) and the RMT calibration (\spath{recalibrate_top.py}, $\sim$10 min). The contract-test evidence is in \spath{docs/audit/test-registry/} and \spath{docs/audit/evidence/}; the machine-checked algebraic models are in the separate public repository \texttt{ilichb/diamond-lean}.
+Every claim backed by a script, a benchmark, or a log entry can be traced to that source. The commands to reproduce the claims are listed in \spath{verification/README.md}. The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.0~s (42.6~min) for the 41 scripts, with the two heavy-tailed recalibrations accounting for 75.4\% of the total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s); the component table (Table~\ref{tab:runtime}) is an indicative 2020-era desktop estimate, not the current cost. The contract-test evidence is in \spath{docs/audit/test-registry/} and \spath{docs/audit/evidence/}; the machine-checked algebraic models are in the separate public repository \texttt{ilichb/diamond-lean}.
 
 \section{Reputation Dynamics}
 \label{sec:reputation}
@@ -169,9 +169,11 @@ Multiplicative jumps & 0.0000\% \\
 \end{tabular}
 \end{table}
 
-over 100{,}000 simulated paths with $dt = 0.001$ \fref{verification/stochastics/sim_positivity.py}.
+over 100{,}000 simulated paths with $dt = 0.001$ \fref{verification/stochastics/sim_positivity.py}; the multiplicative scheme clips negative Euler iterates at zero, so its zero count is illustrative only.
 
 The failure rate of 40.58\% is not a tail event. With the specified parameters, two in five trajectories violate the domain within five time units. The multiplicative specification resolves this by construction: a jump of the form $R \mapsto R \cdot y$ with $y \in (0, 1]$ preserves positivity pathwise, and the CIR component remains positive under Feller.
+
+The Monte Carlo is an illustration for one parameter set; the pathwise positivity statement is analytic, and the reflected multiplicative simulation is not a test of it.
 
 \subsection{The Whitewashing Bound}
 For a validator whose reputation has been reduced to near zero, the expected time to recover to a target level $R_0$ is governed by the first-passage time of the CIR diffusion. Under the scale function $s'(x) = x^{-\kappa}\exp(\beta x)$ with $\kappa = 2\alpha\bar{R}/\sigma_0^2$ and $\beta = 2\alpha/\sigma_0^2$, the classical expression for the expected first-passage time is:
@@ -209,7 +211,7 @@ $\alpha = 2.0$, $\sigma_0 = 0.5$ & 443.7374 & $1.415 \times 10^{10}$ & $3.14 \ti
 \end{tabular}
 \end{table}
 
-The values above are the mean first-passage time of the CIR diffusion without jumps, i.e., the $\lambda = 0$ limit of the process defined in Section~\ref{sec:reputation}. The full process with multiplicative downward jumps has a larger MFPT: at $\lambda = 0.8$, the measured value is $19.38$ in the first regime and $710.5$ in the second, and the fraction of paths that reach $R_0$ within the horizon falls from $1.0$ to $0.82$ in the second \fref{verification/stochastics/mfpt_jump_diffusion.py}. The whitewashing bound of this section is therefore a lower bound for the process as defined.
+The values above are the mean first-passage time of the CIR diffusion without jumps, i.e., the $\lambda = 0$ limit of the process defined in Section~\ref{sec:reputation}. The full process with multiplicative downward jumps has a larger MFPT: at $\lambda = 0.8$, the measured value is $19.38$ in the first regime and $710.5$ in the second, and the fraction of paths that reach $R_0$ within the horizon falls from $0.9725$ at $\lambda = 0$ to $0.8210$ at $\lambda = 0.8$ in the second regime (the finite horizon censors the $\lambda = 0$ control) \fref{verification/stochastics/mfpt_jump_diffusion.py}. The whitewashing bound of this section is therefore a lower bound for the process as defined.
 
 The analytical bound of the original formulation, $C^* \cdot R_0^{1-\kappa} \exp(\beta R_0)$, requires specifying $C^*$. With $C^* = 1$ the bound exceeds the exact MFPT in both regimes: by a factor of 1.78 in the first, and by $3.19 \times 10^7$ (7.5 orders of magnitude) in the second. \textbf{$C^* = 1$ is not a valid lower bound for the CIR first-passage time.} The implicit $C^*$ values (0.562 and $3.14 \times 10^{-8}$) are the largest constants for which the bound holds.
 
@@ -291,7 +293,7 @@ The associated value function $C_R(r)$, the reputation-weighted access cost, sat
 \label{eq:integro}
 \end{equation}
 
-with boundary condition $C_R(0) = 0$, interpreted in the viscosity sense. Existence and uniqueness follow from standard arguments for integro-PDEs with polynomial growth of $\pi$ \cite{oksendal2007}. The state $r$ is the reputation level on the positive half-line; Section~\ref{sec:payment} evaluates $C_R$ at the per-validator norm $r = T(i)$ that the admission circuit certifies (Section~\ref{sec:zk}), and the reference configuration uses the closed form $C_R(r) = 0.8 \, r / (1 + r)$. The diffusion is solved on the half-line; the circuit's domain $r < 1$ bounds what admission can read, not what the dynamics can visit. The step from the diffusion to the committed scalar --- which entry of the epoch each validator owns --- is the attribution of Section~\ref{sec:datalayer}, and it is not proved by the circuit.
+with boundary condition $C_R(0) = 0$, interpreted in the viscosity sense. Existence and uniqueness follow from standard arguments for integro-PDEs with polynomial growth of $\pi$ \cite{oksendal2007}. The state $r$ is the reputation level on the positive half-line; Section~\ref{sec:payment} evaluates $C_R$ at the per-validator norm $r = T(i)$ that the admission circuit certifies (Section~\ref{sec:zk}), and the reference configuration uses the closed form $C_R(r) = 0.8 \, r / (1 + r)$. The diffusion is solved on the half-line; the admission domain $r<1$ (the one-sided circuit check plus the registry guard) bounds what admission can read, not what the dynamics can visit. The step from the diffusion to the committed scalar --- which entry of the epoch each validator owns --- is the attribution of Section~\ref{sec:datalayer}, and it is not proved by the circuit.
 
 The running reward implied by the closed form follows from \eqref{eq:integro}. With $C_R'(r) = 0.8/(1+r)^2$, $C_R''(r) = -1.6/(1+r)^3$, and, for the reference jump $y = 0.85$ (mean magnitude $0.15$), $C_R(yr) = 0.68\,r/(1+0.85r)$, the stationary operator ($\partial_t C_R = 0$) yields
 \begin{equation}
@@ -311,8 +313,8 @@ Table~\ref{tab:sec2-summary} lists the claims of this section with their status 
 \toprule
 Claim & Status & Script \\
 \midrule
-Additive jumps violate positivity     & Verified & \spath{sim_positivity.py} \\
-Multiplicative jumps preserve positivity & Verified & \spath{sim_positivity.py} \\
+Additive jumps violate positivity     & Measured (one parameter set) & \spath{sim_positivity.py} \\
+Multiplicative jumps preserve positivity & Verified (analytic) & Section~\ref{sec:reputation}; \spath{sim_positivity.py} (illustrative) \\
 Exact MFPT via numerical integration  & Verified & \spath{mfpt_bound_explicit.py} \\
 $C^* = 1$ is not a valid bound        & Verified & \spath{mfpt_bound_explicit.py} \\
 Euler bias decreases with $dt$        & Verified & \spath{dt_convergence.py} \\
@@ -322,7 +324,7 @@ Stationary distribution is $\mathrm{Gamma}(k, \theta)$ & Verified & \spath{stati
 \end{tabular}}
 \end{table}
 
-The Section's quantitative content is limited to: positivity verification (40.58\% vs 0.0000\%); exact MFPT by numerical integration (11.2203 and 443.7374); implicit $C^*$ per regime (0.562 and $3.14 \times 10^{-8}$); convergent simulated MFPT with $dt$ (11.2453 at $dt = 5 \times 10^{-4}$); stationary moments (relative difference below 1\%).
+The Section's quantitative content comprises the positivity Monte Carlo for the single parameter set of Table~\ref{tab:positivity} (with the pathwise positivity statement established analytically in Section~\ref{sec:reputation}), the exact and jump-process MFPTs and the bound diagnostics, the Euler-bias table, the censoring tail ratios and extrapolation gap, the stationary moments, $Z$-scores and KS statistics, and the running-reward thresholds; the values are reported in Tables~\ref{tab:mfpt}--\ref{tab:stationary-moments} and in the text, each with its cited script.
 
 \section{Tensor Compression}
 \label{sec:tensor}
@@ -391,9 +393,9 @@ Three observations follow.
 
 First, the HOSVD implementation is exact: the clean low-rank tensor is reconstructed to machine precision (relative error $< 10^{-14}$). This verifies the decomposition itself.
 
-Second, the error for a low-rank tensor corrupted by noise is proportional to, and systematically below, the noise-to-signal ratio $\|N\|_F / \|T\|_F$: over 200 draws the ratio of the two lies in $[0.848, 0.938]$ with mean $0.892$, because the decomposition also absorbs part of the noise. It captures the underlying low-rank component and fails to capture only the noise it does not absorb, which is by construction not low-rank.
+Second, the error for a low-rank tensor corrupted by noise is proportional to, and systematically below, the noise-to-signal ratio $\|N\|_F / \|T\|_F$: over 200 independent draws (one tensor per draw, seeds 42--241, with $\|T\|_F$ the norm of the observed tensor), the ratio of the two lies in $[0.848, 0.938]$ with mean $0.892$, because the decomposition also absorbs part of the noise; no draw reaches $1$. It captures the underlying low-rank component and fails to capture only the noise it does not absorb, which is by construction not low-rank.
 
-Third: \textbf{the blocky tensor is not captured at the reference rank, but not for the reason an earlier draft gave.} A tensor constant within $K$ communities in mode $C$ has mode-0 rank at most $K$. In the reference configuration $K=3<R_1=4$, so the mode-$C$ block structure is captured; the 52.53\% error comes from truncating modes $D$ and $H$ to $R_2=R_3=3$ while their unfoldings have rank 5. With $(4,5,5)$ the same noiseless tensor reconstructs to machine precision. The failure therefore depends on $K$ relative to $R_1$ and on the ranks of the other modes, not on blockiness as such.
+Third: \textbf{the blocky tensor is not captured at the reference rank, but not for the reason an earlier draft gave.} A tensor constant within $K$ communities in mode $C$ has mode-0 rank at most $K$. In the reference configuration $K=3<R_1=4$, so the mode-$C$ block structure is captured; the 52.53\% error of the noisy tensor is dominated by truncating modes $D$ and $H$ to $R_2=R_3=3$, whose unfoldings have rank 5. With $(4,5,5)$ the noiseless blocky tensor of the same draw reconstructs to relative error $<10^{-14}$ (machine precision). The failure therefore depends on $K$ relative to $R_1$ and on the ranks of the other modes, not on blockiness as such.
 
 The practical implication is narrower than an earlier draft claimed: the reference rank is inadequate for this blocky instance, and the error is attributable to the other modes. Whether a different rank captures real community structure is an empirical question that depends on the correlation of validator scores across chains, domains, and horizons. We do not resolve this question in this paper.
 
@@ -425,9 +427,9 @@ The trade-off is between storage reduction and reconstruction fidelity. The choi
 \subsection{Tucker Is Not in the Security Path}
 The Tucker compression is a storage and transmission optimization. It is not part of the trust chain of the protocol.
 
-The zero-knowledge proof of Section~\ref{sec:zk} verifies a threshold on a validator's committed entry. It operates on the committed state, not on the Tucker approximation. A prover who fabricates the factors $G$ and $A^{(i)}$ cannot produce a sound proof of the committed tensor's norm, because the commitment binds the prover to the raw tensor.
+The zero-knowledge proof of Section~\ref{sec:zk} verifies a threshold on a validator's committed entry. It operates on the committed state, not on the Tucker approximation. The delivered admission circuit (M4d) opens the committed leaf $\mathrm{Poseidon}(i,T(i))$; a prover who fabricates the factors $G$ and $A^{(i)}$ cannot alter that leaf or the epoch's root, because the commitment binds the prover to the raw tensor.
 
-Consequently the storage savings of $3.42\times$ do not translate into a reduction of the ZK circuit cost. The circuit must verify the norm of the raw tensor, which is $O(C \cdot D \cdot H)$ constraints under the commitment scheme. Tucker is used only outside the circuit, to reduce the size of the data transmitted from the reputation oracle to the verifier.
+Consequently the storage savings of $3.42\times$ do not translate into a reduction of the ZK circuit cost. The delivered admission circuit (M4d, 4{,}827 constraints) proves a per-validator Poseidon leaf; the global Frobenius norm $\|T\|_F$ is an off-chain audit quantity, not an admission input (Section~\ref{sec:zk}). The earlier V3 circuit (94{,}438 constraints) certified a global floor norm over the 500 entries; it is retained for comparison and is not the adopted design. Tucker is used only outside the circuit, to reduce the size of the data transmitted from the reputation oracle to the verifier.
 
 This distinction corrects a claim in an earlier formulation of the protocol, in which the storage savings were presented as a reduction of the circuit cost. The two are independent: the storage reduction is real ($3.4247\times$) and the circuit cost reduction is zero. The falsification log records this correction as F-012.
 
@@ -444,7 +446,7 @@ Claim & Status & Script \\
 \midrule
 HOSVD is exact for low-rank tensors & Verified & \spath{tucker_analysis.py} \\
 Storage reduction $500 \to 146$ & Verified & \spath{tucker_analysis.py} \\
-Error for noisy low-rank: $\|N\|/\|T\|$ & Verified & \spath{tucker_analysis.py} \\
+Noisy low-rank: $\varepsilon/(\|N\|_F/\|T\|_F) \in [0.848, 0.938]$, mean $0.892$ & Verified & \spath{tucker_analysis.py} \\
 Error for random: 85.7\% & Verified & \spath{tucker_analysis.py} \\
 Error for blocky at $(4,3,3)$: 52.5\% ($D/H$ truncation) & Verified & \spath{tucker_analysis.py} \\
 Tucker is not in the security path & Design & Sections~\ref{sec:zk}, \ref{sec:collusion} \\
@@ -465,13 +467,13 @@ T(i) \geq \Theta_r, \qquad i \in \{1,\dots,500\}
 \label{eq:threshold}
 \end{equation}
 
-Equation~\eqref{eq:threshold} is the admission predicate, and it is per validator: $T(i)$ is the scalar the epoch commits to for address $i$, the same entry the \texttt{keccak} tree hashes for the fraud proofs of Section~\ref{sec:datalayer}. The delivered circuit (M4d), with 4{,}827 constraints and four public inputs, proves that the leaf $\mathrm{Poseidon}(i, T(i))$ is in the epoch's Poseidon root, publishes $T(i)$ in WAD as \texttt{certifiedNorm}, and constrains $0 \leq T(i) < 1$; the manager then checks $\texttt{certifiedNorm} \geq \Theta_r$. This is what connects the proof to the value $C_R(T(i))$ that Section~\ref{sec:payment} prices; a bare inequality over a proposed tensor would not.
+Equation~\eqref{eq:threshold} is the admission predicate, and it is per validator: $T(i)$ is the scalar the epoch commits to for address $i$, the same entry the \texttt{keccak} tree hashes for the fraud proofs of Section~\ref{sec:datalayer}. The delivered circuit (M4d), with 4{,}827 constraints and four public inputs, proves that the leaf $\mathrm{Poseidon}(i, T(i))$ is in the epoch's Poseidon root, publishes $T(i)$ in WAD as \texttt{certifiedNorm}, and enforces the upper bound $T(i) < 1$ with a one-sided check ($\texttt{WAD} - T(i) - 1$ below $2^{60}$ on canonical representatives); the registry rejects $\texttt{certifiedNorm} \geq 2^{64}$ before the pairing, so the admission path's domain is $0 \leq T(i) < 1$. The circuit's check alone admits field residues within $2^{60}$ of the modulus; an explicit in-circuit lower bound is not in the delivered key and would require regenerating it. The manager then checks $\texttt{certifiedNorm} \geq \Theta_r$. This is what connects the proof to the value $C_R(T(i))$ that Section~\ref{sec:payment} prices; a bare inequality over a proposed tensor would not.
 
 An earlier circuit (V3) certified the global statement $\lfloor\|T\|_F\rfloor$ over the 500 entries of the epoch. It is no longer admitted by the manager: a proof of a global norm names no validator, so it is a bearer token (Section~\ref{subsec:soundness}). The global norm survives as the audit quantity of Section~\ref{sec:tensor}, not as an admission input.
 
-The succinctness is what the proof buys: $T$ lives on the source chain, and the destination chain accepts the constant-size proof instead of the tensor. Section~\ref{subsec:succinctness} quantifies the alternative---transmitting $T$ to the destination chain and computing $\|T\|_F$ there---and shows that it is the more expensive path. That comparison is not against the cheapest alternative for a per-validator statement, which is a \texttt{keccak} inclusion proof of one entry for a few thousand gas; the measured cost is $306{,}253$ gas cold under the installed key ($306{,}275$ in an earlier measurement), and Section~\ref{sec:limitations} records the gap.
+The succinctness is what the proof buys: $T$ lives on the source chain, and the destination chain accepts the constant-size proof instead of the tensor. Section~\ref{subsec:succinctness} quantifies the alternative---transmitting $T$ to the destination chain and computing $\|T\|_F$ there---and shows that it is the more expensive path. That comparison is not against the cheapest alternative for a per-validator statement, which is a \texttt{keccak} inclusion proof of one entry through \texttt{AVIPRegistry.verifyEntry}: at depth 9 the contract's own execution costs at most 6{,}990 gas and a batch pays 15{,}072 gas all-in per inclusion (\spath{docs/architecture/p12-freshness-binding.md}); the measured Groth16 cost is $306{,}253$ gas cold under the installed key ($306{,}275$ in an earlier measurement), and Section~\ref{sec:limitations} records the gap.
 
-The threshold $\Theta_r$ is the minimum per-validator norm required for admission. It is a design parameter, not derived from first principles in this paper. The reference configuration uses $\Theta_r = 0.5$ [CONJECTURE], and the circuit's domain $T(i) < 1$ is what makes the threshold bite over a two-to-one range.
+The threshold $\Theta_r$ is the minimum per-validator norm required for admission. It is a design parameter, not derived from first principles in this paper. The reference configuration uses $\Theta_r = 0.5$ [CONJECTURE], and the admission domain $T(i) < 1$ --- the circuit's upper check together with the registry's guard --- is what makes the threshold bite over a two-to-one range.
 
 The natural implementation is a zero-knowledge proof~\cite{gmr1985} over an R1CS circuit that verifies~\eqref{eq:threshold}. The prover commits to $T(i)$ in some form and proves knowledge of a witness satisfying the inequality.
 
@@ -500,7 +502,7 @@ Fabricated (prover-chosen) & 1.000000 & 0.5 & Yes \\
 The exploit is trivial. Groth16~\cite{groth2016} is sound with respect to the circuit; the circuit verifies a property of a value the prover controls completely. There is no commitment binding the prover to any specific tensor.
 
 \subsection{Repair Options}
-Four designs are considered, three of which are sound \fref{verification/zk/soundness_zk_check.py}. We add a fifth column with the on-chain gas cost of verification, measured locally with Foundry \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}. Table~\ref{tab:primitive-gas} reports the primitive costs on the EVM.
+Four designs are considered, three of which are sound \fref{verification/zk/soundness_zk_check.py}. We add a fifth column with the on-chain gas cost of verification; the primitive costs are measured locally with Foundry \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}. Table~\ref{tab:primitive-gas} reports the primitive costs on the EVM.
 
 \begin{table}[H]
 \centering
@@ -517,27 +519,27 @@ Primitive & Gas \\
 \end{tabular}
 \end{table}
 
-with $k$ the number of pairings. Groth16 verification uses $k = 4$, giving 181{,}142 gas for the pairing step alone. These measurements match the EIP-1108 revision of EIP-196/197 exactly. Table~\ref{tab:design-gas} compares the designs considered.
+with $k$ the number of pairings. Groth16 verification uses $k = 4$, giving 181{,}142 gas for the pairing step alone. These measurements equal the EIP-1108 revision of EIP-196/197 base costs plus a constant 142-gas overhead (Table~\ref{tab:gas-eip}; \fref{verification/eip_cost_check.py}). Table~\ref{tab:design-gas} compares the designs considered.
 
 \begin{table}[H]
 \centering
-\caption{Verification cost per design: soundness, constraint count, proof size, Groth16 verification gas, and native on-chain work.}
+\caption{Verification cost per design: soundness, constraint count, proof size, and Groth16 verification gas.}
 \label{tab:design-gas}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllrrr}
+\begin{tabular}{lllrr}
 \toprule
-Design & Sound & Constraints & Proof size & Groth16 verify & Native on-chain work \\
+Design & Sound & Constraints & Proof size & Groth16 verify \\
 \midrule
-As specified (Tucker, no commitment) & No & 3{,}621 & 0.20 KB & $\sim$206k & --- \\
-Option A: Merkle commitment, full opening & Yes & 1{,}080{,}501 & 0.20 KB & $\sim$206k & $\sim$470M \\
-Option A$'$: Poseidon tree over full tensor & Yes & 240{,}261 & 0.20 KB & $\sim$206k & $\sim$30M \\
-Option B: Pedersen + Bulletproofs & Yes & 0 & 1.22 KB & --- & $\sim$6.5M \\
-V3 (global norm): Poseidon sponge + norm & Yes & 94{,}438 & 256 B & $\sim$206k & --- \\
+As specified (Tucker, no commitment) & No & 3{,}621 & 0.20 KB & $\sim$206k \\
+Option A: Merkle commitment, full opening & Yes & 1{,}080{,}501 & 0.20 KB & $\sim$206k \\
+Option A$'$: Poseidon tree over full tensor & Yes & 240{,}261 & 0.20 KB & $\sim$206k \\
+Option B: Pedersen + Bulletproofs & Yes & 0 & 1.22 KB & --- \\
+V3 (global norm): Poseidon sponge + norm & Yes & 94{,}438 & 256 B & $\sim$206k \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The ``Groth16 verify'' column is the cost of verifying a Groth16 proof on-chain; it is approximately 206k gas with the verifying key inlined, and it is independent of circuit size. With the key in storage the same check costs 247,211 gas warm and 306{,}253 gas cold under the four-input key the registry installs, which is the deployed figure that Section~\ref{subsec:evalgas} prices; under V3's three-input key it costs 223,403 gas warm and 286,144 gas cold (measured on 2026-10-20 at commit \texttt{70f225c}; that key declares three public inputs against the registry's four and can no longer be installed), and that is the comparison Section~\ref{sec:zk} draws. The ``native on-chain work'' column is the cost of performing the circuit's computation natively on-chain (hashing the tensor for A and A$'$, scalar multiplications for B); it is not the cost of verifying a proof. The earlier draft conflated the two, which is why it read A$'$ as a 30M-gas alternative. The measured V3 circuit is 94{,}438 constraints, proves in a median of 3.994~s over five runs (range 3.775--4.009~s), and uses a 128-byte proof (256 bytes on-chain); it is the earlier design. The circuit the registry installs is M4d, with 4{,}827 constraints; the two counts and the two keys are not interchangeable.
+The ``Groth16 verify'' column is the cost of verifying a Groth16 proof on-chain; it is approximately 206k gas with the verifying key inlined, and it is independent of circuit size. With the key in storage the same check costs 247,211 gas warm and 306{,}253 gas cold under the four-input key the registry installs, which is the installed-key figure, measured in the committed local Foundry test \fref{integrations/avalanche/test/M4dRealKey.t.sol}, that Section~\ref{subsec:evalgas} prices; under V3's three-input key \texttt{verifyThreshold} costs 233,104 gas warm and 286,144 gas cold (the verifier-only call is 223,403 gas warm; measured on 2026-10-20 at commit \texttt{70f225c}; that key declares three public inputs against the registry's four and can no longer be installed), and that is the comparison Section~\ref{sec:zk} draws. The earlier draft's ``native on-chain work'' column (about 470M, 30M and 6.5M gas for A, A$'$ and B) is withdrawn: those figures had no committed derivation, and the table now prices proof verification only. The measured V3 circuit is 94{,}438 constraints, proves in a median of 3.994~s over five runs (range 3.775--4.009~s), and uses a 128-byte proof (256 bytes on-chain); it is the earlier design. The circuit the registry installs is M4d, with 4{,}827 constraints; the two counts and the two keys are not interchangeable.
 
 The constraint count for the unsound design is the exact multiplication count of the Tucker reconstruction:
 
@@ -549,25 +551,25 @@ C R_2 R_3 R_1 + C D R_3 R_2 + C D H R_3 + C D H + 1
 
 The first three terms are the mode products $G \times_0 A^{(0)}$, $\times_1 A^{(1)}$ and $\times_2 A^{(2)}$; the fourth is the sum of squares, and the last is the comparison. The earlier `573' counted only the core sizes and omitted the mode products.
 
-\textbf{Option A} commits to $T$ with a Merkle tree of Poseidon hashes and opens all $N = C \cdot D \cdot H$ leaves inside the circuit. The circuit requires 1{,}080{,}501 constraints. Even if a Groth16 proof of that circuit is feasible, direct verification of the proof is $\sim$206k gas; the $\sim$470M figure is the cost of performing the full opening natively on-chain, not of verifying a proof. The circuit is at the edge of practical proving and the native opening is not needed; it is not adopted.
+\textbf{Option A} commits to $T$ with a Merkle tree of Poseidon hashes and opens all $N = C \cdot D \cdot H$ leaves inside the circuit. The circuit requires 1{,}080{,}501 constraints. Even if a Groth16 proof of that circuit is feasible, direct verification of the proof is $\sim$206k gas; the native opening is a separate computation, not priced here. The circuit is at the edge of practical proving and the native opening is not needed; it is not adopted.
 
 \textbf{Option A$'$} commits to $T$ with a Poseidon tree over the entire tensor inside the circuit, at 240{,}261 constraints. The earlier claim that this is ``too large for practical Groth16 proving'' is withdrawn: the measured V3 Poseidon-sponge circuit is 94{,}438 constraints and proves in a median of 3.994~s over five runs (range 3.775--4.009~s), and the measured V2$'$ circuit is 153{,}688 constraints and proves in 6.3~s in an earlier run whose environment was not recorded. A 240k tree is in the same broad range, not an impractical outlier; this is a coarse comparison, not a same-machine measurement. Direct Groth16 verification is $\sim$206k gas. A$'$ is the natural candidate if one Poseidon Merkle root is used for both the norm proof and the per-entry fraud proofs.
 
-\textbf{Option B} replaces the R1CS circuit with a Pedersen commitment to the flattened tensor and a Bulletproofs inner-product argument. The measured aggregated range proof is 1.22~KB (1,248 bytes), not the earlier 0.72~KB estimate. The R1CS constraint count is zero because there is no circuit; soundness is provided by the special-soundness of the Bulletproofs protocol and the binding property of the Pedersen commitment under the discrete logarithm assumption. Direct verification on-chain requires $2N$ scalar multiplications and $2N$ point additions, or approximately 6.5M gas for $N = 500$. This is $31\times$ the cost of Groth16 verification, so B is not adopted.
+\textbf{Option B} replaces the R1CS circuit with a Pedersen commitment to the flattened tensor and a Bulletproofs inner-product argument. The measured aggregated range proof is 1.22~KB (1,248 bytes) \fref{src/zk/scripts/m4a_output.txt}, not the earlier 0.72~KB estimate. The R1CS constraint count is zero because there is no circuit; soundness is provided by the special-soundness of the Bulletproofs protocol and the binding property of the Pedersen commitment under the discrete logarithm assumption. Direct verification on-chain would require $2N$ scalar multiplications and $2N$ point additions; at the measured precompile costs of Section~\ref{subsec:evalgas} ($6{,}142$ gas per \texttt{ecMul} and $292$ per \texttt{ecAdd}) that arithmetic is $2N \times (6{,}142 + 292) = 6{,}434{,}000$ gas for $N = 500$. This is a derived figure for the stated operation count, not a measured Bulletproofs verifier; no such verifier is implemented here. It is $31\times$ the inlined-key Groth16 figure of $206{,}000$ gas and $21\times$ the installed key's $306{,}253$ cold path, so B is not adopted.
 
-\textbf{V3} commits to $T$ with a Poseidon sponge and certifies the floor norm in the same circuit: 94{,}438 constraints in the statement wrapper, a 128-byte proof (256 bytes on-chain), a median 3.994~s proving over five runs (range 3.775--4.009~s) and $\sim$206k gas for direct Groth16 verification with the key inlined; 286,144 gas on the cold path under V3's own key (measured on 2026-10-20 at commit \texttt{70f225c}; the key declares three public inputs against the four the registry passes, so it can no longer be installed at all), and 306{,}253 under the installed four-input key, Section~\ref{subsec:evalgas}. It uses no recursion, and it is no longer the admission statement the manager accepts (Section~\ref{sec:zk}); the figures priced here are V3's. The circuit the registry installs is M4d, with 4{,}827 constraints. The data layer publishes a \texttt{keccak256} Merkle root for per-entry fraud proofs; the V3 statement carries a Poseidon root. The tie between them is the off-chain link of \spath{src/zk/src/bridge.rs}, a recomputable commitment and not an on-chain proof. Section~\ref{sec:limitations} states that trust assumption.
+\textbf{V3} commits to $T$ with a Poseidon sponge and certifies the floor norm in the same circuit: 94{,}438 constraints in the statement wrapper, a 128-byte proof (256 bytes on-chain), a median 3.994~s proving over five runs (range 3.775--4.009~s) and $\sim$206k gas for direct Groth16 verification with the key inlined; 286,144 gas on the cold path under V3's own key (measured on 2026-10-20 at commit \texttt{70f225c}; the key declares three public inputs against the four the registry passes, so it can no longer be installed at all), and 306{,}253 under the installed four-input key, Section~\ref{subsec:evalgas}. It uses no recursion, and it is no longer the admission statement the manager accepts (Section~\ref{sec:zk}); the figures priced here are V3's. The circuit the registry installs is M4d, with 4{,}827 constraints. The data layer publishes a \texttt{keccak256} Merkle root keyed by validator address for per-entry fraud proofs; the V3 statement carries a Poseidon root over the 500 tensor entries. The off-chain link of \spath{src/zk/src/bridge.rs} recomputes both readings from the same 500 numbers, but keys its 500 leaves by tensor position rather than by validator address; the position-to-validator map is open item D-7, so the link does not establish that the address-keyed data-layer root commits to the same indexed entries. It is a recomputable commitment, not an on-chain proof, and it is not a premise of the M4d admission path, which posts its own per-epoch Poseidon root over $(\mathrm{validator}, r)$ leaves. Section~\ref{sec:limitations} states that trust assumption and the D-7 gap.
 
 \subsection{Direct Verification and the Recursive Option}
 \label{subsec:recursive}
-The V3 proof is verified directly on-chain at 286,144 gas on the cold path under V3's key (223,403 warm; measured on 2026-10-20 at commit \texttt{70f225c}, with a three-input key the registry can no longer install, since it passes four public inputs; the $\sim$206k composition assumes an inlined verifying key, and the installed key's 306{,}253 is priced in Section~\ref{subsec:evalgas}). Recursion is not required for the delivered 4{,}827-constraint M4d circuit (or for the 94{,}438-constraint V3 circuit), and the earlier draft's claim that it was ``not optional'' is withdrawn. The recursive construction is retained only as a deferred benchmark: if a future circuit needs it, Groth16 recursion over BN254 requires non-native arithmetic or a curve cycle~\cite{bowe2019,bensasson2014cycles,kothapalli2022}, and neither the $\sim$250k gas nor the ``tens of seconds'' proving time is measured here. The protocol adopts the M4d admission circuit with direct Groth16; the V3 figures in this subsection are retained for comparison. Tucker remains useful for data transmission outside the circuit (Section~\ref{sec:tensor}), but it is not in the security path.
+The V3 proof is verified directly on-chain at 286,144 gas on the cold path under V3's key (233,104 warm for \texttt{verifyThreshold}; 223,403 for \texttt{verify} alone; measured on 2026-10-20 at commit \texttt{70f225c}, with a three-input key the registry can no longer install, since it passes four public inputs; the $\sim$206k composition assumes an inlined verifying key, and the installed key's 306{,}253 is priced in Section~\ref{subsec:evalgas}). Recursion is not required for the delivered 4{,}827-constraint M4d circuit (or for the 94{,}438-constraint V3 circuit), and the earlier draft's claim that it was ``not optional'' is withdrawn. The recursive construction is retained only as a deferred benchmark: if a future circuit needs it, Groth16 recursion over BN254 requires non-native arithmetic or a curve cycle~\cite{bowe2019,bensasson2014cycles,kothapalli2022}, and neither the $\sim$250k gas nor the ``tens of seconds'' proving time is measured here. The protocol adopts the M4d admission circuit with direct Groth16; the V3 figures in this subsection are retained for comparison. Tucker remains useful for data transmission outside the circuit (Section~\ref{sec:tensor}), but it is not in the security path.
 
 \subsection{Succinctness and the Cost of Ingesting the Tensor}
 \label{subsec:succinctness}
 The proof of Section~\ref{sec:zk} is sound by commitment binding and constant-size by construction. Because the tensor $T$ is public, a reviewer may ask why a proof is needed at all: a validator could transmit $T$ to the destination chain and compute $\|T\|_F = \sum_i T_i^2$ natively. We compose the cost of this alternative from two terms \fref{verification/zk/succinctness_comparison.py}.
 
-First, the calldata cost of transmitting the tensor (EIP-2028: 4 gas per zero byte, 16 gas per non-zero byte). With $N = C D H = 500$ entries sent as BN254 field elements of 254 bits (one 32-byte word each), the payload is $500 \times 32 = 16{,}000$ bytes, or $256{,}000$ gas at the upper bound. Second, the on-chain sum of squares $\sum_i T_i^2$, measured with Foundry \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}: $428{,}064$ gas at the reference compile, which disables the optimizer exactly as the precompile benchmarks of Section~\ref{subsec:evalgas} do. The composed ingest is therefore $684{,}064$ gas ($455{,}430$ with the optimizer enabled).
+First, the calldata cost of transmitting the tensor (EIP-2028: 4 gas per zero byte, 16 gas per non-zero byte). With $N = C D H = 500$ entries sent as BN254 field elements of 254 bits (one 32-byte word each), the payload is $500 \times 32 = 16{,}000$ bytes, or $256{,}000$ gas at the upper bound. Second, the on-chain sum of squares $\sum_i T_i^2$, measured with Foundry \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}: $428{,}064$ gas at the reference compile, which disables the optimizer exactly as the precompile benchmarks of Section~\ref{subsec:evalgas} do. The composed ingest is therefore $684{,}064$ gas ($455{,}430$ with the optimizer enabled); it is a derived composition of the EIP-2028 upper bound and the measured loop, not a single end-to-end measurement.
 
-This is $2.2\times$ the cost of verifying, directly, the Groth16 proof the registry accepts (306{,}253 gas on the cold path under the installed key; 286{,}144 under V3's three-input key, measured 2026-10-20 at commit \texttt{70f225c} and not installable today, Section~\ref{subsec:evalgas}); direct Bulletproofs verification ($\sim$6.5M gas, Section~\ref{subsec:recursive}) is far more expensive. Transmitting the tensor and computing its norm on-chain does not dominate the constant-size proof, so the succinctness argument holds on the reference tensor. It does not, by itself, explain why the norm could not be published as a fraud-proofable leaf; that architectural question is recorded in Section~\ref{sec:limitations}.
+This is $2.2\times$ the cost of verifying, directly, the Groth16 proof the registry accepts (306{,}253 gas on the cold path under the installed key; 286{,}144 under V3's three-input key, measured 2026-10-20 at commit \texttt{70f225c} and not installable today, Section~\ref{subsec:evalgas}); direct Bulletproofs verification (derived at $6{,}434{,}000$ gas for the bare inner-product operation count; Section~\ref{subsec:recursive}) is far more expensive. Transmitting the tensor and computing its norm on-chain does not dominate the constant-size proof, so the succinctness argument holds on the reference tensor. It does not, by itself, explain why the norm could not be published as a fraud-proofable leaf; that architectural question is recorded in Section~\ref{sec:limitations}.
 
 \begin{table}[H]
 \centering
@@ -589,9 +591,9 @@ Total & 7{,}787{,}000 & $1.25 \times 10^{-9}$ \\
 \end{table}
 
 \subsection{Estimates and Their Provenance}
-The gas measurements for the EVM precompiles are exact: they match the EIP-1108 revision of EIP-196/197 to the gas unit. The Poseidon-2 measurement is approximately 105k gas (104{,}543--105{,}033 over 100 constant sets; unoptimized Solidity implementation) \fref{integrations/avalanche/benchmarks/results/poseidon_constant_sweep.txt}. The sweep varies 100 deterministic seeds; each seed fixes 128 round constants as \texttt{keccak256(abi.encodePacked(seed,r,i)) \% P}. These are seeded pseudorandom field constants, not the standardized Poseidon round constants. The 104{,}963 single-set value is not an upper bound; the 490-gas spread is the variation of the Solidity \texttt{\_addF} conditional modular reduction under those seeds. Production implementations at 20--40k gas are an estimate, not measured here. The relevant constraint on Poseidon in this paper is the R1CS count of 240 per hash, which is independent of the on-chain gas cost; the V3 sponge amortizes this to 60{,}748 constraints over 500 entries.
+The gas measurements for the EVM precompiles are exact in the following sense: each equals the EIP-1108 revision of EIP-196/197 base cost plus a constant 142-gas overhead (Table~\ref{tab:gas-eip}; \fref{verification/eip_cost_check.py}). The Poseidon-2 measurement is approximately 105k gas (104{,}543--105{,}033 over 100 constant sets; unoptimized Solidity implementation) \fref{integrations/avalanche/benchmarks/results/poseidon_constant_sweep.txt}. The sweep varies 100 deterministic seeds; each seed fixes 128 round constants as \texttt{keccak256(abi.encodePacked(seed,r,i)) \% P}. These are seeded pseudorandom field constants, not the standardized Poseidon round constants. The 104{,}963 single-set value is not an upper bound; the 490-gas spread is the variation of the Solidity \texttt{\_addF} conditional modular reduction under those seeds. Production implementations at 20--40k gas are an estimate, not measured here. The relevant constraint on Poseidon in this paper is the R1CS count of 240 per hash, which is independent of the on-chain gas cost; the V3 sponge amortizes this to 60{,}748 constraints over 500 entries.
 
-The V3 circuit and proof size are measured in \spath{src/zk/scripts/m4b_output.txt}: 94{,}438 constraints and 128 bytes compressed (256 bytes on-chain). Its proving time is measured separately over five runs on an Intel Core i5-8500 / 15~GiB / Linux Mint 21.3 host: median 3.994~s, range 3.775--4.009~s \fref{docs/audit/evidence/2026-12-17-m4b-prove.md}; the time is load-dependent and is not part of the pinned table. The recursive SNARK cost of $\sim$250k gas and its ``tens of seconds'' proving time remain estimates and are not used by the adopted design. The Bulletproofs range proof is measured at 1.22~KB, not the earlier 0.72~KB estimate.
+The V3 circuit and proof size are measured in \spath{src/zk/scripts/m4b_output.txt}: 94{,}438 constraints and 128 bytes compressed (256 bytes on-chain). Its proving time is measured separately over five runs on an Intel Core i5-8500 / 15~GiB / Linux Mint 21.3 host: median 3.994~s, range 3.775--4.009~s \fref{docs/audit/evidence/2026-12-17-m4b-prove.md}; the time is load-dependent and is not part of the pinned table. The recursive SNARK cost of $\sim$250k gas and its ``tens of seconds'' proving time remain estimates and are not used by the adopted design. The Bulletproofs range proof is measured at 1.22~KB \fref{src/zk/scripts/m4a_output.txt}, not the earlier 0.72~KB estimate.
 
 The exploit demonstration of Section~\ref{sec:zk} is not an estimate. The values 0.223607 and 1.000000 are computed by the script.
 
@@ -611,12 +613,13 @@ Fabricated tensor passes threshold & Verified & \spath{soundness_zk_check.py} \\
 Constraint count for unsound design: 3{,}621 & Arithmetic & \spath{soundness_zk_check.py} \\
 Merkle opening: $\sim 1.08 \times 10^6$ constraints & Arithmetic & \spath{soundness_zk_check.py} \\
 Poseidon tree: 240{,}261 constraints & Arithmetic & \spath{soundness_zk_check.py} \\
-Bulletproofs: 0 R1CS, 1.22 KB measured & Measured & \spath{soundness_zk_check.py} \\
+Bulletproofs: 0 R1CS constraints & Arithmetic & \spath{soundness_zk_check.py} \\
+Bulletproofs range proof: 1.22 KB (1{,}248 bytes) measured & Measured & \spath{src/zk/scripts/m4a_output.txt} \\
 V3 (global norm): 94{,}438 constraints, median 3.994~s over 5 runs (range 3.775--4.009), 128 B & Measured & \spath{src/zk/scripts/m4b_output.txt}, \spath{docs/audit/evidence/2026-12-17-m4b-prove.md} \\
 M4d (installed admission): 4{,}827 constraints, four public inputs, 256 B proof & Measured & \spath{docs/audit/evidence/2026-12-17-m4d-constraints.md} \\
 Groth16 $k=4$ pairing: 181{,}142 gas & Measured & \spath{GasBenchmarks.sol} \\
-Bulletproofs direct on-chain: $\sim$6.5M gas & Estimated & \spath{GasBenchmarks.sol} \\
-Ingesting $T$ on-chain: 684{,}064 gas & Measured & \spath{succinctness_comparison.py} \\
+Bulletproofs direct on-chain: 6{,}434{,}000 gas (derived; bare IPA) & Derived & \spath{GasBenchmarks.sol}, \spath{integrations/avalanche/benchmark_output_v2.txt} \\
+Ingesting $T$ on-chain: 684{,}064 gas (calldata + measured loop) & Derived & \spath{succinctness_comparison.py}, \spath{integrations/avalanche/benchmarks/results/gas_ingest_output.txt} \\
 Ingesting $T$ is not cheaper than the proof & Verified & \spath{succinctness_comparison.py} \\
 Recursion is optional; direct Groth16 is viable & Design & \spath{m4b_output.txt} \\
 \bottomrule
@@ -652,25 +655,27 @@ A_{\mathrm{sym}} = D^{-1/2} W D^{-1/2}
 
 where $D = \mathrm{diag}(d_1, \ldots, d_n)$, $d_i = \sum_j W_{ij}$. This matrix has a bulk spectrum that recovers a Wigner-type distribution~\cite{wigner1958,bai2010} for heavy-tailed graphs, which the original formulation of the protocol used for detection. The spectrum of the normalized graph Laplacian for graphs of this form is analysed in~\cite{bauer2012}.
 
-Each edge is scaled by $1/\sqrt{d_i d_j}$, so the per-edge weight of an intra-clique edge is $1/27.2 \approx 0.037$ and of a background edge is $1/20.0 \approx 0.050$. A per-edge comparison alone would conclude that the clique's edges are weaker after normalization, cancelling the density signal. The relevant comparison is per-pair: intra-clique pairs are $10\times$ more probable than background pairs, so the expected weight is what determines the spectral signature. Quantitatively, for a clique of size $m = 20$ with intra-clique density $10\times$ the background (Table~\ref{tab:per-pair}):
+Each edge is scaled by $1/\sqrt{d_i d_j}$. In the planted $H_1$ graph the expected degree of a clique node is $d_{\mathrm{clique}} = 26.8537$ and of a background node is $d_{\mathrm{bg}} = 27.2144$ (the null-model background degree is $20.0$), so the expected normalized per-edge weight is $1/26.8537 \approx 0.0372$ for an intra-clique edge and $1/27.2144 \approx 0.0367$ for a background edge under $H_1$ ($1/20.0 = 0.050$ against the null-model degree). A per-edge comparison against the null-model degree would suggest the clique's edges are weaker after normalization; against the model-consistent $H_1$ degree they are not, and the per-edge comparison is not the relevant one. The relevant comparison is per-pair: intra-clique pairs are $10\times$ more probable than background pairs, so the expected weight is what determines the spectral signature. Quantitatively, for a clique of size $m = 20$ with intra-clique density $10\times$ the background (Table~\ref{tab:per-pair}):
 
 \begin{table}[H]
 \centering
-\caption{Per-pair expected weight ratio, with and without the degree normalization.}
+\caption{Expected degrees and normalized per-edge weights in the planted-clique graph ($H_1$) and in the null model.}
 \label{tab:per-pair}
 \begin{tabular}{lr}
 \toprule
 Quantity & Value \\
 \midrule
-Degree of a clique node & $\approx 27.2$ \\
-Degree of a background node & $\approx 20.0$ \\
-Normalized intra-clique edge & $1/27.2 \approx 0.037$ \\
-Normalized background edge & $1/20.0 \approx 0.050$ \\
+Degree of a clique node ($H_1$) & 26.8537 \\
+Degree of a background node ($H_1$) & 27.2144 \\
+Null-model background degree & 20.000 \\
+Normalized intra-clique edge, $1/d_{\mathrm{clique}}$ & $\approx 0.0372$ \\
+Normalized background edge, $1/d_{\mathrm{bg}}$ ($H_1$) & $\approx 0.0367$ \\
+Normalized background edge, $1/20$ (null) & 0.0500 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The clique's per-edge weight is lower after normalization, but the per-pair weight is not. Under $W$, the expected per-pair weight of an intra-clique pair is $10.0000\times$ that of a background pair. Under $A_{\mathrm{sym}}$, with the null-model background degree cited above ($d_{\mathrm{bg}} = 20$), the ratio is $7.4478$; with the model-consistent background degree under $H_1$ ($d_{\mathrm{bg}} = 27.214$), the ratio is $10.1343$ \fref{verification/rmt/asym_weights.py}. Under either denominator the density signal is attenuated by the normalization, not cancelled. The attenuation under $A_{\mathrm{sym}}$ places the clique signal inside the finite-size bulk edge, while the $10\times$ ratio under $W$ keeps it above; the spectral table below confirms both outcomes.
+The clique's per-edge weight is lower than the null-model background edge ($0.0372$ against $0.050$), and slightly higher than the model-consistent $H_1$ background edge ($0.0372$ against $0.0367$); the per-pair weight is higher than the background under either degree choice. Under $W$, the expected per-pair weight of an intra-clique pair is $10.0000\times$ that of a background pair. Under $A_{\mathrm{sym}}$, with the null-model background degree cited above ($d_{\mathrm{bg}} = 20$), the ratio is $7.4478$; with the model-consistent background degree under $H_1$ ($d_{\mathrm{bg}} = 27.2144$), the ratio is $10.1343$ \fref{verification/rmt/asym_weights.py}. Under either denominator the density signal is attenuated by the normalization, not cancelled. The attenuation under $A_{\mathrm{sym}}$ places the clique signal inside the finite-size bulk edge, while the $10\times$ ratio under $W$ keeps it above; the spectral table below confirms both outcomes.
 
 We verify this numerically \fref{verification/rmt/clique_spectra.py}. For a single clique of size $m = 20$ with intra-clique density $10\times$ the background, the three candidate matrices give the following leading non-trivial eigenvalue, for a single draw of the generator (seed 42) (Table~\ref{tab:clique-spectra}):
 
@@ -690,13 +695,13 @@ $B$ & $s[-1]$ & 8.6896 & 10.7011 & 8.9443 & $+1.7569$ \\
 \end{tabular}}
 \end{table}
 
-The single-seed values above are one draw from the multi-seed distribution. Across 200 seeds \fref{verification/rmt/clique_spectra_seeds.py}, the $W$ gap has mean $+0.73$ with std $0.39$, the $A_{\mathrm{sym}}$ gap has mean $-0.02$ with std $0.01$, and the $B$ gap has mean $+0.77$ with std $0.41$. The single-seed values sit at the P99, P90 and P99 of their respective distributions. The paired claim $\mathrm{gap}_B > \mathrm{gap}_W$ is structural rather than informative: it follows from Weyl interlacing on $B = W - dd^{\top}/(2m)$. The empirical content is the mean difference $+0.0353$, small against the per-seed standard deviation.
+The single-seed values above are one draw from the multi-seed distribution. Across 200 seeds \fref{verification/rmt/clique_spectra_seeds.py}, the $W$ gap has mean $+0.73$ with std $0.39$, the $A_{\mathrm{sym}}$ gap has mean $-0.02$ with std $0.01$, and the $B$ gap has mean $+0.77$ with std $0.41$. The single-seed values sit at the P99, P90 and P99 of their respective distributions. The paired claim $\mathrm{gap}_B > \mathrm{gap}_W$ is structural rather than informative: it follows from Weyl interlacing on $B = W - dd^{\top}/(2m)$. The empirical content is the mean paired difference $+0.0353$ with standard deviation $0.0209$ of the paired differences across the 200 seeds; it is about $9\%$ of the per-seed standard deviation of the two gaps ($0.39$ for $W$, $0.41$ for $B$), and $1.7\times$ its own paired standard deviation.
 
 The choice of statistic differs by matrix. For $W$ and $A_{\mathrm{sym}}$, $s[-1]$ is the Perron eigenvalue (trivial, equal to $d_{\max}$ and 1 respectively) and $s[-2]$ is the leading non-trivial direction. For $B$, the identity $B \cdot \mathbf{1} = 0$ places the trivial eigenvalue at the center of the spectrum, and $s[-1]$ is the signal. The change is documented in falsification log entry F-018.
 
 The table shows that $W$ separates the clique from the bulk (gap $+1.6996$ against the asymptotic edge $2\sqrt{\bar{d}} = 8.9443$). $A_{\mathrm{sym}}$ does not (gap $-0.0156$ against its bulk edge $0.4472$). $B$ separates the clique by a wider gap than $W$ ($+1.7569$ vs $+1.6996$) and exceeds both the theoretical bulk edge and the empirically calibrated threshold $q_{99} = 9.0542$ of Section~\ref{subsec:null-distribution}.
 
-The relationship between $B$ and $W$ is explained by a structural identity. For a regular graph with degree $d$, the modularity matrix is $B = A - (d/n) \cdot \mathbf{1}\mathbf{1}^{\top}$, and since $\mathbf{1}$ is orthogonal to every other eigenvector, the spectrum of $B$ equals that of $A$ with the Perron eigenvalue replaced by 0. Consequently $\lambda_{\max}(B) = \lambda_2(W)$ exactly. The Erd\H{o}s--R\'enyi graph used in the null simulation is almost regular (degrees 10--33, mean 19.88, std 4.22), so the identity holds to within $10^{-5}$ in $H_0$. In $H_1$ the clique raises the degrees of its 20 members, breaking the regularity and leaving $B$ slightly ahead of $W$.
+The relationship between $B$ and $W$ is explained by a structural identity. For a regular graph with degree $d$, the modularity matrix is $B = A - (d/n) \cdot \mathbf{1}\mathbf{1}^{\top}$, and since $\mathbf{1}$ is orthogonal to every other eigenvector, the spectrum of $B$ equals that of $A$ with the Perron eigenvalue replaced by 0. Consequently $\lambda_{\max}(B) = \lambda_2(W)$ exactly. The Erd\H{o}s--R\'enyi graph used in the null simulation is only approximately regular (degrees 10--33, mean 19.88, std 4.22); in $H_0$ the committed run reports both $\lambda_2(W)$ and $\lambda_{\max}(B)$ as $8.6896$, so they agree to the four decimal places printed, and the deviation is not separately tabulated. In $H_1$ the clique raises the degrees of its 20 members, breaking the regularity and leaving $B$ slightly ahead of $W$.
 
 This is the content of the falsification log entry F-002.
 
@@ -804,7 +809,7 @@ Consequently, collusion at the scale tested here is detectable from the collabor
 \subsection{Limitations}
 The calibration is performed on Erd\H{o}s--R\'enyi and Chung--Lu graphs. Real collaboration graphs have additional structure not captured by these models: community hierarchies, temporal correlations between interactions, and directionality (who initiates contact). The empirical quantiles in Section~\ref{subsec:null-distribution} are valid for the calibration distribution; their validity on real graphs is an open question.
 
-The heavy-tailed case is not merely an open question but a negative result. The modularity-spectrum test does not transfer to heavy-tailed collaboration graphs: the failure persists at $n = 5000$, and a clique-size sweep shows it is structural rather than an artifact of $n$ or of the clique size (falsification log entries F-019, F-020, F-021). In those regimes detection is not the binding defence. What the protocol then relies on is the minimum admission cost of Section~\ref{sec:payment} --- $S_f^*(T) \geq \Theta - C_R(1) = 0.6$ over the domain the circuit certifies, with $S_{\min} = 0.2\Theta$ as the floor of the unbounded model, one fifth of the pure-PoS stake per node --- together with slashing (Section~\ref{sec:datalayer}) and the decay of reputation (Section~\ref{sec:reputation}), not on the spectral test. That floor is a price of entry, not a guarantee of security: it bounds what a node must post, not what a cartel can gain, and Section~\ref{sec:payment} does not price the cost of acquiring the reputation that earns the discount.
+The heavy-tailed case is not merely an open question but a negative result. The modularity-spectrum test does not transfer to heavy-tailed collaboration graphs: the failure persists at $n = 5000$, and a clique-size sweep shows it is structural rather than an artifact of $n$ or of the clique size (falsification log entries F-019, F-020, F-021). In those regimes detection is not the binding defence. What the protocol then relies on is the minimum admission cost of Section~\ref{sec:payment} --- $S_f^*(T) \geq \Theta - C_R(1) = 0.6$ over the admission domain $0 \leq T(i) < 1$ enforced by the circuit's upper check and the registry's guard, with $S_{\min} = 0.2\Theta$ as the floor of the unbounded model, one fifth of the pure-PoS stake per node --- together with slashing (Section~\ref{sec:datalayer}) and the decay of reputation (Section~\ref{sec:reputation}), not on the spectral test. That floor is a price of entry, not a guarantee of security: it bounds what a node must post, not what a cartel can gain, and Section~\ref{sec:payment} does not price the cost of acquiring the reputation that earns the discount.
 
 The left tail ($-\lambda_{\min}$) is measured on disassortative block structures \fref{verification/rmt/bipartite_power.py}. The true positive rate is 0.990--1.000 across block configurations from balanced (250/250) to heavily unbalanced (50/450), with density ratios $\rho_{\text{between}} \in \{2, 5, 10\}$ and $N_{H_1} = 500$ replicates. The left-tail test has power comparable to the right-tail test.
 
@@ -857,7 +862,7 @@ We address the two candidate sources of private information below.
 \label{subsec:verified}
 The reputation tensor $T$ is designed to be verifiable on-chain via the zero-knowledge threshold proof of Section~\ref{sec:zk}; the delivered M4d admission circuit is measured, and a development-key verifier is deployed on a separate Fuji testnet deployment, but no ceremony-key verifier is deployed. Under that specification, a validator whose reputation exceeds the threshold can prove it, and a validator whose reputation falls below the threshold cannot produce a valid proof.
 
-Consequently, $T$ is not a private type in the sense of mechanism design. The validator cannot misreport the leaf: the statement proved under the M4d admission circuit of Section~\ref{sec:zk} opens the Poseidon leaf $\mathrm{Poseidon}(i,r)$ in the epoch's committed root with $0 \leq r < 1$, and the registry builds the statement from its own storage with the validator address as a public input, so a proof that admits one address cannot be replayed for another. That closes the bearer-token defect of the earlier statement, which named no validator. Two limits remain, and both are stated in Section~\ref{sec:limitations}: the certificate binds an entry, not a validator's tenure, and no ceremony-key verifier is deployed; the path is specified and measured, and was exercised on a separate Fuji deployment with a development key, not with a production verifier. The revelation principle does not apply because there is nothing to reveal. The claim is local to $T$: it does not assert that validators have no private information. Entry timing, key rotation, and channel-aggression strategies can be private and can affect revenue, and the mechanism neither elicits nor prices those dimensions.
+Consequently, $T$ is not a private type in the sense of mechanism design. The validator cannot misreport the leaf: the M4d admission circuit of Section~\ref{sec:zk} proves the Poseidon leaf $\mathrm{Poseidon}(i,r)$ in the epoch's committed root; its one-sided check enforces $r < 1$ and the registry's guard rejects $\texttt{certifiedNorm} \geq 2^{64}$, so the admission path reads $0 \leq r < 1$. The registry builds the statement from its own storage with the validator address as a public input, so a proof that admits one address cannot be replayed for another. That closes the bearer-token defect of the earlier statement, which named no validator. Two limits remain, and both are stated in Section~\ref{sec:limitations}: the certificate binds an entry, not a validator's tenure, and no ceremony-key verifier is deployed; the path is specified and measured, and was exercised on a separate Fuji deployment with a development key, not with a production verifier. The revelation principle does not apply because there is nothing to reveal. The claim is local to $T$: it does not assert that validators have no private information. Entry timing, key rotation, and channel-aggression strategies can be private and can affect revenue, and the mechanism neither elicits nor prices those dimensions.
 
 \subsection{Private Cost of Capital}
 The validator's cost of capital $\omega \in [\underline{\omega}, \bar{\omega}]$ is private. It represents the opportunity cost of locking financial stake. A validator with low $\omega$ can lock stake cheaply; a validator with high $\omega$ faces a higher opportunity cost.
@@ -871,7 +876,7 @@ S_f^*(T) = \max\{S_{\min}, \Theta(t) - C_R(T)\}
 
 which does not depend on $\omega$. Here $T$ is the validator's own entry, $r = T(i)$, so $C_R(T) \equiv C_R(r)$: the allocation is a function of that scalar. The type affects the validator's utility but not its allocation.
 
-The floor $S_{\min}$ is the technical minimum financial stake, independent of reputation. It is a design parameter, not a value at risk in the financial sense, and it is not arbitrary: it equals the complement of the collateral saturation, $S_{\min} = \Theta - C_R^{\infty}$ with $C_R^{\infty} = \lim_{r \to \infty} C_R(r)$. For the reference value function $C_R(r) = 0.8\,r/(1+r)$ the collateral saturates at $C_R^{\infty} = 0.8$, so $S_{\min} = 1.0 - 0.8 = 0.2$. The floor is the largest minimum stake that stays inactive over the unbounded reputation domain: the unfloored allocation $\Theta - C_R(T)$ has infimum $\Theta - C_R^{\infty} = 0.2$, which the floor meets but never exceeds \fref{verification/mechanism/financial_floor_sensitivity.py}. A sweep of the saturation $C_R^{\infty}$ over $[0.5, 1.0]$ moves $S_{\min} = \Theta - C_R^{\infty}$ over $[0.0, 0.5]$; the reference value $0.2$ corresponds to $C_R^{\infty} = 0.8$, i.e.\ reputation supplies at most $80\%$ of the admission threshold. Those are the values of the unbounded domain. The delivered circuit bounds the certified norm at $r < 1$ (Section~\ref{sec:zk}), so over the domain admission can actually read, $C_R(r) < C_R(1) = 0.4$ and the unfloored stake is at least $\Theta - C_R(1) = 0.6$. The floor $S_{\min} = 0.2$ therefore never binds: the floor the deployed rule applies to an admitted validator is $0.6$, and it is set by the circuit's domain rather than by the saturation argument.
+The floor $S_{\min}$ is the technical minimum financial stake, independent of reputation. It is a design parameter, not a value at risk in the financial sense, and it is not arbitrary: it equals the complement of the collateral saturation, $S_{\min} = \Theta - C_R^{\infty}$ with $C_R^{\infty} = \lim_{r \to \infty} C_R(r)$. For the reference value function $C_R(r) = 0.8\,r/(1+r)$ the collateral saturates at $C_R^{\infty} = 0.8$, so $S_{\min} = 1.0 - 0.8 = 0.2$. The floor is the largest minimum stake that stays inactive over the unbounded reputation domain: the unfloored allocation $\Theta - C_R(T)$ has infimum $\Theta - C_R^{\infty} = 0.2$, which the floor meets but never exceeds \fref{verification/mechanism/financial_floor_sensitivity.py}. A sweep of the saturation $C_R^{\infty}$ over $[0.5, 1.0]$ moves $S_{\min} = \Theta - C_R^{\infty}$ over $[0.0, 0.5]$; the reference value $0.2$ corresponds to $C_R^{\infty} = 0.8$, i.e.\ reputation supplies at most $80\%$ of the admission threshold. Those are the values of the unbounded domain. The delivered circuit bounds the certified norm at $r < 1$ (Section~\ref{sec:zk}), so over the domain admission can actually read, $C_R(r) < C_R(1) = 0.4$ and the unfloored stake is at least $\Theta - C_R(1) = 0.6$. The floor $S_{\min} = 0.2$ therefore never binds: the floor the deployed rule applies to an admitted validator is $0.6$, and it is set by the admission domain rather than by the saturation argument.
 
 The argument of $C_R$ in~\eqref{eq:allocation} is the validator's own entry, $r = T(i)$, with $C_R$ the value function of Section~\ref{sec:reputation}. It is not the Frobenius norm of the epoch's tensor: that quantity aggregates entries that need not be admitted, and it is computed off the admission path (Section~\ref{sec:limitations}). The floor $S_{\min}=0.2$ is the financial component of admission; the model does not price the cost of acquiring the reputation that earns the credit, so~\eqref{eq:allocation} is not a network-level cost-of-attack bound.
 
@@ -887,72 +892,72 @@ where $\pi_{\mathrm{val}}$ is the expected validation revenue per epoch and $F_0
 \subsection{The Uniform Posted Price}
 Since the allocation does not depend on $\omega$, the only mechanism design decision is the participation fee $F_0$. We choose a uniform posted price: all validators pay the same $F_0$, regardless of type.
 
-The optimal $F_0$ is the largest value that preserves Individual Rationality for all types. The worst-case type is $(\bar{\omega}, T = 0)$, which combines the highest cost of capital with the lowest reputation:
+The IR-saturating $F_0$ is the largest value that preserves Individual Rationality for every admissible type. The admission path of Section~\ref{sec:zk} defines that domain: the manager rejects a certified norm below $\Theta_r = 0.5$, and the certified entry lies in $r = T(i) < 1$. The worst admissible type is therefore $(\bar{\omega}, T = \Theta_r)$, which combines the highest cost of capital with the lowest reputation the manager admits. Its stake is $S_f^*(\Theta_r) = \max\{S_{\min}, \Theta - C_R(\Theta_r)\} = 1.0 - 0.8 \cdot 0.5 / 1.5 = 11/15 \approx 0.7333$, and Individual Rationality requires
 
 \begin{equation}
-U(\bar{\omega}, 0) = \pi_{\mathrm{val}} - \bar{\omega} \cdot \Theta - F_0 \geq 0
+U(\bar{\omega}, \Theta_r) = \pi_{\mathrm{val}} - \bar{\omega} \cdot S_f^*(\Theta_r) - F_0 \geq 0.
 \label{eq:ir-worst}
 \end{equation}
 
-Solving for $F_0$ at equality:
+Solving for $F_0$ at equality gives the admissible optimum
 
 \begin{equation}
-F_0^* = \pi_{\mathrm{val}} - \bar{\omega} \cdot \Theta
+F_0^{*,\mathrm{adm}} = \pi_{\mathrm{val}} - \bar{\omega} \cdot S_f^*(\Theta_r).
 \label{eq:f0}
 \end{equation}
 
-With the reference parameters ($\pi_{\mathrm{val}} = 0.15$, $\bar{\omega} = 0.10$, $\Theta = 1.0$):
+With the reference parameters ($\pi_{\mathrm{val}} = 0.15$, $\bar{\omega} = 0.10$, $\Theta = 1.0$, $\Theta_r = 0.5$):
 
 \begin{equation}
-F_0^* = 0.15 - 0.10 \cdot 1.0 = 0.0500
+F_0^{*,\mathrm{adm}} = 0.15 - 0.10 \cdot \frac{11}{15} = \frac{23}{300} \approx 0.07667.
 \label{eq:f0-value}
 \end{equation}
 
-The fee is charged per epoch and is the same for all participating validators.
+Setting $T = 0$ in the same calculation gives the unconstrained limit $F_0^* = \pi_{\mathrm{val}} - \bar{\omega} \Theta = 0.0500$, which is not admissible because $T = 0 < \Theta_r$. The delivered manager keeps the constant \texttt{F0\_STAR} $= 0.05$; it is IR-safe on the admitted domain but is a lower bound on the admissible optimum, not the optimum. It collects $50.00/76.67 = 65.2\%$ of the revenue at $F_0^{*,\mathrm{adm}}$. The fee is charged per epoch and is the same for all participating validators.
 
 \subsection{Individual Rationality}
-The posted price $F_0^*$ saturates IR at the worst-case type by construction. We verify numerically that IR holds for all types in the support and that the saturation is exact \fref{verification/mechanism/fee_specification.py}.
+The admissible price $F_0^{*,\mathrm{adm}}$ saturates IR at the worst admissible type by construction: at $r = \Theta_r$ and $\omega = \bar{\omega}$, $U = 0$ exactly, and every other admissible type has $U \ge 0$ because $S_f^*(r) \le S_f^*(\Theta_r)$ and $\omega \le \bar{\omega}$. We verify this on the admitted domain \fref{verification/mechanism/admissible_fee.py}.
 
-The Monte Carlo draws $N_{\mathrm{VALIDATORS}} = 1000$ validators with $\omega \sim U[0.01, 0.10]$ and $r$ uniform on $[0, 3]$. The draw is the domain of the unconstrained model, not of the circuit, which certifies $r \in [\Theta_r, 1)$: the table's $U_{\max}$ and $U_{\text{mean}}$ price an $r > 1$ region that cannot be proved, and its $U_{\min}$ prices an $r < \Theta_r$ region the manager does not admit. The table is not recomputed for the restricted domain. Individual rationality holds at the worst point of that domain, $r = \Theta_r$ with $\omega = 0.10$: $S_f^* = 0.7333$ and $U = 0.0267$. The measured utilities are (Table~\ref{tab:utilities}):
+The Monte Carlo draws $N_{\mathrm{VALIDATORS}} = 1000$ validators with $\omega \sim U[0.01, 0.10]$ and $r \sim U[\Theta_r, 1)$, the domain the manager admits, with RNG seed 42 \fref{verification/mechanism/admissible_fee.py}. At the worst admissible point $r = \Theta_r$, $\omega = 0.10$, the exact utilities are $U = 0.026667$ at $F_0 = 0.05$ and $U = 0.016667$ at $F_0 = 0.06$; both fees are IR-safe for every admitted type. At the optimum $F_0^{*,\mathrm{adm}}$, the saturation is exact at that point and the sampled minimum is strictly positive because the pair $(0.10, \Theta_r)$ is not sampled exactly. The measured utilities at the admissible optimum and at the delivered fee are (Table~\ref{tab:utilities}):
 
 \begin{table}[H]
 \centering
-\caption{Measured utilities of the sampled validator population under the posted price.}
+\caption{Measured utilities of the sampled admissible population ($N = 1000$, seed 42, $\omega \sim U[0.01,0.10]$, $r \sim U[\Theta_r,1)$) at the admissible optimum and at the delivered fee.}
 \label{tab:utilities}
-\begin{tabular}{lr}
+\begin{tabular}{lrr}
 \toprule
-Statistic & Value \\
+Statistic & $F_0^{*,\mathrm{adm}} = 0.07667$ & $F_0 = 0.05$ (deployed) \\
 \midrule
-$U_{\min}$ & 0.009747 \\
-$U_{\text{mean}}$ & 0.069152 \\
-$U_{\max}$ & 0.095891 \\
-Fraction with $U \geq 0$ & 1.0000 \\
+$U_{\min}$ & 0.001582 & 0.028249 \\
+$U_{\text{mean}}$ & 0.037251 & 0.063917 \\
+$U_{\max}$ & 0.067224 & 0.093891 \\
+Fraction with $U \geq 0$ & 1.0000 & 1.0000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The analytical saturation $U(\bar{\omega}, 0) = 0$ is exact, with residual below $10^{-9}$. The Monte Carlo $U_{\min}$ is strictly positive (0.009747) because the specific pair $(\omega = 0.10, T = 0)$ is not sampled exactly in a finite draw. The bound holds analytically for the worst-case type and empirically for the sampled population.
+The analytical saturation $U(\bar{\omega}, \Theta_r) = 0$ at $F_0^{*,\mathrm{adm}}$ is exact. The Monte Carlo $U_{\min}$ is strictly positive (0.001582) because the specific pair $(\omega = 0.10, r = \Theta_r)$ is not sampled exactly in a finite draw. At $F_0 = 0.05$ the exact worst-admissible utility is $2/75 = 0.026667$ and the sampled minimum is $0.028249$; the gap is the same finite-draw effect. For comparison, the earlier script \fref{verification/mechanism/fee_specification.py} draws $r \sim U[0, 3]$: its $U_{\min} = 0.009747$ and its 0.2\% IR violations at $F_0 = 0.06$ come from the region $r < 1/7$, which the manager does not admit ($r < \Theta_r = 0.5$). Those unrestricted-domain figures are retained only for the unrestricted model.
 
 \subsection{Sensitivity}
-If the fee exceeds $F_0^*$, IR is violated for the worst-case types. We verify this numerically (Table~\ref{tab:fee-ir}):
+If the fee exceeds $F_0^{*,\mathrm{adm}}$, IR is violated for the worst admissible types. We verify this numerically on the admitted domain (Table~\ref{tab:fee-ir}):
 
 \begin{table}[H]
 \centering
-\caption{Individual rationality and revenue against the fee, relative to the optimal $F_0^*$.}
+\caption{Individual rationality and revenue against the fee on the admitted domain ($N = 1000$, seed 42, $\omega \sim U[0.01,0.10]$, $r \sim U[\Theta_r,1)$), relative to the admissible optimum $F_0^{*,\mathrm{adm}} = 0.07667$.}
 \label{tab:fee-ir}
 \begin{tabular}{lrrr}
 \toprule
 $F_0$ & Fraction with $U < 0$ & Gross revenue & Net revenue \\
 \midrule
-0.025 & 0.0000 & 25.00 & 25.00 \\
-0.040 & 0.0000 & 40.00 & 40.00 \\
 0.050 & 0.0000 & 50.00 & 50.00 \\
-0.060 & 0.0020 & 60.00 & 59.88 \\
+0.060 & 0.0000 & 60.00 & 60.00 \\
+0.07667 & 0.0000 & 76.67 & 76.67 \\
+0.092 & 0.1230 & 92.00 & 80.68 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-At $F_0 = 0.06$ (20\% above $F_0^*$), 0.2\% of the sampled validators violate IR. The gross revenue trade-off is linear: increasing the fee above $F_0^*$ gains revenue at the cost of excluding the worst-case types. Net of the excluded validators, the revenue at $F_0 = 0.06$ is $59.88$ rather than $60.00$.
+At $F_0 = 0.06$ no admitted type violates IR; the exact worst admissible utility is $+0.016667$. The 0.2\% violations reported by the earlier unrestricted script come entirely from $r < 1/7$, which is below $\Theta_r$. At $F_0 = 0.092$ (20\% above $F_0^{*,\mathrm{adm}}$) the worst admissible utility is $-0.015333$ and 12.3\% of the sampled admissible population violates IR; gross revenue rises to $92.00$ but net revenue is $80.68$, and the fee is outside the IR-preserving range. Increasing the fee above the optimum therefore gains revenue at the cost of excluding the worst admissible types, which is why the IR-saturating price is the largest fee the rule admits.
 
 \subsection{Incentive Compatibility}
 Incentive Compatibility is tautological in this mechanism. There is no private type to misreport: $T$ is verified on-chain, and $S_f^*(T)$ does not depend on $\omega$. A validator cannot improve its allocation by misreporting, because the allocation is determined by a public, verifiable signal. The tautology is limited to the reporting of $T$; it is not a claim of full incentive compatibility over entry timing, key rotation, or channel behavior (Section~\ref{subsec:verified}).
@@ -973,17 +978,19 @@ Claim & Status & Script \\
 $T$ is verified, not private & Design & Section~\ref{sec:zk} \\
 $S_f^*(T)$ independent of $\omega$ & Design & --- \\
 $S_{\min} = \Theta - C_R^{\infty} = 0.2$ & Analytical & \spath{financial_floor_sensitivity.py} \\
-Effective floor over the circuit's domain ($r<1$): $\Theta - C_R(1) = 0.6$ & Analytical & --- \\
-$F_0^* = \pi_{\mathrm{val}} - \bar{\omega} \Theta$ & Analytical & \spath{fee_specification.py} \\
-IR holds for all types & Verified & \spath{fee_specification.py} \\
-IR saturation exact at worst-case type & Verified & \spath{fee_specification.py} \\
-$F_0 = 1.2 F_0^*$ violates IR for 0.2\% & Verified & \spath{fee_specification.py} \\
+Effective floor over the admission domain ($r<1$): $\Theta - C_R(1) = 0.6$ & Analytical & --- \\
+$F_0^{*,\mathrm{adm}} = \pi_{\mathrm{val}} - \bar{\omega} S_f^*(\Theta_r) = 0.07667$ & Analytical & \spath{admissible_fee.py} \\
+IR holds for all admitted types ($r \in [\Theta_r,1)$) & Verified & \spath{admissible_fee.py} \\
+IR saturation exact at $(\bar{\omega}, \Theta_r)$ & Verified & \spath{admissible_fee.py} \\
+$F_0 = 0.06$: 0.0000 of the admitted sample violates IR & Verified & \spath{admissible_fee.py} \\
+$F_0 = 1.2 F_0^{*,\mathrm{adm}} = 0.092$ violates IR for 12.3\% & Verified (MC, $N=1000$) & \spath{admissible_fee.py} \\
+Deployed $F_0 = 0.05$ is an IR-safe lower bound, not the optimum & Design & \spath{admissible_fee.py} \\
 IC is tautological in $T$; not in entry timing & Logical & --- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The payment rule is a uniform posted price, not a Myerson auction. The absence of a private type with respect to the allocation rule makes the mechanism simpler than standard auction theory would suggest.
+The payment rule is a uniform posted price, not a Myerson auction. The absence of a private type with respect to the allocation rule makes the mechanism simpler than standard auction theory would suggest. On the admitted domain the IR-saturating fee is $0.07667$; the delivered constant is the IR-safe lower bound $0.05$.
 
 \section{Data Layer}
 \label{sec:datalayer}
@@ -1000,14 +1007,14 @@ where $f_c$ is a public function that maps the observed consensus events to a no
 
 The paper does not fix a numerical $f_c$. The reference implementation declares a \texttt{GenesisFormula} instance (chain 43113, weights $(att, gov, liq) = 3/5/2$, scale 1000, genesis digest \texttt{0x2fcd03b8\ldots}); that instance is not the paper's $f_c$, and the tensor experiments of Section~\ref{sec:tensor} are synthetic. All quantitative claims are therefore conditional on the genesis-frozen $f_c$.
 
-The events themselves are consensus outputs: signed attestations, governance votes, and liquidity events that have been finalized on the source chain. They are not subjective judgments or off-chain declarations.
+The events themselves are consensus outputs: signed attestations, governance votes, and liquidity events from the source chain, and in the design they are the events finalized within window $h$; they are not subjective judgments or off-chain declarations. In the reference implementation, \texttt{Window} is a vector of three event counts (attestations, governance, liquidity) with no timestamp or finality field, and \texttt{adjudicate} recomputes $f_c$ over a caller-supplied \texttt{Window} and compares it with the published leaf \fref{src/datalayer/src/ingestion.rs}. Assigning events to window $h$ and checking that they are final are therefore responsibilities of the ingestion that supplies the counts; the delivered code assumes them and does not enforce them.
 
 \subsection{Transport and Freshness}
 The commitment to the reputation tensor $T$ is produced by the data layer, not by the validator. The data layer reads the source-chain events, applies the public ingestion formula $f_c$ of Section~\ref{sec:datalayer}, and publishes the commitment optimistically. Soundness rests on the fraud proof and slashing mechanisms of the data layer, not on the validator's honesty.
 
 For Avalanche L1 source chains, the commitment root is propagated via Avalanche Warp Messaging through the Teleporter contract, with the source chain's quorum as the trust anchor. For non-Avalanche source chains, the transport requires a light client or a zero-knowledge bridge.
 
-The tensor $T$ is frozen per epoch. Two consecutive epochs cannot differ in more than $\gamma \cdot N$ entries, where $N = CDH$ and $\gamma$ is a freshness parameter. The constraint bounds the number of changed entries, not their magnitude; Section~\ref{subsec:freshness} states the norm caveat.
+The tensor $T$ is frozen per epoch. The freshness policy of Section~\ref{subsec:freshness} sets a per-epoch change budget of $\gamma \cdot N$ entries, with $N = CDH$ and $\gamma$ a freshness parameter (50 entries for $\gamma=0.10$, $N=500$). The delivered registry enforces this budget only on the count that the sequencer declares in \texttt{postCommitment}: it rejects a declared \texttt{changedEntries} above 50 (and requires 500 at genesis), and stores the declared number, but it does not receive the changed set or verify a difference between consecutive roots (open item P-12). The constraint bounds the number of changed entries, not their magnitude, and does not expel an unchanged fraudulent leaf (open item P-21); Section~\ref{subsec:freshness} states both limits.
 
 \subsection{The Fraud Proof Mechanism}
 Any party can challenge a published entry by re-deriving it: the reporter publishes the consensus events behind $T[c,d,h]$, and the adjudicator re-executes the same public, genesis-frozen ingestion formula $f_c$ and compares its result with the published leaf. The challenge succeeds when the two disagree, and only then: the entry is adjudicated fraudulent and the honest challenger is owed the bounty $B$ of the conditional model below. A pair of contradictory openings is not a usable proof against the tensor's own commitment, because one leaf under one Merkle root has one value --- no set of inclusion proofs can exhibit a contradiction --- so the adjudicator checks the one thing that can fail, the value. Both the bounty $B$ and the slashing penalty $S_{\mathrm{slash}}$ are model parameters of this section: the delivered data layer adjudicates and reports, and does not move funds. Two subjects that sentence leaves implicit are delivered with it, and they are what make a loss executable: the validator manager, which prices the admission and debits the escrow \fref{integrations/avalanche/contracts/AVIPValidatorManager.sol}, and the custody vault that holds that escrow \fref{integrations/avalanche/contracts/AVIPStakeVault.sol}. The data layer reports; the manager is what acts on the report.
@@ -1064,25 +1071,29 @@ At the interior equilibrium points the analytical verifier profit is zero: the p
 \subsection{Slashing and Integrity}
 The attacker profit is negative for all $B \geq B^*$ because the slashing parameter $S_{\mathrm{slash}} = 10.0$ exceeds the fraud gain $V_{\mathrm{fraud}} = 1.0$ by an order of magnitude. Both figures are constants of the worksheet \fref{verification/data-layer/simulate_data_layer_v3.py}, and neither is a protocol quantity: the delivered manager debits the validator's whole recorded stake when it slashes, and the amount is no longer a parameter of the call at all \fref{integrations/avalanche/contracts/AVIPValidatorManager.sol}. The loss that is actually collateralized on-chain is therefore the stake that was posted, which is at least $S_f^*(T)$ --- over the range the circuit admits, at least $\Theta - C_R(1) = 0.6$ --- and unbounded above, because nothing in the admission path caps the stake a validator may post. The bound $L \leq \Theta = 1.0$ of this model is a coverage convention, not an enforced cap. $S_{\mathrm{slash}} = 10.0$ appears in no transferred amount; the attacker and verifier profits of Table~\ref{tab:equilibrium} are that worksheet's bookkeeping. The design of the amount is outside the scope of this section.
 
-The slash debits the escrow and revokes the admission; it writes no reputation state, so the reduction of Section~\ref{sec:reputation} is a property of the reputation process and not a consequence of the slash. What the mechanism adds beyond the debit is an executable re-entry cost: an ejected validator that re-declares the same norm pays a surcharge of $\kappa = 0.1$ per ejection on top of $S_f^*(T)$, charged in the admission call itself \fref{integrations/avalanche/contracts/AVIPValidatorManager.sol}. The surcharge is priced on the validator's own ejection count and is never folded into $S_f^*$, so the collateral image $\Theta - C_R(T)$ stays a function of the certified norm and cannot go negative. Escrowed loss and this re-entry cost together are what make fraud unprofitable in this model for any $B$ above the threshold; whether the executable loss on its own deters an attacker of that size is the question Section~\ref{sec:limitations} leaves open.
+The slash debits the escrow and revokes the admission; it writes no reputation state, so the reduction of Section~\ref{sec:reputation} is a property of the reputation process and not a consequence of the slash. What the mechanism adds beyond the debit is an executable re-entry cost: an ejected validator that re-declares the same norm pays a surcharge of $\kappa = 0.1$ per ejection on top of $S_f^*(T)$, charged in the admission call itself \fref{integrations/avalanche/contracts/AVIPValidatorManager.sol}. The surcharge is priced on the validator's own ejection count and is never folded into $S_f^*$, so the collateral image $\Theta - C_R(T)$ stays a function of the certified norm and cannot go negative. Neither the escrowed stake nor the re-entry surcharge enters the attacker-profit column of Table~\ref{tab:equilibrium}: its negative value at $B \geq B^*$ is the worksheet's fixed $S_{\mathrm{slash}}=10$ bookkeeping, and the surcharge applies to a validator that is ejected and re-admits, which is not the publisher modeled in v1. The deterrence statement that does carry the executable quantities is~\eqref{eq:deterrence} below, with $L$ the escrow debited plus the surcharge; it is evaluated over $k$ by \fref{verification/mechanism/m05_attack_model.py}. Whether the executable loss on its own deters an attacker of that size is the question Section~\ref{sec:limitations} leaves open.
 
 Once the threshold is crossed, the model's deterrence rests on a condition that the step convention satisfies without stating it. A risk-neutral attacker runs the fraud only while its expected profit is positive, $E = (1-q) \cdot G - q \cdot L > 0$, which is to say while the per-epoch detection probability stays below $G/(G+L)$. Deterrence is the complement of that condition:
 \begin{equation}
 q > \frac{G}{G + L}
 \label{eq:deterrence}
 \end{equation}
-with $G$ the gain if undetected and $L$ the loss if detected. We replace the worksheet's scalar gain with the quantities the protocol carries, which also names the attacker. The attacker is the publisher of the fraudulent leaf. In v1 that publisher is the data layer's sequencer, not the validator: the manager can debit a validator's escrow only when the leaf is attributed to that validator, and v1 does not implement that attribution. The model therefore prices the publisher's incentive; the executable validator slash remains future work. The publisher inflates the certified norm $r_{\mathrm{fraud}}$ above its true one: the admission rule then charges it $S_f^*(r_{\mathrm{fraud}})$ instead of $S_f^*(0) = \Theta$, and the gain is the stake the declared norm buys, $\Delta S = S_f^*(0) - S_f^*(r_{\mathrm{fraud}}) = C_R(r_{\mathrm{fraud}})$, per undetected epoch, at the private cost of capital $\omega$ of Section~\ref{sec:payment}: $G(k, \omega) = k \cdot \omega \cdot \Delta S$ over $k$ undetected epochs. This is the opportunity cost of capital avoided; if the attacker's outside option is not validating, the relevant gain is validation income, which the model does not estimate. The loss is the escrow actually debited, at least $S_f^*(r_{\mathrm{fraud}})$ because the manager takes the whole stake on record, plus the re-entry surcharge of the ejection count. The detection latency $k$ therefore enters the condition as an explicit constraint rather than as a constant: \fref{verification/mechanism/m05_attack_model.py} evaluates~\eqref{eq:deterrence} over $k$, $\omega$ and the certified norm. At the reference inflation $r_{\mathrm{fraud}} = 1$ and the worst-case type $\omega = 0.10$, the required probability is $q > 0.0625$ at one epoch of latency, $q > 0.25$ at five, and $q > 0.375$ at nine --- the largest $k$ that the freshness bound of Section~\ref{subsec:freshness} admits. These are the $r_{\mathrm{fraud}}=1$ values, and under the delivered circuit they are also the worst case: the certified norm is bounded below $1$, so $C_R<0.4$, $S_f^*>0.6$ and $G(k)<0.04k$ --- an inflation beyond $1$ is not provable. The unbounded-limit values $q>0.2857$ at $k=1$ and $q>0.7826$ at $k=9$ belong to the unconstrained model and lie outside the certified domain. The step convention still holds the first of those with room to spare: coverage of $1$ means detection within the audited epoch, and the margin is $L/G = 15$ against the threshold it must clear. What the convention does not supply is the latency itself, and that is what the freshness parameter bounds.
+with $G$ the gain if undetected and $L$ the loss if detected. We replace the worksheet's scalar gain with the quantities the protocol carries, which also names the attacker. The attacker is the publisher of the fraudulent leaf. In v1 that publisher is the data layer's sequencer, not the validator: the manager can debit a validator's escrow only when the leaf is attributed to that validator, and v1 does not implement that attribution. The model therefore prices the publisher's incentive; the executable validator slash remains future work. The publisher inflates the certified norm $r_{\mathrm{fraud}}$ above its true one: the admission rule then charges it $S_f^*(r_{\mathrm{fraud}})$ instead of $S_f^*(0) = \Theta$, and the gain is the stake the declared norm buys, $\Delta S = S_f^*(0) - S_f^*(r_{\mathrm{fraud}}) = C_R(r_{\mathrm{fraud}})$, per undetected epoch, at the private cost of capital $\omega$ of Section~\ref{sec:payment}: $G(k, \omega) = k \cdot \omega \cdot \Delta S$ over $k$ undetected epochs. This is the opportunity cost of capital avoided; if the attacker's outside option is not validating, the relevant gain is validation income, which the model does not estimate. The loss is the escrow actually debited, at least $S_f^*(r_{\mathrm{fraud}})$ because the manager takes the whole stake on record, plus the re-entry surcharge of the ejection count. The detection latency $k$ therefore enters the condition as an explicit constraint rather than as a constant: \fref{verification/mechanism/m05_attack_model.py} evaluates~\eqref{eq:deterrence} over $k$, $\omega$ and the certified norm. At the reference inflation $r_{\mathrm{fraud}} \to 1^-$ (the supremum of the certified domain $r<1$) and the worst-case type $\omega = 0.10$, the required probability is $q > 0.0625$ at one epoch of latency, $q > 0.25$ at five, $q > 0.4$ at ten, and $q > 0.5714$ at twenty \fref{verification/mechanism/m05_attack_model.py}. These are the $r_{\mathrm{fraud}}=1$ values, and under the delivered circuit they are the worst case: $C_R(r)<0.4$, $S_f^*(r)>0.6$ and $G(k)<0.04k$ for every certified $r<1$, so an inflation beyond $1$ is not provable. The detection latency $k$ is not bounded by freshness: the change-count budget does not expel a fraudulent leaf that is left unchanged (Section~\ref{subsec:freshness}), so the table reports $q_{\min}$ on a grid up to $k=20$ and $q_{\min}(k)$ tends to $1$ as $k$ grows. The step convention still holds the first value with room to spare: coverage of $1$ means detection within the audited epoch, and the margin is $L/G = 15$ against the threshold it must clear. What the convention does not supply is the latency itself, and no delivered mechanism bounds it.
 
-\subsection{Freshness as Second Line of Defense}
+\subsection{Freshness: Declared Change Budget and Its Limits}
 \label{subsec:freshness}
-The freshness parameter $\gamma$ bounds the propagation of undetected fraud across epochs. If a fraudulent entry is present in epoch $t$, it can propagate to epoch $t+1$ only within the $\gamma$ fraction allowed. Over $k$ epochs, the maximum fraction of fraudulent entries in the tensor is bounded by
+The freshness parameter $\gamma$ sets a per-epoch budget of $\gamma N$ entries, with $N = CDH$. For the reference pair $\gamma = 0.10$ and $N = 500$, the budget is 50 entries (Section~\ref{sec:datalayer}; \fref{verification/mechanism/freshness_budget.py}). The delivered registry enforces this budget only on the value the sequencer declares in \texttt{postCommitment}: it rejects a \texttt{changedEntries} above 50 (and requires 500 at genesis) and stores the declared number, but it receives no tensor, no changed set and no proof of a change, so it cannot verify that the two consecutive roots actually differ in at most 50 entries. A sequencer can post a different root with a declared count of zero and the call succeeds; the registry's own documentation states that it enforces the bound on the delta the sequencer declares \fref{integrations/avalanche/contracts/AVIPRegistry.sol}. Binding the count to the committed roots is open item P-12; the discussion below separates what the contract enforces from the policy assumption.
+
+Under the policy assumption that the declared count is truthful and equals the number of entries whose value differs between consecutive epochs, an adversary that inserts fresh fraud each epoch can change at most $\gamma N$ entries per epoch. Over $k$ epochs, the changed fraction of the tensor is therefore at most
 
 \begin{equation}
-\text{fraud fraction} \leq \gamma \cdot k
+\text{changed fraction} \leq \min\{\gamma \cdot k,\, 1\},
 \label{eq:freshness}
 \end{equation}
 
-in the worst case, where the adversary can insert fresh fraud each epoch. The growth is linear, not exponential, and the bound constrains only while $\gamma \cdot k < 1$: the example pair $\gamma = 0.10$ with $k = 10$ epochs gives $\gamma \cdot k = 1.0$, where the maximum fraudulent fraction is 1.0 --- the whole tensor --- so there the bound permits everything and constrains nothing. Below that threshold the constraint bites: $\gamma = 0.05$ gives a maximum of 0.5 after 10 epochs, and $\gamma = 0.02$ gives 0.2. While $\gamma \cdot k < 1$ the freshness constraint prevents a single undetected fraud from contaminating the entire tensor. This is also the constraint that bounds the detection latency of~\eqref{eq:deterrence}: the same $k$ is the number of epochs an undetected fraud can run, so $\gamma$ fixes the largest window the detection probability must survive. For the reference pair $\gamma = 0.10$ that window is nine epochs, and the probability the worst-case type requires there is $0.375$, against the $0.0625$ of a single epoch \fref{verification/mechanism/m05_attack_model.py}. The freshness parameter is therefore the second line of defense in a precise sense: where the audit fails, freshness is what limits the loss, and it does so by capping $k$ rather than by reducing $q$. The bound is on the number of changed entries, not on their magnitude: 50 entries moving from 0 to 1 raise $\|T\|_F$ to $\sqrt{50}=7.07$ and $C_R$ to approximately 0.70 in one epoch. A norm-based freshness rule is future work. F-022 records the detection-latency model and the block-time calibration that parametrise the deterrence condition over $k$.
+with equality attained when the adversary uses the full budget every epoch on entries not changed before, up to the whole tensor. The growth is linear, not exponential, and the bound is vacuous once $\gamma \cdot k \ge 1$. For $\gamma = 0.10$ the budget is 50 entries per epoch: $\gamma k = 0.9$ at $k = 9$ and $\gamma k = 1.0$ at $k = 10$, where the arithmetic permits every entry to have changed. Two limits on this arithmetic matter. First, it bounds the number of changed entries, not the magnitude of a change: 50 entries set to 1 with the remaining 450 at zero give $\|T\|_F = \sqrt{50} = 7.07$. Admission, however, prices the per-validator leaf $r = T(i) \in [\Theta_r, 1)$, not the Frobenius norm (Section~\ref{sec:payment}), so the credit a leaf can gain from $T = 0$ is at most $C_R(1) = 0.4$ (approached as $r \to 1^-$), and the required stake remains $S_f^*(r) > 0.6$; the Frobenius norm is an audit quantity and does not enter the admission rule.
+
+Second, and independently of the first, the count budget does not bound how long a fraudulent entry survives. A fraudulent leaf that is published in epoch $t$ and left unchanged in later epochs consumes no change budget after $t$, is not expired by any contract or data-layer rule, and is not removed by $\gamma$. The detection latency $k$ in~\eqref{eq:deterrence} is therefore not bounded by freshness: the delivered protocol has no age bound or re-attestation requirement, and a fraud that is never re-attested is not made older by the count budget. This is open item P-21. Consequently the freshness parameter is not a second line of defense that caps $k$ or the loss: under the declared model the required detection probability $q_{\min}(k) = k\omega\Delta S / (k\omega\Delta S + L)$ increases with $k$ and tends to $1$ as $k$ grows, and the deterrence analysis above reports it on a grid up to $k=20$ rather than at a freshness-capped horizon. A norm- or magnitude-based freshness rule, an age bound on leaves, and an on-chain binding of the delta are open; F-022 records the detection-latency model and the block-time calibration, F-023 records this freshness-scope correction, and the arithmetic and contract scope are checked by \fref{verification/mechanism/freshness_budget.py}.
 
 \subsection{Summary of the Section}
 Table~\ref{tab:sec7-summary} lists the claims of this section with their status and the script that backs each.
@@ -1099,12 +1110,13 @@ $B^* = c_{\mathrm{audit}} / p_{\mathrm{fraud}}$ & Analytical & \spath{simulate_d
 $n^*(B) = \lfloor B/B^* \rfloor$ equilibrium & Analytical & \spath{simulate_data_layer_v3.py} \\
 Attacker profit $-502$ with $S_{\mathrm{slash}} = 10$ & Analytical & \spath{simulate_data_layer_v3.py} \\
 Integrity $= 1.0$ when $n^* \geq 1$ & Design & \spath{simulate_data_layer_v3.py} \\
-Freshness bounds propagation linearly & Analytical & --- \\
+Declared change budget $\gamma N = 50$ entries/epoch (policy assumption; enforced on declared count only) & Design assumption; P-12, P-21 open & \spath{freshness_budget.py} \\
+Freshness bounds the lifetime of a fraudulent leaf or the detection latency $k$ & Not claimed (P-21) & \spath{m05_attack_model.py} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The Section describes the ingestion, transport, and fraud proof mechanism of the data layer, and verifies the audit equilibrium by Monte Carlo. The freshness parameter provides a second line of defense in case the fraud proof mechanism fails to detect a particular attack.
+The Section describes the ingestion, transport, and fraud proof mechanism of the data layer, and verifies the audit equilibrium by Monte Carlo. Freshness is a policy budget on the declared number of changed entries; it is not a bound on the lifetime of an unchanged fraudulent leaf, and binding the declared count to the committed roots is open.
 
 \section{Bootstrap Dynamics}
 \label{sec:bootstrap}
@@ -1115,25 +1127,28 @@ At the genesis block, no validator has reputation. The reputation tensor $T$ is 
 The bootstrap question is: does the transition concentrate reputation in the early validators, and if so, how much? A mechanism that concentrates reputation in a small set of genesis validators would recreate the centralization it was designed to avoid.
 
 \subsection{Reputation Models}
-The dynamics of reputation during the bootstrap determine the outcome. We compare three models in earlier work and select one for the paper. The models differ in how a validator's activity $a$ translates into reputation growth (Table~\ref{tab:bootstrap-models}):
+The dynamics of reputation during the bootstrap determine the outcome. We compare six candidate gain rules and select one for the paper. The rules differ in how a validator's activity $a$ translates into reputation growth (Table~\ref{tab:bootstrap-models}):
 
 \begin{table}[H]
 \centering
-\caption{The three bootstrap models: gain rule and stationary reputation.}
+\caption{The six candidate bootstrap gain rules and their stationary reputation.}
 \label{tab:bootstrap-models}
 \small
 \begin{tabular}{lll}
 \toprule
 Model & Gain rule & Stationary value \\
 \midrule
-Saturating & $k \cdot a \cdot (1-R)$ & $R \to 1$ for all $a$ \\
-Decreasing & $k \cdot a \cdot (1-R)^2$ & $R \to 1$ for all $a$ \\
+lineal (saturating) & $k \cdot a \cdot (1-R)$ & $R \to 1$ for $a > 0$ \\
+decreciente & $k \cdot a \cdot (1-R)^2$ & $R \to 1$ for $a > 0$ \\
 net\_gain & $g \cdot a \cdot (1-R) - \delta R$ & $R^* = g a / (g a + \delta)$ \\
+michaelis & $k \cdot a \cdot (1-R)/(K+a)$ & $R \to 1$ for $a > 0$ \\
+power & $k \cdot a^{\gamma} \cdot (1-R)$ & $R \to 1$ for $a > 0$ \\
+threshold & $k \cdot \max(0, a - a_{\min}) \cdot (1-R)$ & $R \to 1$ for $a > a_{\min}$; $R=0$ otherwise \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The saturating and decreasing models converge to $R \to 1$ for all validators regardless of activity. After a sufficiently long horizon, the reputation is identical for all validators and carries no information about contribution. This is the content of the earlier comparison \fref{verification/bootstrap/compare_reputation_models.py}.
+Throughout, the common gain scale is $k = g = 0.01$ and the rule-specific constants are $K = 1$, $\gamma = 0.5$, and $a_{\min} = 0.5$ \fref{verification/bootstrap/compare_reputation_models_reference.py}. The five rules other than net\_gain converge to $R \to 1$ for every validator above their activity floor: the threshold rule leaves validators with $a \le a_{\min}$ at $R = 0$, and the other four converge for any $a > 0$. After a sufficiently long horizon, reputation no longer carries information about activity under those rules. The original six-rule comparison at a different activity process and operating point is \fref{verification/bootstrap/compare_reputation_models.py}; the declared selection comparison is \fref{verification/bootstrap/compare_reputation_models_reference.py} and Table~\ref{tab:bootstrap-selection}.
 
 The net\_gain model has a stationary value that depends on activity:
 
@@ -1144,17 +1159,40 @@ R^* = \frac{g \cdot a}{g \cdot a + \delta}
 
 The bootstrap operates on a bounded reputation score $R \in [0, 1)$, distinct from the unbounded state $r$ of Section~\ref{sec:reputation}; the two are related by $R = r/(1+r)$. During the bootstrap phase (from $R(0) = 0$, before the protocol reaches its stationary regime) the value function $C_R(r)$ of Section~\ref{sec:reputation} is replaced by the bootstrap-specific form $\tilde{C}_R(R) = 0.8 \, R / (1 + R)$. This is a model choice, not the Section~\ref{sec:reputation} function under the map: substituting $r = R/(1-R)$ into $C_R(r)=0.8r/(1+r)$ gives $0.8R$, not $\tilde{C}_R(R)$. All bootstrap numbers in this section are computed under $\tilde{C}_R$; the value function $C_R(r)$ applies to the post-bootstrap steady state, and the two should not be equated.
 
-The correlation between activity and reputation at stationarity is 0.76 in the reference simulation, versus 0.08--0.11 for the saturating models \fref{verification/bootstrap/compare_reputation_models.py}. This correlation is the declared model-selection criterion: net\_gain is selected because its stationary reputation tracks contribution, and the saturating models fail that property by an order of magnitude. The sweep over $\delta$ at fixed $g = 0.01$ \fref{verification/bootstrap/sweep_net_gain.py} gives a maximum of $R_{\mathrm{std}}$ at $\delta/g = 1.5$. We use $g = 0.01$, $\delta = 0.015$. The sweep fixes the operating point; it is not a selection test and no threshold on $R_{\mathrm{std}}$ is used to choose the model.
+Model selection is made on the activity--reputation correlation at the final epoch, computed over the active validators. Table~\ref{tab:bootstrap-selection} evaluates all six rules on the same histories under two declared activity processes at the operating point $g = 0.01$, $\delta = 0.015$ \fref{verification/bootstrap/compare_reputation_models_reference.py}. In the \emph{selection} process, activity is drawn as $\mathrm{LogNormal}(0, 0.7)$ at entry and evolves as a log-space AR(1) with persistence 0.95 and innovation standard deviation 0.1; over 100 seeds (42--141) the mean correlation is 0.585 (95\% CI $[0.572, 0.598]$) for net\_gain and between 0.052 and 0.124 for the other five rules. net\_gain is the only rule whose mean correlation exceeds 0.5 in that process and the only one whose stationary reputation is non-degenerate (Table~\ref{tab:bootstrap-models}). In the \emph{reference} process of the bootstrap simulation, activity is fixed after entry; net\_gain has correlation 0.9815 at seed 42 (100-seed mean 0.9610), but the other rules are also correlated there (100-seed means 0.578--0.851). The reference process therefore does not discriminate the rules; the selection process does. We treat the choice of net\_gain as a design decision informed by the selection experiment, and we do not claim that the alternatives fail under the reference process.
 
-The quantity $R_{\mathrm{std}}$ is the cross-sectional sample standard deviation of the reputation score $R$ over the active validators at the final epoch of the simulation, with the population convention (numpy default \texttt{ddof = 0}); the reference simulation runs $N = 100$ validators over $T = 500$ epochs \fref{verification/bootstrap/r_std_specification.py}.
+\begin{table}[H]
+\centering
+\caption{Activity--reputation correlation at the final epoch for the six candidate gain rules. The \emph{selection} process uses activity $\mathrm{LogNormal}(0,0.7)$ at entry evolved as a log-space AR(1) (persistence 0.95, innovation standard deviation 0.1); the \emph{reference} process uses $a=1$ at genesis and $\mathrm{LogNormal}(0,0.5)$ for entrants, fixed after entry. Both run $g = 0.01$, $\delta = 0.015$, $N = 100$ validators, $T = 500$ epochs. For each process the table gives the mean over 100 seeds (42--141) and the seed-42 value.}
+\label{tab:bootstrap-selection}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Selection} & \multicolumn{2}{c}{Reference} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & mean & seed 42 & mean & seed 42 \\
+\midrule
+lineal (saturating) & 0.0898 & 0.1128 & 0.5780 & 0.7070 \\
+decreciente & 0.1058 & 0.1015 & 0.8505 & 0.9027 \\
+net\_gain & 0.5850 & 0.6352 & 0.9610 & 0.9815 \\
+michaelis & 0.0610 & 0.0816 & 0.7494 & 0.8216 \\
+power & 0.0516 & 0.0914 & 0.6393 & 0.7279 \\
+threshold & 0.1244 & 0.1076 & 0.6737 & 0.7925 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sweep over $\delta$ at fixed $g = 0.01$ \fref{verification/bootstrap/sweep_net_gain.py} gives a maximum of $R_{\mathrm{std}}$ at $\delta/g = 1.5$; we use $g = 0.01$, $\delta = 0.015$. The sweep fixes the operating point and is not the selection test, and no threshold on $R_{\mathrm{std}}$ is used to choose the model. At this operating point net\_gain fails the $R_{\mathrm{std}} > 0.05$ predicate of the comparison script's diagnostic checklist (100-seed mean 0.0440; five-seed sweep 0.0424); that checklist is diagnostic, not the selection rule.
+
+The quantity $R_{\mathrm{std}}$ is the cross-sectional sample standard deviation of the reputation score $R$ over the active validators at the final epoch of the simulation, with the population convention (numpy default \texttt{ddof = 0}); both the selection experiment and the reference bootstrap simulation run $N = 100$ validators over $T = 500$ epochs \fref{verification/bootstrap/r_std_specification.py}. The value $0.0424$ cited below is the sweep estimate at $\delta/g = 1.5$ over five seeds (42--46) in the selection process, not the reference bootstrap process.
 
 \subsection{Bootstrap Simulation}
-We simulate the bootstrap from $R(0) = 0$ over 500 epochs \fref{verification/bootstrap/simulate_bootstrap_net_gain.py}. Parameters:
+We simulate the bootstrap from $R(0) = 0$ over 500 epochs (seed 42) \fref{verification/bootstrap/simulate_bootstrap_net_gain.py}. Parameters:
 
 \begin{itemize}[leftmargin=*]
 \item $N_{\mathrm{MAX}} = 100$ validators, $N_{\mathrm{INIT}} = 10$ at genesis.
 \item Entry rate 0.03 per epoch for new validators.
-\item Activity $a \sim \mathrm{LogNormal}(0, 0.5)$ per validator.
+\item Activity is fixed after entry: $a = 1$ for the $N_{\mathrm{INIT}} = 10$ genesis validators, and $a \sim \mathrm{LogNormal}(0, 0.5)$ for each entrant.
 \item Transition rate $\tau(t) = \min(1, t/200)$, reaching 1 at epoch 200.
 \end{itemize}
 
@@ -1198,7 +1236,7 @@ Two observations follow from the table.
 \textbf{hybrid\_decay is dominated on both metrics.} It has higher Gini (0.1563 vs 0.1283) and higher mean $S_f$ (0.8393 vs 0.7764). The only advantage is lower $R_{\max}$, which could matter if the protocol has a constraint on maximum reputation. Absent such a constraint, hybrid\_no\_decay is the recommended policy.
 
 \subsection{Recommendation}
-The protocol uses hybrid\_no\_decay. The financial stake reduction under this policy is 22.4\% at the mean validator. This is lower than the 37\% that an earlier analysis reported under the saturating model [see falsification log entry F-016], because the saturating model produces $R \to 1$ for all validators while net\_gain produces $R^* \approx 0.4$.
+The protocol uses hybrid\_no\_decay. The financial stake reduction under this policy is 22.4\% at the mean validator. This is lower than the 37\% that an earlier analysis reported under the saturating (lineal) model [see falsification log entry F-016], because the saturating model produces $R \to 1$ for all validators while net\_gain produces $R^* \approx 0.4$.
 
 The reduction is real but modest. It corresponds to a validator with mean reputation needing to lock 77.6\% of the stake it would need under pure proof-of-stake. Validators with above-mean reputation lock less; validators below mean lock more.
 
@@ -1213,7 +1251,8 @@ Table~\ref{tab:sec8-summary} lists the claims of this section with their status 
 \toprule
 Claim & Status & Script \\
 \midrule
-net\_gain is the selected model & Verified & \spath{compare_reputation_models.py} \\
+Six-rule correlation comparison (Table~\ref{tab:bootstrap-selection}) & Measured & \spath{compare_reputation_models_reference.py} \\
+net\_gain selected on correlation and non-degenerate $R^*$ & Design & \spath{compare_reputation_models_reference.py} \\
 $\delta/g = 1.5$ maximizes $R_{\mathrm{std}}$ & Verified & \spath{sweep_net_gain.py} \\
 $S_f$ mean 0.7764 under hybrid\_no\_decay & Verified & \spath{simulate_bootstrap_net_gain.py} \\
 22.4\% stake reduction at mean & Verified & \spath{simulate_bootstrap_net_gain.py} \\
@@ -1223,9 +1262,9 @@ Hybrid\_no\_decay is recommended & Design & --- \\
 \end{tabular}}
 \end{table}
 
-The Section's quantitative content is limited to the bootstrap simulation under the net\_gain model and the comparison of three policies. The saturation of the alternative models is documented as F-016.
+The Section's quantitative content is limited to the bootstrap simulation under the net\_gain model, the six-rule comparison of Table~\ref{tab:bootstrap-selection}, and the comparison of three policies. The saturation of the linear saturating rule is documented as F-016; the correlations of the other candidate rules are measured in Table~\ref{tab:bootstrap-selection}.
 
-The selection criterion is the activity--reputation correlation reported in Section~\ref{sec:bootstrap}: 0.76 for net\_gain versus 0.08--0.11 for the saturating models~\cite{cong2021}, which is the property that matters for the admission rule. The standard deviation of reputation under net\_gain is 0.0424 at the sweep optimum $\delta/g = 1.5$ (five seeds), and it is reported for completeness, not as a pass/fail threshold. The sweep fixes the operating point $\delta/g = 1.5$; it does not select the model, and no threshold on $R_{\mathrm{std}}$ is used.
+The model-selection criterion is the activity--reputation correlation measured in the selection experiment of Section~\ref{sec:bootstrap}: over 100 seeds (42--141) at the operating point $\delta/g = 1.5$, net\_gain has mean $\mathrm{corr}(a,R) = 0.585$ (95\% CI $[0.572, 0.598]$) against 0.052--0.124 for the other five rules. In the reference bootstrap process the same statistic is 0.9815 at seed 42 (100-seed mean 0.9610) for net\_gain, but the alternatives are also correlated there (100-seed means 0.578--0.851), so the selection rests on the selection experiment and on the non-degenerate stationary value of net\_gain, not on the reference simulation. The standard deviation of reputation under net\_gain is 0.0424 at the sweep optimum $\delta/g = 1.5$ (five seeds, 42--46), and it is reported for completeness, not as a pass/fail threshold. The sweep fixes the operating point $\delta/g = 1.5$; it does not select the model, and no threshold on $R_{\mathrm{std}}$ is used.
 
 \section{Evaluation}
 \label{sec:evaluation}
@@ -1234,9 +1273,9 @@ The selection criterion is the activity--reputation correlation reported in Sect
 This section evaluates the reproducibility of the numerical claims, the measured on-chain gas costs of the cryptographic primitives, the contract and formal evidence, the Fuji testnet runs, and the stability of the conclusions under parameter variation. Two benchmarks are deferred to future work because the required infrastructure is not available here (a deployed Teleporter/AWM transport; a recursion framework): the proving time of the recursive option (not used by the adopted design), and the latency of cross-chain message propagation.
 
 \subsection{Reproducibility}
-Every claim in Sections~\ref{sec:reputation} through~\ref{sec:bootstrap} that is backed by a script is accompanied by it in \spath{verification/}. The scripts are self-contained: they depend only on NumPy and SciPy, and they declare their seeds and sample sizes at the top of each file. Running \texttt{pip install -r verification/requirements.txt} followed by the commands listed in \spath{verification/README.md} reproduces every scripted number of Sections~\ref{sec:reputation}--\ref{sec:bootstrap}. The README lists the 38 scripts and their expected runtimes. The 38 scripts do not cover the measured Foundry gas and contract evidence (\fref{integrations/avalanche/benchmarks/results/poseidon_constant_sweep.txt}, \spath{integrations/avalanche/benchmarks/README.md} and \fref{docs/audit/evidence/2026-12-17-safefork-gap3.md}), the Fuji run (\fref{docs/audit/fuji-20261216.md}), the Halmos result (\fref{docs/audit/evidence/2026-12-18-halmos.md} and \fref{docs/audit/evidence/2026-12-19-halmos-reduced-harness.md}), or wall-clock times that depend on the environment (for example the M4b proving times in \fref{docs/audit/evidence/2026-12-17-m4b-prove.md}); those are separate measured or empirical evidence, not part of the 38-script deterministic manifest.
+Every claim in Sections~\ref{sec:reputation} through~\ref{sec:bootstrap} that is backed by a script is accompanied by it in \spath{verification/}. The scripts are self-contained: they depend only on NumPy and SciPy, and they declare their seeds and sample sizes at the top of each file. Running \texttt{pip install -r verification/requirements.txt} followed by the commands listed in \spath{verification/README.md} reproduces every scripted number of Sections~\ref{sec:reputation}--\ref{sec:bootstrap}. The README lists the 41 scripts and their expected runtimes. The 41 scripts do not cover the measured Foundry gas and contract evidence (\fref{integrations/avalanche/benchmarks/results/poseidon_constant_sweep.txt}, \spath{integrations/avalanche/benchmarks/README.md} and \fref{docs/audit/evidence/2026-12-17-safefork-gap3.md}), the Fuji run (\fref{docs/audit/fuji-20261216.md}), the Halmos result (\fref{docs/audit/evidence/2026-12-18-halmos.md} and \fref{docs/audit/evidence/2026-12-19-halmos-reduced-harness.md}), or wall-clock times that depend on the environment (for example the M4b proving times in \fref{docs/audit/evidence/2026-12-17-m4b-prove.md}); those are separate measured or empirical evidence, not part of the 41-script deterministic manifest.
 
-The project documents its own falsifications in \spath{docs/audit/numerical-verification.md}. As of this writing the log contains 22 entries (F-001 through F-022), each one a claim that was made, tested, and corrected. The log exists because the numerical verification is the primary defense against errors of the kind that would otherwise propagate through the paper unchallenged.
+The project documents its own falsifications in \spath{docs/audit/numerical-verification.md}. As of this writing the log contains 27 entries (F-001 through F-027), each one a claim that was made, tested, and corrected. The log exists because the numerical verification is the primary defense against errors of the kind that would otherwise propagate through the paper unchallenged.
 
 The scripts run in the following time ranges on a 2020-era desktop (Table~\ref{tab:runtime}):
 
@@ -1269,11 +1308,11 @@ All others & $< 5$ s each \\
 \end{tabular}
 \end{table}
 
-Total runtime for the full suite: approximately 67 minutes on a single core. The dominant costs are the heavy-tailed recalibrations (\spath{heavy_tail_n5000.py}, $\sim$15 min; \spath{heavy_tail_scaled_clique.py}, $\sim$24 min) and the RMT calibration (\spath{recalibrate_top.py}, $\sim$10 min).
+The committed run manifest \fref{verification/baseline_verified/manifest.txt} records 2{,}558.0~s (42.6~min) for the 41 scripts; the two heavy-tailed recalibrations account for 75.4\% of that total (\spath{heavy_tail_n5000.py}, 1{,}051.1~s; \spath{heavy_tail_scaled_clique.py}, 878.6~s), and \spath{recalibrate_top.py} takes 59.8~s. The table above is the indicative 2020-era desktop estimate, not the current cost; the manifest run is not a single-core measurement, because \spath{heavy_tail_scaled_clique.py} parallelises over the available cores.
 
 \subsection{On-Chain Gas Costs}
 \label{subsec:evalgas}
-The cryptographic design of Section~\ref{sec:zk} has an on-chain component. We measure the gas cost of the EVM precompiles that implement the BN254 pairings and scalar multiplications \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}. The measurements match the EIP-1108 revision of EIP-196/197 to the gas unit (Table~\ref{tab:gas-eip}):
+The cryptographic design of Section~\ref{sec:zk} has an on-chain component. We measure the gas cost of the EVM precompiles that implement the BN254 pairings and scalar multiplications \fref{integrations/avalanche/benchmarks/src/GasBenchmarks.sol}. Each measurement equals the EIP-1108 revision of EIP-196/197 base cost plus a constant 142-gas overhead (Table~\ref{tab:gas-eip}; \fref{verification/eip_cost_check.py}):
 
 \begin{table}[H]
 \centering
@@ -1282,20 +1321,20 @@ The cryptographic design of Section~\ref{sec:zk} has an on-chain component. We m
 \small
 \begin{tabular}{lrr}
 \toprule
-Primitive & Measured gas & EIP formula \\
+Primitive & Measured gas & EIP base + measured overhead \\
 \midrule
-\texttt{ecAdd} (0x06) & 292 & $150$ + overhead \\
-\texttt{ecMul} (0x07) & 6{,}142 & $6{,}000$ + overhead \\
-\texttt{ecPairing} $k=1$ & 79{,}142 & $45{,}000 + 34{,}000 + $ overhead \\
-\texttt{ecPairing} $k=2$ & 113{,}142 & $45{,}000 + 68{,}000 + $ overhead \\
-\texttt{ecPairing} $k=4$ & 181{,}142 & $45{,}000 + 136{,}000 + $ overhead \\
+\texttt{ecAdd} (0x06) & 292 & $150 + 142$ \\
+\texttt{ecMul} (0x07) & 6{,}142 & $6{,}000 + 142$ \\
+\texttt{ecPairing} $k=1$ & 79{,}142 & $45{,}000 + 34{,}000 + 142$ \\
+\texttt{ecPairing} $k=2$ & 113{,}142 & $45{,}000 + 68{,}000 + 142$ \\
+\texttt{ecPairing} $k=4$ & 181{,}142 & $45{,}000 + 136{,}000 + 142$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The overhead is 142 gas in all five measurements, consistent with a single \texttt{staticcall} dispatch. Groth16 verification over BN254 uses $k = 4$ pairings and therefore costs 181{,}142 gas for the pairing step alone, plus approximately 25k gas for the surrounding verification logic. The total with the verifying key inlined is approximately 206k gas, constant in the size of the circuit; with the key in storage the same check costs 223{,}403 gas warm and 286{,}144 gas cold under V3's three-input key, and 247{,}211 gas warm and 306{,}253 gas cold under the four-input key the registry installs; the figure used below is the installed key's cold path.
+The overhead is 142 gas in all five measurements, consistent with a single \texttt{staticcall} dispatch. Groth16 verification over BN254 uses $k = 4$ pairings and therefore costs 181{,}142 gas for the pairing step alone, plus approximately 25k gas for the surrounding verification logic. The total with the verifying key inlined is approximately 206k gas, constant in the size of the circuit; with the key in storage the same check costs 233{,}104 gas warm and 286{,}144 gas cold under V3's three-input key (the verifier alone costs 223{,}403 gas warm), and 247{,}211 gas warm and 306{,}253 gas cold under the four-input key the registry installs in the committed local Foundry test \fref{integrations/avalanche/test/M4dRealKey.t.sol}; the figure used below is the installed key's cold path, measured locally and not on an on-chain transaction.
 
-The V3 Groth16 proof of Section~\ref{sec:zk} verifies directly at 286{,}144 gas on the cold path of \texttt{AVIPRegistry.verifyThreshold} with V3's three-input key (223{,}403 warm), measured with the real proof on 2026-10-20 at commit \texttt{70f225c}; that key has three public inputs and the registry passes four, so it can no longer be installed at all (the call reverts \texttt{PublicInputsMismatch(3,~4)}); the four-input key the registry installs measures 306{,}253 gas cold and 247{,}211 warm, and that is the deployed figure; the 206k composition assumes an inlined verifying key and is neither. The Bulletproofs alternative for $n = 500$ elements requires $2n$ scalar multiplications and $2n$ point additions, approximately 6.5M gas, or $21\times$ the deployed Groth16 cost; this is why Option B is not adopted. The recursive option is estimated at approximately 250k gas but is not used or measured.
+The V3 Groth16 proof of Section~\ref{sec:zk} verifies directly at 286{,}144 gas on the cold path of \texttt{AVIPRegistry.verifyThreshold} with V3's three-input key (233{,}104 warm for \texttt{verifyThreshold}; 223{,}403 for \texttt{verify} alone), measured with the real proof on 2026-10-20 at commit \texttt{70f225c}; that key has three public inputs and the registry passes four, so it can no longer be installed at all (the call reverts \texttt{PublicInputsMismatch(3,~4)}); the four-input key the registry installs measures 306{,}253 gas cold and 247{,}211 warm in the committed local Foundry test \fref{integrations/avalanche/test/M4dRealKey.t.sol}, which is the installed-key figure used here (no on-chain transaction has priced a verification); the 206k composition assumes an inlined verifying key and is neither. The Bulletproofs alternative for $n = 500$ elements requires $2n$ scalar multiplications and $2n$ point additions, derived at 6{,}434{,}000 gas, or $21\times$ the installed-key Groth16 cost; this is why Option B is not adopted. The recursive option is estimated at approximately 250k gas but is not used or measured.
 
 The gas cost and the stake reduction can be compared directly. At the mean validator the bootstrap of Section~\ref{sec:bootstrap} reduces the stake from $\Theta = 1.0$ to $S_f^* = 0.7764$, a saving of $\Delta S_{\mathrm{mean}} = 0.2236$ units of stake. The break-even gas price is computed over a reference horizon of $k = 10$ epochs, at the upper end $\omega = 0.10$ of the cost-of-capital support, with the Groth16 verification paid once per admission:
 
@@ -1311,23 +1350,23 @@ The measurement uses a local Foundry instance with Solc 0.8.33. The precompile g
 \subsection{Contract and Formal Evidence}
 \label{subsec:contract-evidence}
 
-\textbf{Contract test suite.} The Foundry suite in \spath{integrations/avalanche} contains 16 suites. With a Fuji RPC endpoint configured it reports 355 passed, 0 failed, 0 skipped; without the endpoint it reports 354 passed, 0 failed, 1 skipped. The single offline skip is \texttt{SafeForkTest}, which needs live Fuji state and calls \texttt{vm.skip(true)} when \texttt{FUJI\_RPC\_URL} is unset; the RPC run sends no transactions and uses throwaway keys. The counts are recorded in \fref{docs/audit/evidence/2026-12-17-safefork-gap3.md}. The offline profile is the reproducible one; the RPC count depends on the live fork and is not part of the 38-script deterministic manifest.
+\textbf{Contract test suite.} The Foundry suite in \spath{integrations/avalanche} contains 16 suites. With a Fuji RPC endpoint configured it reports 355 passed, 0 failed, 0 skipped; without the endpoint it reports 354 passed, 0 failed, 1 skipped. The single offline skip is \texttt{SafeForkTest}, which needs live Fuji state and calls \texttt{vm.skip(true)} when \texttt{FUJI\_RPC\_URL} is unset; the RPC run sends no transactions and uses throwaway keys. The counts are recorded in \fref{docs/audit/evidence/2026-12-17-safefork-gap3.md}. The offline profile is the reproducible one; the RPC count depends on the live fork and is not part of the 41-script deterministic manifest.
 
 \textbf{Deep invariant profile.} The deep profile runs two suites (24 tests) at \texttt{runs = 512} and \texttt{depth = 256}; all 24 pass, and each invariant reports 512 runs and 131{,}072 calls with 0 reverts. The seeded run uses \texttt{--fuzz-seed 20261211}. The measurement of effective actions is a sample of the \texttt{afterInvariant} hook, $N = 20$ for the common actions and $N = 11$ for \texttt{thirdPartyBurn}, not an aggregate over the 512 internal runs. This is fuzzing evidence on bounded random walks, not a proof. Source: \fref{docs/audit/test-registry/TR-003.md}.
 
 \textbf{Symbolic verification.} Halmos 0.3.3 reports a bounded PASS for \texttt{invariant\_everyValidatorIsBacked} on a one-actor abstraction at invariant depth 2, loop bound 1, with Z3: the committed harness run gives 3,078 paths, 235.86~s, exit 0, and \texttt{bounds: []}; an earlier run gave 3,253 paths, 285.73~s. The property checked is that, for the single modeled actor, \texttt{vault.isBacked(actor)}---equivalently \texttt{escrowed(actor) >= manager.stakeOf(actor)}---holds after every sequence of at most two actions (depth 2). A TIMEOUT is a solver non-answer, not a counterexample. The actor-depth boundary records that 2 and 3 actors at depth 1 already time out, and that 2 and 3 actors at depth 2 and 5 actors at depth 2 did not complete; interactions between actors are outside the one-actor model \fref{docs/audit/evidence/2026-12-19-halmos-boundary.md}. The reduced harness and its exact command are committed at \fref{docs/audit/evidence/2026-12-19-halmos-reduced-harness.sh}; it creates a temporary copy and changes only the actor loop and the \texttt{vm.toString} workaround, so no repository test or contract is modified. It selects only \texttt{invariant\_everyValidatorIsBacked}. The five-actor model was attempted with Z3 and Yices and stopped by the operator after a time budget without a verdict; the branch from the original five-actor run remains undecided. The concrete test of one explicit transition sequence (\texttt{deposit} $\to$ \texttt{admit} $\to$ \texttt{payFee} $\to$ \texttt{slash} $\to$ \texttt{admit} $\to$ \texttt{withdraw}) passes, but it does not replay the five-actor Halmos branch. Sources: \fref{docs/audit/evidence/2026-12-18-halmos.md}, \fref{docs/audit/evidence/2026-12-19-halmos-reduced-harness.md}, \fref{docs/audit/test-registry/TR-001.md}.
 
-\textbf{Machine-checked algebraic models.} The separate public repository \texttt{ilichb/diamond-lean} contains seven machine-checked theorems in Lean~4 (toolchain \texttt{4.37.0-rc2}) over three small models: a convex PoS/PoR hybrid score bounded in $[0,1]$, conservation of a slash and its remainder, and a toy collusion penalty. \texttt{lake build} completes cleanly; the check script runs \texttt{\#print axioms} on each of the seven theorem declarations, reports no \texttt{sorry}, and the theorems depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These are algebraic models, not a formalization of the protocol, the RMT detector, the circuit or the contracts. Source: \texttt{PORTFOLIO.md} and \texttt{scripts/check.sh} in that repository.
+\textbf{Machine-checked algebraic models.} The separate public repository \texttt{ilichb/diamond-lean} contains seven machine-checked theorems in Lean~4 (toolchain \texttt{4.37.0-rc2}) over three small models: a convex PoS/PoR hybrid score bounded in $[0,1]$, conservation of a slash and its remainder, and a toy collusion penalty. \texttt{lake build} completes cleanly; the check script runs \texttt{\#print axioms} on each of the seven theorem declarations, reports no \texttt{sorry}, and the theorems depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These are algebraic models, not a formalization of the protocol, the RMT detector, the circuit or the contracts. The repository is external to this one and is not part of the anchored tree; its recorded build was not re-run for this paper. Source: \texttt{PORTFOLIO.md} and \texttt{scripts/check.sh} in that repository.
 
 \subsection{Stability of Conclusions}
 \label{subsec:stability}
 The conclusions of the paper depend on parameter choices that are fixed at design time. We check that small variations do not change the qualitative outcome.
 
-\textbf{Reputation dynamics (Section~\ref{sec:reputation}).} The domain validity of the multiplicative-jump specification is verified pathwise: 0 of 100{,}000 trajectories leave the positive domain for any parameter choice that satisfies Feller. The mean first-passage time converges to the exact value as $dt \to 0$, with a relative error of 0.22\% at $dt = 5 \times 10^{-4}$. The conclusions do not depend on the discretization.
+\textbf{Reputation dynamics (Section~\ref{sec:reputation}).} Pathwise positivity is analytic, not a simulation result: for the finite-activity multiplicative-jump specification, under the Feller condition $2\alpha\bar{R} \geq \sigma_0^2$ the CIR component stays in $(0,\infty)$, and a multiplicative jump with $y \in (0,1]$ maps $(0,\infty)$ into itself, so $R(t)>0$ almost surely for $R(0)>0$. The Monte Carlo of Table~\ref{tab:positivity} illustrates the additive failure for one declared parameter set ($N = 100{,}000$, $dt = 0.001$); its multiplicative branch clips negative Euler iterates at zero, so its zero count is not a test of the universal statement. The mean first-passage time converges to the exact value as $dt \to 0$: the relative error is $0.22\%$ at $dt = 5 \times 10^{-4}$ in the first regime, while the second regime still shows $+4.08\%$ at its finest grid point ($dt = 0.001$; $dt = 5 \times 10^{-4}$ was not run there). The qualitative conclusions are stable, but the discretization bias is not negligible in the second regime.
 
 \textbf{Collusion detection (Section~\ref{sec:collusion}).} The null quantile $q_{99} = 9.0542$ is calibrated with $N_{H_0} = 2000$ replicates. The standard error of the $q_{99}$ estimate is $\sqrt{p(1-p)/N} / f(q_{99})$, evaluated at the empirical $z$-score of $q_{99}$ (2.568), giving 0.017 in $\lambda_{\max}(B)$ units, or 0.186\% of its value. The 95\% confidence interval is approximately $[9.021, 9.087]$. The corresponding theoretical value, using the standard normal density at $z = 2.326$, is 0.103\%. The lowest true positive rate across the five simulated configurations is 0.972 (single clique of size 20), well above the $\alpha = 0.01$ threshold. The qualitative boundary does not depend on the calibration sample size.
 
-\textbf{Data layer (Section~\ref{sec:datalayer}).} The conditional model $n^*(B) = \lfloor B/B^* \rfloor$ is exact given the exogenous parameters. The attacker profit is $-502$ in the model with slashing $S_{\mathrm{slash}} = 10$ and $+49.91$ without detection; $-502 = -10 \times 50.2$ is the seed-42 mean, and the model value at exactly 50 frauds is $-500$. Both figures are model bookkeeping under the coverage convention of Section~\ref{sec:datalayer}, not executable losses: the loss collateralized on-chain is the escrowed stake of Section~\ref{sec:payment}, which is at least $S_f^*(T) \in [0.6, 1.0]$ and unbounded above, because the admission path caps nothing. The $\Theta = 1.0$ that bounds the model is a coverage convention, not a cap the contract enforces. The detection latency enters as a declared constraint: the deterrence condition~\eqref{eq:deterrence} is evaluated over $k$ epochs \fref{verification/mechanism/m05_attack_model.py}, where the probability the worst-case type requires rises from $0.0625$ at one epoch to $0.375$ at the nine the freshness bound admits, and the certified norm cannot exceed $1$, so those are the worst values over the domain the circuit certifies (the unconstrained limit, $0.2857$ and $0.7826$, is not reachable). The discontinuity at $B = B^*$ is a property of the conditional model, not of the Monte Carlo. The wall-clock scale of $k$ epochs is $k\,N_b\,B_{\mathrm{blk}}$, where $N_b$ is the number of blocks per epoch and $B_{\mathrm{blk}}$ is the block time (distinct from the bounty $B$). $N_b$ is a deployment parameter and is not fixed on-chain. The measured C-Chain block time over $N = 100$ blocks gives $B_{\mathrm{blk}} = 1.0$~s at the median, $11.0$~s at p95, and $28.0$~s at the observed maximum; the conservative scale uses the upper tail, not the median.
+\textbf{Data layer (Section~\ref{sec:datalayer}).} The conditional model $n^*(B) = \lfloor B/B^* \rfloor$ is exact given the exogenous parameters. The attacker profit is $-502$ in the model with slashing $S_{\mathrm{slash}} = 10$ and $+49.91$ without detection; $-502 = -10 \times 50.2$ is the seed-42 mean, and the model value at exactly 50 frauds is $-500$. Both figures are model bookkeeping under the coverage convention of Section~\ref{sec:datalayer}, not executable losses: the loss collateralized on-chain is the escrowed stake of Section~\ref{sec:payment}, which is at least $S_f^*(T) \in [0.6, 1.0]$ and unbounded above, because the admission path caps nothing. The $\Theta = 1.0$ that bounds the model is a coverage convention, not a cap the contract enforces. The detection latency enters as a declared constraint: the deterrence condition~\eqref{eq:deterrence} is evaluated over $k$ epochs \fref{verification/mechanism/m05_attack_model.py}, where the probability the worst-case type requires rises from $0.0625$ at one epoch to $0.25$ at five, $0.4$ at ten and $0.5714$ at twenty. These are reporting points of the grid, not a freshness-capped horizon: the count budget does not expel an unchanged fraudulent leaf (Section~\ref{subsec:freshness}), and the certified norm is bounded above by $1$, so those are the worst values over the admission domain. The discontinuity at $B = B^*$ is a property of the conditional model, not of the Monte Carlo. The wall-clock scale of $k$ epochs is $k\,N_b\,B_{\mathrm{blk}}$, where $N_b$ is the number of blocks per epoch and $B_{\mathrm{blk}}$ is the block time (distinct from the bounty $B$). $N_b$ is a deployment parameter and is not fixed on-chain. The measured C-Chain block time over $N = 100$ blocks gives $B_{\mathrm{blk}} = 1.0$~s at the median, $11.0$~s at p95, and $28.0$~s at the observed maximum; the conservative scale uses the upper tail, not the median.
 
 \textbf{Bootstrap (Section~\ref{sec:bootstrap}).} The stationary reputation under net\_gain is $R^* = ga/(ga + \delta)$. The measured mean $R = 0.3936$ matches the analytic $R^* = 0.4$ for unit activity. The choice $\delta/g = 1.5$ maximizes $R_{\mathrm{std}}$ in the sweep; nearby values give similar results.
 
@@ -1338,7 +1377,7 @@ The gas of the Fuji deployment is measured and reported in Table~\ref{tab:fuji-g
 
 Fuji phase 1 is a deployment and gas test, not an incentive test. It demonstrates contract creation, role wiring, the deployment gas of Table~\ref{tab:fuji-gas}, the \texttt{verifier = address(0)} guard, and the C-Chain block-time sample. It does not demonstrate incentive compatibility, real economic value at risk, challenge latency, the Teleporter transport, or the real verifier. Teleporter cross-subnet latency remains deferred to Phase~4.
 
-Fuji phase 2 adds three things and no fourth. It re-deploys the registry, the vault and the manager with a 2-of-3 Safe as \texttt{slashAuthority} (Table~\ref{tab:fuji-gas}, 2026-10-23); it repeats the \texttt{verifier = address(0)} guard on the new registry; and on 2026-10-24 it deploys a \texttt{Groth16Verifier} and announces it through the registry's guardian rotation (Section~\ref{sec:limitations}). The announcement is a proposal, not an installation: the registry accepts \texttt{executeVerifierChange} only after \texttt{CHANGE\_DELAY} (172\,800~s), and until then \texttt{verifier()} still reads zero. The key behind that verifier is the committed development setup of the repository, not a ceremony, so the deployment answers whether the wired admission path can be reached at all, not whether the proof system is sound. It is not reached yet: with no epoch posted, \texttt{verifyThreshold} reverts \texttt{UnknownEpoch} before it consults the verifier, so what remains missing is a posted commitment and a proof, and installing the verifier is a precondition for that test rather than a substitute for it. The two transactions, their receipts and the reads after them are in \spath{integrations/avalanche/scripts/fuji_20261024/}. The 2026-10-23 phase-2 deployment described here remains at \texttt{UnknownEpoch}; the 2026-12-16 run below is a separate deployment and does not change that state.
+Fuji phase 2 adds three things and no fourth. It re-deploys the registry, the vault and the manager with a 2-of-3 Safe as \texttt{slashAuthority} (Table~\ref{tab:fuji-gas}, 2026-10-23); it repeats the \texttt{verifier = address(0)} guard on the new registry; and it installs a \texttt{Groth16Verifier} through the registry's guardian rotation (Section~\ref{sec:limitations}). The rotation is three transactions: the verifier is deployed and proposed on 2026-10-24, and the registry installs it on 2026-10-26 in \texttt{executeVerifierChange} once \texttt{CHANGE\_DELAY} (172\,800~s) has elapsed. The announcement is not an immediate installation: the guardian cannot swap a verifier inside a block, and the execute call is permissionless after the delay; after it, \texttt{verifier()} reads the installed address and \texttt{pendingVerifier} and \texttt{verifierChangeEta} are back to zero. The key behind that verifier is the committed development setup of the repository, not a ceremony, so the deployment answers whether the wired admission path can be reached at all, not whether the proof system is sound. It is not reached yet: with no epoch posted, \texttt{verifyThreshold} reverts \texttt{UnknownEpoch} before it consults the verifier, so what remains missing is a posted commitment and a proof, and installing the verifier is a precondition for that test rather than a substitute for it. The three transactions, their receipts and the reads after them are in \spath{integrations/avalanche/scripts/fuji_20261024/}. The 2026-10-23 phase-2 deployment described here remains at \texttt{UnknownEpoch}; the 2026-12-16 run below is a separate deployment and does not change that state.
 
 A separate deployment on 2026-12-16 exercised the admission path end to end \fref{docs/audit/fuji-20261216.md}. With the M4d development-key verifier and a \texttt{MockBurnableERC20} token, the run posted epoch 0, admitted one validator (\texttt{0xD347\dots 2F83}), and executed a slash through a 2-of-3 Safe. Its owners are \texttt{0x2792\dots 0A01}, \texttt{0x8022\dots 4ce9} and \texttt{0xDaa5\dots 0E47}; the two signers were \texttt{0x8022\dots 4ce9} and \texttt{0x2792\dots 0A01}, both local test keys controlled by the author. The third owner, \texttt{0xDaa5\dots 0E47}, is not one of the local keystores and its controller is not documented in this repository. The multisig therefore exercises the transaction path, not separation of duties; the negative checks (unknown epoch, wrong norm, wrong validator, replay and double slash) behaved as specified, and the full $10^{18}$ stake was debited and burned. The run used the optional \texttt{M4D\_VALIDATOR} override: the 4{,}827-constraint circuit and the tensor digest are unchanged, while the admission statement root and proof are new. This is a single-validator integration demonstration, not a production deployment: the verifier key is the deterministic development key, the token has a public mint, no transport or ACP-99 module is exercised, and no independent audit exists. The 2026-12-16 deployment is separate from the 2026-10-23 set, which remains untouched; the 2026-10-23 phase-2 Safe is the same \texttt{0x673F\dots 6813} contract with the same three owners.
 
@@ -1365,18 +1404,18 @@ Table~\ref{tab:sec9-summary} lists the claims of this section with their status 
 \toprule
 Claim & Status & Source \\
 \midrule
-Numerical verification suite reproduces the 38 scripted outputs & Verified (38 scripts) & \spath{verification/} \\
-22 entries documented & Verified & \spath{docs/audit/} \\
+Numerical verification suite reproduces the 41 scripted outputs & Verified (41 scripts) & \spath{verification/} \\
+27 entries documented & Verified & \spath{docs/audit/} \\
 \texttt{ecPairing} $k=4 = 181{,}142$ gas & Measured & \spath{GasBenchmarks.sol} \\
 Groth16 verification, cold path: $306{,}253$ gas, installed key ($286{,}144$ under V3's) & Measured & \spath{docs/audit/evidence/2026-10-28-v3-vs-m4d-gas} \\
-Bulletproofs direct: $\sim$6.5M gas & Estimated & \spath{GasBenchmarks.sol} \\
+Bulletproofs direct: 6{,}434{,}000 gas (derived; bare IPA) & Derived & \spath{GasBenchmarks.sol}, \spath{integrations/avalanche/benchmark_output_v2.txt} \\
 V3 (global norm): 94{,}438 constraints, median 3.994~s (5 runs, 3.775--4.009) & Measured & \spath{src/zk/scripts/m4b_output.txt}, \spath{docs/audit/evidence/2026-12-17-m4b-prove.md} \\
 M4d (installed admission): 4{,}827 constraints, four public inputs, 256 B proof & Measured & \spath{docs/audit/evidence/2026-12-17-m4d-constraints.md} \\
 Foundry suite: 355/0/0 with Fuji RPC; 354/0/1 offline (16 suites) & Measured & \spath{docs/audit/evidence/2026-12-17-safefork-gap3.md} \\
 Deep invariant profile: 24/24 at 512$\times$256; sample $N=20/11$, not aggregate & Measured & \spath{docs/audit/test-registry/TR-003.md} \\
-Halmos: bounded PASS, one actor, depth 2, loop 1 (Z3); five-actor model open & Bounded PASS & \spath{docs/audit/evidence/2026-12-18-halmos.md} \\
-Lean algebraic models: 7 theorems in a separate repository & Verified (build recorded) & \texttt{ilichb/diamond-lean} \\
-Fuji 2026-12-16: one admission, negative checks, test-key 2-of-3 Safe slash & Testnet run & \spath{docs/audit/fuji-20261216.md} \\
+Halmos: bounded PASS, one actor, depth 2, loop 1 (Z3); five-actor model open & Bounded PASS & \spath{docs/audit/evidence/2026-12-18-halmos.md}; \spath{docs/audit/evidence/2026-12-19-halmos-reduced-harness.md}; \spath{docs/audit/evidence/2026-12-19-halmos-reduced-depth2.stdout.txt} \\
+Lean algebraic models: 7 theorems in a separate repository & Declared external (build recorded; not re-run here) & \texttt{ilichb/diamond-lean} \\
+Fuji 2026-12-16: one admission, negative checks, 2-of-3 Safe slash (two local test keys; third owner undocumented) & Testnet run & \spath{docs/audit/fuji-20261216.md} \\
 Recursive option: $\sim$250k gas (not adopted) & Estimated & --- \\
 Conclusions stable under parameter variation & Verified & Multiple \\
 Break-even gas price at mean stake reduction & Analytical & Section~\ref{subsec:evalgas} \\
@@ -1385,7 +1424,7 @@ Recursive option proving time (not adopted) & Deferred & --- \\
 Teleporter latency & Deferred & --- \\
 \bottomrule
 \end{tabular}}
-\par\vspace{2pt}{\footnotesize\raggedright``Under V3's'' means V3's three-input key, measured on 2026-10-20 at commit \texttt{70f225c}; it declares three public inputs against the registry's four and can no longer be installed (\texttt{PublicInputsMismatch(3,~4)}).\par}
+\par\vspace{2pt}{\footnotesize\raggedright``Under V3's'' means V3's three-input key, measured on 2026-10-20 at commit \texttt{70f225c}; it declares three public inputs against the registry's four and can no longer be installed (\texttt{PublicInputsMismatch(3,~4)}). In the 2026-12-16 slash, two of the three Safe owners signed with local test keys; the third owner's controller is not documented, so the run exercises the transaction path, not separation of duties (Section~\ref{subsec:fuji-runs}).\par}
 \end{table}
 
 The evaluation confirms the reproducibility of the numerical claims and the measured gas costs of the cryptographic primitives. The two deferred benchmarks are declared as future work with the protocols for measuring them.
@@ -1417,13 +1456,15 @@ The protocol assumes a rational, profit-maximizing adversary. Every security arg
 
 \textbf{The detection window of Section~\ref{sec:datalayer} is a declared constraint of the model, not an enforced delay.} The loss of~\eqref{eq:deterrence} is realized only if the escrow is still posted when the fraud is adjudicated. In v1 that premise holds by construction rather than by enforcement: the manager exposes no exit, and the custody vault caps a withdrawal at the escrow above the stake on record, so an admitted validator cannot withdraw the stake that backs its admission, and the only way out of the admitted set is the slash itself. The gap is therefore not a missing escrow but a missing ordering: an unbonding delay and an on-chain challenge window are follow-up work, not properties of v1, and an exit path added later would have to be sequenced against the adjudication before~\eqref{eq:deterrence} could be read as covering it.
 
+\textbf{The freshness bound is enforced on the declared change count, not on the committed tensor, and it does not bound the life of a fraudulent leaf.} The registry rejects a declared \texttt{changedEntries} above $\gamma N = 50$ (500 at genesis), but it receives no tensor, changed set or proof of a change, so it cannot verify that consecutive roots differ in at most 50 entries (open item P-12); a sequencer can post a different root with a declared count of zero. Under the policy assumption that the declared count is truthful, the budget bounds the number of entries that change per epoch, not the magnitude of a change, and it does not expire an entry that is published once and left unchanged: the delivered contract has no age bound or re-attestation requirement (open item P-21). Freshness therefore does not cap the detection latency $k$ or the loss; the deterrence condition is evaluated on a grid of $k$ and $q_{\min}(k) \to 1$ as $k \to \infty$. Binding the delta on-chain, a norm-based rule, and an age bound are open.
+
 \textbf{The epoch duration is a deployment parameter, not an on-chain constant.} The deterrence condition~\eqref{eq:deterrence} is expressed in epochs. Converting $k$ epochs to wall-clock time requires the formula $k\,N_b\,B_{\mathrm{blk}}$, with $N_b$ the number of blocks per epoch and $B_{\mathrm{blk}}$ the block time (distinct from the bounty $B$). No contract fixes $N_b$. The measured C-Chain block time gives $B_{\mathrm{blk}} = 1.0$~s at the median, $11.0$~s at p95, and $28.0$~s at the observed maximum (Section~\ref{subsec:evalgas}); the conservative reading uses the upper tail. The wall-clock bound is therefore conditional on a deployment choice that this paper declares but does not enforce.
 
 \textbf{The identity layer is assumed, not provided.} The non-transferability claim applies to the reputation state, not to the validator's identity. The protocol does not provide an identity layer: it assumes one that makes a validator identity persistent and costly to recreate. Without that layer, selling a signing key would transfer the reputation-weighted income stream even though the reputation token itself cannot be transferred. A secondary market for identities or keys is outside the scope of the model and is declared here as a limitation.
 
-\textbf{The number in the leaf is attributed by the publisher, not proved.} The admission circuit certifies that a leaf $\mathrm{Poseidon}(i,r)$ is in the epoch's root and that $0 \leq r < 1$; it does not certify that $r$ is the validator's true reputation, because the epoch's entries are written by the sequencer from the ingestion of Section~\ref{sec:datalayer} and the circuit never sees the events. The map from consensus events to $T(i)$ is an off-chain computation. Three consequences follow that the protocol does not close on-chain: the epoch may hold the same address more than once with different norms, and the prover then proves the leaf that favours it; the certificate binds an entry, not a validator's tenure, so a validator that acquires a good leaf by any off-chain means is admitted; and the Frobenius norm of the epoch is not what admission prices, so no on-chain quantity measures the reputation of the whole state. Closing the first requires a uniqueness constraint on the epoch and in the circuit; closing the third requires the commitment itself as a circuit input, which is the construction of Section~\ref{sec:zk} that the delivered circuit does not use.
+\textbf{The number in the leaf is attributed by the publisher, not proved.} The admission circuit certifies that a leaf $\mathrm{Poseidon}(i,r)$ is in the epoch's root; its one-sided check enforces $r < 1$ on canonical representatives and the registry's guard rejects $\texttt{certifiedNorm} \geq 2^{64}$, so together the admission path restricts $0 \leq r < 1$ (an explicit in-circuit lower bound is not in the delivered key). It does not certify that $r$ is the validator's true reputation, because the epoch's entries are written by the sequencer from the ingestion of Section~\ref{sec:datalayer} and the circuit never sees the events. The map from consensus events to $T(i)$ is an off-chain computation. Three consequences follow that the protocol does not close on-chain: the epoch may hold the same address more than once with different norms, and the prover then proves the leaf that favours it; the certificate binds an entry, not a validator's tenure, so a validator that acquires a good leaf by any off-chain means is admitted; and the Frobenius norm of the epoch is not what admission prices, so no on-chain quantity measures the reputation of the whole state. Closing the first requires a uniqueness constraint on the epoch and in the circuit; closing the third requires the commitment itself as a circuit input, which is the construction of Section~\ref{sec:zk} that the delivered circuit does not use.
 
-\textbf{The contract batch is tested offline and was exercised on Fuji with a development key, not with a production verifier.} M9a--M9c (registry authority, full-stake slash, and ejection surcharge) are implemented and pass the offline test suite. The phase-2 registry was deployed with \texttt{verifier = address(0)}; a development-key \texttt{Groth16Verifier} was deployed and announced on 2026-10-24, but the registry installs it only after \texttt{CHANGE\_DELAY}, and no epoch has been posted, so \texttt{verifyThreshold} reverts either way --- \texttt{VerifierNotSet} until the change lands, \texttt{UnknownEpoch} after it --- and no admission has been certified on that registry. On 2026-12-16 a separate Fuji deployment admitted one validator, ran the negative checks and executed a slash through a test-key 2-of-3 Safe with the development-key M4d verifier and a mock token \fref{docs/audit/fuji-20261216.md}; that is a single-validator integration demonstration, not a production deployment. The offline suite remains the evidence for the contract logic; a production exercise with a ceremony key remains open.
+\textbf{The contract batch is tested offline and was exercised on Fuji with a development key, not with a production verifier.} M9a--M9c (registry authority, full-stake slash, and ejection surcharge) are implemented and pass the offline test suite. The phase-2 registry was deployed with \texttt{verifier = address(0)}; a development-key \texttt{Groth16Verifier} was deployed and announced on 2026-10-24 and installed on 2026-10-26 after \texttt{CHANGE\_DELAY} (Section~\ref{subsec:fuji-runs}). No epoch has been posted on that registry, so \texttt{verifyThreshold} still reverts \texttt{UnknownEpoch}, and no admission has been certified on it. On 2026-12-16 a separate Fuji deployment admitted one validator, ran the negative checks and executed a slash through a test-key 2-of-3 Safe with the development-key M4d verifier and a mock token \fref{docs/audit/fuji-20261216.md}; that is a single-validator integration demonstration, not a production deployment. The offline suite remains the evidence for the contract logic; a production exercise with a ceremony key remains open.
 
 These assumptions are standard in the cryptoeconomic literature but they are not universal. The protocol's guarantees do not extend to adversaries that violate them.
 
@@ -1447,9 +1488,9 @@ R' = g \cdot a \cdot (1-R) - \delta \cdot R
 \label{eq:netgain-limits}
 \end{equation}
 
-selected for its correlation between activity and reputation (0.76 vs 0.08--0.11 for the saturating alternatives). This correlation is the selection criterion. The standard deviation of reputation under net\_gain is 0.0424 at the operating point $\delta/g = 1.5$ (five seeds; the $N = 100$ mean is $0.043970$ with 95\% CI $[0.043351, 0.044588]$); it is reported as a sensitivity check, not as a pass/fail threshold.
+selected as a design choice: it is the only candidate whose stationary reputation is non-degenerate and depends on activity, and it is the only rule whose activity--reputation correlation exceeds 0.5 in the selection experiment (100-seed mean 0.585, 95\% CI $[0.572, 0.598]$, versus 0.052--0.124 for the five other rules; Table~\ref{tab:bootstrap-selection}). In the reference bootstrap process its seed-42 correlation is 0.9815, but the alternatives are also correlated there (100-seed means 0.578--0.851), so the selection does not rest on the reference simulation. The standard deviation of reputation under net\_gain is 0.0424 at the operating point $\delta/g = 1.5$ (five seeds, 42--46; the $N = 100$ mean is $0.043970$ with 95\% CI $[0.043351, 0.044588]$) and is reported as a sensitivity check, not as a pass/fail threshold.
 
-If the true reputation dynamics differ from net\_gain --- if the activity of a validator has decreasing returns, if reputation decays with a different functional form, if there are non-linear effects --- the bootstrap results change. The reference stake reduction is 22.4\% at the mean validator \fref{verification/bootstrap/simulate_bootstrap_net_gain.py}. The qualitative ranking of policies (hybrid\_no\_decay dominates hybrid\_decay) is robust to small changes in the gain rule; the specific numbers of other rules are not tabulated in this paper.
+If the true reputation dynamics differ from net\_gain --- if the activity of a validator has decreasing returns, if reputation decays with a different functional form, if there are non-linear effects --- the bootstrap results change. The reference stake reduction is 22.4\% at the mean validator \fref{verification/bootstrap/simulate_bootstrap_net_gain.py}. The qualitative ranking of policies (hybrid\_no\_decay dominates hybrid\_decay) is robust to small changes in the gain rule; the specific policy numbers for the other rules are not tabulated in this paper (their correlations are in Table~\ref{tab:bootstrap-selection}).
 
 \subsection{Community Structure and Tucker Compression}
 Section~\ref{sec:tensor} shows that the reference rank $(4,3,3)$ does not capture the blocky test tensor. A tensor constant within $K$ communities in mode $C$ has mode-0 rank at most $K$; at $K=3<R_1=4$ the mode-$C$ structure is captured, and the 52.53\% error comes from truncating modes $D$ and $H$ to 3. The claim is therefore about this rank, not about block structure in general.
@@ -1465,7 +1506,7 @@ The empirical thresholds ($q_{99} = 9.0542$ for the right tail, $9.1371$ for the
 The bootstrap simulation of Section~\ref{sec:bootstrap} assumes:
 
 \begin{itemize}[leftmargin=*]
-\item Activity follows $\mathrm{LogNormal}(0, 0.5)$ per validator.
+\item Activity is fixed after entry: $a = 1$ for genesis validators and $a \sim \mathrm{LogNormal}(0, 0.5)$ for entrants.
 \item Validators enter at a rate of 0.03 per epoch.
 \item The transition rate $\tau(t)$ is linear in time, reaching 1 at epoch 200.
 \end{itemize}
@@ -1482,11 +1523,15 @@ For clarity, the protocol does not claim:
 \item A network-level Cost of Attack bound; the paper prices admission, not the cost of acquiring the reputation that earns the discount.
 \item An equilibrium in $p_{\mathrm{fraud}}$; Table~\ref{tab:equilibrium} is comparative statics at an exogenous fraud rate.
 \item On-chain attribution of a fraudulent leaf to a validator; v1 does not implement it.
-\item Trustless binding of the circuit's Poseidon root to the keccak Merkle root; the link is off-chain.
+\item Trustless binding of the circuit's Poseidon root to the keccak Merkle root; the link is off-chain, keys its leaves by tensor position rather than validator address, and is not a premise of the M4d admission path (the $T \to W$ map, D-7, remains open).
+\item That the Groth16 proof is the cheapest way to certify a per-validator entry. A \texttt{keccak} inclusion proof of one entry through \texttt{AVIPRegistry.verifyEntry} is cheaper (at most 6{,}990 gas for the contract's own execution at depth 9, 15{,}072 gas all-in per inclusion in a batch; \spath{docs/architecture/p12-freshness-binding.md}); the succinctness comparison of Section~\ref{subsec:succinctness} is against transmitting the whole tensor, not against inclusion.
 \item Detection of collusion below the (unlocated) Kesten--Stigum boundary for $s[-1]$.
 \item Optimality of the Tucker representation for the real reputation tensor.
 \item Validity of the RMT thresholds on real collaboration graphs.
 \item Independence of the bootstrap results from the activity distribution.
+\item A freshness bound on the lifetime of a fraudulent leaf or on the detection latency $k$; the count budget is enforced only on the declared change count and does not expire an unchanged leaf (Section~\ref{subsec:freshness}).
+\item Delivery of the admissible fee optimum; the deployed constant is the IR-safe lower bound $0.05$, not the optimum $0.07667$ (Section~\ref{sec:payment}).
+\item Enforcement of window-$h$ membership and finality in the delivered ingestion; the implementation takes the event counts as inputs (Section~\ref{sec:datalayer}).
 \end{itemize}
 
 Each of these is a direction for future work. The protocols for addressing them are defined in the repository.
@@ -1507,7 +1552,7 @@ The contract and invariant evidence assumes token and sink behaviour; the assump
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{\texttt{RT-01} (fee-on-transfer tokens).} The vault measures the receiver's balance delta; a token that charges a fee on transfer paid by the sender can break solvency. The suite assumes a standard token without fee-on-transfer, rebase, or hooks.
-\item \textbf{\texttt{RT-02} (minimum slash).} With \texttt{WAD\_PER\_UNIT = 1e18} and the floor, a minimum slash can move zero units; the deployment parameter is unchanged.
+\item \textbf{\texttt{RT-02} (minimum-slash rounding).} The vault accounts in token base units and floors a debit to \texttt{amount / WAD\_PER\_UNIT}, where \texttt{WAD\_PER\_UNIT} $= 10^{18-\mathrm{decimals}}$ is a constructor parameter; a debit smaller than one base unit therefore moves zero units while the manager's stake record still drops and the difference stays as withdrawable surplus. With \texttt{WAD\_PER\_UNIT = 1} neither rounding boundary exists. The Fuji phase-2 vault was deployed with \texttt{wadPerUnit = 1} over an 18-decimal mock token, so the zero-unit case does not arise there; the contract parameter is unchanged in this release.
 \item \textbf{\texttt{RT-05} (burn ABI).} The no-return \texttt{burn} branch has no dedicated test; the \texttt{MockERC20} fixture documents one non-return case, but the dedicated control is absent.
 \item \textbf{\texttt{RT-06} (EOA sink).} The constructor accepts an EOA sink; debit and fee payment then revert. The deployment scripts do not validate the sink.
 \item \textbf{\texttt{RT-07} (handler coverage).} The invariant handler caps withdrawals at \texttt{withdrawable}, so the lock-regression path is not reached; the covered state space is bounded by that handler.
@@ -1532,10 +1577,13 @@ Bounty threshold $B^*$ & Design & \ref{sec:datalayer} \\
 Cost of Attack not bounded & Design & \ref{sec:payment}, 10.2 \\
 $p_{\mathrm{fraud}}$ exogenous; no equilibrium in it & Design & \ref{sec:datalayer}, 10.2 \\
 Fraudulent leaf not attributed to a validator & Design & \ref{sec:datalayer}, 10.2 \\
+Freshness enforced only on declared changes; no bound on fraud duration (P-12, P-21) & Design & \ref{subsec:freshness}, 10.2 \\
+Delivered fee is an IR-safe lower bound, not the admissible optimum & Scope & \ref{sec:payment} \\
+Window membership and finality are ingestion inputs, not checked & Design & \ref{sec:datalayer}, 10.2 \\
 Poseidon/Merkle link is off-chain & Design & \ref{sec:zk}, 10.2 \\
 Detection boundary not located & Design & \ref{sec:collusion} \\
 Bipartite polarization measured & Verified & \ref{sec:collusion} \\
-Net\_gain does not satisfy all criteria & Selection & \ref{sec:bootstrap} \\
+Net\_gain fails the selection experiment's $R_{\mathrm{std}} > 0.05$ heuristic (0.0440); selected on correlation & Selection & \ref{sec:bootstrap} \\
 Tucker fails for the blocky instance at $(4,3,3)$ & Method & \ref{sec:tensor} \\
 RMT calibrated on synthetic graphs & Method & \ref{sec:collusion} \\
 Bootstrap assumes LogNormal activity & Method & \ref{sec:bootstrap} \\
@@ -1560,24 +1608,24 @@ The Diamond Framework replaces a fraction of the financial stake required of a p
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Reputation dynamics} (Section~\ref{sec:reputation}). The process is a CIR diffusion with multiplicative downward jumps. It remains in its positive domain by construction. The exact mean first-passage time is computed by numerical integration and confirmed by two independent simulation methods.
-\item \textbf{Tensor representation and compression} (Section~\ref{sec:tensor}). The reputation tensor is compressed by Tucker decomposition for storage and transmission. The compression is exact for low-rank tensors and fails for blocky tensors; it is not used in the security path.
-\item \textbf{Zero-knowledge threshold proof} (Section~\ref{sec:zk}). The original circuit specification is unsound. The delivered admission circuit is M4d, with 4{,}827 constraints; it proves a per-validator Poseidon leaf. The earlier V3 circuit (94{,}438 constraints, median 3.994~s proving over five runs, range 3.775--4.009~s, 128-byte proof) certifies the global floor norm and is retained for comparison. Recursion is not used; it is retained only as a deferred benchmark. The EVM precompile costs are measured locally and match the EIP-1108 revision of EIP-196/197 exactly.
-\item \textbf{Collusion detection} (Section~\ref{sec:collusion}). The modularity matrix $B = W - dd^{\top}/(2m)$ replaces the normalized adjacency matrix $A_{\mathrm{sym}}$. The empirical null quantile at $\alpha = 0.01$ is 9.0542 with $N_{H_0} = 2000$ replicates. The lowest true positive rate across the five simulated configurations is 0.972; the boundary below which detection degrades is below the tested range. The boundary is characterized as a conjecture.
-\item \textbf{Payment rule} (Section~\ref{sec:payment}). The payment rule is a saturated uniform posted price, not a Myerson auction.
-\item \textbf{Data layer} (Section~\ref{sec:datalayer}). The data layer equilibrium is $n^*(B) = \lfloor B/B^* \rfloor$ with $B^* = c_{\mathrm{audit}}/p_{\mathrm{fraud}}$.
+\item \textbf{Tensor representation and compression} (Section~\ref{sec:tensor}). The reputation tensor is compressed by Tucker decomposition for storage and transmission. The compression is exact for low-rank tensors; the reference rank $(4,3,3)$ does not capture the blocky test tensor because it truncates modes $D$ and $H$, and $(4,5,5)$ captures the noiseless blocky tensor to machine precision; it is not used in the security path.
+\item \textbf{Zero-knowledge threshold proof} (Section~\ref{sec:zk}). The original circuit specification is unsound. The delivered admission circuit is M4d, with 4{,}827 constraints; it proves a per-validator Poseidon leaf. The earlier V3 circuit (94{,}438 constraints, median 3.994~s proving over five runs, range 3.775--4.009~s, 128-byte proof) certifies the global floor norm and is retained for comparison. Recursion is not used; it is retained only as a deferred benchmark. The EVM precompile costs are measured locally and equal the EIP-1108 base costs plus a constant 142-gas overhead.
+\item \textbf{Collusion detection} (Section~\ref{sec:collusion}). The modularity matrix $B = W - dd^{\top}/(2m)$ replaces the normalized adjacency matrix $A_{\mathrm{sym}}$. The empirical null quantile at $\alpha = 0.01$ is 9.0542 with $N_{H_0} = 2000$ replicates. The lowest true positive rate across the five simulated configurations is 0.972; the boundary below which detection degrades lies below the tested range and is not located; its location is left as a conjecture [CONJECTURE].
+\item \textbf{Payment rule} (Section~\ref{sec:payment}). The payment rule is a saturated uniform posted price, not a Myerson auction. On the admitted domain $r \in [\Theta_r,1)$ the IR-saturating fee is $F_0^{*,\mathrm{adm}} = 0.07667$; the deployed constant $0.05$ is an IR-safe lower bound.
+\item \textbf{Data layer} (Section~\ref{sec:datalayer}). The data layer equilibrium is $n^*(B) = \lfloor B/B^* \rfloor$ with $B^* = c_{\mathrm{audit}}/p_{\mathrm{fraud}}$, conditional on an exogenous fraud rate. Freshness is a policy budget on the declared change count; it does not bound the lifetime of an unchanged fraudulent leaf.
 \item \textbf{Bootstrap} (Section~\ref{sec:bootstrap}). The bootstrap under the net\_gain reputation model reduces the mean financial stake by 22.4\%.
 \end{enumerate}
 
 \subsection{Methodology}
-Every claim backed by a script is paired with it. Claims that are estimates, design choices, deferred benchmarks, or conjectures state their status. The project maintains a public falsification log (\spath{docs/audit/numerical-verification.md}) with 22 entries: each one a claim that was made during development and tested.
+Every claim backed by a script is paired with it. Claims that are estimates, design choices, deferred benchmarks, or conjectures state their status. The project maintains a public falsification log (\spath{docs/audit/numerical-verification.md}) with 27 entries: each one a claim that was made during development and tested.
 
-The falsification log includes errors of several kinds: a fabricated simulation figure (F-001), a mismeasurement of a gas cost (F-017), a factor of two in an integral (F-011), a rounding rule that shifted a phase transition (F-014), an unverified projection of a multidimensional type (F-004), and an incorrect eigenvalue statistic in the collusion detection (F-018). The corrections are documented in the same file as the original claims.
+The falsification log includes errors of several kinds: a fabricated simulation figure (F-001), a mismeasurement of a gas cost (F-017), a factor of two in an integral (F-011), a rounding rule that shifted a phase transition (F-014), a refuted projection of a multidimensional type (F-004), and an incorrect eigenvalue statistic in the collusion detection (F-018). The corrections are documented in the same file as the original claims.
 
 \subsection{Contributions}
 The paper contributes:
 
 \begin{enumerate}[leftmargin=*]
-\item A cryptoeconomic protocol that uses verifiable reputation as partial collateral, with an explicit adversary model and a stated detection boundary.
+\item A cryptoeconomic protocol that uses verifiable reputation as partial collateral, with an explicit adversary model and an explicit statement of the limits of its detection boundary.
 \item A numerical verification suite that covers every claim backed by a script in the paper, with declared seeds and sample sizes, including local benchmarks of the EVM precompile costs for the cryptographic primitives.
 \item A falsification log that documents errors of measurement, analysis, and model selection as they were found, with the corrections.
 \item A set of design decisions with explicit boundaries, stating where the protocol cannot deliver a guarantee (Section~\ref{sec:limitations}).
@@ -1595,6 +1643,9 @@ The limitations section (Section~\ref{sec:limitations}) and the deferred benchma
 \item \textbf{Teleporter latency.} Cross-subnet message propagation requires a deployed Teleporter/AWM transport and is not measured.
 \item \textbf{Five-actor symbolic verification.} Halmos reports a bounded PASS for a one-actor abstraction; the five-actor model did not complete within the time budget and its branch remains undecided.
 \item \textbf{Token and sink assumptions.} Fee-on-transfer and rebase tokens, the minimum-slash scale, non-returning \texttt{burn} branches, an EOA sink, and the bounded invariant handler are declared limitations, not fixed in this release (Section~\ref{subsec:token-limits}).
+\item \textbf{Freshness binding and leaf age.} The registry rejects a declared change count above $\gamma N$ but cannot verify the actual delta between roots (P-12), and the count budget does not expire an unchanged fraudulent leaf (P-21); binding the delta on-chain and adding an age or re-attestation rule remain open (Section~\ref{subsec:freshness}).
+\item \textbf{Fee delivery.} The paper derives the admissible IR-saturating fee $0.07667$; the deployed constant is the IR-safe lower bound $0.05$ (Section~\ref{sec:payment}).
+\item \textbf{Ingestion window and finality.} The delivered ingestion takes the event counts of window $h$ as inputs and does not verify timestamps or finality (Section~\ref{sec:datalayer}).
 \end{itemize}
 
 \subsection{Closing Remark}
@@ -1625,13 +1676,14 @@ Payment rule & Verified & \spath{mechanism/} \\
 Data layer & Verified (conditional model) & \spath{data-layer/} \\
 Bootstrap & Verified & \spath{bootstrap/} \\
 Reproducibility & Verified & \spath{verification/README.md} \\
-Falsification log & 22 entries & \spath{docs/audit/} \\
+Falsification log & 27 entries & \spath{docs/audit/} \\
 External audit & Not performed & --- \\
 Real-data calibration & Open & --- \\
 Multi-validator and latency benchmarks & Open & --- \\
-Fuji testnet run & one admission, negative checks, test-key 2-of-3 Safe slash; dev key, mock token, one validator & \spath{docs/audit/fuji-20261216.md} \\
+Fuji testnet run & one admission, negative checks, 2-of-3 Safe slash (two local test keys; third owner undocumented); dev key, mock token, one validator & \spath{docs/audit/fuji-20261216.md} \\
 \bottomrule
 \end{tabular}}
+\par\vspace{2pt}{\footnotesize\raggedright For the 2026-12-16 slash, two of the three Safe owners are local test keys; the third owner's controller is not documented in this repository (Section~\ref{subsec:fuji-runs}).\par}
 \end{table}
 
 The protocol is ready for external review of the specification and the current implementation; the circuit is not frozen. The V3 and M4d circuits are measured, a development-key M4d verifier admitted one validator and executed one slash on a separate Fuji testnet deployment, and no ceremony key is deployed; the recursive option is deferred. The remaining open problems are stated in Section~\ref{sec:limitations} and listed in Section~\ref{sec:conclusion}.
@@ -1641,7 +1693,7 @@ The protocol is ready for external review of the specification and the current i
 \section{Reproduction Protocol}
 \label{app:reproduction}
 
-Every claim backed by a script under \spath{verification/} is produced by that script, and the suite is built so that a claim can be re-derived rather than trusted. The chain of custody is closed and it includes this document. \spath{verification/run_all.sh} runs every script and writes the closed list of the outputs it produced to \fref{verification/output_manifest.txt}; \spath{verification/fase0_anchor.sh} hashes exactly that list into \fref{verification/output_manifest.sha256} and seals it, together with this paper, into \fref{verification/audit_manifest.sha256}; and \fref{verification/anchor_root.sha256} commits the eleven files of the chain --- this paper among them --- so that no document of the chain can be edited without invalidating the root. The suite is deterministic: the harness records a byte-for-byte comparison of the outputs of two independent runs in \fref{verification/fase1_determinism_evidence.txt}, and a re-run reproduces the manifest.
+Every claim backed by a script under \spath{verification/} is produced by that script, and the suite is built so that a claim can be re-derived rather than trusted. The chain of custody is closed for the paper's claims and it includes this document. \spath{verification/run_all.sh} runs every script and writes the closed list of the 41 outputs it produced to \fref{verification/output_manifest.txt}; \spath{verification/fase0_anchor.sh} hashes exactly that list into \fref{verification/output_manifest.sha256} and seals it, together with this paper, into \fref{verification/audit_manifest.sha256}; and \fref{verification/anchor_root.sha256} commits the eleven files of the chain: this paper, \fref{verification/output_manifest.txt} and \fref{verification/output_manifest.sha256}; the four verifier files (\spath{verification/audit-gate.sh}, \spath{verification/fase0_anchor.sh}, \spath{verification/run_all.sh} and \spath{.github/workflows/audit-gate.yml}); and four stable audited inputs (\spath{docs/audit/claim-registry.csv}, \spath{docs/audit/numerical-verification.md}, \spath{docs/audit/content-audit-pending.md} and \spath{verification/count_manifest.txt}). The 41 outputs are covered transitively through \fref{verification/output_manifest.sha256}. Two things are deliberately outside the root: \fref{verification/audit_manifest.sha256}, which carries a UTC timestamp and the HEAD revision, and the run artifacts under \spath{verification/baseline_verified/} --- \fref{verification/baseline_verified/manifest.txt} (the runtimes) and \fref{verification/baseline_verified/fuji_gas_output.txt} (a byte-identical copy of the stdout of \spath{verification/fuji/read_fuji_gas.py}) --- which are committed in git but are neither in the root nor in the 41-output list. The external OpenTimestamps receipt of the root is the witness against history rewrites. The suite is deterministic: the harness records a byte-for-byte comparison of the outputs of two independent runs in \fref{verification/fase1_determinism_evidence.txt}, and a re-run reproduces the manifest.
 
 Table~\ref{tab:pinned-outputs} lists the pinned outputs, in the order of the closed list.
 
@@ -1705,7 +1757,6 @@ The reproduction protocol is the same one that produced the numbers in this pape
 \bibitem{bowe2019} S.~Bowe, J.~Grigg, and D.~Hopwood. \newblock Recursive proof composition without a trusted setup. \newblock Cryptology ePrint Archive, Report 2019/1021, 2019.
 \bibitem{chung2003} F.~Chung and L.~Lu. \newblock The average distances in random graphs with given expected degrees. \newblock {\em Proceedings of the National Academy of Sciences}, 99(25):15879--15882, 2002.
 \bibitem{coja2009} A.~Coja-Oghlan. \newblock Graph partitioning via adaptive spectral techniques. \newblock {\em Combinatorics, Probability and Computing}, 19(2):227--284, 2010.
-\bibitem{cong2021} L.~W.~Cong, Y.~Li, and N.~Wang. \newblock Tokenomics: Dynamic adoption and valuation. \newblock {\em The Review of Financial Studies}, 34(3):1105--1155, 2021.
 \bibitem{gmr1985} S.~Goldwasser, S.~Micali, and C.~Rackoff. \newblock The knowledge complexity of interactive proof systems. \newblock {\em SIAM Journal on Computing}, 18(1):186--208, 1989.
 \bibitem{goodman2014} J.~Goodman. \newblock Tezos: A self-amending crypto-ledger position paper. \newblock Position paper, 2014.
 \bibitem{groth2016} J.~Groth. \newblock On the size of pairing-based non-interactive arguments. \newblock In {\em Advances in Cryptology -- EUROCRYPT 2016}, pages 305--326. Springer, 2016.
