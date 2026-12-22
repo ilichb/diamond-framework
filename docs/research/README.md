@@ -2,7 +2,7 @@
 
 **Last reviewed:** 2026-12-22
 **Applies to:** v0.3.1
-**Status:** working research note; it does not add claims to the paper or change the anchored evidence. The paper and the [roadmap](../roadmap.md) govern where they differ.
+**Status:** working research note + isolated prototypes. Nothing here adds claims to the paper or changes the anchored evidence. **Option A (keccak inclusion admission) is selected for prototyping**, not adopted; the delivered admission path remains M4d. The paper and the [roadmap](../roadmap.md) govern where they differ.
 
 This note records what the external read of v0.3.1 got right, what it overstated, and which open questions are worth turning into experiments. It is intentionally shorter than the analysis that prompted it: only claims with a path to a test are kept.
 
@@ -68,6 +68,7 @@ The current release detects and reports more than it can execute:
 - **T2c batch verification prototype:** [batch-verification.md](batch-verification.md) + [`experiments/batch-verify/`](experiments/batch-verify/) — K M4d proofs in one call; linear, 136k gas/proof at K=64, still ~9× inclusion.
 - **T2d recursion feasibility:** [recursion-feasibility.md](recursion-feasibility.md) — why true one-proof recursion is a new build (Grumpkin cycle gadget/ceremony/audit) and what would have to be measured; untested.
 - **T2e privacy prototype:** [privacy-circuit.md](privacy-circuit.md) + [`experiments/privacy-circuit/`](experiments/privacy-circuit/) — norm hidden as witness; +834 constraints (+17.3%); verifies and binds 3 words; breaks the current fee rule `S_f(T)` unless payment is redesigned; no on-chain verifier measured.
+- **Option A decision + T2f probe:** [option-a-decision.md](option-a-decision.md) + [`experiments/inclusion-admission/`](experiments/inclusion-admission/) — verification of the strategic reading, corrections, **A selected for prototyping**; `verifyEntry` 15,061 gas; inclusion-admission probe 86,693 cold; 9/9 tests; D-7/manager/audit remain open.
 - **T1 threat model:** [identity-sybil.md](identity-sybil.md).
 - **T3 design/test plan:** [punishment-loop.md](punishment-loop.md).
 

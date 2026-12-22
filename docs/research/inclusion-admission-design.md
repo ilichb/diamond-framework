@@ -1,6 +1,6 @@
 # T2b — What an inclusion-based admission path would require
 
-**Status:** design sketch; no contract change; no claim in the paper.
+**Status:** design sketch + isolated inclusion-admission probe measured 2026-12-22 (T2f); **Option A selected for prototyping**; no production contract change; no claim in the paper.
 **Last reviewed:** 2026-12-22
 **Related:** [T2 cost model](zk-economics.md) · [T2 experiment](experiments/zk_vs_inclusion.py) · [research agenda](README.md#t2--the-zk-value-case-versus-inclusion-proofs) · [p12 memo](../architecture/p12-freshness-binding.md)
 
@@ -50,7 +50,17 @@ A concrete minimal design to evaluate:
 4. **Audit/evidence impact:** list contracts, tests, scripts, paper claims and F-log entries that would change; estimate the re-anchor and audit work; do not edit the production path until the design and audit scope are agreed.
 5. **Decision memo:** choose Option A, Option B or keep both; state the property bought, the gas/proving trade-off, and the residual trust assumptions.
 
-## 5. Non-claims
+## 5. Prototype measurement (2026-12-22, T2f)
+
+The isolated probe in [`experiments/inclusion-admission/`](experiments/inclusion-admission/) calls the real `AVIPRegistry.verifyEntry`, checks the domain/threshold and the manager's stake math, and measures:
+
+- `verifyEntry` depth 9: **15,061 gas** (matches p12's 15,072 all-in; proof in memory; a storage-backed test proof would add ~20k harness SLOADs);
+- inclusion-admission probe, cold: **86,693 gas** (simplified vs the full manager: no custody/surcharge/token transfer);
+- T2 full-manager inclusion-equivalent scenario: 104,074 gas; M4d cold admission: 395,255 gas; ~3.8× relative.
+
+Nine tests pass (valid, boundary `Theta_r`, below threshold, `WAD`, tampered proof, unknown epoch, replay, underfunding, gas). Details and limits: [option-a-decision.md](option-a-decision.md). The probe validates the cost and guards; it does not implement D-7/root unification, the full manager path, or an audit.
+
+## 6. Non-claims
 
 - This is not an adopted design; the delivered admission path remains M4d with a development key.
 - Inclusion admission would not by itself solve attribution, P-12/P-21, collusion sanctions, identity/Sybil or the Cost of Attack.

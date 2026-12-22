@@ -32,3 +32,6 @@ jobs:
       - name: Run batch verification prototype
         working-directory: docs/research/experiments/batch-verify
         run: forge test --match-contract BatchVerifyTest
+      - name: Run Option A inclusion-admission probe
+        working-directory: docs/research/experiments/inclusion-admission
+        run: forge test --match-contract InclusionAdmissionTest

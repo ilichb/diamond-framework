@@ -84,7 +84,7 @@ Whether the proof is worth its cost is therefore an empirical question about the
 
 ## 4. Decision rule (proposed for W3/T2)
 
-1. **Do not claim** that ZK is economically required for per-entry admission; the current evidence says the opposite for that path.
+1. **Do not claim** that ZK is economically required for per-entry admission; the current evidence says the opposite for that path. **Option A (inclusion admission) is selected for prototyping**; the probe measures `verifyEntry` at 15,061 gas and inclusion admission at 86,693 cold (T2 scenario 104,074 vs 395,255 for M4d; see [option-a-decision.md](option-a-decision.md)). Adoption still requires D-7/root unification, manager checks and audit; the delivered path remains M4d.
 2. **Batch verification was measured (T2c):** it is linear and remains ~9× inclusion at K=64; it does not earn the premium. **Measure** a true recursive one-proof prototype or a concrete privacy use case before adopting ZK for cost reasons. Adopt it only if its end-to-end gas plus proving cost beats inclusion at the intended batch size, or if it provides a property inclusion cannot.
 3. If no such case is demonstrated, **evaluate a keccak-inclusion admission path**: it requires root unification (D-7), an explicit manager check of the admitted norm, a new R1CS/statement decision, and an external audit. It is not a drop-in.
 4. Keep both paths in the roadmap: M4d remains the delivered admission circuit; inclusion remains the cheaper per-entry check and the fraud-proof primitive. The decision belongs to W3/W4, not to an announcement.
