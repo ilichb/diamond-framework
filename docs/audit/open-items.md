@@ -23,6 +23,16 @@ al cerrar `R5-1`/`R5-2`, §5 al abrir el registro de erratas del paper y §3.8 e
 resto. Los conteos de §2 son medidas, no cifras tecleadas: el comando que los
 re-deriva va en la última columna.
 
+> **Status note (2026-12-22).** This index was last fully verified against
+> `9115ef5` (2026-10-27) and has later notes through 2026-12-17; it is not the
+> current roadmap. Current release, workstreams and exit criteria are in
+> [`../roadmap.md`](../roadmap.md); current maturity is in
+> [`../trl/README.md`](../trl/README.md). v0.3.1 (2026-12-21) corrected the
+> paper/repository audit findings and was deposited as
+> `10.5281/zenodo.25464249`; **P-12 and P-21 remain open** and are tracked in
+> the roadmap (`W1`). Other rows should be re-triaged before being treated as
+> current work.
+
 ## 1. Regla de nombrado
 
 Un ID sin cualificar sólo es válido **dentro de su fichero**. Al cruzar

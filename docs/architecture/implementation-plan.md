@@ -12,6 +12,8 @@ Related: [`../../verification/README.md`](../../verification/README.md),
 
 ---
 
+> **Status update (2026-12-22).** This file is the historical implementation plan for M1–M9 and is kept as a build record. Current status and next work are in [`../roadmap.md`](../roadmap.md); current maturity is in [`../trl/README.md`](../trl/README.md). At v0.3.1 (2026-12-21): 50-page paper, 41 scripts, 27 F-log entries, 1,591 registered claims, gate 17/17, anchor root `a1d9a9a3…` (11 pairs), Zenodo DOI `10.5281/zenodo.25464249`; OTS 4 pending / 0 Bitcoin; testnet only; no external audit. The figures in §1–§2 below (38 scripts, 40 pp, 10 pairs, G1–G11, PASS=11) describe the pre-v0.3.1 state and are retained as history. P7b (Zenodo) is done; arXiv has not been submitted.
+
 ## 1. Purpose and scope
 
 The repository contains three things today, all verified:
@@ -2904,9 +2906,9 @@ stable — the same reason the protection phase is last.
   metadata — `pdftitle`/`pdfauthor`/`pdfsubject`/`pdfkeywords`, which the PDF did
   not have (`pdfinfo main.pdf | grep -i title` printed nothing) — and the re-seal
   (receipt **R-4**), whose promotion arrived 16 h later (`ots upgrade`, four
-  Bitcoin attestations in blocks `971035`–`971090`, §R-4.2). What remains is the
-  **Zenodo deposit**, which needs an account — `.zenodo.json` already carries the
-  metadata.
+  Bitcoin attestations in blocks `971035`–`971090`, §R-4.2). The **Zenodo deposit**
+  is done for v0.3.1 (`10.5281/zenodo.25464249`) and archived in
+  [`../roadmap.md`](../roadmap.md); the arXiv submission has not been made.
 - **arXiv submission.** Deliberately last. The bundle is **one file**: no
   `\includegraphics` and an inline `thebibliography`, so `main.tex` is the whole
   submission and the packages it loads are all in TeX Live's
@@ -2932,6 +2934,8 @@ stable — the same reason the protection phase is last.
 | **A6-doc (done)** | Documentation consistency sweep after Fuji phase 1 (this commit): no document claims the tree is undeployed; phase 1 is recorded with `verifier = address(0)` and the transport/phase-4 L1 as pending. **A6 in §2.2 remains reputation dynamics (M6).** | **none** — README/architecture only |
 | **P9 (done — commit d46349c (root 943dc96a…), R-7)** | **Fase 4 + Fase 5 as one sealed batch** — the paper text under DEC-1/DEC-2/DEC-4/DEC-5 plus DEC-3 declared, `N-7` and the three remaining FASE 0 objectives, `M-05` with the **count manifest**, one re-anchor (`d46349c`, root `943dc96a…`). Label corrected on 2026-10-24: it still read "next" after commit d46349c (root 943dc96a…) had shipped it | **re-anchored once**; `main.tex` is line 1 of the root |
 | P7b | **unblocked by R-14 (2026-10-24)** — the Zenodo deposit and the arXiv submission (both need an account, not code). Release `D-3` forbade submitting before the batch landed; the batch landed in R-7, and R-14 replaced the artifact that carried the retired statements (`v0.2.2`, 43 pages, sha256 `91f5486f…`) | none |
+
+**Historical next step (superseded 2026-12-22): P7b.** P7b is done for v0.3.1 (Zenodo DOI `10.5281/zenodo.25464249`; tag `v0.3.1`); see [`../roadmap.md`](../roadmap.md) for the current workstreams. The original text follows as history.
 
 **Next step: P7b** — the paper batch (P9) closed in commit d46349c (root 943dc96a…) and its artifact was
 brought up to date in R-14 (`v0.2.2`). What is left is publication, not code: the

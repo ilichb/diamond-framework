@@ -58,7 +58,7 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 
 ### Non-goals
 
-- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10: external audit, real-data calibration, testnet benchmarks, the on-chain verifier, and the deferred recursive option.
+- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10 and tracked in the [roadmap](docs/roadmap.md): external audit, multi-validator L1/Teleporter, delta binding (P-12), leaf age (P-21), validator attribution, empirical calibration, the production verifier/ceremony, five-actor Halmos, and OTS confirmation.
 - **Not audited.** No external security review has been performed, and there is no mainnet deployment. Fuji phase 2 (chain 43113) is a testnet deployment only. The external audit is the one item the project cannot do for itself; the funding approach prepared for it, addressed to the Avalanche research programme, lives in [`docs/grants/`](docs/grants/) — the programme's call closed on 2026-10-24, so the package stands as the record of the ask, ready to send unchanged if it reopens — and is deliberately kept **out** of the paper and out of the anchor.
 - **Partially machine-checked.** Seven algebraic models are checked in Lean 4 in the separate public repository [`ilichb/diamond-lean`](https://github.com/ilichb/diamond-lean); this is not a formalization of the full protocol, the RMT detector, the circuit or the contracts. The protocol and security arguments remain mathematical.
 - **Not a production implementation.** The off-chain components under `src/` (`reputation/`,
@@ -139,6 +139,7 @@ diamond-framework/
 │   ├── architecture/     # design notes (Avalanche integration, ACP-77, Teleporter/AWM)
 │   ├── audit/            # numerical verification log + falsification history
 │   ├── trl/              # technology-readiness register (JSON source + generated table)
+│   ├── roadmap.md        # current roadmap, workstreams and TRL critical path
 │   ├── grants/           # funding ask for the external audit (outside the anchor)
 │   └── paper/            # theoretical paper (PDF / LaTeX)
 ├── integrations/
@@ -269,17 +270,21 @@ one admission and a Safe slash, and is recorded in
 
 ## Roadmap
 
-| Item | Component | Status |
-|------|-----------|--------|
-| δ/g sweep over bootstrap dynamics | Bootstrap | **Done** (δ/g = 1.5 maximizes R_std; F-005) |
-| Payment rule specification | Mechanism design | **Done** (posted price F0*, IR verified) |
-| Gas benchmarks | Avalanche integration | **Done** (Foundry, integrations/avalanche/benchmarks/) |
-| Deployment scripts | Avalanche integration | **Done** (M7a: `DeployRegistry`/`DeployValidatorManager`, dry run + tests; Fuji **phase 2** deployed 2026-10-23, chain 43113, 2-of-3 Safe as `slashAuthority`; phase 1 of 2026-10-19 remains on chain as history) |
-| Data layer: audit equilibrium + `f_c` | Off-chain (Rust) | **Done** (M7b: the sealed table reproduced row by row on numpy's own stream, `eq:ingestion` as an interface plus the three-valued fraud proof; `src/datalayer/scripts/m7b_report.sh`. M7c: the Pedersen/Poseidon ↔ keccak Merkle bridge over M1's own fold, `src/zk/src/bridge.rs`, `src/zk/scripts/m7c_report.sh`) |
-| Teleporter / AWM transport | Avalanche integration | **Done** (M7d: the three message types of `avalanche-integration.md` §4 as a wire format plus one contract per type — per-kind origin allowlists, at-most-once delivery, the commitment recorded once per epoch, the alert flag that cannot be erased, and a slashing notification whose `reason` is derived from the envelope; `integrations/avalanche/scripts/m7d_report.sh`. Offline against a Teleporter double; **the transport is not deployed**) |
-| Teleporter latency | Avalanche integration | Pending (requires a deployed Subnet L1/transport; phase 2 is C-Chain only) |
-| Paper sections | Paper | **Done** — Sections 2–11 written and verified |
-| External security review | Whole protocol | Not started |
+**Current release:** v0.3.1 (artifact 2026-12-20; tag/deposit 2026-12-21) · **TRL:** 3–4 ([assessment](docs/trl/README.md)) · **Full roadmap:** [`docs/roadmap.md`](docs/roadmap.md).
+
+v0.3.1 closed the paper/repository consistency audit (7 P0, 27 P1), shipped 41 reproducible scripts, 27 F-log entries and 1,591 registered claims, passed the 17/17 gate and 41/41 CI reproduction, and deposited the paper (DOI `10.5281/zenodo.25464249`). What follows is the post-v0.3.1 plan; no dates are promised.
+
+| Workstream | State at v0.3.1 | Next gate |
+|---|---|---|
+| **W1** Data layer, freshness, attribution | P-12 (delta binding) and P-21 (age of unchanged leaf) open; `changedEntries` is declared; v1 does not attribute a fraudulent leaf to a validator | Bind delta, add age/re-attestation, attribute fraud, wire alerts/reports to sanctions |
+| **W2** Realistic multi-validator L1 | Fuji dev-key, mock token, one validator; Teleporter/AWM offline only | Multi-validator Avalanche L1, live transport, measured cross-subnet latency, production keys |
+| **W3** Production crypto and audit | M4d dev-key verifier, R1CS candidate, no ceremony; Halmos one-actor PASS; external audit not started | Trusted setup/ceremony, freeze R1CS, external circuit/contract audits, five-actor Halmos |
+| **W4** Empirical calibration | Synthetic/reference CIR, activity, tensor, graphs and demand; fee `0.05` lower bound vs `0.07667` optimum | Real multi-chain data calibration, out-of-sample tests, fee decision |
+| **W5** Evidence operations | 41 scripts, 27 F-log, 1,591 claims, gate 17/17, anchor + OTS (4 pending / 0 Bitcoin), Zenodo deposited; arXiv not submitted | OTS upgrade; next release when W1–W4 produce new claims/code |
+
+**Critical path to TRL 5:** real multi-validator L1 + live Teleporter/AWM; data-layer binding/age/attribution; trusted setup + external audits; empirical calibration. No component is TRL 5 today.
+
+**Out of scope / non-goals:** mainnet before the relevant gates and external audit; token sale, emissions or incentive launch; recursive SNARK as delivered path; claiming the Cost of Attack is preserved. See [`docs/roadmap.md`](docs/roadmap.md) for exit criteria, open decisions and release history.
 
 ---
 
