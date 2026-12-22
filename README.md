@@ -260,7 +260,7 @@ The protocol integrates with Avalanche through:
 - **Teleporter / AWM** — reputation commitments propagate cross-subnet.
 - **EVM precompiles** — Groth16 verification for ZK threshold proofs.
 
-See [`docs/architecture/`](docs/architecture) for the design notes. The code under
+See [`docs/architecture/`](docs/architecture) for the design notes. For reviewers, start with the [parameter reference](docs/architecture/parameters.md) (what each value does and how it varies) and the [contract traceability](docs/architecture/contract-traceability.md) (milestones/plan/audit IDs moved out of code). The code under
 [`integrations/avalanche/`](integrations/avalanche) has **no mainnet deployment** and
 has **not** been audited. Fuji has two testnet deployments: the original phase-2
 set (2026-10-23) remains at `UnknownEpoch`; the 2026-12-16 run exercised epoch 0,
