@@ -7,7 +7,7 @@
 [![Status: research in progress](https://img.shields.io/badge/status-research%20in%20progress-yellow)](#status)
 [![Code license: MIT](https://img.shields.io/badge/code%20license-MIT-blue)](LICENSE)
 [![Paper license: CC BY 4.0](https://img.shields.io/badge/paper%20license-CC%20BY%204.0-lightgrey)](docs/paper/LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23268373.svg)](https://doi.org/10.5281/zenodo.23268373)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25464249.svg)](https://doi.org/10.5281/zenodo.25464249)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](verification)
 [![Solidity 0.8.33](https://img.shields.io/badge/solidity-0.8.33-blue)](integrations/avalanche)
 [![Paper: v0.3.1](https://img.shields.io/badge/paper-v0.3.1-brightgreen)](https://doi.org/10.5281/zenodo.25464249)
