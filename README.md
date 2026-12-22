@@ -12,7 +12,7 @@
 [![Solidity 0.8.33](https://img.shields.io/badge/solidity-0.8.33-blue)](integrations/avalanche)
 [![Paper: v0.3.1](https://img.shields.io/badge/paper-v0.3.1-brightgreen)](https://doi.org/10.5281/zenodo.25464249)
 
-[Overview](#overview) · [Status](#status) · [Repository layout](#repository-layout) ·
+[Overview](#overview) · [Status](#status) · [TRL](#technology-readiness-trl) · [Repository layout](#repository-layout) ·
 [Reproducibility](#reproducibility) · [Falsification log](#falsification-log) ·
 [Architecture](#architecture) · [Roadmap](#roadmap) · [Contributing](#contributing)
 
@@ -105,6 +105,28 @@ history.
 
 ---
 
+## Technology readiness (TRL)
+
+<!-- TRL:START -->
+**Overall: TRL 3–4** — Research prototype: the core cryptoeconomic models, Tucker storage, collusion detection, payment rule, data layer and bootstrap remain TRL 3; the M4d admission circuit, the contract/testnet integration and the evidence/CI stack reach TRL 4. No component reaches TRL 5: there is no realistic multi-validator L1 deployment and no external security audit.
+
+| Component | TRL | Next gate |
+|---|---:|---|
+| Reputation dynamics (CIR + jumps) | TRL 3 | Calibrate and validate CIR/jump parameters on real multi-chain validator data |
+| Tensor compression (Tucker / HOSVD) | TRL 3 | Test rank selection and block structure on real reputation tensors |
+| ZK threshold admission (M4d circuit) | TRL 4 | Trusted setup, freeze R1CS, external circuit audit, production key |
+| Collusion detection (RMT / modularity) | TRL 3 | Real-graph calibration, heavy-tail-robust detector, alert-to-sanction path |
+| Payment rule and mechanism design | TRL 3 | Decide/deploy 0.07667 versus 0.05; model demand and entry incentives |
+| Data layer and fraud proofs | TRL 3 | Bind delta, add age rule, attribute fraud to validators, wire reports to slashing |
+| Bootstrap dynamics (net_gain) | TRL 3 | Empirical activity distributions and longitudinal validation |
+| Contracts and Avalanche integration | TRL 4 | Multi-validator L1, deploy Teleporter/AWM and measure latency, external audit |
+| Verification and CI governance | TRL 4 | Five-actor Halmos, external security audit, protocol-level formalization |
+
+Full evidence, gaps, critical path and method: [`docs/trl/README.md`](docs/trl/README.md) · source of truth: [`docs/trl/trl-status.json`](docs/trl/trl-status.json). Self-assessment as of 2026-12-21; not an external audit. See [limitations](docs/trl/README.md#limitations-of-this-assessment) and [§7/§10](docs/paper/main.tex).
+<!-- TRL:END -->
+
+---
+
 ## Reviewer packet
 
 See [`docs/reviewer-packet.md`](docs/reviewer-packet.md) for the one-page state, reproduction commands, evidence map, known limits and questions for Avalanche developers.
@@ -116,6 +138,7 @@ diamond-framework/
 ├── docs/
 │   ├── architecture/     # design notes (Avalanche integration, ACP-77, Teleporter/AWM)
 │   ├── audit/            # numerical verification log + falsification history
+│   ├── trl/              # technology-readiness register (JSON source + generated table)
 │   ├── grants/           # funding ask for the external audit (outside the anchor)
 │   └── paper/            # theoretical paper (PDF / LaTeX)
 ├── integrations/

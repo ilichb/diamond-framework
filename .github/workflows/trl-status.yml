@@ -1,0 +1,30 @@
+name: TRL status
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/trl/**'
+      - 'README.md'
+      - '.github/workflows/trl-status.yml'
+  pull_request:
+    paths:
+      - 'docs/trl/**'
+      - 'README.md'
+      - '.github/workflows/trl-status.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Render and validate TRL register
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.10'
+      - name: Check generated TRL views are current
+        run: python3 docs/trl/render_trl.py --check
