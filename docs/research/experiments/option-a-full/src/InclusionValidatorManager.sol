@@ -61,6 +61,7 @@ import {IAVIPValidatorManager} from "@diamond/integrations/avalanche/contracts/i
 contract InclusionValidatorManager is IAVIPValidatorManager {
     /// @notice Prototype error for a rejected inclusion proof.
     error InvalidInclusionProof();
+    error InvalidEpochRoot();
     error NormOutOfDomain(uint256 norm);
     /// @notice WAD unit of the fixed-point parameters.
     uint256 public constant ONE = 1e18;
@@ -281,12 +282,17 @@ contract InclusionValidatorManager is IAVIPValidatorManager {
             }
         }
 
-        // T2g: one keccak root for admission and fraud. The leaf commits to
-        // (epoch, validator, norm), so a proof for another epoch, validator or
-        // norm cannot pass; the manager reads the current root itself.
+        // T2g: one keccak tree for admission and fraud. The leaf is the stable
+        // data-layer leaf (address, norm), so unchanged entries stay unchanged
+        // across epochs and changedEntries <= 50 remains meaningful (P-12). The
+        // epoch is bound by the epoch digest keccak256(epoch, treeRoot), which
+        // the manager recomputes from its own epoch and the registry's root.
         uint256 epoch = registry.latestEpoch();
         bytes32 root = registry.rootOf(epoch);
-        bytes32 leaf = keccak256(abi.encode(epoch, validator, certifiedNorm));
+        if (registry.epochRootOf(epoch) != keccak256(abi.encodePacked(epoch, root))) {
+            revert InvalidEpochRoot();
+        }
+        bytes32 leaf = registry.leafFor(validator, certifiedNorm);
         // The proof blob is ABI-encoded `bytes32[]` (depth 9 for the reference
         // tree); abi.decode reverts on a malformed blob, so this fails closed.
         bytes32[] memory siblings = abi.decode(proof, (bytes32[]));

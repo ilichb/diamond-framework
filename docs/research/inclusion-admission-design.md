@@ -60,7 +60,7 @@ The isolated probe in [`experiments/inclusion-admission/`](experiments/inclusion
 
 Nine tests pass (valid, boundary `Theta_r`, below threshold, `WAD`, tampered proof, unknown epoch, replay, underfunding, gas). Details and limits: [option-a-decision.md](option-a-decision.md). The probe validates the cost and guards; it does not implement D-7/root unification, the full manager path, or an audit.
 
-**T2g full-flow extension:** [option-a-full.md](option-a-full.md) implements the one-root D-7 leaf (`keccak256(abi.encode(epoch, validator, norm))`), a fork of the manager with inclusion, the real `AVIPStakeVault`, surcharge/re-admission and invariants. Measured **133,223 cold / 122,694 warm** admission gas (M4d 395,255 / 329,682); 11 unit + 5 invariant tests pass. It is still isolated and unaudited; P-12 hash/statement remains open.
+**T2g full-flow extension:** [option-a-full.md](option-a-full.md) implements one Keccak tree root for admission/fraud, a fork of the manager with inclusion, the real `AVIPStakeVault`, surcharge/re-admission and invariants. **Leaf correction:** the T2g draft put `epoch` in the leaf; that breaks `changedEntries <= 50` (all leaves change per epoch). The corrected prototype uses the data-layer stable leaf `keccak256(abi.encodePacked(address, norm))` and the epoch digest `keccak256(abi.encodePacked(epoch, treeRoot))`. Measured **139,049 cold / 126,540 warm** admission gas (M4d 395,255 / 329,682); 11 unit + 5 invariant tests pass. P-12 binding is prototyped separately with a Merkle diff proof ([p12-merkle-diff.md](p12-merkle-diff.md)); it is still isolated and unaudited.
 
 ## 6. Non-claims
 

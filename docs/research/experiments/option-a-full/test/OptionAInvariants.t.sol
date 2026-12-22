@@ -172,7 +172,7 @@ contract OptionAInvariantsTest {
         for (uint256 i = 0; i < N_ENTRIES; ++i) {
             address v = address(uint160(0x1000 + i));
             uint256 norm = i < N_ACTORS ? NORM : 6e17;
-            bytes32 leaf = keccak256(abi.encode(uint256(0), v, norm));
+            bytes32 leaf = keccak256(abi.encodePacked(v, norm));
             level[i] = keccak256(abi.encodePacked(leaf));
         }
         for (uint256 i = N_ENTRIES; i < N_TREE; ++i) {

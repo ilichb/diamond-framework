@@ -39,7 +39,8 @@ These are **design goals**, not claims that the current contracts already do thi
 |---|---|---|---|
 | Commit changed set | Sequencer commits a hash/list of `(validator, old, new)` changes; verifier checks count and consistency with roots | Calldata; needs a proof that the set matches both roots | The p12 memo prices ~4.2 KB/epoch for 50 triples (~67k gas at 16 gas/nonzero byte, arithmetic not measured) |
 | Incremental Merkle/append-only | Make the changed entries provable from the two roots | Contract/state redesign; proof size; requires a root convention | Must preserve the two-root separation (keccak vs Poseidon) and D-7 |
-| ZK delta proof | Prove the delta relation in-circuit | New circuit + ceremony; proves a statement over public tensor? | Does not solve the data-availability/ingestion problem by itself |
+| **Merkle diff proof (prototype)** | Reveal changed leaves + old/new paths; require unchanged boundary siblings equal; bind `changedEntries` to the actual delta without ZK | Per-epoch proof; calldata grows with changes; reveals changed leaves (tensor is public); no circuit/ceremony | **Measured prototype** [`p12-merkle-diff.md`](p12-merkle-diff.md): 1/3/10/50 changes = 85k/261k/931k/5.61M gas (`viaIR`, prototype); unlisted change rejected; not integrated/audited |
+| ZK delta proof | Prove the delta relation in-circuit | New circuit + ceremony; proves a statement over public tensor? | Does not solve the data-availability/ingestion problem by itself; only needed if the transition must be private |
 | Bounded verifier committee + bond | A bonded committee attests the delta; challenge if wrong | New trust assumption and bond; could be a stepping stone | Must be explicit; not “on-chain guarantee” |
 
 ### 3.2 P-21 — age/re-attestation
@@ -59,8 +60,9 @@ These are **design goals**, not claims that the current contracts already do thi
 
 ## 4. Test plan (adversarial, before any contract change)
 
-1. **Attribution tests:** can a valid validator be slashed for a sequencer-published leaf? Can a sequencer pin a slash on an unrelated validator? Can a validator evade attribution by rotating keys or using a relay? Use the real registry/manager/vault handshake, not mocks.
-2. **Delta tests:** a declared `changedEntries = 0` with a different root must be rejected (P-12). A changed set that exceeds `γN` must be rejected; a set that is within budget must be accepted. Test the genesis 500 rule.
+1. **P-12 diff tests (new):** [`p12-merkle-diff.md`](p12-merkle-diff.md): changed count exact; unlisted change rejected; zero-change requires equal roots; 0/1/10/50 changes; tree/leaf/epoch vectors pinned. The prototype is isolated; integration into `postCommitment` is pending.
+2. **Attribution tests:** can a valid validator be slashed for a sequencer-published leaf? Can a sequencer pin a slash on an unrelated validator? Can a validator evade attribution by rotating keys or using a relay? Use the real registry/manager/vault handshake, not mocks.
+3. **Delta tests:** a declared `changedEntries = 0` with a different root must be rejected (P-12). A changed set that exceeds `γN` must be rejected; a set that is within budget must be accepted. Test the genesis 500 rule.
 3. **Age tests:** an unchanged fraudulent leaf must eventually fail admission or trigger re-attestation (P-21). Test the boundary (`A−1`, `A`, `A+1` epochs) and the interaction with a legitimate inactive validator.
 4. **Alert tests:** a false-positive graph must not slash; a true positive must produce a sanction only after the dispute window; the alert must be revocable or expire; test the heavy-tail case explicitly.
 5. **Ordering tests:** a withdrawal attempted during the challenge window must not reduce the escrow below the slashable amount; a challenge after exit must be impossible or bounded.

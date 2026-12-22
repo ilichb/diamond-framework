@@ -1,0 +1,57 @@
+Compiling 2 files with Solc 0.8.33
+Solc 0.8.33 finished in 414.34ms
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> test/P12Diff.t.sol:193:19:
+    |
+193 |         (bool ok, bool res) = _verify(
+    |                   ^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/P12Diff.t.sol:127:5:
+    |
+127 |     function test_acceptsThreeChangedEntries() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/P12Diff.t.sol:144:5:
+    |
+144 |     function test_rejectsUnlistedChange() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/P12Diff.t.sol:189:5:
+    |
+189 |     function test_rejectsDeclaredMismatch() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/P12Diff.t.sol:206:5:
+    |
+206 |     function test_zeroChanges() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 6 tests for test/P12Diff.t.sol:P12DiffTest
+[PASS] test_acceptsThreeChangedEntries() (gas: 23416559)
+[PASS] test_gasScaling() (gas: 23422147)
+Logs:
+  verifyDiff gas (3 changed): 260825
+  declared changed: 3
+  tree depth: 9
+
+[PASS] test_gasScalingManyChanges() (gas: 28963349)
+Logs:
+  changed count: 1
+  verifyDiff gas: 85161
+  changed count: 10
+  verifyDiff gas: 930559
+  changed count: 50
+  verifyDiff gas: 5611666
+
+[PASS] test_rejectsDeclaredMismatch() (gas: 23186049)
+[PASS] test_rejectsUnlistedChange() (gas: 23240095)
+[PASS] test_zeroChanges() (gas: 11193767)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 120.01ms (533.64ms CPU time)
+
+Ran 1 test suite in 120.67ms (120.01ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)

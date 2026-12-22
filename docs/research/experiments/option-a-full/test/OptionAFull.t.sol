@@ -54,6 +54,13 @@ contract OptionAFullTest {
         return 6e17;
     }
 
+    /// @dev Epoch 1 changes validator 2's norm; unchanged leaves keep the same
+    ///      leaf hash, so only one entry changes (P-12/freshness).
+    function _normAt(uint256 epoch, uint256 i) internal pure returns (uint256) {
+        if (epoch == 1 && i == 2) return 75e16;
+        return _norm(i);
+    }
+
     function _buildTree(uint256 epoch)
         internal
         pure
@@ -62,7 +69,7 @@ contract OptionAFullTest {
         bytes32[] memory level = new bytes32[](N_TREE);
         for (uint256 i = 0; i < N_ENTRIES; ++i) {
             address v = address(uint160(0x1000 + i));
-            bytes32 leaf = keccak256(abi.encode(epoch, v, _norm(i)));
+            bytes32 leaf = keccak256(abi.encodePacked(v, _normAt(epoch, i)));
             level[i] = keccak256(abi.encodePacked(leaf));
         }
         for (uint256 i = N_ENTRIES; i < N_TREE; ++i) {
@@ -214,8 +221,9 @@ contract OptionAFullTest {
     }
 
     function test_rejectsEpochReplay() public {
-        // Post epoch 1's root; a proof for epoch 0 must not admit at epoch 1.
-        (, bytes32[] memory q2, , , ) = _buildTree(1);
+        // Post epoch 1's root; validator 2's norm changed (7e17 -> 7.5e17), so
+        // the epoch-0 proof for validator 2 must not admit at epoch 1.
+        (, , bytes32[] memory q2, , ) = _buildTree(1);
         registry.postRoot(1, _rootAt(1, q2));
         address v = _v(2);
         _depositFor(v, 1e18);
@@ -227,7 +235,7 @@ contract OptionAFullTest {
         bytes32[] memory level = new bytes32[](N_TREE);
         for (uint256 i = 0; i < N_ENTRIES; ++i) {
             address v = address(uint160(0x1000 + i));
-            bytes32 leaf = keccak256(abi.encode(epoch, v, _norm(i)));
+            bytes32 leaf = keccak256(abi.encodePacked(v, _normAt(epoch, i)));
             level[i] = keccak256(abi.encodePacked(leaf));
         }
         for (uint256 i = N_ENTRIES; i < N_TREE; ++i) {
@@ -291,7 +299,7 @@ contract OptionAFullTest {
 
     function test_sameRootServesAdmissionAndFraud() public view {
         address v = _v(0);
-        bytes32 leaf = registry.leafFor(EPOCH, v, 6e17);
+        bytes32 leaf = registry.leafFor(v, 6e17);
         require(registry.rootOf(EPOCH) == root0, "root slot");
         require(registry.verifyEntry(root0, leaf, p0), "fraud path rejects leaf");
         require(registry.verifyEntry(root0, leaf, p0) == manager.registry().verifyEntry(root0, leaf, p0), "root mismatch");

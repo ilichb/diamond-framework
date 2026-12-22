@@ -1,30 +1,30 @@
 Compiling 13 files with Solc 0.8.33
-Solc 0.8.33 finished in 291.21ms
+Solc 0.8.33 finished in 274.92ms
 Compiler run successful!
 
 Ran 11 tests for test/OptionAFull.t.sol:OptionAFullTest
-[PASS] test_admitWithVaultAndGas() (gas: 492762)
+[PASS] test_admitWithVaultAndGas() (gas: 502434)
 Logs:
   deposit gas (vault): 191060
-  admit cold gas (inclusion, vault, surcharge, full manager): 133223
-  admit warm gas (second validator): 122694
+  admit cold gas (inclusion, vault, surcharge, full manager): 139049
+  admit warm gas (second validator): 126540
   required stake at norm=0.6: 700000000000000000
 
-[PASS] test_boundaryThetaAccepted() (gas: 299016)
+[PASS] test_boundaryThetaAccepted() (gas: 304862)
 [PASS] test_rejectsBelowThreshold() (gas: 186798)
-[PASS] test_rejectsEpochReplay() (gas: 3166605)
+[PASS] test_rejectsEpochReplay() (gas: 3322603)
 [PASS] test_rejectsNormWad() (gas: 186759)
-[PASS] test_rejectsReplay() (gas: 299924)
-[PASS] test_rejectsTamperedProof() (gas: 222104)
+[PASS] test_rejectsReplay() (gas: 305750)
+[PASS] test_rejectsTamperedProof() (gas: 227920)
 [PASS] test_rejectsUnderfunded() (gas: 212892)
-[PASS] test_rejectsWrongValidatorProof() (gas: 219956)
-[PASS] test_sameRootServesAdmissionAndFraud() (gas: 83549)
-[PASS] test_surchargeAndReadmission() (gas: 590103)
+[PASS] test_rejectsWrongValidatorProof() (gas: 225762)
+[PASS] test_sameRootServesAdmissionAndFraud() (gas: 83400)
+[PASS] test_surchargeAndReadmission() (gas: 597824)
 Logs:
-  re-admission gas (surcharge + vault): 74608
+  re-admission gas (surcharge + vault): 78434
   re-admission required stake: 800000000000000000
 
-Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 195.06ms (16.78ms CPU time)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 168.45ms (17.69ms CPU time)
 
 Ran 5 tests for test/OptionAInvariants.t.sol:OptionAInvariantsTest
 [PASS] invariant_everyValidatorIsBacked() (runs: 32, calls: 768, reverts: 0)
@@ -32,13 +32,13 @@ Ran 5 tests for test/OptionAInvariants.t.sol:OptionAInvariantsTest
 ╭----------------+----------+-------+---------+----------╮
 | Contract       | Selector | Calls | Reverts | Discards |
 +========================================================+
-| OptionAHandler | admit    | 189   | 0       | 0        |
+| OptionAHandler | admit    | 197   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
 | OptionAHandler | deposit  | 192   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | slash    | 190   | 0       | 0        |
+| OptionAHandler | slash    | 193   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | withdraw | 197   | 0       | 0        |
+| OptionAHandler | withdraw | 186   | 0       | 0        |
 ╰----------------+----------+-------+---------+----------╯
 
 Logs:
@@ -50,13 +50,13 @@ Logs:
 ╭----------------+----------+-------+---------+----------╮
 | Contract       | Selector | Calls | Reverts | Discards |
 +========================================================+
-| OptionAHandler | admit    | 181   | 0       | 0        |
+| OptionAHandler | admit    | 220   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | deposit  | 188   | 0       | 0        |
+| OptionAHandler | deposit  | 193   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | slash    | 202   | 0       | 0        |
+| OptionAHandler | slash    | 175   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | withdraw | 197   | 0       | 0        |
+| OptionAHandler | withdraw | 180   | 0       | 0        |
 ╰----------------+----------+-------+---------+----------╯
 
 Logs:
@@ -68,13 +68,13 @@ Logs:
 ╭----------------+----------+-------+---------+----------╮
 | Contract       | Selector | Calls | Reverts | Discards |
 +========================================================+
-| OptionAHandler | admit    | 189   | 0       | 0        |
+| OptionAHandler | admit    | 212   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | deposit  | 198   | 0       | 0        |
+| OptionAHandler | deposit  | 186   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | slash    | 202   | 0       | 0        |
+| OptionAHandler | slash    | 188   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | withdraw | 179   | 0       | 0        |
+| OptionAHandler | withdraw | 182   | 0       | 0        |
 ╰----------------+----------+-------+---------+----------╯
 
 Logs:
@@ -86,24 +86,24 @@ Logs:
 ╭----------------+----------+-------+---------+----------╮
 | Contract       | Selector | Calls | Reverts | Discards |
 +========================================================+
-| OptionAHandler | admit    | 211   | 0       | 0        |
+| OptionAHandler | admit    | 180   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | deposit  | 177   | 0       | 0        |
+| OptionAHandler | deposit  | 200   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | slash    | 213   | 0       | 0        |
+| OptionAHandler | slash    | 189   | 0       | 0        |
 |----------------+----------+-------+---------+----------|
-| OptionAHandler | withdraw | 167   | 0       | 0        |
+| OptionAHandler | withdraw | 199   | 0       | 0        |
 ╰----------------+----------+-------+---------+----------╯
 
 Logs:
   invariant actors: 3
   invariant N_TREEE: 512
 
-[PASS] test_deepSequenceReachability() (gas: 720169)
+[PASS] test_deepSequenceReachability() (gas: 729821)
 Logs:
   invariant actors: 3
   invariant N_TREEE: 512
 
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 201.34ms (698.29ms CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 220.98ms (703.25ms CPU time)
 
-Ran 2 test suites in 202.19ms (396.40ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)
+Ran 2 test suites in 223.12ms (389.44ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)
