@@ -1,10 +1,18 @@
-P-12 Merkle diff prototype (Foundry 1.5.1, Solc 0.8.33, viaIR, optimizer=false, depth 9, 512 leaves = 500 + padding)
-metric,changed_entries,gas
-verifyDiff,1,85161
-verifyDiff,3,260825
-verifyDiff,10,930559
-verifyDiff,50,5611666
-transition_registry_plus_verifier,1,181791
-transition_registry_plus_verifier,3,355520
-transition_registry_plus_verifier,10,1039905
-transition_registry_plus_verifier,50,5789294
+P-12 Merkle diff prototypes (Foundry 1.5.1, Solc 0.8.33, viaIR, optimizer=false; depth 9; 512 leaves; gas excludes tx calldata)
+metric,variant,changed_entries,gas,boundary_words
+verifyDiff,paths,1,85161,
+verifyDiff,paths,3,260825,
+verifyDiff,paths,10,930559,
+verifyDiff,paths,50,5611666,
+verifyDiff,frontier,1,113535,9
+verifyDiff,frontier,3,142878,8
+verifyDiff,frontier,10,294194,7
+verifyDiff,frontier,50,1343242,6
+transition_registry_plus_verifier,paths,1,181791,
+transition_registry_plus_verifier,paths,3,355520,
+transition_registry_plus_verifier,paths,10,1039905,
+transition_registry_plus_verifier,paths,50,5789294,
+transition_registry_plus_verifier,frontier,1,208047,
+transition_registry_plus_verifier,frontier,3,241563,
+transition_registry_plus_verifier,frontier,10,389819,
+transition_registry_plus_verifier,frontier,50,1437160,

@@ -82,7 +82,7 @@ These are author-run invariants, not an independent audit. The handler uses a fi
 ## 6. Recommendation / next steps
 
 1. **Freeze a versioned D-7 leaf/root spec** — drafted in [d7-root-leaf-spec.md](../architecture/d7-root-leaf-spec.md): stable leaf, address-keyed order, uniqueness, 512 zero-padding, epoch digest, access control, fraud path, migration; open decisions listed there. Then update ingestion + `commitment.rs`/vectors + fraud proofs.
-2. **P-12:** integrate the Merkle diff proof ([p12-merkle-diff.md](p12-merkle-diff.md)) into a research registry path; compact the proof and re-measure with calldata; decide whether count binding is enough or a private/ZK statement is needed. P-21 remains a separate rule.
+2. **P-12:** Merkle diff verifier + path/compact (`frontier`) registries are prototyped and measured ([p12-merkle-diff.md](p12-merkle-diff.md)); transition 50 changes is 1.44M gas with the frontier. Next: re-measure on a real tx including calldata, decide whether count binding is enough or a private/ZK statement is needed; P-21 remains separate.
 3. **Productionize the inclusion manager path** (access control, epoch retirement, data-layer integration) and run the existing M8/M9c vault tests plus a full invariant profile on the real manager fork; then external audit.
 4. **Keep A as the selected prototype**; recursion (T2d) and privacy (T2e) remain paused for admission.
 

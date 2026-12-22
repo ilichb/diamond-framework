@@ -2,7 +2,7 @@
 
 **Status:** isolated research prototype; **not** integrated, not audited, no protocol change. It is an alternative to a ZK epoch-transition circuit for the **binding** part of P-12; P-21 (leaf age) is separate and untouched.
 **Last reviewed:** 2026-12-22
-**Code:** [`experiments/p12-merkle-diff/`](experiments/p12-merkle-diff/) — `MerkleDiffVerifier.sol`, `EpochDiffRegistry.sol`, `P12Diff.t.sol`, `EpochDiffRegistry.t.sol`; raw output [`output.txt`](experiments/p12-merkle-diff/output.txt), table [`gas_table.csv`](experiments/p12-merkle-diff/gas_table.csv).
+**Code:** [`experiments/p12-merkle-diff/`](experiments/p12-merkle-diff/) — `MerkleDiffVerifier.sol` (paths), `MerkleDiffFrontier.sol` (compact), `EpochDiffRegistry.sol`, `EpochFrontierRegistry.sol`, tests `P12Diff.t.sol`, `P12Frontier.t.sol`, `EpochDiffRegistry.t.sol`, `EpochFrontierRegistry.t.sol`; raw output [`output.txt`](experiments/p12-merkle-diff/output.txt), table [`gas_table.csv`](experiments/p12-merkle-diff/gas_table.csv).
 **Spec:** [D-7 root/leaf/epoch spec](../architecture/d7-root-leaf-spec.md).
 **Related:** [P-12 memo](../architecture/p12-freshness-binding.md) · [T3 punishment loop](punishment-loop.md) · [T2g full flow](option-a-full.md) · [D-7 leaf/epoch design](option-a-full.md#3-d-7-design-used-by-the-prototype)
 
@@ -28,9 +28,9 @@ Given `oldRoot`, `newRoot`, changed indices `i_0 < … < i_{n−1}`, old/new lea
 
 **What it reveals:** old and new leaves and sibling paths of the changed entries. The tensor is public in the current data layer, so this reveals nothing the data layer does not already publish; it does **not** provide privacy. A future private statement would need ZK or a hiding commitment.
 
-## 4. Measured prototype
+## 4. Measured prototypes
 
-`Foundry 1.5.1`, Solc 0.8.33, `viaIR`, `optimizer=false`; 512-leaf tree (500 entries + 12 padding, depth 9), leaf `keccak256(abi.encodePacked(address, norm))`, same fold as `AVIPRegistry.verifyEntry`. Six tests pass: 3 changed entries accepted; unlisted change rejected; declared count mismatch rejected; zero changes; both gas tests.
+`Foundry 1.5.1`, Solc 0.8.33, `viaIR`, `optimizer=false`; 512-leaf tree (500 entries + 12 padding, depth 9), leaf `keccak256(abi.encodePacked(address, norm))`, same fold as `AVIPRegistry.verifyEntry`. The project has **23 tests** (12 path/registry + 11 frontier/compact registry).
 
 | Changed entries | `verifyDiff` gas | Note |
 |---:|---:|---|
@@ -39,8 +39,21 @@ Given `oldRoot`, `newRoot`, changed indices `i_0 < … < i_{n−1}`, old/new lea
 | 10 | 930,559 | |
 | 50 | **5,611,666** | worst case within `γN=50` |
 
+### 4.1 Compact frontier proof
+
+`MerkleDiffFrontier.sol` sends changed leaves + **only the frontier siblings** (nodes not ancestor of a changed leaf), consumed in deterministic level order; it reconstructs both roots bottom-up. It removes the two full paths per changed leaf (900 words at 50 changes → 6 frontier words).
+
+| Changed entries | `verifyDiff` paths | `verifyDiff` frontier | Frontier words |
+|---:|---:|---:|---:|
+| 1 | 85,161 | 113,535 | 9 |
+| 3 | 260,825 | 142,878 | 8 |
+| 10 | 930,559 | 294,194 | 7 |
+| 50 | **5,611,666** | **1,343,242** | 6 |
+
+The frontier is slightly more expensive for 1–3 changes (fixed overhead) and **4.2× cheaper at 50**. Both variants reject unlisted changes and wrong declared counts; the frontier also enforces boundary length and root match and uses the bottom-node hash `keccak256(leaf)` at level 0.
+
 - The proof is **per epoch**, not per admission; compare with per-admission inclusion (~15k) and M4d (~395k) only as scale, not as the same quantity.
-- The 50-change case is expensive for a prototype: two full paths per changed leaf (2 × 9 words) plus `viaIR`/memory overhead. A production proof can be compacted (shared frontier/multi-proof; one path per boundary node) and should compile without `viaIR`; **do not** treat 5.6M as the final cost.
+- Even 1.34M for 50 changes is a prototype figure: `viaIR`, `optimizer=false`, and no tx calldata (the frontier is 6 words at 50, much smaller than paths, but changed leaves/indices still add calldata). Production should compile without `viaIR`, measure on a real tx, and test alternative tree layouts.
 - The test tree is padded to 512; the current data layer tree is 500 entries with odd promotion. The diff algorithm is independent of the padding/odd rule, but the production spec must pin the exact tree and vectors; gas will differ.
 - Foundry internal-call gas excludes the transaction calldata cost of the proof; on a real transaction the proof size (roughly `2 × 9 × 32 B` per changed leaf plus leaves/indices) adds calldata gas. For 50 changes that is material and should be measured on a real transaction.
 
@@ -71,8 +84,8 @@ The registry adds ~95k–178k gas over `verifyDiff` (access control, old-root/di
 
 ## 7. Recommendation
 
-1. **P-12 integration is prototyped** (`EpochDiffRegistry`): count derived, old root enforced, access control, unlisted/51-change rejection. Next: integrate into a production-shaped registry path only after the [D-7 spec](../architecture/d7-root-leaf-spec.md) is frozen.
-2. **Compact the proof** (shared paths/frontier) and re-measure on a real transaction including calldata; the 50-change 5.79M prototype cost is not acceptable as-is.
+1. **P-12 integration is prototyped** (`EpochDiffRegistry` path and `EpochFrontierRegistry` compact): count derived, old root enforced, access control, unlisted/51-change rejection. Next: integrate into a production-shaped registry path only after the [D-7 spec](../architecture/d7-root-leaf-spec.md) is frozen.
+2. **Compact proof is prototyped** (frontier): 50 changes drop from 5.79M to 1.44M transition gas; still measure on a real transaction including calldata and compile without `viaIR`. The 1-change frontier is slightly slower than paths; choose per batch size.
 3. **Freeze D-7** with the tree/leaf/epoch spec and pinned vectors: stable leaf, address-keyed order, uniqueness, 512 zero-padding vs 500 odd promotion, epoch digest.
 4. **Decide P-12/P-21 separately:** P-12 count binding can be Merkle-diff (no ZK); P-21 age still needs its own rule; if a future statement needs privacy, revisit ZK/ceremony explicitly.
 5. **Do not claim P-12 closed** until production integration, tests, audit and paper/F-log update exist.

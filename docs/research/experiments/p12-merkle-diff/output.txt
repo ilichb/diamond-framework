@@ -1,6 +1,50 @@
-Compiling 1 files with Solc 0.8.33
-Solc 0.8.33 finished in 508.29ms
-Compiler run successful!
+No files changed, compilation skipped
+
+Ran 6 tests for test/EpochFrontierRegistry.t.sol:EpochFrontierRegistryTest
+[PASS] test_acceptsThreeAndDerivesCount() (gas: 6796001)
+Logs:
+  frontier transition gas (3 changes): 241563
+
+[PASS] test_gasScalingTransitions() (gas: 20484930)
+Logs:
+  changed count: 1
+  frontier transition gas: 208047
+  changed count: 10
+  frontier transition gas: 389819
+  changed count: 50
+  frontier transition gas: 1437160
+
+[PASS] test_rejects51Changes() (gas: 8311974)
+[PASS] test_rejectsOldRootAndNonSequencer() (gas: 6545236)
+[PASS] test_rejectsUnlistedChange() (gas: 6780362)
+[PASS] test_zeroChange() (gas: 3317559)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 126.92ms (247.52ms CPU time)
+
+Ran 5 tests for test/P12Frontier.t.sol:P12FrontierTest
+[PASS] test_acceptsThreeChanges() (gas: 6585594)
+Logs:
+  frontier verifyDiff gas (3 changed): 146873
+  boundary words (3 changed): 8
+
+[PASS] test_gasScaling() (gas: 20832589)
+Logs:
+  changed count: 1
+  boundary words: 9
+  frontier gas: 113535
+  changed count: 3
+  boundary words: 8
+  frontier gas: 142878
+  changed count: 10
+  boundary words: 7
+  frontier gas: 294194
+  changed count: 50
+  boundary words: 6
+  frontier gas: 1343242
+
+[PASS] test_rejectsDeclaredMismatch() (gas: 6448848)
+[PASS] test_rejectsUnlistedChange() (gas: 6664834)
+[PASS] test_zeroChanges() (gas: 3127165)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 176.46ms (176.07ms CPU time)
 
 Ran 6 tests for test/P12Diff.t.sol:P12DiffTest
 [PASS] test_acceptsThreeChangedEntries() (gas: 23416559)
@@ -22,7 +66,7 @@ Logs:
 [PASS] test_rejectsDeclaredMismatch() (gas: 23186049)
 [PASS] test_rejectsUnlistedChange() (gas: 23240095)
 [PASS] test_zeroChanges() (gas: 11193767)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 198.95ms (570.00ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 300.62ms (603.73ms CPU time)
 
 Ran 6 tests for test/EpochDiffRegistry.t.sol:EpochDiffRegistryTest
 [PASS] test_acceptsThreeChangesAndDerivesCount() (gas: 24233745)
@@ -42,6 +86,6 @@ Logs:
 [PASS] test_rejectsOldRootMismatchAndNonSequencer() (gas: 23391025)
 [PASS] test_rejectsUnlistedChange() (gas: 24139454)
 [PASS] test_zeroChangeTransition() (gas: 11487876)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 358.78ms (742.02ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 359.69ms (760.34ms CPU time)
 
-Ran 2 test suites in 359.46ms (557.73ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)
+Ran 4 test suites in 360.45ms (963.69ms CPU time): 23 tests passed, 0 failed, 0 skipped (23 total tests)

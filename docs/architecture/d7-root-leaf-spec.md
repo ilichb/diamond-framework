@@ -62,7 +62,7 @@ epochDigest(e) = keccak256(abi.encodePacked(uint256 e, bytes32 treeRoot(e)))
 
 ## 4. P-12 fit
 
-With stable leaves, the P-12 diff binds the **actual** delta to the roots: the verifier reconstructs both roots and requires every unchanged boundary sibling to be equal. This is what `AVIPRegistry.postCommitment` cannot do today (it checks only a declared count). The integrated research registry measures transition gas 181,791 / 355,520 / 1,039,905 / 5,789,294 for 1/3/10/50 changes (prototype, `viaIR`, calldata excluded); the 50-change case needs a compact proof before production. No ZK circuit or Keccak-in-circuit is required for count binding; a future **private** transition would reopen that decision.
+With stable leaves, the P-12 diff binds the **actual** delta to the roots: the verifier reconstructs both roots and requires every unchanged boundary sibling to be equal. This is what `AVIPRegistry.postCommitment` cannot do today (it checks only a declared count). The integrated research registries measure transition gas 181,791 / 355,520 / 1,039,905 / 5,789,294 (path proof) and 208,047 / 241,563 / 389,819 / 1,437,160 (compact frontier proof) for 1/3/10/50 changes (prototype, `viaIR`, calldata excluded). The frontier is preferred for larger deltas; the 50-change case still needs real-tx measurement and an audit. No ZK circuit or Keccak-in-circuit is required for count binding; a future **private** transition would reopen that decision.
 
 ## 5. What changes from today (migration surface)
 

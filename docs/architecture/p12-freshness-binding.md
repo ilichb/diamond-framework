@@ -15,8 +15,9 @@ three options differ in is who is trusted, not what is proved.
 **Research update (2026-12-22):** a concrete **Merkle diff proof** for the root-based options is
 prototyped in [`docs/research/p12-merkle-diff.md`](../research/p12-merkle-diff.md):
 it binds the declared count to the actual delta without ZK or Keccak-in-circuit;
-1/3/10/50 changes measure 85k/261k/931k/5.61M gas (prototype, with a compact
-proof still owed). It requires stable leaves (no epoch inside the leaf) and is not
+path proofs measure 85k/261k/931k/5.61M gas and compact frontier proofs
+113k/143k/294k/1.34M gas (prototype); the compact frontier registry transitions
+in 208k/242k/390k/1.44M gas, excluding calldata, still to be audited. It requires stable leaves (no epoch inside the leaf) and is not
 integrated/audited; P-21 remains separate.
 
 ## 1. What the code does today

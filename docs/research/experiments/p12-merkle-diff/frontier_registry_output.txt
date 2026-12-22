@@ -1,0 +1,25 @@
+Compiling 2 files with Solc 0.8.33
+Solc 0.8.33 finished in 600.52ms
+Compiler run successful!
+
+Ran 6 tests for test/EpochFrontierRegistry.t.sol:EpochFrontierRegistryTest
+[PASS] test_acceptsThreeAndDerivesCount() (gas: 6796001)
+Logs:
+  frontier transition gas (3 changes): 241563
+
+[PASS] test_gasScalingTransitions() (gas: 20484930)
+Logs:
+  changed count: 1
+  frontier transition gas: 208047
+  changed count: 10
+  frontier transition gas: 389819
+  changed count: 50
+  frontier transition gas: 1437160
+
+[PASS] test_rejects51Changes() (gas: 8311974)
+[PASS] test_rejectsOldRootAndNonSequencer() (gas: 6545236)
+[PASS] test_rejectsUnlistedChange() (gas: 6780362)
+[PASS] test_zeroChange() (gas: 3317559)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 67.77ms (213.40ms CPU time)
+
+Ran 1 test suite in 68.54ms (67.77ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
