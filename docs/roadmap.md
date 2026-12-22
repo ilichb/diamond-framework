@@ -13,7 +13,7 @@ Research agenda and the three adoption tensions (identity/Sybil, ZK vs inclusion
 |---|---|
 | Paper / source | 50 pages; `docs/paper/main.tex`; Zenodo DOI [10.5281/zenodo.25464249](https://doi.org/10.5281/zenodo.25464249) |
 | Evidence suite | 41 scripts; 41/41 outputs; 27 F-log entries; 1,591 registered claims |
-| Gate / anchor | 17/17 (`dgate check`); anchor root `a1d9a9a3…` (11 pairs); OTS stamped, **4 pending / 0 Bitcoin** |
+| Gate / anchor | 17/17 (`dgate check`); anchor root `a1d9a9a3…` (11 pairs); OTS **confirmed in Bitcoin** (blocks 981106, 981112, 981114; 3 `BitcoinBlockHeaderAttestation` + 4 pending branches) |
 | CI | audit gate, Foundry, Rust, static scanners and 41-output reproduction green on the v0.3.1 code/tag |
 | Deployment | Fuji testnet only: development key, mock token, one validator, epoch 0, admission and a test-key 2-of-3 Safe slash; Teleporter/AWM offline only |
 | Open core questions | Cost of Attack open (§7, §10); P-12 (delta binding) and P-21 (age of unchanged leaf) open; D-7 (tensor→graph map) open |
@@ -61,8 +61,8 @@ The order below is a dependency order, not a dated plan. No dates are promised; 
 
 ### W5 — Evidence operations and next release
 
-- **Current:** v0.3.1 is deposited; OTS has 4 pending attestations and 0 Bitcoin confirmations; arXiv submission has not been made.
-- **Next:** run `ots upgrade` after a Bitcoin confirmation; keep the evidence chain and TRL/roadmap current; prepare the next release only when W1–W4 produce new claims or code.
+- **Current:** v0.3.1 is deposited; OTS is **confirmed in Bitcoin** at blocks 981106, 981112 and 981114 (3 `BitcoinBlockHeaderAttestation`, 4 pending branches remain in the receipt); arXiv submission has not been made.
+- **Next:** keep the evidence chain, TRL and roadmap current; archive the confirmed OTS receipt (`.ots` sha256 `bb018540…`); prepare the next release only when W1–W4 produce new claims or code.
 - **Release checklist (definition of done):** every new number has a script or is labelled; F-log records corrections; registry is remapped; `dgate check` 17/17 and `dgate numbers` OK; paper/source/PDF rebuilt; anchor re-generated (root, OTS); CI green; Zenodo deposit with the next DOI; TRL/roadmap and README updated.
 - **Not a version promise:** v0.3.2/v0.4 numbering is decided at release time; no protocol feature is announced here.
 

@@ -281,7 +281,7 @@ v0.3.1 closed the paper/repository consistency audit (7 P0, 27 P1), shipped 41 r
 | **W2** Realistic multi-validator L1 | Fuji dev-key, mock token, one validator; Teleporter/AWM offline only; identity/Sybil layer assumed, not provided | Multi-validator Avalanche L1, live transport, measured latency, production keys; identity threat model and deployment profile |
 | **W3** Production crypto and audit | M4d dev-key verifier, R1CS candidate, no ceremony; Halmos one-actor PASS; external audit not started; per-entry inclusion is cheaper than Groth16 | Trusted setup/ceremony, freeze R1CS, external audits, five-actor Halmos; measure ZK vs inclusion/aggregation case |
 | **W4** Empirical calibration | Synthetic/reference CIR, activity, tensor, graphs and demand; fee `0.05` lower bound vs `0.07667` optimum | Real multi-chain data calibration, out-of-sample tests, fee decision |
-| **W5** Evidence operations | 41 scripts, 27 F-log, 1,591 claims, gate 17/17, anchor + OTS (4 pending / 0 Bitcoin), Zenodo deposited; arXiv not submitted | OTS upgrade; next release when W1–W4 produce new claims/code |
+| **W5** Evidence operations | 41 scripts, 27 F-log, 1,591 claims, gate 17/17, anchor + OTS **confirmed in Bitcoin** (blocks 981106/981112/981114), Zenodo deposited; arXiv not submitted | Keep chain current; next release when W1–W4 produce new claims/code |
 
 **Critical path to TRL 5:** real multi-validator L1 + live Teleporter/AWM; data-layer binding/age/attribution; trusted setup + external audits; empirical calibration. No component is TRL 5 today.
 

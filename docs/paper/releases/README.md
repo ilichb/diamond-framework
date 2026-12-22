@@ -54,7 +54,7 @@ derivable, not memorized:
 - GitHub Release: https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1 (stable; PDF asset).
 - Notes: [`v0.3.1-notes.md`](v0.3.1-notes.md); deposit checklist:
   [`v0.3.1-zenodo-deposit.md`](v0.3.1-zenodo-deposit.md).
-- Anchor: `a1d9a9a3a93da56d1737556e76762bd6eeadde76b48e880911838d343f0e4743` (11 pairs, 2026-12-21T19:21:50Z); OTS: 4 `PendingAttestation`, 0 Bitcoin confirmations. No external audit, mainnet or ceremony key is claimed.
+- Anchor: `a1d9a9a3a93da56d1737556e76762bd6eeadde76b48e880911838d343f0e4743` (11 pairs, 2026-12-21T19:21:50Z); OTS **confirmed in Bitcoin** (blocks 981106, 981112, 981114; 3 `BitcoinBlockHeaderAttestation`, 4 pending branches). No external audit, mainnet or ceremony key is claimed.
 - **v0.3.0** was a GitHub pre-release only; never deposited; DOI 25340637 abandoned and superseded.
 
 ## Publication status (v0.2.3)

@@ -1833,7 +1833,7 @@ se conservan en `verification/ots-history/`; no se reescriben.
 | `audit_manifest.sha256` | sello UTC `2026-12-20T23:19:21Z`; HEAD anclado `8384ffb65f49412403a76d32f778324e58dcd99b`; SHA-256 `80247aca539a2e03cb421082e0b553076f2df3276f90eaab49286653a73a4419` |
 | Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (910 bytes, sha256 `c8112ae7d209f9b570a416f559970f12f1dd62267ea4dd3e627ceab3d87edb64`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
 | Recibo anterior | `verification/ots-history/anchor_root-085304e2.sha256.ots` (875 B; root v0.3.0 `085304e2…`) |
-| `ots verify` | pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| `ots verify` | `ots upgrade` completed 2026-12-22: "Success! Timestamp complete"; `ots info` shows 3 `BitcoinBlockHeaderAttestation` (981106, 981112, 981114) and 4 pending branches |
 | PDF | `docs/paper/releases/diamond-framework-2026-12-20.pdf`, 50 páginas, 681422 bytes, sha256 `eb6d9a9146541c53c4ef7d2772ea6a6de3946a33d20c16b50130d9269b781d6e` |
 | Fuente | `docs/paper/main.tex`, 199338 bytes, sha256 `d2e2b32dada8be8bd2a7463de7f4da82dedba37246fdf39e0d65150ee7af1a57` |
 
@@ -1846,24 +1846,23 @@ solo falla por confirmación pendiente de Bitcoin. El ancla anterior `085304e2�
 en Zenodo; su DOI 25340637 fue eliminado. Este es el primer root de v0.3.1,
 antes de la publication del release.
 
-## R-24 — v0.3.1 final root after portable Tucker output (pending Bitcoin)
+## R-24 — v0.3.1 final root after portable Tucker output (Bitcoin-confirmed 2026-12-22)
 
 | campo | valor |
 |---|---|
 | Artefacto sellado | `verification/anchor_root.sha256` (11 pares) |
 | SHA-256 del artefacto | `a1d9a9a3a93da56d1737556e76762bd6eeadde76b48e880911838d343f0e4743` |
 | `audit_manifest.sha256` | sello UTC `2026-12-21T19:21:50Z`; HEAD anclado `d8a9a86e19cf1c45045bfa858a6b5114f534e16a`; SHA-256 `f32f1089a0c5684753745ace7d2a56ca12e34f0a951a77aa876ea20685ebeb2d` |
-| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (700 bytes, sha256 `ecacefd97416a0b1e67118fb7daa0870a07ec444b7163ef84dc8541b7157eb94`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
+| Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (3,913 bytes, sha256 `bb01854019db24162a590b63e52c933aa13c034ac4895443a22943a5ce304223`); **3 `BitcoinBlockHeaderAttestation`** at blocks **981106, 981112 and 981114**, plus 4 pending branches |
 | Recibo anterior | `verification/ots-history/anchor_root-09e032d1.sha256.ots` (910 B; root interm. `09e032d1…`); antes `anchor_root-085304e2.sha256.ots` (v0.3.0) |
-| `ots verify` | pendiente de confirmación Bitcoin en los cuatro calendarios; no se declara confirmado |
+| `ots verify` | `ots upgrade` completed 2026-12-22: "Success! Timestamp complete"; `ots info` shows 3 `BitcoinBlockHeaderAttestation` (981106, 981112, 981114) and 4 pending branches |
 | PDF | `docs/paper/releases/diamond-framework-2026-12-20.pdf`, 50 páginas, 681422 bytes, sha256 `64d38de5ef5e22889b52cfbac68587b4db87c24c4bdc3eb059e75082282d2394` |
 | Fuente | `docs/paper/main.tex`, 199338 bytes, sha256 `295a06e4daea76e610410e297a1eebe3de4dc46dcbad062fd1d24ce0bce10b5e` |
 
 El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
 `--check`: 41/41 outputs, 11/11 pares, HEAD anclado `d8a9a86`. `dgate check`:
 **PASS=17 FAIL=0 SKIP=0**; `dgate numbers`: cobertura OK (2 documentos, 1,591
-claims; registro de 1,591 filas). El `.ots` se selló con `ots stamp`; `ots verify`
-solo falla por confirmación pendiente de Bitcoin. R-23 (`09e032d1…`, HEAD
+claims; registro de 1,591 filas). El `.ots` se selló con `ots stamp` y se actualizó con `ots upgrade` el 2026-12-22 (3 atestaciones Bitcoin, bloques 981106/981112/981114). R-23 (`09e032d1…`, HEAD
 `8384ffb`) fue un root intermedio antes de hacer portable la salida de
 `tucker_analysis.py` (`< 1e-14` en vez del dígito de máquina 9.4e-16); su OTS se
 conserva en `ots-history/`. El ancla v0.3.0 `085304e2…` también se conserva.

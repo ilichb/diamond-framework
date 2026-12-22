@@ -58,7 +58,7 @@ The current release detects and reports more than it can execute:
 ## 3. Engineering culture: verified strengths and scope
 
 - **F-log:** 27 entries (F-001–F-027); Myerson is F-004/F-006; F-012 (Tucker vs circuit cost), F-018 (eigenvalue statistic), F-019–F-021 (heavy-tail failure), F-023–F-027 (v0.3.1) are good examples of publishing refutations. The unsound **original ZK circuit** is acknowledged in [main.tex §4.3](https://github.com/ilichb/diamond-framework/blob/main/docs/paper/main.tex), not as an F-log entry; the statement is precise if that distinction is kept.
-- **Evidence:** 41 deterministic scripts, 41/41 outputs, 17/17 gate, 1,591 registered claims, anchor and OTS (4 pending / 0 Bitcoin); 7 Lean algebraic theorems in the separate `ilichb/diamond-lean` repository; Halmos is a bounded one-actor PASS; no external audit.
+- **Evidence:** 41 deterministic scripts, 41/41 outputs, 17/17 gate, 1,591 registered claims, anchor and OTS (confirmed in Bitcoin at blocks 981106/981112/981114); 7 Lean algebraic theorems in the separate `ilichb/diamond-lean` repository; Halmos is a bounded one-actor PASS; no external audit.
 - **What this does not establish:** “formally verified protocol” is too strong (the Lean models are small algebraic models; Halmos is one actor; the circuit R1CS is a candidate, not frozen). “Audited” is false; “mainnet” is false; “Sybil solved” is false; “slashing automated” is false.
 
 ## 4. Deliverables
@@ -78,7 +78,11 @@ The current release detects and reports more than it can execute:
 | Does the mechanism preserve Cost of Attack? | W1 / W4 | Cost-of-Attack model with real data; report it as open until quantified; no abstract claim |
 | Can the evidence culture survive growth? | W5 | Every new number gets a script and a registry row; F-log records corrections; TRL/roadmap updated at each release |
 
-## 6. Non-claims to keep out of the next write-up
+## 6. Sprint record
+
+- [2026-12-22 overnight sprint](2026-12-22-sprint.md): T2 model, T2b design, T1 threat model, T3 test plan, OTS confirmation and roadmap/TRL integration.
+
+## 7. Non-claims to keep out of the next write-up
 
 - “Sybil resistance is solved” — the protocol assumes an identity layer; it does not provide one.
 - “ZK is required/cheaper” — for per-entry admission, the paper itself prices inclusion at ≤6,990/15,072 gas versus 306,253 cold for `verifyThreshold`; the ZK value case is open.
