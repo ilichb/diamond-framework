@@ -1834,6 +1834,7 @@ se conservan en `verification/ots-history/`; no se reescriben.
 | Recibo OpenTimestamps | `verification/anchor_root.sha256.ots` (910 bytes, sha256 `c8112ae7d209f9b570a416f559970f12f1dd62267ea4dd3e627ceab3d87edb64`); **4 `PendingAttestation`**, 0 `BitcoinBlockHeaderAttestation` |
 | Recibo anterior | `verification/ots-history/anchor_root-085304e2.sha256.ots` (875 B; root v0.3.0 `085304e2…`) |
 | `ots verify` | `ots upgrade` completed 2026-12-22: "Success! Timestamp complete"; `ots info` shows 3 `BitcoinBlockHeaderAttestation` (981106, 981112, 981114) and 4 pending branches |
+| Bloques Bitcoin verificados | **981106**: `00000000000000000000482c81d923618fb17add703c0e8dbf3eeef760dbc992`, 2026-12-21T21:48:21Z, merkle root `1b6fc035…` (coincide con `ots info`); **981112**: `0000000000000000000166aff06e51762b25e728b1b8ec59242369b3fe782a2c`, 2026-12-21T23:57:20Z; **981114**: `000000000000000000009a966fdec74292d148521c0e654ce81fb840b336d5e4`, 2026-12-22T00:18:05Z. Consultados vía Blockstream API el 2026-12-22; `ots verify` local no pudo consultar un nodo Bitcoin (sin `.cookie`), por eso la confirmación se lee de `ots info` + headers públicos |
 | PDF | `docs/paper/releases/diamond-framework-2026-12-20.pdf`, 50 páginas, 681422 bytes, sha256 `eb6d9a9146541c53c4ef7d2772ea6a6de3946a33d20c16b50130d9269b781d6e` |
 | Fuente | `docs/paper/main.tex`, 199338 bytes, sha256 `d2e2b32dada8be8bd2a7463de7f4da82dedba37246fdf39e0d65150ee7af1a57` |
 
@@ -1862,7 +1863,7 @@ antes de la publication del release.
 El root se generó con `bash verification/fase0_anchor.sh` y se verificó con
 `--check`: 41/41 outputs, 11/11 pares, HEAD anclado `d8a9a86`. `dgate check`:
 **PASS=17 FAIL=0 SKIP=0**; `dgate numbers`: cobertura OK (2 documentos, 1,591
-claims; registro de 1,591 filas). El `.ots` se selló con `ots stamp` y se actualizó con `ots upgrade` el 2026-12-22 (3 atestaciones Bitcoin, bloques 981106/981112/981114). R-23 (`09e032d1…`, HEAD
+claims; registro de 1,591 filas). El `.ots` se selló con `ots stamp` y se actualizó con `ots upgrade` el 2026-12-22 (3 atestaciones Bitcoin, bloques 981106/981112/981114; recibos de bloque verificados contra API pública). R-23 (`09e032d1…`, HEAD
 `8384ffb`) fue un root intermedio antes de hacer portable la salida de
 `tucker_analysis.py` (`< 1e-14` en vez del dígito de máquina 9.4e-16); su OTS se
 conserva en `ots-history/`. El ancla v0.3.0 `085304e2…` también se conserva.
