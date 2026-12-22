@@ -28,7 +28,7 @@ The protocol does **not** provide an identity layer; it assumes one. In an open 
 
 **Working hypothesis (not a paper claim):** the first credible deployment profile is a **semi-permissioned or institutional Avalanche L1**, where validator identity, key custody and admission are already known and separable from pure token ownership. That is a go-to-market hypothesis, not a property of the protocol; it must be validated against an open-network design before it is presented as a solution.
 
-**Tests:** threat model for key sale (seller keeps history? buyer gets stream?); identity-cost curve; operator/validator separation in a permissioned L1; comparison with pure-PoS and DPoS under the same identity assumptions. Exit criterion: an explicit identity model, its assumptions, and what breaks without it.
+**Tests:** see [identity-sybil.md](identity-sybil.md) for the threat model, deployment profiles and the key-sale/identity-cost experiments. Exit criterion: an explicit identity model, its assumptions, and what breaks without it.
 
 ### T2 — The ZK value case versus inclusion proofs
 
@@ -40,7 +40,9 @@ The paper itself acknowledges the gap ([main.tex §4.5](https://github.com/ilich
 
 So the honest statement is: **for per-validator admission alone, Groth16 is not the cheapest mechanism.** The ZK case must come from something the inclusion proof cannot do — for example, a single proof that aggregates many validators or epochs (recursion/aggregation, currently a deferred benchmark), privacy of sensitive inputs, or a verifiable statement whose inputs are not public. None of those is demonstrated yet.
 
-**Tests:** end-to-end admission cost with Groth16 vs inclusion proof; a concrete aggregation/recursion target with measured gas and proving time; a privacy use case with a defined adversary; decision rule for when ZK is justified. Exit criterion: a measured cost/benefit result, or an explicit decision to use inclusion proofs for per-entry admission.
+**T2 result (2026-12-22):** the reproducible model in [zk-economics.md](zk-economics.md) gives **20.32×** cold verification (`306,253 / 15,072`), **3.80×** in a first-order end-to-end admission scenario (`395,255 / 104,074`), and a recursion break-even of **K ≥ 17** under the paper's *unmeasured* ~250k estimate. This is a target to test, not a reason to adopt recursion.
+
+**Tests:** see [zk-economics.md](zk-economics.md) and [`experiments/zk_vs_inclusion.py`](experiments/zk_vs_inclusion.py); next: a concrete aggregation/recursion prototype or privacy use case with measured gas and proving time. Exit criterion: a measured cost/benefit result, or an explicit decision to use inclusion proofs for per-entry admission.
 
 ### T3 — Closing the punishment loop
 
@@ -51,7 +53,7 @@ The current release detects and reports more than it can execute:
 - **P-12 and P-21 are different gaps:** P-12 is the declared `changedEntries` count not being bound to the committed roots; P-21 is the absence of an age/re-attestation rule for an unchanged fraudulent leaf. P-12 is not an expiry rule.
 - The guardian can rotate the sequencer/verifier after a delay; the slash authority is a role (2-of-3 Safe in the Fuji run, with two local test keys and an undocumented third owner); the reference slashing-channel notifier is an EOA.
 
-**Tests:** direct validator attribution with adversarial cases; bind the delta and add an age rule; wire an alert to a sanction only after a false-positive analysis on the deployed graph family (ER is 1.0 FPR on Chung–Lu); add challenge/exit ordering before claiming deterrence. Exit criterion: an end-to-end report → attribution → effective sanction path, with tests and an audit. The next release number is not committed; W1/W3 in the roadmap own this work.
+**Tests:** see [punishment-loop.md](punishment-loop.md) for the attribution/P-12/P-21 design options and adversarial test plan. Exit criterion: an end-to-end report → attribution → effective sanction path, with tests and an audit. The next release number is not committed; W1/W3 in the roadmap own this work.
 
 ## 3. Engineering culture: verified strengths and scope
 
@@ -59,7 +61,13 @@ The current release detects and reports more than it can execute:
 - **Evidence:** 41 deterministic scripts, 41/41 outputs, 17/17 gate, 1,591 registered claims, anchor and OTS (4 pending / 0 Bitcoin); 7 Lean algebraic theorems in the separate `ilichb/diamond-lean` repository; Halmos is a bounded one-actor PASS; no external audit.
 - **What this does not establish:** “formally verified protocol” is too strong (the Lean models are small algebraic models; Halmos is one actor; the circuit R1CS is a candidate, not frozen). “Audited” is false; “mainnet” is false; “Sybil solved” is false; “slashing automated” is false.
 
-## 4. What to do next (mapped to the roadmap)
+## 4. Deliverables
+
+- **T2 cost model:** [zk-economics.md](zk-economics.md) + reproducible [`experiments/zk_vs_inclusion.py`](experiments/zk_vs_inclusion.py) and [output](experiments/zk_vs_inclusion_output.txt).
+- **T1 threat model:** [identity-sybil.md](identity-sybil.md).
+- **T3 design/test plan:** [punishment-loop.md](punishment-loop.md).
+
+## 5. What to do next (mapped to the roadmap)
 
 | Research question | Roadmap | Concrete next step |
 |---|---|---|
@@ -69,7 +77,7 @@ The current release detects and reports more than it can execute:
 | Does the mechanism preserve Cost of Attack? | W1 / W4 | Cost-of-Attack model with real data; report it as open until quantified; no abstract claim |
 | Can the evidence culture survive growth? | W5 | Every new number gets a script and a registry row; F-log records corrections; TRL/roadmap updated at each release |
 
-## 5. Non-claims to keep out of the next write-up
+## 6. Non-claims to keep out of the next write-up
 
 - “Sybil resistance is solved” — the protocol assumes an identity layer; it does not provide one.
 - “ZK is required/cheaper” — for per-entry admission, the paper itself prices inclusion at ≤6,990/15,072 gas versus 306,253 cold for `verifyThreshold`; the ZK value case is open.

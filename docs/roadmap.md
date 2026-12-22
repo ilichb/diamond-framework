@@ -33,21 +33,21 @@ The order below is a dependency order, not a dated plan. No dates are promised; 
 
 ### W1 — Data-layer binding, age and attribution (paper §7, §10; P-12, P-21)
 
-- **Current:** `changedEntries` is declared by the sequencer and only compared with `γN = 50`; the registry cannot verify the tensor delta (P-12). An unchanged fraudulent leaf does not expire (P-21). v1 does not attribute a fraudulent leaf to a validator; the publisher in the model is the sequencer.
+- **Current:** `changedEntries` is declared by the sequencer and only compared with `γN = 50`; the registry cannot verify the tensor delta (P-12). An unchanged fraudulent leaf does not expire (P-21). v1 does not attribute a fraudulent leaf to a validator; the publisher in the model is the sequencer. Design options and adversarial test plan: [research/punishment-loop.md](research/punishment-loop.md).
 - **Next:** bind the declared count to the committed roots; add an age/re-attestation rule; attribute the leaf to its validator; wire fraud reports and collusion alerts to effective sanctions.
 - **Exit:** on-chain delta binding and validator attribution, tests and failure cases, paper/F-log update, and a fresh audit/re-anchor.
 - **Evidence:** `docs/architecture/p12-freshness-binding.md`, `src/datalayer/`, `verification/mechanism/freshness_budget.py`, `docs/paper/main.tex` §7.2/§7.6/§10.2.
 
 ### W2 — Realistic multi-validator Avalanche L1 (TRL 5 gate)
 
-- **Current:** two Fuji deployments; the 2026-12-16 run used one validator, a development key, mock token and a test-key Safe. Teleporter/AWM is an offline wire format and contract set, not deployed; cross-subnet latency is unmeasured.
+- **Current:** two Fuji deployments; the 2026-12-16 run used one validator, a development key, mock token and a test-key Safe. Teleporter/AWM is an offline wire format and contract set, not deployed; cross-subnet latency is unmeasured. The identity/Sybil threat model is drafted in [research/identity-sybil.md](research/identity-sybil.md); the semi-permissioned/institutional profile is a hypothesis.
 - **Next:** deploy to a real Avalanche L1 with multiple independent validators, production keys/roles and real stake/token; activate Teleporter/AWM; measure cross-subnet latency. **Identity/Sybil:** the protocol assumes an identity layer rather than providing one; evaluate a semi-permissioned/institutional L1 as the first deployment profile and write the key-sale/identity threat model ([research T1](research/README.md#t1--identity-and-sybil-resistance-the-first-market)).
 - **Exit:** at least two independent validators admitted, live transport, measured latency, no development key, no test-only Safe; remove centralized roles.
 - **Evidence:** `docs/audit/fuji-20261216.md`, `docs/architecture/avalanche-integration.md`, `docs/architecture/implementation-plan.md` §5.11/§5.12.
 
 ### W3 — Production cryptography and external security audit
 
-- **Current:** M4d (4,827 constraints) is a per-validator leaf circuit and the installed verifier is a development key; the R1CS is a candidate; V3 (94,438) is the earlier global-norm design; recursion is a deferred benchmark. Foundry: 355/0/0 with RPC, 354/0/1 offline; deep fuzz 24/24 at 512×256 (not a proof); Halmos is a bounded one-actor PASS; the seven Lean theorems are external algebraic models, not a protocol formalization.
+- **Current:** M4d (4,827 constraints) is a per-validator leaf circuit and the installed verifier is a development key; the R1CS is a candidate; V3 (94,438) is the earlier global-norm design; recursion is a deferred benchmark. Foundry: 355/0/0 with RPC, 354/0/1 offline; deep fuzz 24/24 at 512×256 (not a proof); Halmos is a bounded one-actor PASS; the seven Lean theorems are external algebraic models, not a protocol formalization. **T2 model (2026-12-22):** cold `verifyThreshold` 306,253 gas vs 15,072 all-in inclusion (**20.32×**); end-to-end admission scenario 395,255 vs 104,074 (**3.80×**); recursion break-even **K ≥ 17** under the unmeasured ~250k estimate. See [research/zk-economics.md](research/zk-economics.md).
 - **Next:** Groth16 trusted setup/ceremony, freeze the R1CS, audit the circuit and contracts externally, replace development keys, and publish the audit reports; scale Halmos from one to five actors; decide whether a protocol-level Lean formalization is in scope. **ZK value case:** per-entry Keccak inclusion costs ≤6,990 gas contract execution / 15,072 all-in in a batch, versus 247,211 warm / 306,253 cold for `verifyThreshold`; measure whether aggregation/recursion or privacy justifies Groth16, or use inclusion for per-entry admission ([research T2](research/README.md#t2--the-zk-value-case-versus-inclusion-proofs)).
 - **Exit:** ceremony transcript, frozen R1CS, independent circuit and contract audit reports, no test keys; five-actor symbolic result or an explicit boundary.
 - **Evidence:** `docs/paper/main.tex` §4/§9.4; `src/zk/`; `integrations/avalanche/`; `docs/audit/evidence/2026-12-19-halmos-boundary.md`; `ilichb/diamond-lean`.
@@ -88,7 +88,7 @@ A component reaches TRL 5 only when its relevant environment and evidence exist;
 | Five-actor Halmos / protocol Lean | Open; one-actor PASS, external algebraic models only | W3 |
 | arXiv submission | Not made; Zenodo is the current record | W5 |
 | First deployment profile: open vs semi-permissioned/institutional L1 | Open; identity/Sybil layer assumed, not provided | research T1; W2 |
-| ZK vs per-entry inclusion proof | Open; inclusion is cheaper per entry; aggregation/privacy case unproven | research T2; W3 |
+| ZK vs per-entry inclusion proof | Open; inclusion is cheaper per entry (20.32× cold verification; 3.80× end-to-end scenario); aggregation/privacy case unproven; K ≥ 17 at unmeasured 250k estimate | [research T2](research/zk-economics.md); W3 |
 | Validator attribution and slashing roles | Open; v1 publisher is the sequencer; slashAuthority is a role | W1; research T3 |
 | `APIV` prefix expansion (D-2) | Open; documentation-only | `implementation-plan.md` D-2 |
 
