@@ -1,0 +1,32 @@
+privacy admission prototype — M4d (public norm) vs norm-private
+fixture: N=500 entries, admission index=4, epoch=0
+
+M4d public norm:
+  constraints           = 4827
+  instance variables    = 5
+  witness variables     = 3892
+  ic length             = 5
+  verifies              = true
+  binding (4 words)     = [true, true, true, true]
+  setup_time            = 421.753068ms
+  prove_time            = 316.317554ms
+  measure wall time     = 871.269703ms
+
+Norm-private threshold (public [root, epoch, validator]):
+  constraints           = 5661
+  instance variables    = 4
+  witness variables     = 4378
+  ic length             = 4
+  verifies              = true
+  binding (3 words)     = [true, true, true]
+  setup_time            = 444.518218ms
+  prove_time            = 318.512555ms
+  measure wall time     = 894.140822ms
+
+delta constraints     = 834
+delta prove_time      = 0.0021950009999999742
+norm_wad (private)    = 665564939881284858 (public in M4d; not in statement now)
+
+boundary test (Theta_r = 500000000000000000):
+  below-threshold index=0 norm=117274496522500028 satisfied=false
+  above-threshold index=4 norm=665564939881284858 satisfied=true

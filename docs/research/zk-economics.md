@@ -66,6 +66,10 @@ For `K <= 16`, even the unmeasured recursive estimate does not beat per-entry in
 
 A batch verifier for K M4d proofs in one call was built and measured in [`experiments/batch-verify/`](experiments/batch-verify/) (isolated Foundry project; not production). With `viaIR`, single `verify` is 340,262 gas; batch per-proof gas falls from 383,935 (K=1) to 145,621 (K=17) and 136,141 (K=64) — a 2.5× improvement over individual verification, but **still ~9× the 15,072 all-in inclusion** at K=64 and linear in K. The T2 recursive break-even (K ≥ 17 at 250k) was for a hypothetical one-proof recursion; the batch at K=17 measures 2,475,558 gas and does not validate it. Batch verification is therefore not a gas argument for ZK; only true recursion (one constant-size proof) or a privacy property could change the decision. See [batch-verification.md](batch-verification.md) and [recursion-feasibility.md](recursion-feasibility.md).
 
+## 2.5 Privacy prototype (T2e)
+
+A norm-private threshold variant of M4d hides `norm` as a witness and publishes `[root, epoch, validator]`: **5,661 constraints** vs 4,827 (+834, +17.3%), statement 3 words, binding 3/3, setup/prove times similar in one run, threshold boundary (`norm < Theta_r` rejected, `>= Theta_r` accepted). But the current payment rule `S_f(T) = max(S_min, Theta - C_R(T))` needs `norm`; hiding it removes the manager's ability to compute the reputation discount. Fixed stake, coarse buckets, committing the fee (which inverts to the norm), or a private payment proof are all protocol changes. No Solidity verifier/gas is measured for the private statement. See [privacy-circuit.md](privacy-circuit.md).
+
 ## 3. What the current ZK spend does buy
 
 - A **validator-bound** proof that a leaf `Poseidon(i, T(i))` is in the epoch's Poseidon root, plus the one-sided `T(i) < 1` domain check, checked in the admission path.

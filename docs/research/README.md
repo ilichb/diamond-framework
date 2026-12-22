@@ -66,7 +66,8 @@ The current release detects and reports more than it can execute:
 - **T2 cost model:** [zk-economics.md](zk-economics.md) + reproducible [`experiments/zk_vs_inclusion.py`](experiments/zk_vs_inclusion.py) and [output](experiments/zk_vs_inclusion_output.txt).
 - **T2b inclusion-admission design:** [inclusion-admission-design.md](inclusion-admission-design.md) — what a keccak-inclusion admission path would change and how to evaluate it.
 - **T2c batch verification prototype:** [batch-verification.md](batch-verification.md) + [`experiments/batch-verify/`](experiments/batch-verify/) — K M4d proofs in one call; linear, 136k gas/proof at K=64, still ~9× inclusion.
-- **T2d recursion feasibility:** [recursion-feasibility.md](recursion-feasibility.md) — why true one-proof recursion is a new build (non-native/cycle, ceremony, audit) and what would have to be measured; untested.
+- **T2d recursion feasibility:** [recursion-feasibility.md](recursion-feasibility.md) — why true one-proof recursion is a new build (Grumpkin cycle gadget/ceremony/audit) and what would have to be measured; untested.
+- **T2e privacy prototype:** [privacy-circuit.md](privacy-circuit.md) + [`experiments/privacy-circuit/`](experiments/privacy-circuit/) — norm hidden as witness; +834 constraints (+17.3%); verifies and binds 3 words; breaks the current fee rule `S_f(T)` unless payment is redesigned; no on-chain verifier measured.
 - **T1 threat model:** [identity-sybil.md](identity-sybil.md).
 - **T3 design/test plan:** [punishment-loop.md](punishment-loop.md).
 

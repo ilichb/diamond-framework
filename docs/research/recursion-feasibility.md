@@ -17,7 +17,7 @@ T2c measured **batch verification**: K proofs, K+3 pairings, still linear in K a
 - **Alternative: non-native arithmetic in a BN254 outer circuit.** Emulating `F_p` (BN254 base) inside an `F_r` circuit needs non-native field arithmetic and a pairing gadget; there is no `ark-nonnative` dependency in the lockfile. This is also a new build.
 - **No free shortcut.** The cycle does not supply the verifier gadget; a different proving system (Pasta/MNT/folding/STARK) would require re-proving M4d or a new statement, verifier, key/ceremony and audit. In all cases the current `Groth16Verifier`, fixtures and 41-script evidence would change.
 - **Trusted setup and verifier key.** The outer proof needs its own proving/verifying key, setup/ceremony (or transparent setup), a Solidity verifier and a deployment. The current development key and ceremony gap (W3) apply.
-- **No measured recursive path.** The paper's `~250k gas` and “tens of seconds” are explicit estimates for a deferred construction; no recursive prover/verifier or proving-time instrument exists here.
+- **No measured recursive path.** The paper's `~250k gas` and “tens of seconds” are explicit estimates for a deferred construction; no recursive prover/verifier or proving-time instrument exists here. A norm-private threshold prototype (T2e) exists, but privacy is orthogonal to recursion and does not provide aggregation.
 
 ## 3. What would have to be measured
 
