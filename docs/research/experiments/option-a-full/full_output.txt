@@ -1,0 +1,108 @@
+No files changed, compilation skipped
+Warning: Failure from "/home/ilich/Escritorio/diamond-framework/docs/research/experiments/option-a-full/cache/invariant/failures/OptionAInvariantsTest/invariant_vaultSolvency" file was ignored because test contract bytecode has changed.
+
+Ran 11 tests for test/OptionAFull.t.sol:OptionAFullTest
+[PASS] test_admitWithVaultAndGas() (gas: 492762)
+Logs:
+  deposit gas (vault): 191060
+  admit cold gas (inclusion, vault, surcharge, full manager): 133223
+  admit warm gas (second validator): 122694
+  required stake at norm=0.6: 700000000000000000
+
+[PASS] test_boundaryThetaAccepted() (gas: 299016)
+[PASS] test_rejectsBelowThreshold() (gas: 186798)
+[PASS] test_rejectsEpochReplay() (gas: 3166605)
+[PASS] test_rejectsNormWad() (gas: 186759)
+[PASS] test_rejectsReplay() (gas: 299924)
+[PASS] test_rejectsTamperedProof() (gas: 222104)
+[PASS] test_rejectsUnderfunded() (gas: 212892)
+[PASS] test_rejectsWrongValidatorProof() (gas: 219956)
+[PASS] test_sameRootServesAdmissionAndFraud() (gas: 83549)
+[PASS] test_surchargeAndReadmission() (gas: 590103)
+Logs:
+  re-admission gas (surcharge + vault): 74608
+  re-admission required stake: 800000000000000000
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 23.37ms (26.97ms CPU time)
+
+Ran 5 tests for test/OptionAInvariants.t.sol:OptionAInvariantsTest
+[PASS] invariant_everyValidatorIsBacked() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 203   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 190   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 172   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 203   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_requirementIncludesHistory() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 187   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 186   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 199   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 196   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_unadmittedHasNoStake() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 205   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 212   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 175   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 176   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_vaultSolvency() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 191   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 199   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 208   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 170   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] test_deepSequenceReachability() (gas: 720169)
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 370.57ms (856.43ms CPU time)
+
+Ran 2 test suites in 371.39ms (393.94ms CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)

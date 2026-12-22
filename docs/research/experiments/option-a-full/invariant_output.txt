@@ -1,0 +1,86 @@
+Compiling 1 files with Solc 0.8.33
+Solc 0.8.33 finished in 202.19ms
+Compiler run successful!
+Warning: Failure from "/home/ilich/Escritorio/diamond-framework/docs/research/experiments/option-a-full/cache/invariant/failures/OptionAInvariantsTest/invariant_vaultSolvency" file was ignored because test contract bytecode has changed.
+
+Ran 5 tests for test/OptionAInvariants.t.sol:OptionAInvariantsTest
+[PASS] invariant_everyValidatorIsBacked() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 184   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 210   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 184   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 190   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_requirementIncludesHistory() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 215   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 187   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 166   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 200   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_unadmittedHasNoStake() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 184   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 189   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 201   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 194   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] invariant_vaultSolvency() (runs: 32, calls: 768, reverts: 0)
+
+╭----------------+----------+-------+---------+----------╮
+| Contract       | Selector | Calls | Reverts | Discards |
++========================================================+
+| OptionAHandler | admit    | 193   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | deposit  | 179   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | slash    | 206   | 0       | 0        |
+|----------------+----------+-------+---------+----------|
+| OptionAHandler | withdraw | 190   | 0       | 0        |
+╰----------------+----------+-------+---------+----------╯
+
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+[PASS] test_deepSequenceReachability() (gas: 720169)
+Logs:
+  invariant actors: 3
+  invariant N_TREEE: 512
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 218.01ms (728.75ms CPU time)
+
+Ran 1 test suite in 218.82ms (218.01ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)

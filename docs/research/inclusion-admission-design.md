@@ -60,6 +60,8 @@ The isolated probe in [`experiments/inclusion-admission/`](experiments/inclusion
 
 Nine tests pass (valid, boundary `Theta_r`, below threshold, `WAD`, tampered proof, unknown epoch, replay, underfunding, gas). Details and limits: [option-a-decision.md](option-a-decision.md). The probe validates the cost and guards; it does not implement D-7/root unification, the full manager path, or an audit.
 
+**T2g full-flow extension:** [option-a-full.md](option-a-full.md) implements the one-root D-7 leaf (`keccak256(abi.encode(epoch, validator, norm))`), a fork of the manager with inclusion, the real `AVIPStakeVault`, surcharge/re-admission and invariants. Measured **133,223 cold / 122,694 warm** admission gas (M4d 395,255 / 329,682); 11 unit + 5 invariant tests pass. It is still isolated and unaudited; P-12 hash/statement remains open.
+
 ## 6. Non-claims
 
 - This is not an adopted design; the delivered admission path remains M4d with a development key.

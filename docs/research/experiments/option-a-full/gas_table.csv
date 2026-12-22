@@ -1,0 +1,10 @@
+Option A full flow (T2g) — Foundry 1.5.1, Solc 0.8.33, optimizer=false, full manager fork + AVIPStakeVault + single Keccak root + epoch leaf
+metric,gas,source
+deposit_vault,191060,full_output.txt test_admitWithVaultAndGas
+admit_cold_full_manager,133223,full_output.txt test_admitWithVaultAndGas
+admit_warm_second_validator,122694,full_output.txt test_admitWithVaultAndGas
+readmit_with_surcharge,74608,full_output.txt test_surchargeAndReadmission
+m4d_admit_cold,395255,docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/README.md
+m4d_admit_second_warm,329682,docs/audit/evidence/2026-10-28-v3-vs-m4d-gas/README.md
+ratio_cold_m4d_over_inclusion,2.97,395255/133223
+ratio_warm_m4d_over_inclusion,2.69,329682/122694

@@ -35,3 +35,6 @@ jobs:
       - name: Run Option A inclusion-admission probe
         working-directory: docs/research/experiments/inclusion-admission
         run: forge test --match-contract InclusionAdmissionTest
+      - name: Run T2g full manager/vault flow and invariants
+        working-directory: docs/research/experiments/option-a-full
+        run: forge test
