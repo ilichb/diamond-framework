@@ -139,6 +139,12 @@ def render(c, close):
     add(f"  recursive proof estimate: {close['recursive_estimate']:,} gas (UNMEASURED)")
     add(f"  break-even K against one inclusion all-in ({c['inclusion_all_in']:,} gas): K >= {close['k_min_aggregation']}")
     add("  condition: C_agg / K < inclusion_all_in; with C_agg = 250k, K >= 17.")
+    add("")
+    add("  Sensitivity: minimum K for a given aggregated-proof gas C_agg (break-even vs one")
+    add("  inclusion all-in; C_agg is unmeasured in every row):")
+    add("    C_agg (gas)   K_min")
+    for cagg in (100_000, 150_000, 250_000, 500_000, 1_000_000):
+        add(f"    {cagg:>10,}   {-(-cagg // c['inclusion_all_in']):>4}")
     add("  Proving time, recursion correctness and per-epoch aggregation cost are not")
     add("  measured; this is a target to test, not a result.")
     add("")

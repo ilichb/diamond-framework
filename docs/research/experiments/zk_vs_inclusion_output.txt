@@ -31,6 +31,15 @@ estimate, not a measurement, and is not used by the delivered design):
   recursive proof estimate: 250,000 gas (UNMEASURED)
   break-even K against one inclusion all-in (15,072 gas): K >= 17
   condition: C_agg / K < inclusion_all_in; with C_agg = 250k, K >= 17.
+
+  Sensitivity: minimum K for a given aggregated-proof gas C_agg (break-even vs one
+  inclusion all-in; C_agg is unmeasured in every row):
+    C_agg (gas)   K_min
+       100,000      7
+       150,000     10
+       250,000     17
+       500,000     34
+     1,000,000     67
   Proving time, recursion correctness and per-epoch aggregation cost are not
   measured; this is a target to test, not a result.
 
