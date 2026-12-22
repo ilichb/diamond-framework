@@ -1869,3 +1869,5 @@ solo falla por confirmación pendiente de Bitcoin. R-23 (`09e032d1…`, HEAD
 conserva en `ots-history/`. El ancla v0.3.0 `085304e2…` también se conserva.
 
 Publicación: tag `v0.3.1` (objeto anotado `e47eb0b`, commit merge `2895c72`), GitHub Release https://github.com/ilichb/diamond-framework/releases/tag/v0.3.1 con PDF adjunto verificado (sha256 `64d38de5…`); CI del tag `50890799088` PASS (41/41 salidas). Zenodo: **depositado 2026-12-21** en https://zenodo.org/records/25464249 (DOI `10.5281/zenodo.25464249`; PDF md5 `3ca4d473…`, `main.tex` md5 `8e7910ee…`). Quedan dos limpiezas de metadatos editables: quitar Cong et al. 2021 de References y la relación duplicada `Is new version of` con el concept DOI.
+
+**Tag v0.3.1 re-apuntado (2026-12-21):** de `2895c72` (snapshot previo al depósito) a `dfb8eef`/siguiente commit de `main` que contiene `README`/`CITATION` con estado “deposited” y el badge de DOI de versión `25464249`. El commit `2895c72` permanece en la historia; `main.tex`, el PDF, el ancla `a1d9a9a3…` y el DOI no cambian.
