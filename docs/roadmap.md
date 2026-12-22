@@ -5,7 +5,7 @@
 **Current TRL:** TRL 3–4 ([assessment](trl/README.md); [JSON](trl/trl-status.json))
 **Status:** research prototype, testnet-only; no external security audit; no mainnet.
 
-This is the current roadmap. The [implementation plan](architecture/implementation-plan.md) is the historical record of how M1–M9 were built; the [paper §10](paper/main.tex) is the normative list of limits and open questions. Where this file and the paper differ, the paper governs.
+Research agenda and the three adoption tensions (identity/Sybil, ZK vs inclusion, punishment loop): [research/README.md](research/README.md). This is the current roadmap. The [implementation plan](architecture/implementation-plan.md) is the historical record of how M1–M9 were built; the [paper §10](paper/main.tex) is the normative list of limits and open questions. Where this file and the paper differ, the paper governs.
 
 ## 1. Snapshot at v0.3.1
 
@@ -41,14 +41,14 @@ The order below is a dependency order, not a dated plan. No dates are promised; 
 ### W2 — Realistic multi-validator Avalanche L1 (TRL 5 gate)
 
 - **Current:** two Fuji deployments; the 2026-12-16 run used one validator, a development key, mock token and a test-key Safe. Teleporter/AWM is an offline wire format and contract set, not deployed; cross-subnet latency is unmeasured.
-- **Next:** deploy to a real Avalanche L1 with multiple independent validators, production keys/roles and real stake/token; activate Teleporter/AWM; measure cross-subnet latency.
+- **Next:** deploy to a real Avalanche L1 with multiple independent validators, production keys/roles and real stake/token; activate Teleporter/AWM; measure cross-subnet latency. **Identity/Sybil:** the protocol assumes an identity layer rather than providing one; evaluate a semi-permissioned/institutional L1 as the first deployment profile and write the key-sale/identity threat model ([research T1](research/README.md#t1--identity-and-sybil-resistance-the-first-market)).
 - **Exit:** at least two independent validators admitted, live transport, measured latency, no development key, no test-only Safe; remove centralized roles.
 - **Evidence:** `docs/audit/fuji-20261216.md`, `docs/architecture/avalanche-integration.md`, `docs/architecture/implementation-plan.md` §5.11/§5.12.
 
 ### W3 — Production cryptography and external security audit
 
 - **Current:** M4d (4,827 constraints) is a per-validator leaf circuit and the installed verifier is a development key; the R1CS is a candidate; V3 (94,438) is the earlier global-norm design; recursion is a deferred benchmark. Foundry: 355/0/0 with RPC, 354/0/1 offline; deep fuzz 24/24 at 512×256 (not a proof); Halmos is a bounded one-actor PASS; the seven Lean theorems are external algebraic models, not a protocol formalization.
-- **Next:** Groth16 trusted setup/ceremony, freeze the R1CS, audit the circuit and contracts externally, replace development keys, and publish the audit reports; scale Halmos from one to five actors; decide whether a protocol-level Lean formalization is in scope.
+- **Next:** Groth16 trusted setup/ceremony, freeze the R1CS, audit the circuit and contracts externally, replace development keys, and publish the audit reports; scale Halmos from one to five actors; decide whether a protocol-level Lean formalization is in scope. **ZK value case:** per-entry Keccak inclusion costs ≤6,990 gas contract execution / 15,072 all-in in a batch, versus 247,211 warm / 306,253 cold for `verifyThreshold`; measure whether aggregation/recursion or privacy justifies Groth16, or use inclusion for per-entry admission ([research T2](research/README.md#t2--the-zk-value-case-versus-inclusion-proofs)).
 - **Exit:** ceremony transcript, frozen R1CS, independent circuit and contract audit reports, no test keys; five-actor symbolic result or an explicit boundary.
 - **Evidence:** `docs/paper/main.tex` §4/§9.4; `src/zk/`; `integrations/avalanche/`; `docs/audit/evidence/2026-12-19-halmos-boundary.md`; `ilichb/diamond-lean`.
 
@@ -87,6 +87,9 @@ A component reaches TRL 5 only when its relevant environment and evidence exist;
 | External audit scope and timing | Not started; required before any mainnet claim | paper §10; W3 |
 | Five-actor Halmos / protocol Lean | Open; one-actor PASS, external algebraic models only | W3 |
 | arXiv submission | Not made; Zenodo is the current record | W5 |
+| First deployment profile: open vs semi-permissioned/institutional L1 | Open; identity/Sybil layer assumed, not provided | research T1; W2 |
+| ZK vs per-entry inclusion proof | Open; inclusion is cheaper per entry; aggregation/privacy case unproven | research T2; W3 |
+| Validator attribution and slashing roles | Open; v1 publisher is the sequencer; slashAuthority is a role | W1; research T3 |
 | `APIV` prefix expansion (D-2) | Open; documentation-only | `implementation-plan.md` D-2 |
 
 ## 6. Out of scope / non-goals

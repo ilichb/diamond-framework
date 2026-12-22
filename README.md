@@ -58,7 +58,7 @@ v1 does not remove trust; it places it in five roles, all of them visible in the
 
 ### Non-goals
 
-- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10 and tracked in the [roadmap](docs/roadmap.md): external audit, multi-validator L1/Teleporter, delta binding (P-12), leaf age (P-21), validator attribution, empirical calibration, the production verifier/ceremony, five-actor Halmos, and OTS confirmation.
+- **Not a finished protocol.** Sections 2 through 11 are written; each closes with a summary table and each claim is labelled with its status: `Verified` (reproduced by the author, not independently audited), `Measured`, `Estimated`, `Design`, or `Deferred`. The remaining open items are consolidated in §10 and tracked in the [roadmap](docs/roadmap.md): external audit, multi-validator L1/Teleporter, delta binding (P-12), leaf age (P-21), validator attribution, empirical calibration, the production verifier/ceremony, five-actor Halmos, identity/Sybil assumptions, ZK-vs-inclusion economics, and OTS confirmation. The [research agenda](docs/research/README.md) turns the three adoption tensions into tests.
 - **Not audited.** No external security review has been performed, and there is no mainnet deployment. Fuji phase 2 (chain 43113) is a testnet deployment only. The external audit is the one item the project cannot do for itself; the funding approach prepared for it, addressed to the Avalanche research programme, lives in [`docs/grants/`](docs/grants/) — the programme's call closed on 2026-10-24, so the package stands as the record of the ask, ready to send unchanged if it reopens — and is deliberately kept **out** of the paper and out of the anchor.
 - **Partially machine-checked.** Seven algebraic models are checked in Lean 4 in the separate public repository [`ilichb/diamond-lean`](https://github.com/ilichb/diamond-lean); this is not a formalization of the full protocol, the RMT detector, the circuit or the contracts. The protocol and security arguments remain mathematical.
 - **Not a production implementation.** The off-chain components under `src/` (`reputation/`,
@@ -140,6 +140,7 @@ diamond-framework/
 │   ├── audit/            # numerical verification log + falsification history
 │   ├── trl/              # technology-readiness register (JSON source + generated table)
 │   ├── roadmap.md        # current roadmap, workstreams and TRL critical path
+│   ├── research/         # research agenda: identity/Sybil, ZK economics, punishment loop
 │   ├── grants/           # funding ask for the external audit (outside the anchor)
 │   └── paper/            # theoretical paper (PDF / LaTeX)
 ├── integrations/
@@ -277,14 +278,14 @@ v0.3.1 closed the paper/repository consistency audit (7 P0, 27 P1), shipped 41 r
 | Workstream | State at v0.3.1 | Next gate |
 |---|---|---|
 | **W1** Data layer, freshness, attribution | P-12 (delta binding) and P-21 (age of unchanged leaf) open; `changedEntries` is declared; v1 does not attribute a fraudulent leaf to a validator | Bind delta, add age/re-attestation, attribute fraud, wire alerts/reports to sanctions |
-| **W2** Realistic multi-validator L1 | Fuji dev-key, mock token, one validator; Teleporter/AWM offline only | Multi-validator Avalanche L1, live transport, measured cross-subnet latency, production keys |
-| **W3** Production crypto and audit | M4d dev-key verifier, R1CS candidate, no ceremony; Halmos one-actor PASS; external audit not started | Trusted setup/ceremony, freeze R1CS, external circuit/contract audits, five-actor Halmos |
+| **W2** Realistic multi-validator L1 | Fuji dev-key, mock token, one validator; Teleporter/AWM offline only; identity/Sybil layer assumed, not provided | Multi-validator Avalanche L1, live transport, measured latency, production keys; identity threat model and deployment profile |
+| **W3** Production crypto and audit | M4d dev-key verifier, R1CS candidate, no ceremony; Halmos one-actor PASS; external audit not started; per-entry inclusion is cheaper than Groth16 | Trusted setup/ceremony, freeze R1CS, external audits, five-actor Halmos; measure ZK vs inclusion/aggregation case |
 | **W4** Empirical calibration | Synthetic/reference CIR, activity, tensor, graphs and demand; fee `0.05` lower bound vs `0.07667` optimum | Real multi-chain data calibration, out-of-sample tests, fee decision |
 | **W5** Evidence operations | 41 scripts, 27 F-log, 1,591 claims, gate 17/17, anchor + OTS (4 pending / 0 Bitcoin), Zenodo deposited; arXiv not submitted | OTS upgrade; next release when W1–W4 produce new claims/code |
 
 **Critical path to TRL 5:** real multi-validator L1 + live Teleporter/AWM; data-layer binding/age/attribution; trusted setup + external audits; empirical calibration. No component is TRL 5 today.
 
-**Out of scope / non-goals:** mainnet before the relevant gates and external audit; token sale, emissions or incentive launch; recursive SNARK as delivered path; claiming the Cost of Attack is preserved. See [`docs/roadmap.md`](docs/roadmap.md) for exit criteria, open decisions and release history.
+**Out of scope / non-goals:** mainnet before the relevant gates and external audit; token sale, emissions or incentive launch; recursive SNARK as delivered path; claiming the Cost of Attack is preserved. See [`docs/roadmap.md`](docs/roadmap.md) for exit criteria, open decisions and release history, and [`docs/research/README.md`](docs/research/README.md) for the identity/Sybil, ZK-vs-inclusion and punishment-loop research agenda.
 
 ---
 
