@@ -47,8 +47,8 @@ These are **design goals**, not claims that the current contracts already do thi
 
 | Option | Idea | Cost / risk |
 |---|---|---|
-| Epoch age bound | A leaf older than `A` epochs without re-attestation is not admission-eligible | Requires a rule that a fraudulent leaf cannot avoid by being unchanged; changes admission |
-| Re-attestation | Validator re-publishes the leaf periodically; stale leaves expire | Liveness burden; collusion could keep a fraud leaf alive; needs a window |
+| **Epoch age bound (prototype)** | Leaf older than `A` epochs without a real change is not admission-eligible; age from `lastChangedEpoch` updated by P-12 diff | `A` is a deployment parameter; legitimate inactive validators lose eligibility; already admitted not ejected; changing to another false value refreshes | **Measured** [`p21-age-rule.md`](p21-age-rule.md): age 1/10/50 transitions = 233k/588k/2.40M gas; boundary and zero-change tests; prototype only |
+| Re-attestation | Validator re-publishes the leaf periodically; stale leaves expire | Liveness burden; collusion could keep a fraud leaf alive; needs a window. **Free same-leaf refresh would bypass P-21**; not implemented; if used, needs bond/challenge |
 | Challenge period + unbonding | A challenge window after admission before withdrawal; keep escrow available | Needs an exit path; not in v1 |
 | Sliding-window re-derivation | Recompute historical entries with a lag; stale entries not re-certified | Data/ingestion work; does not by itself attribute fraud |
 
@@ -63,7 +63,7 @@ These are **design goals**, not claims that the current contracts already do thi
 1. **P-12 diff tests (new):** [`p12-merkle-diff.md`](p12-merkle-diff.md): changed count exact; unlisted change rejected; zero-change requires equal roots; 0/1/10/50 changes; tree/leaf/epoch vectors pinned. The prototype is isolated; integration into `postCommitment` is pending.
 2. **Attribution tests:** can a valid validator be slashed for a sequencer-published leaf? Can a sequencer pin a slash on an unrelated validator? Can a validator evade attribution by rotating keys or using a relay? Use the real registry/manager/vault handshake, not mocks.
 3. **Delta tests:** a declared `changedEntries = 0` with a different root must be rejected (P-12). A changed set that exceeds `γN` must be rejected; a set that is within budget must be accepted. Test the genesis 500 rule.
-3. **Age tests:** an unchanged fraudulent leaf must eventually fail admission or trigger re-attestation (P-21). Test the boundary (`A−1`, `A`, `A+1` epochs) and the interaction with a legitimate inactive validator.
+3. **Age tests:** an unchanged fraudulent leaf must eventually fail admission or trigger re-attestation (P-21). Test the boundary (`A−1`, `A`, `A+1` epochs), zero-change epochs, change-to-another-false-value, and a legitimate inactive validator. Prototype: [`p21-age-rule.md`](p21-age-rule.md).
 4. **Alert tests:** a false-positive graph must not slash; a true positive must produce a sanction only after the dispute window; the alert must be revocable or expire; test the heavy-tail case explicitly.
 5. **Ordering tests:** a withdrawal attempted during the challenge window must not reduce the escrow below the slashable amount; a challenge after exit must be impossible or bounded.
 6. **Role tests:** `slashAuthority`, `guardian`, `sequencer`, `notifier` cannot self-approve; rotation delays hold; no EOA in the production path; a compromised role is bounded and detectable.

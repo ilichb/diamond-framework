@@ -30,7 +30,7 @@ Given `oldRoot`, `newRoot`, changed indices `i_0 < … < i_{n−1}`, old/new lea
 
 ## 4. Measured prototypes
 
-`Foundry 1.5.1`, Solc 0.8.33, `viaIR`, `optimizer=false`; 512-leaf tree (500 entries + 12 padding, depth 9), leaf `keccak256(abi.encodePacked(address, norm))`, same fold as `AVIPRegistry.verifyEntry`. The project has **23 tests** (12 path/registry + 11 frontier/compact registry).
+`Foundry 1.5.1`, Solc 0.8.33, `viaIR`, `optimizer=false`; 512-leaf tree (500 entries + 12 padding, depth 9), leaf `keccak256(abi.encodePacked(address, norm))`, same fold as `AVIPRegistry.verifyEntry`. The project has **27 tests**: 23 for P-12 (12 path/registry + 11 frontier/compact registry) and 4 for the P-21 age prototype ([p21-age-rule.md](p21-age-rule.md)).
 
 | Changed entries | `verifyDiff` gas | Note |
 |---:|---:|---|
@@ -77,7 +77,7 @@ The registry adds ~95k–178k gas over `verifyDiff` (access control, old-root/di
 ## 6. Limits
 
 - **Not production-integrated:** `AVIPRegistry.postCommitment` does not accept/verify diff proofs yet; this is an isolated registry. Old roots are retained in the prototype; epoch retirement, challenge game, data-layer ingestion and the migration in the [D-7 spec](../architecture/d7-root-leaf-spec.md) are not implemented. Genesis is handled without a diff.
-- **P-21 untouched:** an unchanged fraudulent leaf still never expires; this binds the count, not the age.
+- **P-21 prototype separate:** an age rule is prototyped in [p21-age-rule.md](p21-age-rule.md) (unchanged leaf ages out; only a real change refreshes); it is admission eligibility only, changing to another false value still refreshes, and admitted validators are not ejected. P-21 remains open.
 - **No attribution/collusion:** P-12 is count binding only; T3's attribution, alert→sanction and exit ordering remain open.
 - **No privacy:** changed leaves and paths are revealed.
 - **No claim about ZK:** this does not say a ZK epoch proof is never useful; it says the binding can be done without one. If a private/hidden transition is required, the ZK hash/ceremony question returns.

@@ -1,0 +1,20 @@
+Compiling 1 files with Solc 0.8.33
+Solc 0.8.33 finished in 647.75ms
+Compiler run successful!
+
+Ran 4 tests for test/P21Age.t.sol:P21AgeTest
+[PASS] test_ageExpiresUnchangedLeaf() (gas: 38939511)
+[PASS] test_gasTransitionWithAgeUpdates() (gas: 43687907)
+Logs:
+  changed count: 1
+  age transition gas: 232669
+  changed count: 10
+  age transition gas: 588419
+  changed count: 50
+  age transition gas: 2397939
+
+[PASS] test_unknownValidatorNotFresh() (gas: 14255)
+[PASS] test_zeroChangeCannotRefresh() (gas: 28107318)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 79.55ms (157.09ms CPU time)
+
+Ran 1 test suite in 80.10ms (79.55ms CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)

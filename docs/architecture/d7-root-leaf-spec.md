@@ -46,7 +46,7 @@ epochDigest(e) = keccak256(abi.encodePacked(uint256 e, bytes32 treeRoot(e)))
 
 - **Admission:** `verifyEntry(treeRoot(e), leaf(v, r), path)` + `Theta_r <= r < WAD` + stake/surcharge/custody rules. Manager reads the current epoch and root itself; no proof slot is consumed.
 - **Fraud/P-12:** the same `treeRoot(e)`/leaf/path; no second root or bridge. P-12 uses the Merkle diff proof over `treeRoot(e-1)` and `treeRoot(e)` (see [p12-merkle-diff.md](../research/p12-merkle-diff.md)).
-- **P-21:** not provided by this spec. Age/re-attestation is a separate rule; the leaf can remain unchanged under it.
+- **P-21:** not provided by this spec. Age/re-attestation is a separate rule; the leaf can remain unchanged under it. A prototype age rule exists ([p21-age-rule.md](../research/p21-age-rule.md)): `lastChangedEpoch` updated by the diff, admission eligibility `age <= maxAge`, refresh only by a real change. It is admission eligibility only, and P-21 remains open.
 
 ## 3. Epoch lifecycle and access control
 
