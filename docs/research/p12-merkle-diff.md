@@ -2,7 +2,8 @@
 
 **Status:** isolated research prototype; **not** integrated, not audited, no protocol change. It is an alternative to a ZK epoch-transition circuit for the **binding** part of P-12; P-21 (leaf age) is separate and untouched.
 **Last reviewed:** 2026-12-22
-**Code:** [`experiments/p12-merkle-diff/`](experiments/p12-merkle-diff/) — `MerkleDiffVerifier.sol`, `P12Diff.t.sol`; raw output [`output.txt`](experiments/p12-merkle-diff/output.txt), table [`gas_table.csv`](experiments/p12-merkle-diff/gas_table.csv).
+**Code:** [`experiments/p12-merkle-diff/`](experiments/p12-merkle-diff/) — `MerkleDiffVerifier.sol`, `EpochDiffRegistry.sol`, `P12Diff.t.sol`, `EpochDiffRegistry.t.sol`; raw output [`output.txt`](experiments/p12-merkle-diff/output.txt), table [`gas_table.csv`](experiments/p12-merkle-diff/gas_table.csv).
+**Spec:** [D-7 root/leaf/epoch spec](../architecture/d7-root-leaf-spec.md).
 **Related:** [P-12 memo](../architecture/p12-freshness-binding.md) · [T3 punishment loop](punishment-loop.md) · [T2g full flow](option-a-full.md) · [D-7 leaf/epoch design](option-a-full.md#3-d-7-design-used-by-the-prototype)
 
 ## 1. What P-12 actually asks
@@ -43,24 +44,40 @@ Given `oldRoot`, `newRoot`, changed indices `i_0 < … < i_{n−1}`, old/new lea
 - The test tree is padded to 512; the current data layer tree is 500 entries with odd promotion. The diff algorithm is independent of the padding/odd rule, but the production spec must pin the exact tree and vectors; gas will differ.
 - Foundry internal-call gas excludes the transaction calldata cost of the proof; on a real transaction the proof size (roughly `2 × 9 × 32 B` per changed leaf plus leaves/indices) adds calldata gas. For 50 changes that is material and should be measured on a real transaction.
 
-## 5. Limits
+## 5. Integrated epoch transition (prototype)
 
-- **Not integrated:** `AVIPRegistry.postCommitment` does not accept or verify diff proofs; old roots must be available for the transition; access control/epoch lifecycle/sequencer reveal path are not implemented; genesis (500) is out of scope; the verifier has no access control and is a stateless prototype.
-- **Not audited / no formal proof:** the soundness sketch covers the root/boundary rule, but a formal argument and adversarial review are required; a malformed proof should fail closed (the prototype reverts on shape errors and returns false on boundary/root mismatch).
+[`EpochDiffRegistry.sol`](experiments/p12-merkle-diff/src/EpochDiffRegistry.sol) integrates the diff into an epoch registry:
+
+- `postGenesis(root)` — sequencer only, once; epoch 0, `changedEntries = 500` fixed.
+- `transition(DiffProof)` — sequencer only; requires `oldRoot == rootOf[latestEpoch]`; verifies the diff against the previous root; **derives** `changedEntries = indices.length` (no declared count); enforces `<= 50`; stores `rootOf`, `epochRootOf`, `changedEntriesOf`; advances the epoch; emits.
+- Tests (`EpochDiffRegistryTest`, 6/6): accepts 3 changes and derives count; rejects unlisted change; rejects 51 changes; rejects wrong old root and non-sequencer caller; accepts a zero-change transition (`oldRoot == newRoot`, count 0); gas scaling.
+
+| Transition changes | Gas (registry + verifier; `viaIR`; calldata excluded) |
+|---:|---:|
+| 1 | 181,791 |
+| 3 | 355,520 |
+| 10 | 1,039,905 |
+| 50 | **5,789,294** |
+
+The registry adds ~95k–178k gas over `verifyDiff` (access control, old-root/digest checks, storage writes and events; the 50-change delta is larger); the count is derived from the proof, not from a caller field. `test_rejectsUnlistedChange` and `test_rejects51Changes` are the P-12 negative cases.
+
+## 6. Limits
+
+- **Not production-integrated:** `AVIPRegistry.postCommitment` does not accept/verify diff proofs yet; this is an isolated registry. Old roots are retained in the prototype; epoch retirement, challenge game, data-layer ingestion and the migration in the [D-7 spec](../architecture/d7-root-leaf-spec.md) are not implemented. Genesis is handled without a diff.
 - **P-21 untouched:** an unchanged fraudulent leaf still never expires; this binds the count, not the age.
 - **No attribution/collusion:** P-12 is count binding only; T3's attribution, alert→sanction and exit ordering remain open.
 - **No privacy:** changed leaves and paths are revealed.
 - **No claim about ZK:** this does not say a ZK epoch proof is never useful; it says the binding can be done without one. If a private/hidden transition is required, the ZK hash/ceremony question returns.
 
-## 6. Recommendation
+## 7. Recommendation
 
-1. **Integrate the diff proof into the registry path** in a research branch: verify `oldRoot → newRoot` and derive `changedEntries` from the proof length, instead of trusting the declared count; store the old root (or read epoch `e−1`); keep the genesis 500 rule; test 0/1/10/50 changes, unlisted changes, old/new root freshness and replay.
-2. **Compact the proof** (shared paths/frontier) and re-measure on a real transaction including calldata; the 50-change 5.6M prototype cost is not acceptable as-is.
-3. **Pin the tree/leaf/epoch spec with vectors** (stable leaf; epoch digest; address-keyed order; odd promotion vs padding) before freezing D-7; keep the leaf schema versioned.
+1. **P-12 integration is prototyped** (`EpochDiffRegistry`): count derived, old root enforced, access control, unlisted/51-change rejection. Next: integrate into a production-shaped registry path only after the [D-7 spec](../architecture/d7-root-leaf-spec.md) is frozen.
+2. **Compact the proof** (shared paths/frontier) and re-measure on a real transaction including calldata; the 50-change 5.79M prototype cost is not acceptable as-is.
+3. **Freeze D-7** with the tree/leaf/epoch spec and pinned vectors: stable leaf, address-keyed order, uniqueness, 512 zero-padding vs 500 odd promotion, epoch digest.
 4. **Decide P-12/P-21 separately:** P-12 count binding can be Merkle-diff (no ZK); P-21 age still needs its own rule; if a future statement needs privacy, revisit ZK/ceremony explicitly.
-5. **Do not claim P-12 closed** until the integrated path, tests, audit and paper/F-log update exist.
+5. **Do not claim P-12 closed** until production integration, tests, audit and paper/F-log update exist.
 
-## 7. Reproduction
+## 8. Reproduction
 
 ```bash
 cd docs/research/experiments/p12-merkle-diff

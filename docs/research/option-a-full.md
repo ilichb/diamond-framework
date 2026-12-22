@@ -3,7 +3,7 @@
 **Status:** isolated research prototype; **not** production; no contract/tag/DOI/anchor change. Option A remains selected for prototyping, not adopted.
 **Last reviewed:** 2026-12-22
 **Code:** [`experiments/option-a-full/`](experiments/option-a-full/) — fork of `AVIPValidatorManager` with inclusion verification, one `InclusionRegistry`, real `AVIPStakeVault`, `MockERC20`, `MockFundSink`; the repository's production contracts are untouched.
-**Related:** [Option A decision](option-a-decision.md) · [T2b design](inclusion-admission-design.md) · [T2f probe](experiments/inclusion-admission/) · [W1 P-12](../architecture/p12-freshness-binding.md) · [roadmap](../roadmap.md)
+**Related:** [Option A decision](option-a-decision.md) · [T2b design](inclusion-admission-design.md) · [T2f probe](experiments/inclusion-admission/) · [P-12 diff](p12-merkle-diff.md) · [D-7 spec](../architecture/d7-root-leaf-spec.md) · [roadmap](../roadmap.md)
 
 ## 1. Verification of the T2g plan
 
@@ -81,7 +81,7 @@ These are author-run invariants, not an independent audit. The handler uses a fi
 
 ## 6. Recommendation / next steps
 
-1. **Freeze a versioned D-7 leaf/root spec** (stable leaf `keccak256(abi.encodePacked(address, norm))`, address-keyed tree, epoch digest, per-epoch root, access-controlled `postRoot`, fraud path; exact odd-promotion vs padding rule and vectors) and update ingestion + `commitment.rs`/vectors + fraud proofs.
+1. **Freeze a versioned D-7 leaf/root spec** — drafted in [d7-root-leaf-spec.md](../architecture/d7-root-leaf-spec.md): stable leaf, address-keyed order, uniqueness, 512 zero-padding, epoch digest, access control, fraud path, migration; open decisions listed there. Then update ingestion + `commitment.rs`/vectors + fraud proofs.
 2. **P-12:** integrate the Merkle diff proof ([p12-merkle-diff.md](p12-merkle-diff.md)) into a research registry path; compact the proof and re-measure with calldata; decide whether count binding is enough or a private/ZK statement is needed. P-21 remains a separate rule.
 3. **Productionize the inclusion manager path** (access control, epoch retirement, data-layer integration) and run the existing M8/M9c vault tests plus a full invariant profile on the real manager fork; then external audit.
 4. **Keep A as the selected prototype**; recursion (T2d) and privacy (T2e) remain paused for admission.

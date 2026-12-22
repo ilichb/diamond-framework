@@ -1,36 +1,6 @@
-Compiling 2 files with Solc 0.8.33
-Solc 0.8.33 finished in 414.34ms
-Compiler run successful with warnings:
-Warning (2072): Unused local variable.
-   --> test/P12Diff.t.sol:193:19:
-    |
-193 |         (bool ok, bool res) = _verify(
-    |                   ^^^^^^^^
-
-Warning (2018): Function state mutability can be restricted to view
-   --> test/P12Diff.t.sol:127:5:
-    |
-127 |     function test_acceptsThreeChangedEntries() public {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to view
-   --> test/P12Diff.t.sol:144:5:
-    |
-144 |     function test_rejectsUnlistedChange() public {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to view
-   --> test/P12Diff.t.sol:189:5:
-    |
-189 |     function test_rejectsDeclaredMismatch() public {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
-Warning (2018): Function state mutability can be restricted to view
-   --> test/P12Diff.t.sol:206:5:
-    |
-206 |     function test_zeroChanges() public {
-    |     ^ (Relevant source part starts here and spans across multiple lines).
-
+Compiling 1 files with Solc 0.8.33
+Solc 0.8.33 finished in 508.29ms
+Compiler run successful!
 
 Ran 6 tests for test/P12Diff.t.sol:P12DiffTest
 [PASS] test_acceptsThreeChangedEntries() (gas: 23416559)
@@ -52,6 +22,26 @@ Logs:
 [PASS] test_rejectsDeclaredMismatch() (gas: 23186049)
 [PASS] test_rejectsUnlistedChange() (gas: 23240095)
 [PASS] test_zeroChanges() (gas: 11193767)
-Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 120.01ms (533.64ms CPU time)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 198.95ms (570.00ms CPU time)
 
-Ran 1 test suite in 120.67ms (120.01ms CPU time): 6 tests passed, 0 failed, 0 skipped (6 total tests)
+Ran 6 tests for test/EpochDiffRegistry.t.sol:EpochDiffRegistryTest
+[PASS] test_acceptsThreeChangesAndDerivesCount() (gas: 24233745)
+Logs:
+  transition gas (3 changes, registry + verifier): 355520
+
+[PASS] test_gasScalingTransitions() (gas: 72862190)
+Logs:
+  changed entries: 1
+  transition gas: 181791
+  changed entries: 10
+  transition gas: 1039905
+  changed entries: 50
+  transition gas: 5789294
+
+[PASS] test_rejects51Changes() (gas: 35692282)
+[PASS] test_rejectsOldRootMismatchAndNonSequencer() (gas: 23391025)
+[PASS] test_rejectsUnlistedChange() (gas: 24139454)
+[PASS] test_zeroChangeTransition() (gas: 11487876)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 358.78ms (742.02ms CPU time)
+
+Ran 2 test suites in 359.46ms (557.73ms CPU time): 12 tests passed, 0 failed, 0 skipped (12 total tests)
