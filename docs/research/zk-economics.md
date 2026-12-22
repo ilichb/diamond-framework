@@ -62,6 +62,10 @@ C_agg / K < 15,072  →  K >= 17
 
 For `K <= 16`, even the unmeasured recursive estimate does not beat per-entry inclusion on gas. Above `K = 17`, the gas case becomes plausible, but proving time, recursion correctness, verifier/key changes, and the cost of building the aggregate are unmeasured. This is a **target to test**, not a result. The same calculation for several `C_agg` values is in the output file.
 
+## 2.4 Batch verification prototype (T2c)
+
+A batch verifier for K M4d proofs in one call was built and measured in [`experiments/batch-verify/`](experiments/batch-verify/) (isolated Foundry project; not production). With `viaIR`, single `verify` is 340,264 gas; batch per-proof gas falls from 383,935 (K=1) to 145,622 (K=17) and 136,141 (K=64) — a 2.5× improvement over individual verification, but **still ~9× the 15,072 all-in inclusion** at K=64 and linear in K. The T2 recursive break-even (K ≥ 17 at 250k) was for a hypothetical one-proof recursion; the batch at K=17 measures 2,475,567 gas and does not validate it. Batch verification is therefore not a gas argument for ZK; only true recursion (one constant-size proof) or a privacy property could change the decision. See [batch-verification.md](batch-verification.md) and [recursion-feasibility.md](recursion-feasibility.md).
+
 ## 3. What the current ZK spend does buy
 
 - A **validator-bound** proof that a leaf `Poseidon(i, T(i))` is in the epoch's Poseidon root, plus the one-sided `T(i) < 1` domain check, checked in the admission path.
@@ -77,7 +81,7 @@ Whether the proof is worth its cost is therefore an empirical question about the
 ## 4. Decision rule (proposed for W3/T2)
 
 1. **Do not claim** that ZK is economically required for per-entry admission; the current evidence says the opposite for that path.
-2. **Measure** an aggregation/recursion prototype or a concrete privacy use case before adopting ZK for cost reasons. Adopt it only if its end-to-end gas plus proving cost beats inclusion at the intended batch size, or if it provides a property inclusion cannot.
+2. **Batch verification was measured (T2c):** it is linear and remains ~9× inclusion at K=64; it does not earn the premium. **Measure** a true recursive one-proof prototype or a concrete privacy use case before adopting ZK for cost reasons. Adopt it only if its end-to-end gas plus proving cost beats inclusion at the intended batch size, or if it provides a property inclusion cannot.
 3. If no such case is demonstrated, **evaluate a keccak-inclusion admission path**: it requires root unification (D-7), an explicit manager check of the admitted norm, a new R1CS/statement decision, and an external audit. It is not a drop-in.
 4. Keep both paths in the roadmap: M4d remains the delivered admission circuit; inclusion remains the cheaper per-entry check and the fraud-proof primitive. The decision belongs to W3/W4, not to an announcement.
 
