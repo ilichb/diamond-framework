@@ -64,6 +64,7 @@ The current release detects and reports more than it can execute:
 ## 4. Deliverables
 
 - **T2 cost model:** [zk-economics.md](zk-economics.md) + reproducible [`experiments/zk_vs_inclusion.py`](experiments/zk_vs_inclusion.py) and [output](experiments/zk_vs_inclusion_output.txt).
+- **T2b inclusion-admission design:** [inclusion-admission-design.md](inclusion-admission-design.md) — what a keccak-inclusion admission path would change and how to evaluate it.
 - **T1 threat model:** [identity-sybil.md](identity-sybil.md).
 - **T3 design/test plan:** [punishment-loop.md](punishment-loop.md).
 

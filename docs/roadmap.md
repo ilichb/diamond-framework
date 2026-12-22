@@ -88,7 +88,7 @@ A component reaches TRL 5 only when its relevant environment and evidence exist;
 | Five-actor Halmos / protocol Lean | Open; one-actor PASS, external algebraic models only | W3 |
 | arXiv submission | Not made; Zenodo is the current record | W5 |
 | First deployment profile: open vs semi-permissioned/institutional L1 | Open; identity/Sybil layer assumed, not provided | research T1; W2 |
-| ZK vs per-entry inclusion proof | Open; inclusion is cheaper per entry (20.32× cold verification; 3.80× end-to-end scenario); aggregation/privacy case unproven; K ≥ 17 at unmeasured 250k estimate | [research T2](research/zk-economics.md); W3 |
+| ZK vs per-entry inclusion proof | Open; inclusion is cheaper per entry (20.32× cold verification; 3.80× end-to-end scenario); aggregation/privacy case unproven; K ≥ 17 at unmeasured 250k estimate. Inclusion-admission design (root unification, manager checks, audit) sketched in [T2b](research/inclusion-admission-design.md) | [research T2](research/zk-economics.md); W3 |
 | Validator attribution and slashing roles | Open; v1 publisher is the sequencer; slashAuthority is a role | W1; research T3 |
 | `APIV` prefix expansion (D-2) | Open; documentation-only | `implementation-plan.md` D-2 |
 
