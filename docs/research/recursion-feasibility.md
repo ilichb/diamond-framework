@@ -12,11 +12,12 @@ T2c measured **batch verification**: K proofs, K+3 pairings, still linear in K a
 
 ## 2. Why it is a new build, not a flag
 
-- **Field mismatch.** M4d is a Groth16 circuit over BN254. Its verifier checks pairings in the BN254 base field `F_q` (and G1/G2). A recursive circuit over a different field (e.g. BN254 scalar `F_r`, or a cycle-friendly curve) cannot natively multiply `F_q` elements; it needs **non-native field arithmetic** (or a curve/cycle where the inner verifier's fields are native).
-- **Pairing in-circuit.** The inner verifier does a pairing check; a recursive circuit must implement that check, the G1/G2 group operations, the public-input linear combination, and the key/IC constants. This is a substantial circuit, not a wrapper around `Groth16Verifier`.
-- **No cycle shortcut on BN254.** BN254/Grumpkin is a 2-cycle of curves, but the inner Groth16 pairing lives over `F_q`; the cycle alone does not make the pairing native in `F_r`. A cycle-friendly proving system (MNT4/6, Pasta, or a folding/STARK scheme) would require **re-proving M4d in that system**, with a new circuit, verifier, key/ceremony and audit.
-- **Trusted setup and verifier key.** A recursive proof needs its own proving/verifying key, a setup/ceremony (or a transparent setup if a different system is used), a Solidity verifier and a new deployment. The current development key and ceremony gap (W3) apply.
-- **No existing module.** `src/zk` contains M4d/M4b/V3 Groth16 code and Bulletproofs; there is no recursive prover/verifier, no non-native arithmetic dependency in `Cargo.lock`, and no proving-time instrument for a recursive statement. The paper's `~250k gas` and “tens of seconds” are explicit estimates for a deferred construction.
+- **The 2-cycle is real.** BN254 has base field `F_p` and scalar field `F_r`; Grumpkin is a curve over `F_r` with scalar field `F_p`. A SNARK whose circuit field is `F_p` (a Grumpkin-based outer proof) can express the BN254 verifier's arithmetic — including the pairing check in `F_p`/`F_p^12` — **natively**. So the cycle is a viable direction, not a dead end.
+- **The verifier gadget is not in the repo.** `ark-groth16` here provides prove/verify, not a Groth16 verifier circuit; there is no Grumpkin/recursive prover or pairing gadget in `src/zk` or `Cargo.lock` (`ark-ed-on-bn254` in the tree is Baby Jubjub for Pedersen, not the recursion curve). Implementing the pairing check, G1/G2 operations, public-input combination and key constants inside the outer circuit is a substantial build.
+- **Alternative: non-native arithmetic in a BN254 outer circuit.** Emulating `F_p` (BN254 base) inside an `F_r` circuit needs non-native field arithmetic and a pairing gadget; there is no `ark-nonnative` dependency in the lockfile. This is also a new build.
+- **No free shortcut.** The cycle does not supply the verifier gadget; a different proving system (Pasta/MNT/folding/STARK) would require re-proving M4d or a new statement, verifier, key/ceremony and audit. In all cases the current `Groth16Verifier`, fixtures and 41-script evidence would change.
+- **Trusted setup and verifier key.** The outer proof needs its own proving/verifying key, setup/ceremony (or transparent setup), a Solidity verifier and a deployment. The current development key and ceremony gap (W3) apply.
+- **No measured recursive path.** The paper's `~250k gas` and “tens of seconds” are explicit estimates for a deferred construction; no recursive prover/verifier or proving-time instrument exists here.
 
 ## 3. What would have to be measured
 
@@ -33,7 +34,8 @@ If recursion is pursued, the decision needs, at minimum:
 
 | Option | What it requires | Cost/risk | Evidence today |
 |---|---|---|---|
-| Non-native verifier in a recursive SNARK (e.g. Groth16/Plonk over `F_r` verifying BN254) | Non-native `F_q` arithmetic, pairing gadget, recursive verifier, key/ceremony | Large circuit; proving time likely high; audit | None; no code in repo |
+| Grumpkin-based outer SNARK (scalar field `F_p`) verifying BN254 Groth16 | BN254 pairing/verifier gadget over Grumpkin, outer prover/verifier, key/ceremony | Large circuit; proving time unmeasured; audit | Cycle is real; no gadget or code in repo |
+| Non-native `F_p` verifier in a BN254 outer circuit | Non-native field arithmetic + pairing gadget, recursive verifier, key/ceremony | Large circuit; proving time likely high; audit | None; no non-native dependency in lockfile |
 | Re-prove M4d in a cycle-friendly / transparent system | New circuit, verifier, key or transparent setup, Solidity verifier | New system; migration; audit | None |
 | Folding/accumulation (e.g. Nova-style) over repeated admission | Folding scheme, decider circuit, new verifier | New code/audit; not a drop-in | None |
 | Stay with batch verification (T2c) | Already measured; linear; no new key | 2.5× per-proof improvement; still ~9× inclusion | Measured; not sufficient on gas |
@@ -42,7 +44,7 @@ If recursion is pursued, the decision needs, at minimum:
 ## 5. Decision
 
 - **Recursion is not established.** Do not claim a recursive premium, K ≥ 17 in practice, or a one-proof aggregation; the 250k estimate is unvalidated and T2c batch does not test it.
-- **If B is pursued**, the next concrete step is a **small recursive prototype** (non-native or cycle-friendly) with measured constraints, proving time and verifier gas; choose the proving system first, and scope the ceremony/audit before touching the production admission path.
+- **If B is pursued**, the next concrete step is a **small recursive prototype** using the Grumpkin outer curve (the cycle is real) or non-native arithmetic, with measured constraints, proving time and verifier gas; choose the proving system first, and scope the ceremony/audit before touching the production admission path.
 - **Until then**, keep M4d as the delivered admission path; batch verification is a measured fallback but not a gas justification; inclusion remains the cheaper per-entry option (T2b).
 
 ## 6. Non-claims

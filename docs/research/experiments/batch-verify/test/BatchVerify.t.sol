@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {Test} from "forge-std/Test.sol";
 import {Groth16Verifier} from "@diamond/integrations/avalanche/contracts/verifiers/Groth16Verifier.sol";
 import {M4dGroth16Fixtures as F} from "@diamond/integrations/avalanche/test/fixtures/M4dGroth16Fixtures.sol";
 import {BatchGroth16Verifier} from "../src/BatchGroth16Verifier.sol";
 
-contract BatchVerifyTest is Test {
+contract BatchVerifyTest {
+    event log_named_uint(string key, uint256 val);
+
     Groth16Verifier internal verifier;
     BatchGroth16Verifier internal batch;
 
@@ -32,10 +33,10 @@ contract BatchVerifyTest is Test {
         }
     }
 
-    function test_batchAcceptsKProofs() public view {
+    function test_batchAcceptsKProofs() public {
         for (uint256 k = 1; k <= 8; k++) {
             (uint256[2][] memory a, uint256[2][2][] memory b, uint256[2][] memory c, uint256[][] memory inputs) = _proofs(k);
-            assertTrue(batch.batchVerify(a, b, c, inputs), "batch failed");
+            require(batch.batchVerify(a, b, c, inputs), "batch failed");
         }
     }
 
@@ -45,14 +46,14 @@ contract BatchVerifyTest is Test {
         a[1] = F.proofOtherA();
         b[1] = F.proofOtherB();
         c[1] = F.proofOtherC();
-        assertFalse(batch.batchVerify(a, b, c, inputs));
+        require(!batch.batchVerify(a, b, c, inputs), "invalid proof accepted");
     }
 
     function test_gasScaling() public {
         uint256 singleBefore = gasleft();
         bool singleOk = verifier.verify(F.proofA(), F.proofB(), F.proofC(), F.statement());
         uint256 singleGas = singleBefore - gasleft();
-        assertTrue(singleOk);
+        require(singleOk, "single verify failed");
         emit log_named_uint("single verify gas", singleGas);
 
         uint256[8] memory ks = [uint256(1), 2, 4, 8, 16, 17, 32, 64];
@@ -62,7 +63,7 @@ contract BatchVerifyTest is Test {
             uint256 before = gasleft();
             bool ok = batch.batchVerify(a, b, c, inputs);
             uint256 gas = before - gasleft();
-            assertTrue(ok, "batch failed");
+            require(ok, "batch failed");
             emit log_named_uint("batch k", k);
             emit log_named_uint("batch gas", gas);
         }

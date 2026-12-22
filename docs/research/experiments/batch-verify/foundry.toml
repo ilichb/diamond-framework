@@ -4,10 +4,7 @@ test = "test"
 out = "out"
 cache_path = "cache"
 libs = []
-remappings = [
-  "@diamond/=../../../../",
-  "forge-std/=../../../../integrations/avalanche/benchmarks/lib/forge-std/src/"
-]
+remappings = ["@diamond/=../../../../"]
 solc = "0.8.33"
 evm_version = "cancun"
 optimizer = false

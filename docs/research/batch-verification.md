@@ -13,7 +13,7 @@ A `BatchGroth16Verifier` that verifies **K M4d Groth16 proofs** under the instal
 prod_i e(-r_i A_i, B_i) * e((sum r_i) alpha, beta) * e(sum r_i vk_x_i, gamma) * e(sum r_i C_i, delta) = 1
 ```
 
-That is **K + 3 pairings** instead of 4K, with at most one `ecPairing` call. The prototype reads the key through the verifier's getters (`alpha1`, `beta2`, `gamma2`, `delta2`, `icAt`) so the gas **includes** the getter cost that a production batch verifier would inline. It uses `viaIR = true` because of stack depth; the same project's single `verify` measures **340,264 gas**, versus the production non-viaIR 306,253 gas (+11%), so the **absolute** gas is not directly comparable to the paper; the **relative** batch/per-proof comparison and the O(K) scaling are.
+That is **K + 3 pairings** instead of 4K, with at most one `ecPairing` call. The prototype reads the key through the verifier's getters (`alpha1`, `beta2`, `gamma2`, `delta2`, `icAt`) so the gas **includes** the getter cost that a production batch verifier would inline. It uses `viaIR = true` because of stack depth; the same project's single `verify` measures **340,262 gas**, versus the production non-viaIR 306,253 gas (+11%), so the **absolute** gas is not directly comparable to the paper; the **relative** batch/per-proof comparison and the O(K) scaling are.
 
 Tests (`forge test -vv`):
 
@@ -28,19 +28,19 @@ Tests (`forge test -vv`):
 | K proofs | Batch gas | Gas / proof | Batch vs single (per proof) | Per proof / inclusion 15,072 |
 |---:|---:|---:|---:|---:|
 | 1 | 383,935 | 383,935 | 0.89× | 25.47× |
-| 2 | 506,311 | 253,156 | 1.34× | 16.80× |
-| 4 | 768,203 | 192,051 | 1.77× | 12.74× |
-| 8 | 1,292,540 | 161,568 | 2.11× | 10.72× |
-| 16 | 2,343,428 | 146,464 | 2.32× | 9.72× |
-| 17 | 2,475,567 | 145,622 | 2.34× | 9.66× |
-| 32 | 4,455,249 | 139,227 | 2.44× | 9.24× |
-| 64 | 8,713,051 | 136,141 | 2.50× | 9.03× |
+| 2 | 506,310 | 253,156 | 1.34× | 16.80× |
+| 4 | 768,202 | 192,051 | 1.77× | 12.74× |
+| 8 | 1,292,537 | 161,568 | 2.11× | 10.72× |
+| 16 | 2,343,421 | 146,464 | 2.32× | 9.72× |
+| 17 | 2,475,558 | 145,621 | 2.34× | 9.66× |
+| 32 | 4,455,228 | 139,227 | 2.44× | 9.24× |
+| 64 | 8,713,001 | 136,141 | 2.50× | 9.03× |
 
 ## 3. What the measurement says
 
-1. **Batch verification is useful but linear.** It amortises the fixed `e(alpha,beta)` term, the key loads and the single precompile base cost; per-proof gas falls from 340,264 (individual) to 136,141 at K=64, a **2.50×** improvement. It is still **~9× the all-in inclusion cost** (15,072) at K=64, and every extra proof adds roughly 133k gas. It cannot reach inclusion by scaling K.
-2. **This is not recursive aggregation.** The on-chain proof material is still K proofs (K × 256 B; calldata excluded from the EVM gas above; at 16 gas/non-zero byte, 4,096 gas/proof must be added on a real transaction). True recursion would produce **one** constant-size proof; that requires a recursive prover/verifier (non-native BN254 arithmetic or a cycle-friendly curve) and is not in this repository.
-3. **The T2 recursion break-even (K ≥ 17 at 250k) remains unvalidated.** Batch verification at K=17 costs 2,475,567 gas, not 250k. The 250k figure is a paper estimate for a recursive SNARK, not a batch; this prototype does not demonstrate it.
+1. **Batch verification is useful but linear.** It amortises the fixed `e(alpha,beta)` term, the key loads and the single precompile base cost; per-proof gas falls from 340,262 (individual) to 136,141 at K=64, a **2.50×** improvement. It is still **~9× the all-in inclusion cost** (15,072) at K=64, and every extra proof adds roughly 133k gas. It cannot reach inclusion by scaling K.
+2. **This is not recursive aggregation.** The on-chain proof material is still K proofs (K × 256 B; calldata excluded from the EVM gas above; at 16 gas/non-zero byte, 4,096 gas/proof must be added on a real transaction). True recursion would produce **one** constant-size proof; that requires a recursive prover/verifier. The BN254/Grumpkin 2-cycle is real (a Grumpkin outer circuit has scalar field `F_p`, native for the BN254 verifier), but no pairing/verifier gadget, prover or ceremony exists in this repository; a non-native or cycle-friendly alternative is also a new build. See [recursion-feasibility.md](recursion-feasibility.md).
+3. **The T2 recursion break-even (K ≥ 17 at 250k) remains unvalidated.** Batch verification at K=17 costs 2,475,558 gas, not 250k. The 250k figure is a paper estimate for a recursive SNARK, not a batch; this prototype does not demonstrate it.
 4. **The ZK premium is not earned on gas for per-entry admission.** Even with batch verification, per-proof gas remains ~9× inclusion. A recursive construction could only reverse that if its measured **one-proof** cost plus proving time is below the inclusion cost; the estimate still puts the crossover at K ≥ 17 and the proving time is unmeasured.
 5. **Privacy is not tested here.** The current tensor is public and M4d publishes `T(i)`; batch verification does not hide anything. A privacy use case needs a new statement with hidden inputs and a concrete adversary.
 
@@ -53,7 +53,7 @@ Tests (`forge test -vv`):
 ## 5. Limits and non-claims
 
 - The prototype is isolated under `docs/research/`; it is not audited, not deployed, and not part of the 355-test Foundry suite.
-- `viaIR` changes codegen; single `verify` here is 340,264 gas vs 306,253 in production (+11%). Relative comparisons are valid; absolute numbers are not the production figure. A production batch verifier should compile without viaIR, inline the key, and be re-measured.
+- `viaIR` changes codegen; single `verify` here is 340,262 gas vs 306,253 in production (+11%). Relative comparisons are valid; absolute numbers are not the production figure. A production batch verifier should compile without viaIR, inline the key, and be re-measured.
 - The Fiat–Shamir challenge is a prototype; production batch verification needs a sound challenge strategy (random beacon or transcript binding) and a proof that batching cannot be used to accept an invalid proof. The test covers one invalid-statement case, not a general soundness proof.
 - The batch gas excludes transaction calldata and L1 fees; the inclusion gas includes caller overhead in the p12 measurement. The comparison is therefore conservative toward inclusion (adding calldata makes batch worse).
 - No recursive proof, privacy circuit, or ceremony is implemented here.

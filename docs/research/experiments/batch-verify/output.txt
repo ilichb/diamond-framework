@@ -1,26 +1,26 @@
 No files changed, compilation skipped
 
 Ran 1 test for test/BatchVerify.t.sol:BatchVerifyTest
-[PASS] test_gasScaling() (gas: 23050553)
+[PASS] test_gasScaling() (gas: 23046047)
 Logs:
-  single verify gas: 340264
+  single verify gas: 340262
   batch k: 1
   batch gas: 383935
   batch k: 2
-  batch gas: 506311
+  batch gas: 506310
   batch k: 4
-  batch gas: 768203
+  batch gas: 768202
   batch k: 8
-  batch gas: 1292540
+  batch gas: 1292537
   batch k: 16
-  batch gas: 2343428
+  batch gas: 2343421
   batch k: 17
-  batch gas: 2475567
+  batch gas: 2475558
   batch k: 32
-  batch gas: 4455249
+  batch gas: 4455228
   batch k: 64
-  batch gas: 8713051
+  batch gas: 8713001
 
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 205.51ms (200.09ms CPU time)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 206.66ms (201.18ms CPU time)
 
-Ran 1 test suite in 206.14ms (205.51ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+Ran 1 test suite in 207.20ms (206.66ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
