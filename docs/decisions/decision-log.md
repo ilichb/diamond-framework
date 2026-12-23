@@ -133,9 +133,9 @@ posterior y el comprobador debe aceptar `open|partial|resolved`.
 cambio de `x3_flog_fields` en `diamond-protocol/tools/dgate.py`.
 **Clase:** A (documento no sellado y cambio de comprobador privado/publicado).
 
-## DEC-13 · 2026-12-22 · T2 closeout: inclusión para admisión por entrada — propuesta, pendiente de confirmación
+## DEC-13 · 2026-12-22 · T2 closeout: inclusión para admisión por entrada — confirmada
 
-**Propone:** agente. **Decide:** Ilich Blanco. **Estado:** abierto/pendiente de confirmación explícita del owner (no se registra como confirmado por el agente).
+**Propone:** agente. **Decide:** Ilich Blanco. **Confirmada:** 2026-12-22 (Ilich Blanco; mensaje del owner; 2026-12-23 UTC). **Estado:** confirmada.
 
 **Propuesta:** no usar ZK para admisión por entrada; usar inclusión (Opción A) para prototipo; mantener M4d como camino entregado de v0.3.1; P-12 por Merkle diff y P-21 como regla separada. El argumento principal es el coste no-gas (ceremonia/auditoría/mantenimiento); el gas es secundario; el paper no se cambia. Ver `docs/research/T2-closeout.md`.
 

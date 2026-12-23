@@ -1,6 +1,6 @@
 # T2 — Does ZK pay for itself? Groth16 admission vs keccak inclusion
 
-**Status:** **T2 closeout proposal for per-entry admission (2026-12-22; DEC-13 pending owner confirmation)** — see [T2-closeout.md](T2-closeout.md).
+**Status:** **T2 closeout confirmed by Ilich Blanco (2026-12-22; DEC-13)** — see [T2-closeout.md](T2-closeout.md).
 
 **Status:** research result; not a paper claim; no contract change.
 **Last reviewed:** 2026-12-22

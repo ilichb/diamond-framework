@@ -1,12 +1,12 @@
 # T2 — closeout: the ZK-vs-inclusion question for per-entry admission
 
-**Status:** **decision proposal** by the agent (2026-12-22); **owner of the decision: Ilich Blanco**, recorded as **DEC-13 (pending explicit owner confirmation)** in [`docs/decisions/decision-log.md`](../decisions/decision-log.md). It does **not** change the paper, contracts, tag, DOI or anchor. M4d remains the delivered admission path; Option A (inclusion) remains selected for prototyping, not adopted.
+**Status:** **decision confirmed by Ilich Blanco** (2026-12-22; **DEC-13 confirmed** in [`docs/decisions/decision-log.md`](../decisions/decision-log.md)); proposal by the agent.  It does **not** change the paper, contracts, tag, DOI or anchor. M4d remains the delivered admission path; Option A (inclusion) remains selected for prototyping, not adopted.
 **Related:** [T2 cost model](zk-economics.md) · [Option A decision](option-a-decision.md) · [T2g full flow](option-a-full.md) · [T2c batch](batch-verification.md) · [T2d recursion](recursion-feasibility.md) · [T2e privacy](privacy-circuit.md) · [P-12 diff](p12-merkle-diff.md) · [P-21 age](p21-age-rule.md) · [D-7 spec](../architecture/d7-root-leaf-spec.md)
 
 ## 0. Decision record (for DEC-13)
 
 - **Propuesta:** agente, 2026-12-22.
-- **Quién decide:** Ilich Blanco. **Estado:** pendiente de confirmación explícita; este documento no la sustituye.
+- **Quién decide:** Ilich Blanco. **Confirmada:** 2026-12-22 (DEC-13).
 - **Decisión propuesta:** no usar ZK para admisión por entrada en el próximo incremento; usar inclusión (Opción A) para prototipo; mantener M4d como camino entregado de v0.3.1; P-12 por Merkle diff y P-21 como regla separada.
 - **Condiciones de reapertura (obligatorias):** (a) un comprador/uso exige privacidad o una propiedad que la inclusión no puede dar; (b) un prototipo recursivo **medido** (gas + proving + ceremonia/auditoría) baja de la inclusión en el tamaño de lote objetivo; (c) P-12/P-21 no se pueden resolver con diff/edad y requieren ZK; (d) el paper v0.3.2 cambia el mecanismo o el dominio. Si se reabre, se registra nueva DEC.
 
@@ -43,8 +43,8 @@ El paper mide IR contra **no participar** (`U ≥ 0`), no contra PoS puro:
 `U_Diamond = π_val − ω·S_f*(r) − F0`; `U_PoS = π_val − ω·Θ`; `S_f* = Θ − C_R(r)`; por tanto
 `U_Diamond − U_PoS = ω·C_R(r) − F0`.
 En el dominio admisible `C_R(r) < 0.4`, `ω ≤ 0.10`: `ω·C_R ≤ 0.04`; con `F0 = 0.05` desplegado (o `0.07667` óptimo admisible), `U_Diamond − U_PoS ≤ −0.01` (peor con el óptimo). **Un validador sin restricción de capital, si PoS puro está disponible con el mismo ingreso, está estrictamente mejor en PoS puro.** El modelo no representa una restricción dura de capital.
-**Consecuencia:** el valor solo aparece si PoS puro no está disponible o si el validador tiene una **barrera dura de capital** (puede aportar entre el 60 % y el 100 % del stake, no más). No ofrecer “capital más barato” como propuesta general; preguntar en entrevistas cuántos validadores están bloqueados por esa barrera. Si la respuesta es “ninguno”, H1/H2 fallan por ese canal.
-**Supuestos que refutarían el hallazgo:** pure PoS no disponible al mismo ingreso; beneficios no modelados de Diamond (reputación/underwriting/identidad) que el paper no cuantifica; `ω > 0.125` o `F0` menor que `ω·C_R` (fuera del dominio/support actual). El paper debe declararlo en v0.3.2.
+**Consecuencia para el paper:** el valor solo aparece si PoS puro no está disponible o si el validador tiene una **barrera dura de capital** (puede aportar entre el 60 % y el 100 % del stake, no más). v0.3.2 debe declarar la comparación con PoS puro y ese alcance; no debe presentar “capital más barato” como beneficio general.
+**Supuestos que refutarían el hallazgo:** pure PoS no disponible al mismo ingreso; beneficios no modelados de Diamond (reputación/underwriting/identidad) que el paper no cuantifica; `ω > 0.125` o `F0` menor que `ω·C_R` (fuera del dominio/support actual).
 
 ## 5. Evidencia
 
@@ -59,5 +59,5 @@ En el dominio admisible `C_R(r) < 0.4`, `ω ≤ 0.10`: `ω·C_R ≤ 0.04`; con `
 
 ## Non-claims
 
-- Es una **propuesta** (DEC-13 pendiente de Ilich), no una decisión confirmada ni un claim del paper; no cambia contratos/tag/DOI/ancla.
+- Es una **decisión confirmada** (DEC-13, Ilich Blanco, 2026-12-22), no un claim del paper; no cambia contratos/tag/DOI/ancla.
 - No declara A adoptada/auditada/producción; no declara P-12/P-21 cerrados; no declara ZK inútil (no justificado para admisión por entrada en la evidencia actual).
