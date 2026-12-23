@@ -1,0 +1,12 @@
+No files changed, compilation skipped
+
+Ran 3 tests for test/P21Manager.t.sol:P21ManagerTest
+[PASS] test_admittedNotEjectedByAge() (gas: 18691136)
+[PASS] test_freshAdmissionThroughVault() (gas: 9187604)
+Logs:
+  fresh admission gas (P-21 gate, vault): 142874
+
+[PASS] test_staleRejectedThenChangedAccepted() (gas: 28400538)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 148.94ms (205.78ms CPU time)
+
+Ran 1 test suite in 149.54ms (148.94ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

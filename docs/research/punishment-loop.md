@@ -47,7 +47,7 @@ These are **design goals**, not claims that the current contracts already do thi
 
 | Option | Idea | Cost / risk |
 |---|---|---|
-| **Epoch age bound (prototype)** | Leaf older than `A` epochs without a real change is not admission-eligible; age from `lastChangedEpoch` updated by P-12 diff | `A` is a deployment parameter; legitimate inactive validators lose eligibility; already admitted not ejected; changing to another false value refreshes | **Measured** [`p21-age-rule.md`](p21-age-rule.md): age 1/10/50 transitions = 233k/588k/2.40M gas; boundary and zero-change tests; prototype only |
+| **Epoch age bound (prototype)** | Leaf older than `A` epochs without a real change is not admission-eligible; age from `lastChangedEpoch` updated by P-12 diff; manager/vault admission gate | `A` is a deployment parameter; legitimate inactive validators lose eligibility; already admitted not ejected; changing to another false value refreshes | **Measured** [`p21-age-rule.md`](p21-age-rule.md): age 1/10/50 transitions = 233k/588k/2.40M gas; manager gate 142,874 gas; boundary/zero-change/manager tests; prototype only |
 | Re-attestation | Validator re-publishes the leaf periodically; stale leaves expire | Liveness burden; collusion could keep a fraud leaf alive; needs a window. **Free same-leaf refresh would bypass P-21**; not implemented; if used, needs bond/challenge |
 | Challenge period + unbonding | A challenge window after admission before withdrawal; keep escrow available | Needs an exit path; not in v1 |
 | Sliding-window re-derivation | Recompute historical entries with a lag; stale entries not re-certified | Data/ingestion work; does not by itself attribute fraud |

@@ -41,3 +41,6 @@ jobs:
       - name: Run P-12 Merkle diff prototype
         working-directory: docs/research/experiments/p12-merkle-diff
         run: forge test
+      - name: Run P-21 manager admission gate prototype
+        working-directory: docs/research/experiments/p21-manager
+        run: forge test

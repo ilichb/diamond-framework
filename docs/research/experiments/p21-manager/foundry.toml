@@ -1,0 +1,12 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = []
+remappings = ["@diamond/=../../../../"]
+solc = "0.8.33"
+evm_version = "cancun"
+optimizer = false
+via_ir = true
+allow_paths = ["../../../../"]
