@@ -7,7 +7,7 @@ alternativas y evidencia.
 ## Esquema
 
 El repositorio ya usa `DEC-1`…`DEC-5` en `docs/audit/fase4-decisions.md`. Para no
-inventar una serie paralela, este log continúa con `DEC-6`…`DEC-10`:
+inventar una serie paralela, este log continúa con `DEC-6`…`DEC-13`:
 
 | Propuesta | Entrada |
 |---|---|
@@ -132,3 +132,18 @@ posterior y el comprobador debe aceptar `open|partial|resolved`.
 `docs/audit/flog-status.csv`; `docs/audit/flog-historical-evidence.csv`;
 cambio de `x3_flog_fields` en `diamond-protocol/tools/dgate.py`.
 **Clase:** A (documento no sellado y cambio de comprobador privado/publicado).
+
+## DEC-13 · 2026-12-22 · T2 closeout: inclusión para admisión por entrada — propuesta, pendiente de confirmación
+
+**Propone:** agente. **Decide:** Ilich Blanco. **Estado:** abierto/pendiente de confirmación explícita del owner (no se registra como confirmado por el agente).
+
+**Propuesta:** no usar ZK para admisión por entrada; usar inclusión (Opción A) para prototipo; mantener M4d como camino entregado de v0.3.1; P-12 por Merkle diff y P-21 como regla separada. El argumento principal es el coste no-gas (ceremonia/auditoría/mantenimiento); el gas es secundario; el paper no se cambia. Ver `docs/research/T2-closeout.md`.
+
+**Alternativa descartada:** seguir con Groth16/M4d como mecanismo de admisión sin propiedad demostrada que lo justifique (privacidad/recursión no construidas).
+
+**Condiciones de reapertura:** (a) comprador/uso exige privacidad o propiedad no cubierta por inclusión; (b) prototipo recursivo medido (gas + proving + ceremonia/auditoría) baja de inclusión en el lote objetivo; (c) P-12/P-21 no resolubles con diff/edad; (d) v0.3.2 cambia mecanismo/dominio. Se registra nueva DEC si se reabre.
+
+**Límite declarado:** el hallazgo económico (U_Diamond − U_PoS ≤ −0.01 sin restricción de capital) deja el valor solo para barrera dura de capital 60–100 % o PoS puro no disponible; el modelo no representa esa restricción.
+
+**Evidencia:** `docs/research/T2-closeout.md`; `docs/research/zk-economics.md`; `docs/research/option-a-full.md`; `docs/research/p12-merkle-diff.md`; `docs/research/p21-age-rule.md`.
+**Clase:** A (decisión abierta; documento no sellado).
