@@ -37,3 +37,16 @@
 This project documents its own errors. If you find a claim that is not
 reproducible, open an issue with the label `falsification`. We will correct
 the claim or remove it.
+
+## Release branch and PR flow (after v0.3.1)
+
+`main` is the release/evidence history. **After 2026-12-22, changes to `main` go through a branch and a pull request**, not direct pushes; earlier direct commits are not rewritten.
+
+1. Branch from `origin/main`: `docs/…`, `research/…`, `fix/…`, `release/…`.
+2. Keep a change small and scoped; do not mix a correction with a re-anchor or a release.
+3. Run the relevant checks: audit gate (`dgate check` / `verification/audit-gate.sh`), `python3 docs/trl/render_trl.py --check`, the affected research/Foundry tests, and `Research experiments`; for sealed files run `verification/run_all.sh` and `fase0_anchor.sh` before re-anchoring.
+4. Open a PR with: what changed, why, evidence/commands, what is not claimed, and whether any anchor/tag/DOI is affected.
+5. Wait for CI; merge through the PR. Never rewrite `main`, a tag, the anchor or the DOI history.
+6. Release/tag/DOI changes are a separate, explicit release PR; no release from a research branch.
+
+`main` is not branch-protected at the GitHub setting level (verified 2026-12-22); this is a convention. Enable protection (require PR + checks) when the repository has more than one writer. Private strategy/prospect files stay outside the public repo. The v0.3.1 tag and artifact are immutable history; corrections are new commits/releases, not tag moves.
