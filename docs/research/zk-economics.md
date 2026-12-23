@@ -1,5 +1,7 @@
 # T2 — Does ZK pay for itself? Groth16 admission vs keccak inclusion
 
+**Status:** **closed for per-entry admission (2026-12-22)** — see [T2-closeout.md](T2-closeout.md).
+
 **Status:** research result; not a paper claim; no contract change.
 **Last reviewed:** 2026-12-22
 **Experiment:** [`experiments/zk_vs_inclusion.py`](experiments/zk_vs_inclusion.py) → [`zk_vs_inclusion_output.txt`](experiments/zk_vs_inclusion_output.txt)

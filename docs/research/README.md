@@ -2,7 +2,7 @@
 
 **Last reviewed:** 2026-12-22
 **Applies to:** v0.3.1
-**Status:** working research note + isolated prototypes. Nothing here adds claims to the paper or changes the anchored evidence. **Option A (keccak inclusion admission) is selected for prototyping**, not adopted; the delivered admission path remains M4d. The paper and the [roadmap](../roadmap.md) govern where they differ.
+**T2 is closed for per-entry admission:** [T2-closeout.md](T2-closeout.md). **Status:** working research note + isolated prototypes. Nothing here adds claims to the paper or changes the anchored evidence. **Option A (keccak inclusion admission) is selected for prototyping**, not adopted; the delivered admission path remains M4d. The paper and the [roadmap](../roadmap.md) govern where they differ.
 
 This note records what the external read of v0.3.1 got right, what it overstated, and which open questions are worth turning into experiments. It is intentionally shorter than the analysis that prompted it: only claims with a path to a test are kept.
 
