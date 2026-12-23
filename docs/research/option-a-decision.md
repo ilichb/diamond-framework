@@ -1,6 +1,6 @@
 # Option A decision — verify, correct, and prototype inclusion admission
 
-**Status:** **Option A selected for prototyping** (not adopted for production; the delivered path remains M4d). T2 closeout proposal (DEC-13 pending owner confirmation): [T2-closeout.md](T2-closeout.md). The isolated probe is in [`experiments/inclusion-admission/`](experiments/inclusion-admission/); no production contract, tag, DOI or anchor changed.
+**Status:** **Option A selected for prototyping** (not adopted for production; the delivered path remains M4d). T2 closeout confirmed by Ilich Blanco (DEC-13): [T2-closeout.md](T2-closeout.md). The isolated probe is in [`experiments/inclusion-admission/`](experiments/inclusion-admission/); no production contract, tag, DOI or anchor changed.
 **Last reviewed:** 2026-12-22
 **Related:** [T2 cost model](zk-economics.md) · [T2b design](inclusion-admission-design.md) · [T2c batch](batch-verification.md) · [T2d recursion](recursion-feasibility.md) · [T2e privacy](privacy-circuit.md) · [W1 P-12](../architecture/p12-freshness-binding.md) · [roadmap](../roadmap.md)
 
